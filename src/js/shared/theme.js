@@ -55,13 +55,34 @@ function forEachWindow(propagate, fn) {
     }
 }
 
+// 「自動」のとき OS の切り替えに追随する。選ばれたテーマは各 window の
+// ルート要素（data-ui-theme）に持たせる。親 window のクラスを iframe から
+// 付け替えることがあるため、モジュール変数ではなく DOM を正とする。
+// https://github.com/uBlockOrigin/uBlock-issues/issues/4261
+let listeningToColorScheme = false;
+
+function listenToColorScheme() {
+    if ( listeningToColorScheme ) { return; }
+    listeningToColorScheme = true;
+    if ( typeof self.matchMedia !== 'function' ) { return; }
+    const mql = self.matchMedia('(prefers-color-scheme: dark)');
+    if ( typeof mql?.addEventListener !== 'function' ) { return; }
+    mql.addEventListener('change', ( ) => {
+        const root = self.document.documentElement;
+        if ( root.dataset.uiTheme !== 'auto' ) { return; }
+        setTheme('auto');
+    });
+}
+
 // ルート要素に light / dark クラスを付ける。
 export function setTheme(theme, propagate = false) {
+    listenToColorScheme();
     const isDark = getActualTheme(theme) === 'dark';
     forEachWindow(propagate, w => {
-        const rootcl = w.document.documentElement.classList;
-        rootcl.toggle('dark', isDark);
-        rootcl.toggle('light', isDark === false);
+        const root = w.document.documentElement;
+        root.dataset.uiTheme = theme || 'light';
+        root.classList.toggle('dark', isDark);
+        root.classList.toggle('light', isDark === false);
     });
 }
 

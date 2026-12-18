@@ -52,9 +52,17 @@ function renderFilteringMode(level) {
     dom.cl.toggle(dom.body, 'off', isOn === false);
     dom.attr('#powerSwitch', 'aria-pressed', isOn ? 'true' : 'false');
     dom.text('#powerStatus', i18n$(isOn ? 'popupPowerOn' : 'popupPowerOff'));
-    for ( const button of qsa$('.p-segmented > button[data-level]') ) {
+    // ラジオグループの作法に合わせ、Tab で止まるのは選択中のボタンだけにする。
+    // オフ（どれも選ばれていない）のときは先頭のボタンで止まる。
+    const buttons = qsa$('.p-segmented > button[data-level]');
+    const hasChecked = Array.from(buttons).some(a =>
+        parseInt(a.dataset.level, 10) === level
+    );
+    for ( const [ i, button ] of Array.from(buttons).entries() ) {
         const checked = parseInt(button.dataset.level, 10) === level;
         dom.attr(button, 'aria-checked', checked ? 'true' : 'false');
+        const focusable = checked || hasChecked === false && i === 0;
+        dom.attr(button, 'tabindex', focusable ? '0' : '-1');
     }
     if ( isOn ) { lastOnLevel = level; }
 }
@@ -129,6 +137,42 @@ dom.on('.p-segmented', 'click', ev => {
     const button = ev.target.closest('button[data-level]');
     if ( button === null ) { return; }
     const level = parseInt(button.dataset.level, 10);
+    if ( level === currentLevel ) { return; }
+    setFilteringMode(level, true);
+});
+
+// https://github.com/uBlockOrigin/uBOL-home/issues/654
+dom.on('.p-segmented', 'keydown', ev => {
+    const button = ev.target.closest('button[data-level]');
+    if ( button === null ) { return; }
+    const buttons = Array.from(qsa$('.p-segmented > button[data-level]'));
+    const n = buttons.length;
+    const i = buttons.indexOf(button);
+    let j;
+    switch ( ev.key ) {
+    case 'ArrowLeft':
+    case 'ArrowUp':
+        j = (i - 1 + n) % n;
+        break;
+    case 'ArrowRight':
+    case 'ArrowDown':
+        j = (i + 1) % n;
+        break;
+    case 'Home':
+        j = 0;
+        break;
+    case 'End':
+        j = buttons.length - 1;
+        break;
+    default:
+        return;
+    }
+    ev.preventDefault();
+    // クリックと同じく、確定処理の途中では受け付けない（body.busy）
+    if ( dom.cl.has(dom.body, 'busy') ) { return; }
+    const target = buttons[j];
+    target.focus();
+    const level = parseInt(target.dataset.level, 10);
     if ( level === currentLevel ) { return; }
     setFilteringMode(level, true);
 });

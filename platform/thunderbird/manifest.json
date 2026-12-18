@@ -16,7 +16,11 @@
       "32": "img/icon_32.png"
     },
     "default_title": "Purgis",
-    "default_popup": "popup-fenix.html"
+    "default_popup": "popup-fenix.html",
+    "allowed_spaces": [
+      "mail",
+      "default"
+    ]
   },
   "content_scripts": [
     {

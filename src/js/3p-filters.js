@@ -325,10 +325,14 @@ const updateAssetStatus = details => {
     dom.cl.toggle(listEntry, 'obsolete', !details.cached);
     dom.cl.toggle(listEntry, 'cached', !!details.cached);
     if ( details.cached ) {
+        // https://github.com/uBlockOrigin/uBlock-issues/issues/3559
+        const writeTime = typeof details.writeTime === 'number'
+            ? details.writeTime
+            : Date.now();
         dom.attr(qs$(listEntry, '.status.cache'), 'title',
-            lastUpdateTemplateString.replace('{{ago}}', i18n.renderElapsedTimeToString(Date.now()))
+            lastUpdateTemplateString.replace('{{ago}}', i18n.renderElapsedTimeToString(writeTime))
         );
-        dom.cl.add(listEntry, 'recent');
+        dom.cl.toggle(listEntry, 'recent', (Date.now() - writeTime) < recentlyUpdated);
     }
     updateAncestorListNodes(listEntry, ancestor => {
         updateListNode(ancestor);
@@ -495,6 +499,9 @@ const updateAncestorListNodes = (listEntry, fn) => {
 const onFilteringSettingsChanged = ( ) => {
     renderWidgets();
 };
+
+// https://github.com/uBlockOrigin/uBlock-issues/issues/1172
+dom.on('label .fa-icon.info', 'click', ev => { ev.preventDefault(); });
 
 dom.on('#parseCosmeticFilters', 'change', onFilteringSettingsChanged);
 dom.on('#ignoreGenericCosmeticFilters', 'change', onFilteringSettingsChanged);

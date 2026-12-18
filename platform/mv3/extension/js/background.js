@@ -57,6 +57,7 @@ import {
 
 import {
     adminReadEx,
+    getAdminLockedSettings,
     getAdminRulesets,
     loadAdminConfig,
 } from './admin.js';
@@ -278,6 +279,28 @@ async function setDeveloperMode(state) {
 
 /******************************************************************************/
 
+// Chromium は「ユーザースクリプトを許可」の切り替えを知らせるイベントを出さない。
+// メッセージを受けるたびに確かめ、使えるようになっていたら登録し直す。
+// https://github.com/uBlockOrigin/uBOL-home/issues/751
+function syncUserScriptsAvailability() {
+    const available = supportsUserScripts();
+    if ( available === rulesetConfig.userScripts ) { return; }
+    rulesetConfig.userScripts = available;
+    saveRulesetConfig();
+    if ( available === false ) { return; }
+    ubolLog('User scripts became available');
+    registerUserScripts();
+}
+
+/******************************************************************************/
+
+async function isAdminLockedSetting(name) {
+    const locked = await getAdminLockedSettings();
+    return locked.includes(name);
+}
+
+/******************************************************************************/
+
 async function processDeferredTasks() {
     if ( deferredTasks.size === 0 ) { return; }
     const promises = [];
@@ -348,6 +371,8 @@ async function onMessage(request, sender) {
     // Requires extension to be fully initialized
 
     await isFullyInitialized;
+
+    syncUserScriptsAvailability();
 
     // Does not require a trusted origin.
 
@@ -436,6 +461,7 @@ async function onMessage(request, sender) {
             enabledRulesets,
             adminRulesets,
             disabledFeatures,
+            adminLockedSettings,
         ] = await Promise.all([
             hasBroadHostPermissions(),
             getDefaultFilteringMode(),
@@ -443,6 +469,7 @@ async function onMessage(request, sender) {
             getEnabledRulesets(),
             getAdminRulesets(),
             adminReadEx('disabledFeatures'),
+            getAdminLockedSettings(),
         ]);
         process.firstRun = false;
         return {
@@ -461,6 +488,7 @@ async function onMessage(request, sender) {
             isSideloaded,
             developerMode: rulesetConfig.developerMode,
             disabledFeatures,
+            adminLockedSettings,
             supportsCompiledFilters: supportsOffscreenDocument,
             supportsUserScripts: supportsUserScripts(),
         };
@@ -490,6 +518,10 @@ async function onMessage(request, sender) {
         return;
 
     case 'setShowBlockedCount':
+        if ( await isAdminLockedSetting('showBlockedCount') ) {
+            broadcastMessage({ showBlockedCount: rulesetConfig.showBlockedCount });
+            return;
+        }
         rulesetConfig.showBlockedCount = request.state && true || false;
         if ( canShowBlockedCount ) {
             dnr.setExtensionActionOptions({
@@ -501,11 +533,19 @@ async function onMessage(request, sender) {
         return;
 
     case 'setStrictBlockMode':
+        if ( await isAdminLockedSetting('strictBlockMode') ) {
+            broadcastMessage({ strictBlockMode: rulesetConfig.strictBlockMode });
+            return;
+        }
         await setStrictBlockMode(request.state);
         broadcastMessage({ strictBlockMode: rulesetConfig.strictBlockMode });
         return;
 
     case 'setPopupBlockMode':
+        if ( await isAdminLockedSetting('popupBlockMode') ) {
+            broadcastMessage({ popupBlockMode: rulesetConfig.popupBlockMode });
+            return;
+        }
         await setPopupBlockMode(request.state);
         await registerContentScripts();
         broadcastMessage({ popupBlockMode: rulesetConfig.popupBlockMode });

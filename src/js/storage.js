@@ -287,7 +287,8 @@ import µb from './background.js';
 
     for ( const key in hsDefault ) {
         if ( Object.hasOwn(hsDefault, key) === false ) { continue; }
-        if ( Object.hasOwn(hsAdmin, name) ) { continue; }
+        // https://github.com/uBlockOrigin/uBlock-issues/issues/3940
+        if ( Object.hasOwn(hsAdmin, key) ) { continue; }
         if ( typeof hs[key] !== typeof hsDefault[key] ) { continue; }
         this.hiddenSettings[key] = hs[key];
     }
@@ -637,6 +638,16 @@ onBroadcast(msg => {
     //   added for sure: do not try to be too smart, trying to avoid
     //   duplicates at this point may lead to more issues.
     await this.saveUserFilters(details.content.trim() + '\n' + filters);
+
+    // https://github.com/uBlockOrigin/uBlock-issues/issues/732
+    //   A `badfilter` only affects the filters compiled in the same pass, so
+    //   appending it to already frozen filters has no effect: reload all
+    //   filter lists instead, as when "My filters" is applied.
+    if ( /[$,]badfilter(?=,|\s|$)/m.test(filters) ) {
+        await this.loadFilterLists();
+        broadcast({ what: 'userFiltersUpdated' });
+        return;
+    }
 
     const compiledFilters = this.compileFilters(filters, {
         assetKey: this.userFiltersPath,

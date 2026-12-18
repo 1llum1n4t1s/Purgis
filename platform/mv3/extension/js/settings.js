@@ -20,7 +20,7 @@
 */
 
 import { browser, i18n, sendMessage } from './ext.js';
-import { dom, qs$ } from './dom.js';
+import { dom, qs$, qsa$ } from './dom.js';
 import { downloadText, openFilePicker, readFileAsText } from './shared/file-io.js';
 import { hashFromIterable } from './dashboard.js';
 import { renderFilterLists } from './filter-lists.js';
@@ -33,6 +33,30 @@ function renderAdminRules() {
     dom.body.dataset.forbid = forbid.join(' ');
     if ( forbid.includes('dashboard') ) {
         dom.body.dataset.pane = 'about';
+    }
+}
+
+/******************************************************************************/
+
+// https://github.com/uBlockOrigin/uBOL-home/issues/357
+function renderAdminLockedSettings() {
+    const { adminLockedSettings: locked = [] } = self.cachedRulesetData;
+    const selectors = {
+        popupBlockMode: '#popupBlockMode input[type="checkbox"]',
+        showBlockedCount: '#showBlockedCount input[type="checkbox"]',
+        strictBlockMode: '#strictBlockMode input[type="checkbox"]',
+        defaultFiltering: '#defaultFilteringMode input[type="radio"]',
+    };
+    for ( const key of locked ) {
+        const selector = selectors[key];
+        if ( selector === undefined ) { continue; }
+        for ( const input of qsa$(selector) ) {
+            dom.attr(input, 'disabled', '');
+            const label = input.closest('label');
+            if ( label === null ) { continue; }
+            dom.cl.add(label, 'fromAdmin');
+            dom.attr(label, 'title', i18n.getMessage('settingManagedByAdmin'));
+        }
     }
 }
 
@@ -69,6 +93,8 @@ function renderWidgets() {
         const input = qs$('#popupBlockMode input[type="checkbox"]');
         input.checked = data.popupBlockMode;
     }
+
+    renderAdminLockedSettings();
 
     {
         const state = Boolean(data.developerMode) &&

@@ -41,6 +41,7 @@ import {
 
 import cacheStorage from './cachestorage.js';
 import cosmeticFilteringEngine from './cosmetic-filtering.js';
+import { denseBase64 } from './base64-custom.js';
 import { filteringBehaviorChanged } from './broadcast.js';
 import { getTrustedTokens } from './trusted-tokens.js';
 import htmlFilteringEngine from './html-filtering.js';
@@ -1119,7 +1120,11 @@ function getRules() {
                 sessionSwitches.toArray(),
                 sessionURLFiltering.toArray()
             ),
-        pslSelfie: publicSuffixList.toSelfie?.(),
+        // https://github.com/uBlockOrigin/uBlock-issues/issues/3870
+        //   Chromium can only pass JSON-able data in messages.
+        pslSelfie: publicSuffixList.toSelfie?.({
+            encode: (buf, len) => denseBase64.encode(new Uint8Array(buf, 0, len)),
+        }),
     };
 }
 

@@ -385,6 +385,14 @@ const tabURLNormalizer = new URL('about:blank');
         // of the page which was blocked.
         targetURL = µb.pageURLFromMaybeDocumentBlockedURL(targetURL);
 
+        // https://github.com/uBlockOrigin/uBlock-issues/issues/3945
+        //   The opener may have navigated elsewhere since the popup was
+        //   created: use the URL of the opener at creation time.
+        const popupOpenerURL = openerDetails.tabURL || rootOpenerURL;
+        const popupOpenerTrusted =
+            µb.isTrustedSite(popupOpenerURL) ||
+            µb.isTrustedSite(µb.normalizeTabURL(popupOpenerURL, openerTabId));
+
         // MUST be reset before code below is called.
         const fctxt = µb.filteringContext.duplicate();
 
@@ -397,10 +405,11 @@ const tabURLNormalizer = new URL('about:blank');
         //   If the target also matches the last clicked link, assume it's
         //   legit.
         if (
+            popupOpenerTrusted === false &&
             areDifferentURLs(targetURL, openerDetails.trustedURL) &&
             areDifferentURLs(targetURL, µb.maybeGoodPopup.url)
         ) {
-            result = popupMatch(fctxt, rootOpenerURL, localOpenerURL, targetURL);
+            result = popupMatch(fctxt, popupOpenerURL, localOpenerURL, targetURL);
         }
 
         // Popunder test.
@@ -418,8 +427,8 @@ const tabURLNormalizer = new URL('about:blank');
             if ( popupType === 'popup' ) {
                 fctxt.setURL(targetURL)
                      .setTabId(openerTabId)
-                     .setTabURL(rootOpenerURL)
-                     .setDocOriginFromURL(localOpenerURL || rootOpenerURL);
+                     .setTabURL(popupOpenerURL)
+                     .setDocOriginFromURL(localOpenerURL || popupOpenerURL);
             } else {
                 fctxt.setURL(rootOpenerURL)
                      .setTabId(targetTabId)

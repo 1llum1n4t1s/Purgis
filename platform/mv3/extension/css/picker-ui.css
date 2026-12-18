@@ -60,6 +60,22 @@
 #ubol-picker .resultsetWidgets label {
     flex-grow: 1;
 }
+#ubol-picker .resultsetWidgets .sliderRow {
+    align-items: center;
+    display: flex;
+    gap: 0.5em;
+}
+#ubol-picker .resultsetWidgets .sliderRow #slider {
+    flex-grow: 1;
+    min-width: 0;
+}
+#ubol-picker .resultsetWidgets .sliderRow button {
+    font-size: 1rem;
+    line-height: 1;
+    min-height: 2em;
+    min-width: 2em;
+    padding: 0;
+}
 #ubol-picker .resultsetWidgets #resultsetCount {
     display: inline-block;
     text-align: right;

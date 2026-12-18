@@ -71,6 +71,16 @@ label:has(input[type="checkbox"][disabled]) + legend {
 .filteringModeCard:hover {
     border-color: var(--p-ink-2);
     }
+.filteringModeCard:has(.radio > [type="radio"][disabled]) {
+    cursor: default;
+    filter: var(--checkbox-disabled-filter);
+    }
+.filteringModeCard:has(.radio > [type="radio"][disabled]):hover {
+    border-color: var(--p-line);
+    }
+.filteringModeCard:has(.radio > [type="radio"][disabled]:checked):hover {
+    border-color: var(--p-accent);
+    }
 .filteringModeCard:has(.radio > [type="radio"]:checked) {
     border-color: var(--p-accent);
     box-shadow: 0 0 0 1px var(--p-accent);

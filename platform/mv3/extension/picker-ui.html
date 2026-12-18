@@ -27,7 +27,11 @@
         <label for="slider" data-i18n="pickerSliderLabel">_</label>
         <span id="resultsetCount"></span>
     </span>
-    <input id="slider" type="range" min="0" max="10" step="any">
+    <span class="sliderRow">
+        <button id="sliderLess" type="button" aria-label="pickerSliderLess" data-i18n-title="pickerSliderLess">−</button>
+        <input id="slider" type="range" min="0" max="10" step="any">
+        <button id="sliderMore" type="button" aria-label="pickerSliderMore" data-i18n-title="pickerSliderMore">+</button>
+    </span>
 </section>
 <section id="toolbar" data-view="0">
     <div>

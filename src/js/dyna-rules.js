@@ -24,6 +24,7 @@
 import './codemirror/ubo-dynamic-filtering.js';
 import { dom, qs$, qsa$ } from './dom.js';
 import { openFilePicker, readFileAsText } from './shared/file-io.js';
+import { denseBase64 } from './base64-custom.js';
 import { hostnameFromURI } from './uri-utils.js';
 import { i18n$ } from './i18n.js';
 import publicSuffixList from './publicsuffix.js';
@@ -677,7 +678,7 @@ vAPI.messaging.send('dashboard', {
 }).then(details => {
     thePanes.orig.original = details.permanentRules;
     thePanes.edit.original = details.sessionRules;
-    publicSuffixList.fromSelfie?.(details.pslSelfie);
+    publicSuffixList.fromSelfie?.(details.pslSelfie, denseBase64);
     onPresentationChanged(true);
 });
 

@@ -323,6 +323,18 @@
     "message": "スライダーを動かして最適なものを選ぶ",
     "description": "Label to describe the purpose of the slider"
   },
+  "pickerSliderLess": {
+    "message": "範囲を広げる",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "範囲を絞る",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "この設定は管理者が決めています",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
   "unpickerUsage": {
     "message": "下のフィルターを選択すると、ウェブページ内の一致する要素がハイライトされます。フィルタを削除するには、ゴミ箱をクリックしてください。",
     "description": "Summary description on how to use the tool to remove custom filters"

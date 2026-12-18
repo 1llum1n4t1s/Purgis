@@ -176,9 +176,28 @@ function onSliderChanged(ev) {
     updateSlider(Math.round(ev.target.valueAsNumber));
 }
 
+// https://github.com/uBlockOrigin/uBOL-home/issues/462
+function stepSlider(delta) {
+    const slider = qs$('#slider');
+    if ( slider.disabled ) { return; }
+    const last = sliderParts.length - 1;
+    const i = Math.min(Math.max(sliderPartsPos + delta, 0), last);
+    slider.value = i;
+    updateSlider(i);
+}
+
+function updateSliderButtons() {
+    const slider = qs$('#slider');
+    const last = sliderParts.length - 1;
+    const disabled = slider.disabled;
+    dom.attr('#sliderLess', 'disabled', disabled || sliderPartsPos <= 0 ? '' : null);
+    dom.attr('#sliderMore', 'disabled', disabled || sliderPartsPos >= last ? '' : null);
+}
+
 function updateSlider(i) {
     if ( i === sliderPartsPos ) { return; }
     sliderPartsPos = i;
+    updateSliderButtons();
     dom.cl.remove('#candidateFilters [data-part]', 'on');
     const parts = sliderParts[i];
     for ( const address of parts ) {
@@ -379,6 +398,8 @@ function startPicker() {
     dom.on('textarea', 'input', onFilterTextChanged);
     dom.on('#quit', 'click', quitPicker);
     dom.on('#slider', 'input', onSliderChanged);
+    dom.on('#sliderLess', 'click', ( ) => { stepSlider(-1); });
+    dom.on('#sliderMore', 'click', ( ) => { stepSlider(1); });
     dom.on('#pick', 'click', resetPicker);
     dom.on('#preview', 'click', onPreviewClicked);
     dom.on('#moreOrLess > span:first-of-type', 'click', ( ) => { onViewToggled(1); });

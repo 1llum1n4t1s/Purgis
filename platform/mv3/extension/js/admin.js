@@ -168,6 +168,31 @@ const adminSettings = {
 
 /******************************************************************************/
 
+// 管理者が値を決めている設定の名前を返す。設定画面で変更できないことを示すため。
+// https://github.com/uBlockOrigin/uBOL-home/issues/357
+export async function getAdminLockedSettings() {
+    const [
+        popupBlockMode,
+        showBlockedCount,
+        strictBlockMode,
+        defaultFiltering,
+    ] = await Promise.all([
+        adminReadEx('popupBlockMode'),
+        adminReadEx('showBlockedCount'),
+        adminReadEx('strictBlockMode'),
+        adminReadEx('defaultFiltering'),
+    ]);
+    const out = [];
+    if ( typeof popupBlockMode === 'boolean' ) { out.push('popupBlockMode'); }
+    if ( typeof showBlockedCount === 'boolean' ) { out.push('showBlockedCount'); }
+    if ( typeof strictBlockMode === 'boolean' ) { out.push('strictBlockMode'); }
+    const modeNames = [ 'none', 'basic', 'optimal', 'complete' ];
+    if ( modeNames.includes(defaultFiltering) ) { out.push('defaultFiltering'); }
+    return out;
+}
+
+/******************************************************************************/
+
 export async function getAdminRulesets() {
     const [
         adminList,

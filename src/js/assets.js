@@ -862,6 +862,9 @@ async function assetCacheMarkAsDirty(pattern, exclude) {
         const cacheEntry = cacheDict[assetKey];
         if ( !cacheEntry.writeTime ) { continue; }
         cacheDict[assetKey].writeTime = 0;
+        // https://github.com/uBlockOrigin/uBlock-issues/issues/3556
+        //   Allow an update cycle in progress to fetch it again.
+        updaterFetched.delete(assetKey);
         mustSave = true;
     }
     if ( mustSave ) {
@@ -1320,10 +1323,12 @@ async function diffUpdater() {
             } else if ( data.status === 'nopatch-yet' || data.status === 'nodiff' ) {
                 ubolog(`Diff updater: skip update of ${data.assetKey} using ${data.patchPath}\n\treason: ${data.status}`);
                 assetCacheSetDetails(data.assetKey, { writeTime: data.writeTime });
+                // https://github.com/uBlockOrigin/uBlock-issues/issues/3559
                 broadcast({
                     what: 'assetUpdated',
                     key: data.assetKey,
                     cached: true,
+                    writeTime: data.writeTime,
                 });
             } else {
                 ubolog(`Diff updater: ${data.assetKey} / ${data.patchPath} / ${data.status}`);

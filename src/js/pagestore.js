@@ -460,7 +460,8 @@ const PageStore = class {
             return µb.incrementRequestStats(0, 1);
         }
         µb.incrementRequestStats(1, 0);
-        if ( µb.userSettings.showIconBadge !== true ) { return; }
+        // https://github.com/uBlockOrigin/uBlock-issues/issues/2482
+        //   The count is also shown in the tooltip of the toolbar icon.
         if ( this.badgeTimer ) { return; }
         this.badgeTimer = self.requestAnimationFrame(( ) => {
             this.badgeTimer = undefined;
@@ -735,8 +736,9 @@ const PageStore = class {
     filterLargeMediaElement(fctxt, headers) {
         fctxt.filter = undefined;
         if ( this.allowLargeMediaElementsUntil === 0 ) { return 0; }
+        // https://github.com/uBlockOrigin/uBlock-issues/issues/3134
+        //   Do not latch: the switch may be turned back on later.
         if ( sessionSwitches.evaluateZ('no-large-media', fctxt.getTabHostname() ) !== true ) {
-            this.allowLargeMediaElementsUntil = 0;
             return 0;
         }
         // XHR-based streaming is never blocked but we want to prevent autoplay
