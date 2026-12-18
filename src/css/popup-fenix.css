@@ -1,10 +1,4 @@
- /* External CSS values override */
-.fa-icon.fa-icon-badged > .fa-icon-badge {
-    bottom: auto;
-    top: -20%;
-    }
-
-/* Internal CSS values */
+ /* Internal CSS values */
 :root body {
     overflow: hidden;
     }
@@ -23,15 +17,6 @@
 :root body.loading {
     opacity: 0;
     }
-a {
-    color: var(--ink-1);
-        fill: var(--ink-1);
-    text-decoration: none;
-    }
-:focus {
-    outline: 0;
-    }
-
 #panes {
     align-items: stretch;
     display: flex;
@@ -121,13 +106,6 @@ body.needSave #revertRules {
     white-space: normal;
 
     }
-#hostname > span {
-    word-break: break-all;
-    }
-#hostname > span + span {
-    font-weight: 600;
-    }
-
 #basicStats {
     column-gap: var(--popup-gap);
     display: grid;
@@ -194,18 +172,6 @@ body.needSave #revertRules {
              var(--popup-gap-thin);
     unicode-bidi: embed;
     visibility: hidden;
-    }
-.toolRibbon .tool:hover {
-    color: var(--ink-1);
-        fill: var(--ink-1);
-    }
-.toolRibbon .tool.enabled {
-    visibility: visible;
-    }
-.toolRibbon .tool .caption {
-    font: 10px/12px sans-serif;
-    margin-top: 6px;
-    text-align: center;
     }
 :root.mobile.no-tooltips .toolRibbon .tool {
     font-size: 1.6em;
@@ -769,9 +735,6 @@ body:not([data-more*="e"]) [data-more="e"] {
 :root.desktop #firewall {
     direction: rtl;
     line-height: 1.4;
-    }
-:root.desktop .tool:hover {
-    background-color: var(--popup-toolbar-surface-hover);
     }
 :root.desktop #moreOrLess > span:hover {
     background-color: var(--surface-2);

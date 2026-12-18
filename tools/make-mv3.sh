@@ -79,6 +79,7 @@ cp -R "$UBO_DIR"/src/css/fonts/Inter "$UBOL_DIR"/css/fonts/
 cp "$UBO_DIR"/src/css/themes/default.css "$UBOL_DIR"/css/
 cp "$UBO_DIR"/src/css/common.css "$UBOL_DIR"/css/
 cp "$UBO_DIR"/src/css/dashboard-base.css "$UBOL_DIR"/css/
+cp "$UBO_DIR"/src/css/popup-common.css "$UBOL_DIR"/css/
 cp "$UBO_DIR"/src/css/fa-icons.css "$UBOL_DIR"/css/
 cp "$UBO_DIR"/src/css/blocked-page-common.css "$UBOL_DIR"/css/
 

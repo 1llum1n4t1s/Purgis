@@ -6,12 +6,6 @@
     to { opacity: 90%; }
 }
 
-/* External CSS values override */
-.fa-icon.fa-icon-badged > .fa-icon-badge {
-    bottom: auto;
-    top: -20%;
-}
-
 :root {
     --popup-min-width: calc(
         var(--filtering-mode-slider-width) +
@@ -29,15 +23,6 @@
 :root body.loading {
     visibility: hidden;
 }
-a {
-    color: var(--ink-1);
-        fill: var(--ink-1);
-    text-decoration: none;
-}
-:focus {
-    outline: 0;
-}
-
 main {
     align-self: flex-start;
     display: flex;
@@ -87,13 +72,6 @@ body.nodata .needData {
     text-align: center;
     word-break: break-all;
 }
-#hostname > span {
-    word-break: break-all;
-}
-#hostname > span + span {
-    font-weight: 600;
-}
-
 body[data-forbid~="filteringMode"] .filteringModeSlider {
     pointer-events: none;
 }
@@ -197,23 +175,11 @@ body.needReload #refresh {
     unicode-bidi: embed;
     visibility: hidden;
 }
-.toolRibbon .tool:hover {
-    color: var(--ink-1);
-        fill: var(--ink-1);
-}
-.toolRibbon .tool.enabled {
-    visibility: visible;
-}
 .toolRibbon .tool.fa-icon {
     font-size: 1.4em;
 }
 :root.mobile .toolRibbon .tool.fa-icon {
     font-size: 1.6em;
-}
-.toolRibbon .tool .caption {
-    font: 10px/12px sans-serif;
-    margin-top: 6px;
-    text-align: center;
 }
 :root:not(.mobile) .toolRibbon .caption {
     display: none;
@@ -230,7 +196,4 @@ body.needReload #refresh {
 /* mouse-driven devices */
 :root.desktop {
     display: flex;
-}
-:root.desktop .tool:hover {
-    background-color: var(--popup-toolbar-surface-hover);
 }
