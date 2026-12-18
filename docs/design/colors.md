@@ -26,5 +26,5 @@ A cool, faintly green-tinted neutral range with one teal accent; every colour ha
 
 **The Text Teal Rule.** Words and small glyphs in teal always use Teal Text (#0a756e light / #4cc9be dark). Purgis Teal (#0f8f86) is a fill tone for shapes, and Deep Teal fills buttons that carry text.
 
-**The Both Modes Rule.** No colour ships without its `-dark` sibling. A screen follows the OS preference through the `.light` and `.dark` classes that `theme.js` sets on the root element.
+**The Both Modes Rule.** No colour ships without its `-dark` sibling. A screen follows the OS preference through the `.light` and `.dark` classes that `theme.js` sets on the root element; when the theme is "auto" it re-applies them as the OS scheme changes.
 
