@@ -19,22 +19,15 @@
     Home: https://github.com/gorhill/uBlock
 */
 
-import { dom } from './dom.js';
+
+// Purgis: MV3 版の入口。テーマの反映は共有部品 shared/theme.js が行う。
+// MV3 版にはテーマの設定がないため、OS の設定に従う。
+
+import { setDeviceClasses, setTheme } from './shared/theme.js';
 
 /******************************************************************************/
 
-{
-    const mql = self.matchMedia('(prefers-color-scheme: dark)');
-    const theme = mql instanceof Object && mql.matches === true
-        ? 'dark'
-        : 'light';
-    dom.cl.toggle(dom.html, 'dark', theme === 'dark');
-    dom.cl.toggle(dom.html, 'light', theme !== 'dark');
-}
-
-{
-    const mql = self.matchMedia('(hover: hover)');
-    const isTouchScreen = mql.matches !== true;
-    dom.cl.toggle(dom.html, 'mobile', isTouchScreen);
-    dom.cl.toggle(dom.html, 'desktop', isTouchScreen === false);
-}
+setTheme('auto');
+setDeviceClasses({
+    mobile: self.matchMedia('(hover: hover)').matches !== true,
+});

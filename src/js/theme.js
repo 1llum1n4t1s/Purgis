@@ -19,39 +19,18 @@
     Home: https://github.com/gorhill/uBlock
 */
 
-function getActualTheme(nominalTheme) {
-    let theme = nominalTheme || 'light';
-    if ( nominalTheme === 'auto' ) {
-        if ( typeof self.matchMedia === 'function' ) {
-            const mql = self.matchMedia('(prefers-color-scheme: dark)');
-            theme = mql instanceof Object && mql.matches === true
-                ? 'dark'
-                : 'light';
-        } else {
-            theme = 'light';
-        }
-    }
-    return theme;
-}
+// Purgis: MV2 版の入口。テーマの反映は共有部品 shared/theme.js が行い、
+// ここでは設定の読み込みと、生成したスタイルシートの保存（メッセージ送信）だけを行う。
 
-function setTheme(theme, propagate = false) {
-    theme = getActualTheme(theme);
-    let w = self;
-    for (;;) {
-        const rootcl = w.document.documentElement.classList;
-        if ( theme === 'dark' ) {
-            rootcl.add('dark');
-            rootcl.remove('light');
-        } else /* if ( theme === 'light' ) */ {
-            rootcl.add('light');
-            rootcl.remove('dark');
-        }
-        if ( propagate === false ) { break; }
-        if ( w === w.parent ) { break; }
-        w = w.parent;
-        try { void w.document; } catch { return; }
-    }
-}
+import {
+    applyAccentStylesheet,
+    buildAccentStylesheet,
+    getActualTheme,
+    setDeviceClasses,
+    setTheme,
+} from './shared/theme.js';
+
+/******************************************************************************/
 
 function setAccentColor(
     accentEnabled,
@@ -60,56 +39,10 @@ function setAccentColor(
     stylesheet = ''
 ) {
     if ( accentEnabled && stylesheet === '' && self.hsluv !== undefined ) {
-        const toRGB = hsl => self.hsluv.hsluvToRgb(hsl).map(a => Math.round(a * 255)).join(' ');
-        // Normalize first
-        const hsl = self.hsluv.hexToHsluv(accentColor);
-        hsl[0] = Math.round(hsl[0] * 10) / 10;
-        hsl[1] = Math.round(Math.min(100, Math.max(0, hsl[1])));
-        // Use normalized result to derive all shades
-        const shades = [ 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95 ];
-        const text = [];
-        text.push(':root.accented {');
-        for ( const shade of shades ) {
-            hsl[2] = shade;
-            text.push(`   --primary-${shade}: ${toRGB(hsl)};`);
-        }
-        text.push('}');
-        hsl[1] = Math.min(25, hsl[1]);
-        hsl[2] = 80;
-        text.push(
-            ':root.light.accented {',
-            `    --button-surface-rgb: ${toRGB(hsl)};`,
-            '}',
-        );
-        hsl[2] = 30;
-        text.push(
-            ':root.dark.accented {',
-            `    --button-surface-rgb: ${toRGB(hsl)};`,
-            '}',
-        );
-        text.push('');
-        stylesheet = text.join('\n');
+        stylesheet = buildAccentStylesheet(accentColor, self.hsluv);
         vAPI.messaging.send('dom', { what: 'uiAccentStylesheet', stylesheet });
     }
-    let w = self;
-    for (;;) {
-        const wdoc = w.document;
-        let style = wdoc.querySelector('style#accentColors');
-        if ( style !== null ) { style.remove(); }
-        if ( accentEnabled ) {
-            style = wdoc.createElement('style');
-            style.id = 'accentColors';
-            style.textContent = stylesheet;
-            wdoc.head.append(style);
-            wdoc.documentElement.classList.add('accented');
-        } else {
-            wdoc.documentElement.classList.remove('accented');
-        }
-        if ( propagate === false ) { break; }
-        if ( w === w.parent ) { break; }
-        w = w.parent;
-        try { void w.document; } catch { break; }
-    }
+    applyAccentStylesheet(accentEnabled, stylesheet, propagate);
 }
 
 {
@@ -131,15 +64,7 @@ function setAccentColor(
         }
     });
 
-    const rootcl = document.documentElement.classList;
-    if ( vAPI.webextFlavor.soup.has('mobile') ) {
-        rootcl.add('mobile');
-    } else {
-        rootcl.add('desktop');
-    }
-    if ( window.matchMedia('(min-resolution: 150dpi)').matches ) {
-        rootcl.add('hidpi');
-    }
+    setDeviceClasses({ mobile: vAPI.webextFlavor.soup.has('mobile') });
 }
 
 export {
