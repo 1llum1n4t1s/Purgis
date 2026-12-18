@@ -1,6 +1,7 @@
 name: Publish packages
-# 版タグ v<x.y.z> を main の commit へ付けて push すると、MV3 パッケージ（Chromium / Firefox / Edge）を
-# 検証して workflow の成果物として保存する。GitHub Release は作らない。
+# 版タグ v<x.y.z> を main の commit へ付けて push すると、MV3 パッケージ（Chromium / Firefox / Edge）と
+# Firefox 向け MV2 パッケージ（Purgis）を検証して workflow の成果物として保存する。GitHub Release は作らない。
+# MV2 版の版番号は dist/version が正本だが、配信ではタグの版（package.json）で上書きしてビルドする。
 # TODO: Chrome Web Store・Firefox AMO・Edge Add-ons の登録と Secrets が揃ったら、
 #       他の拡張機能（CleanReload など）の publish.yml / cws-submit.yml と同じ形でアップロード工程を足す。
 
@@ -75,9 +76,24 @@ jobs:
           for p in chromium firefox edge; do
             tools/make-mv3.sh "$RELEASE_VERSION" "$p"
           done
+
+      - name: Firefox 向け MV2 パッケージを作成
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$RELEASE_VERSION" > dist/version
+          tools/pull-assets.sh
+          tools/make-firefox.sh "$RELEASE_VERSION"
+
+      - name: パッケージを一覧してチェックサムを作成
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
           cd dist/build
-          ls -l PurgisLite_"$RELEASE_VERSION".*
-          sha256sum PurgisLite_"$RELEASE_VERSION".* | tee SHA256SUMS.txt
+          ls -l PurgisLite_"$RELEASE_VERSION".* Purgis_"$RELEASE_VERSION".firefox.xpi
+          sha256sum PurgisLite_"$RELEASE_VERSION".* Purgis_"$RELEASE_VERSION".firefox.xpi | tee SHA256SUMS.txt
 
       - name: マニフェストの版と名前を確認
         env:
@@ -88,6 +104,7 @@ jobs:
             ext=zip; [ "$p" = firefox ] && ext=xpi
             unzip -p "dist/build/PurgisLite_${RELEASE_VERSION}.${p}.${ext}" manifest.json | jq -e --arg v "$RELEASE_VERSION" '.version == $v and (.short_name == "Purgis Lite")'
           done
+          unzip -p "dist/build/Purgis_${RELEASE_VERSION}.firefox.xpi" manifest.json | jq -e --arg v "$RELEASE_VERSION" '.version == $v and (.short_name == "Purgis")'
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -95,6 +112,7 @@ jobs:
           path: |
             dist/build/PurgisLite_*.zip
             dist/build/PurgisLite_*.xpi
+            dist/build/Purgis_*.firefox.xpi
             dist/build/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
