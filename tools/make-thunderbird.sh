@@ -27,7 +27,7 @@ cp -R $DES/_locales/nb             $DES/_locales/no
 rm $DES/img/icon_128.png
 
 echo "*** Purgis.thunderbird: Generating meta..."
-python3 tools/make-firefox-meta.py $DES/
+bun tools/make-meta.mjs firefox $DES/
 
 if [ "$1" = all ]; then
     echo "*** Purgis.thunderbird: Creating package..."

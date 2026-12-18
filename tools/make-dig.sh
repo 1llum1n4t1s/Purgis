@@ -12,6 +12,6 @@ DES="dist/build/Purgis.dig"
 cp -R platform/dig/*   $DES/
 
 cd $DES
-npm run build
+bun --bun run build
 
 echo "*** Purgis.dig: Package done."

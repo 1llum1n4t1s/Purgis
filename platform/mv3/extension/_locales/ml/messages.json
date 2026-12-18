@@ -15,10 +15,6 @@
     "message": "Purgis ലൈറ്റ് - ഡാഷ്ബോർഡ്",
     "description": "English: Purgis Lite — Dashboard"
   },
-  "settingsPageName": {
-    "message": "ക്രമീകരണങ്ങൾ",
-    "description": "appears as tab name in dashboard"
-  },
   "customFiltersPageName": {
     "message": "ഇഷ്ടാനുസൃത ഫിൽറ്ററുകൾ",
     "description": "appears as tab name in dashboard"
@@ -31,10 +27,6 @@
     "message": "കുറിച്ച്",
     "description": "appears as tab name in dashboard"
   },
-  "aboutPrivacyPolicy": {
-    "message": "സ്വകാര്യതാ നയം",
-    "description": "Link to privacy policy on GitHub (English)"
-  },
   "aboutDocumentation": {
     "message": "ഡോക്യുമെന്റേഷൻ",
     "description": "Link to documentation in About pane"
@@ -46,14 +38,6 @@
   "popupLocalToolsLabel": {
     "message": "ഈ വെബ്സൈറ്റിൽ",
     "description": "Label in the popup panel for the local tools section"
-  },
-  "popupTipReport": {
-    "message": "ഒരു പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുക",
-    "description": "Tooltip used for the 'chat' icon in the panel"
-  },
-  "popupTipDashboard": {
-    "message": "ഡാഷ്ബോർഡ് തുറക്കുക",
-    "description": "English: Click to open the dashboard"
   },
   "popupMoreButton": {
     "message": "കൂടുതൽ",
@@ -71,28 +55,8 @@
     "message": "സ്ഥിരസ്ഥിതി",
     "description": "Header for a ruleset section in 'Filter lists pane'"
   },
-  "3pGroupAds": {
-    "message": "പരസ്യങ്ങള്‍",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupPrivacy": {
-    "message": "പ്രൈവസി",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupMalware": {
-    "message": "മാൽവെയർ സംരക്ഷണം, സുരക്ഷ",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupAnnoyances": {
-    "message": "ശല്യപ്പെടുത്തലുകൾ",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
   "3pGroupMisc": {
     "message": "പലവക ",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupRegions": {
-    "message": "പ്രാദേശികം, ഭാഷകള്‍",
     "description": "Header for a ruleset section in 'Filter lists pane'"
   },
   "3pGroupImported": {
@@ -123,101 +87,13 @@
     "message": "നിങ്ങളുടെ ബ്രൗസറിന്റെ എക്സ്റ്റൻഷനുകൾ പേജ് തുറക്കുക (Chrome-ൽ <code>chrome://extensions</code> അല്ലെങ്കിൽ Firefox-ൽ <code>about:addons</code>), <b>Purgis Lite</b> വിശദാംശങ്ങൾ തുറക്കുക, <b>യൂസർ സ്ക്രിപ്റ്റുകൾ അനുവദിക്കുക</b> (മറ്റൊരു വിധത്തിൽ “പരിശോധിക്കാത്ത മൂന്നാം കക്ഷി സ്ക്രിപ്റ്റുകൾ” എന്നും അറിയപ്പെടുന്നു) ടോഗിൾ ഓണാക്കുക.",
     "description": "A notice to inform user on how to enable 'user scripts' permission"
   },
-  "aboutChangelog": {
-    "message": "ചേഞ്ച് ലോഗ്",
-    "description": ""
-  },
-  "aboutCode": {
-    "message": "സോര്‍സ് കോഡ് (ജിപിഎല്‍ വി3)",
-    "description": "English: Source code (GPLv3)"
-  },
-  "aboutContributors": {
-    "message": "",
-    "description": "English: Contributors"
-  },
-  "aboutSourceCode": {
-    "message": "സോഴ്സ് കോഡ്",
-    "description": "Link text to source code repo"
-  },
-  "aboutTranslations": {
-    "message": "",
-    "description": "Link text to translations repo"
-  },
-  "aboutFilterLists": {
-    "message": "ഫിൽട്ടർ ലിസ്റ്റ്",
-    "description": "Link text to Purgis's own filter lists repo"
-  },
-  "aboutDependencies": {
-    "message": "ബാഹ്യ ഡിപൻഡൻസികൾ (ജിപിൽവി3-അനുയോജ്യമായത്):",
-    "description": "Shown in the About pane"
-  },
-  "supportS6H": {
-    "message": "ഒരു ഫിൽട്ടർ പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുക",
-    "description": "Header of 'Report a filter issue' section in Support pane"
-  },
-  "supportS3P1": {
-    "message": "പ്രത്യേക വെബ്സൈറ്റുകളിലെ ഫിൽറ്റർ പ്രശ്നങ്ങൾ <span data-url=\"https://github.com/uBlockOrigin/uAssets/issues?q=is%3Aissue\"><code>uBlockOrigin/uAssets</code> ഇഷ്യു ട്രാക്കറിൽ</span> റിപ്പോർട്ട് ചെയ്യുക. <u>ഒരു GitHub അക്കൗണ്ട് ആവശ്യമാണ്.</u>",
-    "description": "First paragraph of 'Filter issues' section in Support pane"
-  },
-  "supportS5H": {
-    "message": "പ്രശ്നപരിഹാര വിവരങ്ങൾ",
-    "description": "Label of 'Troubleshooting information' section in 'Report a filter issue' page"
-  },
-  "supportS6P1S1": {
-    "message": "ആവർത്തിച്ചുള്ള റിപ്പോർട്ടുകൾ ഉപയോഗിച്ച് സന്നദ്ധപ്രവർത്തകരെ ബുദ്ധിമുട്ടിക്കുന്നത് ഒഴിവാക്കാൻ, പ്രശ്നം നേരത്തെ റിപ്പോർട്ട് ചെയ്തിട്ടില്ലെന്ന് ദയവായി ഉറപ്പാക്കുക. <b>ശ്രദ്ധിക്കുക:</b> ബട്ടൺ ക്ലിക്ക് ചെയ്യുന്നത് പേജിന്റെ ഉത്ഭവം GitHub-ലേക്ക് അയയ്ക്കുന്നതിന് കാരണമാകും.",
-    "description": "A paragraph in the filter issue reporter section"
-  },
-  "supportFindSpecificButton": {
-    "message": "GitHub-ൽ സമാനമായ റിപ്പോർട്ടുകൾ കണ്ടെത്തുക",
-    "description": "A clickable link in the filter issue reporter section"
-  },
-  "supportS6URL": {
-    "message": "വെബ് പേജിന്റെ വിലാസം:",
-    "description": "Label for the URL of the page"
-  },
-  "supportS6Select1": {
-    "message": "വെബ് പേജ്…",
-    "description": "Label for widget to select type of issue"
-  },
-  "supportS6Select1Option0": {
-    "message": "-- ഒരു എൻട്രി തിരഞ്ഞെടുക്കുക --",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option1": {
-    "message": "പരസ്യങ്ങളോ പരസ്യ അവശിഷ്ടങ്ങളോ കാണിക്കുന്നു",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option2": {
-    "message": "ഓവർലേകളോ മറ്റ് ശല്യങ്ങളോ ഉണ്ട്",
-    "description": "An entry in the widget used to select the type of issue"
-  },
   "supportS6Select1Option3": {
     "message": "Purgis Lite-നെ കണ്ടെത്തുന്നു",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option4": {
-    "message": "സ്വകാര്യത-സംബന്ധമായ പ്രശ്നങ്ങൾ ഉണ്ട്",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
     "message": "Purgis Lite പ്രവർത്തനക്ഷമമാകുമ്പോൾ തകരാറിലാകുന്നു",
     "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option6": {
-    "message": "അനാവശ്യ ടാബുകളോ വിൻഡോകളോ തുറക്കുന്നു",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option7": {
-    "message": "ബാഡ്വെയർ, ഫിഷിംഗ് എന്നിവയിലേക്ക് നയിക്കുന്നു",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Checkbox1": {
-    "message": "വെബ് പേജിനെ “NSFW” എന്ന് ലേബൽ ചെയ്യുക (<a href=\"https://wikipedia.org/wiki/Not_safe_for_work\">“ജോലിക്ക് സുരക്ഷിതമല്ല”</a>)",
-    "description": "A checkbox to use for NSFW sites"
-  },
-  "supportReportSpecificButton": {
-    "message": "GitHub-ൽ പുതിയ റിപ്പോർട്ട് സൃഷ്ടിക്കുക",
-    "description": "Text for button which opens an external web page in Support pane"
   },
   "defaultFilteringModeSectionLabel": {
     "message": "ഡിഫോൾട്ട് ഫിൽട്ടറിംഗ് മോഡ്",
@@ -446,18 +322,6 @@
   "pickerSliderLabel": {
     "message": "ഏറ്റവും മികച്ച പൊരുത്തം തിരഞ്ഞെടുക്കാൻ സ്ലൈഡർ നീക്കുക",
     "description": "Label to describe the purpose of the slider"
-  },
-  "pickerPick": {
-    "message": "തിരഞ്ഞെടുക്കുക",
-    "description": "Text for the button to re-enter element-picking mode"
-  },
-  "pickerPreview": {
-    "message": "പ്രിവ്യൂ",
-    "description": "Text for the button to activate preview mode"
-  },
-  "pickerCreate": {
-    "message": "സൃഷ്ടിക്കുക",
-    "description": "Text for the button to create the filter"
   },
   "unpickerUsage": {
     "message": "വെബ് പേജിലെ പൊരുത്തപ്പെടുന്ന മൂലകങ്ങൾ ഹൈലൈറ്റ് ചെയ്യാൻ ചുവടെയുള്ള ഒരു ഫിൽട്ടർ തിരഞ്ഞെടുക്കുക. ഒരു ഫിൽട്ടർ നീക്കം ചെയ്യാൻ ട്രാഷ് ഐക്കൺ ക്ലിക്ക് ചെയ്യുക.",

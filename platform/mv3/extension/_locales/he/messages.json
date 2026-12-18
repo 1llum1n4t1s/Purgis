@@ -12,12 +12,8 @@
     "description": "Appears aside each filter list in the _3rd-party filters_ pane"
   },
   "dashboardName": {
-    "message": "לוח־מחוונים – Purgis Lite",
+    "message": "Purgis Lite — לוח מחוונים",
     "description": "English: Purgis Lite — Dashboard"
-  },
-  "settingsPageName": {
-    "message": "הגדרות",
-    "description": "appears as tab name in dashboard"
   },
   "customFiltersPageName": {
     "message": "מסננים בהתאמה אישית",
@@ -31,10 +27,6 @@
     "message": "על אודות",
     "description": "appears as tab name in dashboard"
   },
-  "aboutPrivacyPolicy": {
-    "message": "מדיניות פרטיות",
-    "description": "Link to privacy policy on GitHub (English)"
-  },
   "aboutDocumentation": {
     "message": "Documentation",
     "description": "Link to documentation in About pane"
@@ -46,14 +38,6 @@
   "popupLocalToolsLabel": {
     "message": "באתר זה",
     "description": "Label in the popup panel for the local tools section"
-  },
-  "popupTipReport": {
-    "message": "דווח על בעיה באתר זה",
-    "description": "Tooltip used for the 'chat' icon in the panel"
-  },
-  "popupTipDashboard": {
-    "message": "פתיחת לוח־המחוונים",
-    "description": "English: Click to open the dashboard"
   },
   "popupMoreButton": {
     "message": "עוד",
@@ -71,28 +55,8 @@
     "message": "ברירת מחדל",
     "description": "Header for a ruleset section in 'Filter lists pane'"
   },
-  "3pGroupAds": {
-    "message": "פרסומות",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupPrivacy": {
-    "message": "פרטיות",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupMalware": {
-    "message": "הגנה מפני נוזקות, אבטחה",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupAnnoyances": {
-    "message": "מטרדים",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
   "3pGroupMisc": {
     "message": "שונות",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupRegions": {
-    "message": "אזורים, שפות",
     "description": "Header for a ruleset section in 'Filter lists pane'"
   },
   "3pGroupImported": {
@@ -123,101 +87,13 @@
     "message": "פתחו את התוספים או ההרחבות בדפדפן שלכם (<code>chrome://extensions</code> בכרום או <code>chrome://extensions</code> בפיירפוקס), פתחו את הפרטים של <b>Purgis Lite</b>, ותנו <b>אישור לסקריפטים של משתמשים<b> (או \"לאפשר לתסריטי צד שלישי לא מאומתים לגשת לנתונים שלך\").",
     "description": "A notice to inform user on how to enable 'user scripts' permission"
   },
-  "aboutChangelog": {
-    "message": "יומן שינויים",
-    "description": ""
-  },
-  "aboutCode": {
-    "message": "קוד מקור (GPLv3)",
-    "description": "English: Source code (GPLv3)"
-  },
-  "aboutContributors": {
-    "message": "תורמים",
-    "description": "English: Contributors"
-  },
-  "aboutSourceCode": {
-    "message": "קוד מקור",
-    "description": "Link text to source code repo"
-  },
-  "aboutTranslations": {
-    "message": "תרגומים",
-    "description": "Link text to translations repo"
-  },
-  "aboutFilterLists": {
-    "message": "רשימות סינון",
-    "description": "Link text to Purgis's own filter lists repo"
-  },
-  "aboutDependencies": {
-    "message": "תלויות חיצוניות (תואם GPLv3):",
-    "description": "Shown in the About pane"
-  },
-  "supportS6H": {
-    "message": "דיווח על בעיית מסנן",
-    "description": "Header of 'Report a filter issue' section in Support pane"
-  },
-  "supportS3P1": {
-    "message": "לדיווח על בעיות באתרים ספציפים יש לפתוח דיווח חדש <span data-url=\"https://github.com/uBlockOrigin/uAssets/issues?q=is%3Aissue\">במעקב הדיווחים של <code>uBlockOrigin/uAssets</code>. <u>נדרש חשבון ב GitHub.</u>",
-    "description": "First paragraph of 'Filter issues' section in Support pane"
-  },
-  "supportS5H": {
-    "message": "מידע לפתרון בעיות",
-    "description": "Label of 'Troubleshooting information' section in 'Report a filter issue' page"
-  },
-  "supportS6P1S1": {
-    "message": "כדי להימנע מהכבדה על מתנדבים בדווחים כפולים, נא לודא שבעיה דומה טרם דווחה.",
-    "description": "A paragraph in the filter issue reporter section"
-  },
-  "supportFindSpecificButton": {
-    "message": "מצאו דיווחים דומים",
-    "description": "A clickable link in the filter issue reporter section"
-  },
-  "supportS6URL": {
-    "message": "כתובת דף האינטרנט:",
-    "description": "Label for the URL of the page"
-  },
-  "supportS6Select1": {
-    "message": "דף האינטרנט…",
-    "description": "Label for widget to select type of issue"
-  },
-  "supportS6Select1Option0": {
-    "message": "-- בחר קטגוריה --",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option1": {
-    "message": "הצגת פרסומות או שאריות שלהן",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option2": {
-    "message": "קיים ריבוד או מטרד אחר",
-    "description": "An entry in the widget used to select the type of issue"
-  },
   "supportS6Select1Option3": {
-    "message": "מזהה את Purgis Lite",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option4": {
-    "message": "בעיות הקשורות לפרטיות",
+    "message": "מזהה את  Purgis Lite",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
     "message": "כשל תפעולי כאשר Purgis Lite פעיל",
     "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option6": {
-    "message": "נפתחים לשוניות או חלונות לא רצויים",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option7": {
-    "message": "מוביל לנוזקה, פישינג",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Checkbox1": {
-    "message": "תייג את הדף כ \"NSFW\" (<a href=\"https://he.wikipedia.org/wiki/NSFW\">“Not Safe For Work” - לא בטוח למקום העבודה</a>)",
-    "description": "A checkbox to use for NSFW sites"
-  },
-  "supportReportSpecificButton": {
-    "message": "צור דיווח חדש",
-    "description": "Text for button which opens an external web page in Support pane"
   },
   "defaultFilteringModeSectionLabel": {
     "message": "מצב סינון ברירת מחדל",
@@ -446,18 +322,6 @@
   "pickerSliderLabel": {
     "message": "הזיזו את המחוג לבחירת ההתאמה הטובה ביותר",
     "description": "Label to describe the purpose of the slider"
-  },
-  "pickerPick": {
-    "message": "בחירה",
-    "description": "Text for the button to re-enter element-picking mode"
-  },
-  "pickerPreview": {
-    "message": "תצוגה מקדימה",
-    "description": "Text for the button to activate preview mode"
-  },
-  "pickerCreate": {
-    "message": "יצירה",
-    "description": "Text for the button to create the filter"
   },
   "unpickerUsage": {
     "message": "בחרו את המסנן למטה להצגת הרכיבים התואמים בדף האינטרנט. לחצו על פח האשפה למחיקת המסנן.",

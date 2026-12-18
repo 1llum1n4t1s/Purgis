@@ -12,6 +12,8 @@ sources := ./dist/version $(shell find ./assets -type f) $(shell find ./src -typ
 platform := $(wildcard platform/*/*)
 assets := dist/build/uAssets
 mv3-sources := \
+	tools/mv3-locales.mjs \
+	tools/make-meta.mjs \
 	$(shell find ./src -type f) \
 	$(wildcard platform/mv3/*) \
 	$(shell find ./platform/mv3/extension -name codemirror-ubol -prune -o -type f) \
@@ -48,27 +50,31 @@ npm: dist/build/Purgis.npm
 
 # Dev tools
 node_modules:
-	npm install
+	bun install --frozen-lockfile
 
 init: node_modules
 
 lint: init
-	npm run lint
+	bun --bun run lint
 
 dist/build/Purgis.dig: tools/make-nodejs.sh $(sources) $(platform) $(assets)
 	tools/make-dig.sh
 
 dig: dist/build/Purgis.dig
-	cd dist/build/Purgis.dig && npm install
+	cd dist/build/Purgis.dig && bun install
 
 dig-snfe: dig
-	cd dist/build/Purgis.dig && npm run snfe $(run_options)
+	cd dist/build/Purgis.dig && bun --bun run snfe $(run_options)
 
 dist/build/mv3-data:
 	mkdir -p dist/build/mv3-data
 
-ubol-codemirror:
-	$(MAKE) -sC platform/mv3/extension/lib/codemirror/codemirror-ubol/ ubol.bundle
+# Purgis: サブモジュールの Makefile は npm を使うため、同じ手順を Bun で回す
+codemirror-ubol := platform/mv3/extension/lib/codemirror/codemirror-ubol
+$(codemirror-ubol)/dist/cm6.bundle.ubol.min.js: $(codemirror-ubol)/src/editor.ubol.js
+	cd $(codemirror-ubol) && bun install && bun --bun run rollup && bun --bun run minify
+
+ubol-codemirror: $(codemirror-ubol)/dist/cm6.bundle.ubol.min.js
 
 dist/build/PurgisLite.chromium: tools/make-mv3.sh $(mv3-sources) $(platform) $(mv3-data) dist/build/mv3-data
 	tools/make-mv3.sh chromium
@@ -101,7 +107,7 @@ cleanassets:
 
 # Usage: make publish-publish version=?
 publish-chromium:
-	node publish-extension/publish-chromium.js \
+	bun publish-extension/publish-chromium.js \
 		ghowner=1llum1n4t1s \
 		ghrepo=Purgis \
 		ghtag=$(version) \
@@ -111,7 +117,7 @@ publish-chromium:
 
 # Usage: make publish-edge version=?
 publish-edge:
-	node publish-extension/publish-edge.js \
+	bun publish-extension/publish-edge.js \
 		ghowner=1llum1n4t1s \
 		ghrepo=Purgis \
 		ghtag=$(version) \
@@ -123,7 +129,7 @@ publish-edge:
 
 # Usage: make publish-firefox version=?
 publish-firefox:
-	node publish-extension/publish-firefox.js \
+	bun publish-extension/publish-firefox.js \
 		ghowner=1llum1n4t1s \
 		ghrepo=Purgis \
 		ghtag=$(version) \
@@ -133,7 +139,7 @@ publish-firefox:
 
 # Usage: make publish-dev-chromium version=?
 publish-dev-chromium:
-	node publish-extension/publish-chromium.js \
+	bun publish-extension/publish-chromium.js \
 		ghowner=1llum1n4t1s \
 		ghrepo=Purgis \
 		ghtag=$(version) \
@@ -143,7 +149,7 @@ publish-dev-chromium:
 
 # Usage: make publish-dev-firefox version=?
 publish-dev-firefox:
-	node publish-extension/publish-firefox.js \
+	bun publish-extension/publish-firefox.js \
 		ghowner=1llum1n4t1s \
 		ghrepo=Purgis \
 		ghtag=$(version) \
@@ -153,7 +159,7 @@ publish-dev-firefox:
 
 # Usage: make upload-firefox version=?
 upload-firefox:
-	node publish-extension/upload-firefox.js \
+	bun publish-extension/upload-firefox.js \
 		ghowner=1llum1n4t1s \
 		ghrepo=Purgis \
 		ghtag=$(version) \
@@ -163,7 +169,7 @@ upload-firefox:
 
 # Usage: make upload-dev-firefox version=?
 upload-dev-firefox:
-	node publish-extension/upload-firefox.js \
+	bun publish-extension/upload-firefox.js \
 		ghowner=1llum1n4t1s \
 		ghrepo=Purgis \
 		ghtag=$(version) \

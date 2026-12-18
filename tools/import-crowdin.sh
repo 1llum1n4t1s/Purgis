@@ -46,6 +46,9 @@ grep -FR "$" $DES/ || true
 grep -FR "$" $DESMV3/ || true
 
 
+# Purgis: 両版で使う文言は src/_locales だけに置く（tools/mv3-locales.mjs）
+bun tools/mv3-locales.mjs prune
+
 rm -r $SRC
 echo "*** uBlock: Import done."
 git status

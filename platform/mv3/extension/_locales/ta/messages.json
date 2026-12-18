@@ -12,12 +12,8 @@
     "description": "Appears aside each filter list in the _3rd-party filters_ pane"
   },
   "dashboardName": {
-    "message": "Purgis Lite — டாஷ்போர்டு",
+    "message": "Purgis Lite - நிர்வாக மையம்",
     "description": "English: Purgis Lite — Dashboard"
-  },
-  "settingsPageName": {
-    "message": "அமைப்புகள்",
-    "description": "appears as tab name in dashboard"
   },
   "customFiltersPageName": {
     "message": "விருப்ப வடிகட்டிகள்",
@@ -31,10 +27,6 @@
     "message": "பற்றி",
     "description": "appears as tab name in dashboard"
   },
-  "aboutPrivacyPolicy": {
-    "message": "தனியுரிமை கொள்கை",
-    "description": "Link to privacy policy on GitHub (English)"
-  },
   "aboutDocumentation": {
     "message": "ஆவணமாக்கல்",
     "description": "Link to documentation in About pane"
@@ -46,14 +38,6 @@
   "popupLocalToolsLabel": {
     "message": "இந்த இணையதளத்தில்",
     "description": "Label in the popup panel for the local tools section"
-  },
-  "popupTipReport": {
-    "message": "சிக்கலைப் புகாரளிக்கவும்",
-    "description": "Tooltip used for the 'chat' icon in the panel"
-  },
-  "popupTipDashboard": {
-    "message": "டாஷ்போர்டைத் திறக்கவும்",
-    "description": "English: Click to open the dashboard"
   },
   "popupMoreButton": {
     "message": "மேலும்",
@@ -71,28 +55,8 @@
     "message": "இயல்புநிலை",
     "description": "Header for a ruleset section in 'Filter lists pane'"
   },
-  "3pGroupAds": {
-    "message": "விளம்பரங்கள்",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupPrivacy": {
-    "message": "தனியுரிமை",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupMalware": {
-    "message": "தீம்பொருள் பாதுகாப்பு, பாதுகாப்பு",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupAnnoyances": {
-    "message": "எரிச்சல்கள்",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
   "3pGroupMisc": {
     "message": "இதர",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupRegions": {
-    "message": "பகுதிகள், மொழிகள்",
     "description": "Header for a ruleset section in 'Filter lists pane'"
   },
   "3pGroupImported": {
@@ -123,101 +87,13 @@
     "message": "உங்கள் உலாவியின் நீட்டிப்புகள் பக்கத்தைத் திறக்கவும் (Chrome இல் <code>chrome://extensions</code> அல்லது Firefox இல் <code>about:addons</code>), <b>Purgis Lite</b> விவரங்களைத் திறக்கவும், மேலும் <b>பயனர் ஸ்கிரிப்ட்களை அனுமதி</b> (இது “சரிபார்க்கப்படாத மூன்றாம் தரப்பு ஸ்கிரிப்ட்கள்” என்றும் குறிப்பிடப்படுகிறது) என்பதை இயக்கவும்.",
     "description": "A notice to inform user on how to enable 'user scripts' permission"
   },
-  "aboutChangelog": {
-    "message": "மாற்றப்பதிவேடு",
-    "description": ""
-  },
-  "aboutCode": {
-    "message": "மூலக் குறியீடு (GPLv3)",
-    "description": "English: Source code (GPLv3)"
-  },
-  "aboutContributors": {
-    "message": "பங்களிப்பாளர்கள்",
-    "description": "English: Contributors"
-  },
-  "aboutSourceCode": {
-    "message": "நிரல்மூலம்",
-    "description": "Link text to source code repo"
-  },
-  "aboutTranslations": {
-    "message": "மொழிபெயர்ப்புகள்",
-    "description": "Link text to translations repo"
-  },
-  "aboutFilterLists": {
-    "message": "வடிகட்டி பட்டியல்கள்",
-    "description": "Link text to Purgis's own filter lists repo"
-  },
-  "aboutDependencies": {
-    "message": "வெளிப்புற சார்புகள் (GPLv3- இணக்கமானது):",
-    "description": "Shown in the About pane"
-  },
-  "supportS6H": {
-    "message": "வடிப்பான் சிக்கலைப் புகாரளிக்கவும்",
-    "description": "Header of 'Report a filter issue' section in Support pane"
-  },
-  "supportS3P1": {
-    "message": "குறிப்பிட்ட இணையதளங்களில் உள்ள வடிப்பான் சிக்கல்களை <span data-url=\"https://github.com/uBlockOrigin/uAssets/issues?q=is%3Aissue\"><code>uBlockOrigin/uAssets</code> சிக்கல் கண்காணிப்பாளரிடம்</span> புகாரளிக்கவும். <u>GitHub கணக்கு தேவை.</u>",
-    "description": "First paragraph of 'Filter issues' section in Support pane"
-  },
-  "supportS5H": {
-    "message": "பிழைதீர்க்கும் தகவல்",
-    "description": "Label of 'Troubleshooting information' section in 'Report a filter issue' page"
-  },
-  "supportS6P1S1": {
-    "message": "தன்னார்வலர்களுக்கு நகல் அறிக்கைகளால் சுமையை ஏற்படுத்துவதைத் தவிர்க்க, இந்த சிக்கல் ஏற்கனவே புகாரளிக்கப்படவில்லை என்பதை உறுதிசெய்யவும். <b>குறிப்பு:</b> பொத்தானைக் கிளிக் செய்வதால் பக்கத்தின் மூல (origin) GitHub க்கு அனுப்பப்படும்.",
-    "description": "A paragraph in the filter issue reporter section"
-  },
-  "supportFindSpecificButton": {
-    "message": "GitHub இல் ஒத்த அறிக்கைகளைக் கண்டறியவும்",
-    "description": "A clickable link in the filter issue reporter section"
-  },
-  "supportS6URL": {
-    "message": "வலைப்பக்கத்தின் முகவரி:",
-    "description": "Label for the URL of the page"
-  },
-  "supportS6Select1": {
-    "message": "வலைப்பக்கம்…",
-    "description": "Label for widget to select type of issue"
-  },
-  "supportS6Select1Option0": {
-    "message": "-- ஒரு உள்ளீட்டைத் தேர்வு செய்யவும் --",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option1": {
-    "message": "விளம்பரங்களையோ அல்லது விளம்பரக் குறிப்புகளையோ காண்பிக்கிறது",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option2": {
-    "message": "மேலோட்டங்கள் அல்லது பிற சிரமங்களைக் கொண்டுள்ளது",
-    "description": "An entry in the widget used to select the type of issue"
-  },
   "supportS6Select1Option3": {
     "message": "Purgis Lite ஐ கண்டறிகிறது",
     "description": "An entry in the widget used to select the type of issue"
   },
-  "supportS6Select1Option4": {
-    "message": "தனியுரிமை தொடர்பான சிக்கல்கள் உள்ளன",
-    "description": "An entry in the widget used to select the type of issue"
-  },
   "supportS6Select1Option5": {
-    "message": "Purgis Lite இயக்கப்பட்டிருக்கும் போது செயலிழக்கிறது",
+    "message": "Purgis Lite இயக்கப்பட்டிருந்தால் உடையும்",
     "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option6": {
-    "message": "தேவையற்ற தாவல்கள் அல்லது சாளரங்களைத் திறக்கிறது",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option7": {
-    "message": "தீம்பொருள், பிஷிங் போன்றவற்றிற்கு இட்டுச்செல்கிறது",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Checkbox1": {
-    "message": "இணையப் பக்கத்தை “NSFW” (<a href=\"https://wikipedia.org/wiki/Not_safe_for_work\">“பணிக்கு பாதுகாப்பானது அல்ல”</a>) என்று பெயரிடவும்",
-    "description": "A checkbox to use for NSFW sites"
-  },
-  "supportReportSpecificButton": {
-    "message": "GitHub இல் புதிய அறிக்கையை உருவாக்கவும்",
-    "description": "Text for button which opens an external web page in Support pane"
   },
   "defaultFilteringModeSectionLabel": {
     "message": "இயல்புநிலை வடிகட்டல் முறை",
@@ -446,18 +322,6 @@
   "pickerSliderLabel": {
     "message": "சிறந்த பொருத்தத்தைத் தேர்ந்தெடுக்க ஸ்லைடரை நகர்த்தவும்",
     "description": "Label to describe the purpose of the slider"
-  },
-  "pickerPick": {
-    "message": "தேர்வு செய்",
-    "description": "Text for the button to re-enter element-picking mode"
-  },
-  "pickerPreview": {
-    "message": "முன்னோட்டம்",
-    "description": "Text for the button to activate preview mode"
-  },
-  "pickerCreate": {
-    "message": "உருவாக்கு",
-    "description": "Text for the button to create the filter"
   },
   "unpickerUsage": {
     "message": "இணையப் பக்கத்தில் பொருந்தும் உறுப்புகளை முன்னிலைப்படுத்த கீழே உள்ள ஒரு வடிப்பானைத் தேர்ந்தெடுக்கவும். ஒரு வடிப்பானை அகற்ற குப்பைத் தொட்டியைக் கிளிக் செய்யவும்.",

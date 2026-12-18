@@ -12,12 +12,8 @@
     "description": "Appears aside each filter list in the _3rd-party filters_ pane"
   },
   "dashboardName": {
-    "message": "Purgis Lite - داشبورد",
+    "message": "Purgis Lite — داشبورد",
     "description": "English: Purgis Lite — Dashboard"
-  },
-  "settingsPageName": {
-    "message": "تنظیمات",
-    "description": "appears as tab name in dashboard"
   },
   "customFiltersPageName": {
     "message": "فیلترهای سفارشی",
@@ -31,10 +27,6 @@
     "message": "درباره",
     "description": "appears as tab name in dashboard"
   },
-  "aboutPrivacyPolicy": {
-    "message": "حریم خصوصی",
-    "description": "Link to privacy policy on GitHub (English)"
-  },
   "aboutDocumentation": {
     "message": "مستندات",
     "description": "Link to documentation in About pane"
@@ -46,14 +38,6 @@
   "popupLocalToolsLabel": {
     "message": "در این وبسایت",
     "description": "Label in the popup panel for the local tools section"
-  },
-  "popupTipReport": {
-    "message": "گزارش مشکلی",
-    "description": "Tooltip used for the 'chat' icon in the panel"
-  },
-  "popupTipDashboard": {
-    "message": "باز کردن داشبورد",
-    "description": "English: Click to open the dashboard"
   },
   "popupMoreButton": {
     "message": "بیشتر",
@@ -71,28 +55,8 @@
     "message": "پیش فرض",
     "description": "Header for a ruleset section in 'Filter lists pane'"
   },
-  "3pGroupAds": {
-    "message": "تبلیغات",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupPrivacy": {
-    "message": "حریم خصوصی",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupMalware": {
-    "message": "محافظت در برابر بدافزار، امنیت",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupAnnoyances": {
-    "message": "مزاحمت‌ها",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
   "3pGroupMisc": {
     "message": "سایر",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupRegions": {
-    "message": "مناطق، زبانها",
     "description": "Header for a ruleset section in 'Filter lists pane'"
   },
   "3pGroupImported": {
@@ -123,101 +87,13 @@
     "message": "صفحه افزونه‌های مرورگر خود را باز کنید (<code>chrome://extensions</code> در کروم یا <code>about:addons</code> در فایرفاکس)، جزئیات <b>Purgis Lite</b> را باز کنید و گزینه <b>اجازه به اسکریپت‌های کاربر</b> (که به عنوان \"اسکریپت‌های شخص ثالث تایید نشده\" نیز شناخته می‌شود) را فعال کنید.",
     "description": "A notice to inform user on how to enable 'user scripts' permission"
   },
-  "aboutChangelog": {
-    "message": "گزارش دگرگونی",
-    "description": ""
-  },
-  "aboutCode": {
-    "message": "سورس کد  (GPLv3)",
-    "description": "English: Source code (GPLv3)"
-  },
-  "aboutContributors": {
-    "message": "شرکت کنندگان",
-    "description": "English: Contributors"
-  },
-  "aboutSourceCode": {
-    "message": "کد منبع",
-    "description": "Link text to source code repo"
-  },
-  "aboutTranslations": {
-    "message": "ترجمه‌ها",
-    "description": "Link text to translations repo"
-  },
-  "aboutFilterLists": {
-    "message": "لیست‌های فیلتر",
-    "description": "Link text to Purgis's own filter lists repo"
-  },
-  "aboutDependencies": {
-    "message": "وابستگی‌های خارجی (سازگار با GPLv3):",
-    "description": "Shown in the About pane"
-  },
-  "supportS6H": {
-    "message": "گزارش اشکال در فیلتر",
-    "description": "Header of 'Report a filter issue' section in Support pane"
-  },
-  "supportS3P1": {
-    "message": "مشکلات فیلتر با وبسایت‌های مشخص را به <span data-url=\"https://github.com/uBlockOrigin/uAssets/issues?q=is%3Aissue\">ترکر مشکلات <code>uBlockOrigin/uAssets</code></span> گزارش دهید. <u>نیازمند حساب گیت‌هاب است.</u>",
-    "description": "First paragraph of 'Filter issues' section in Support pane"
-  },
-  "supportS5H": {
-    "message": "اطلاعات مشکل‌گشایی",
-    "description": "Label of 'Troubleshooting information' section in 'Report a filter issue' page"
-  },
-  "supportS6P1S1": {
-    "message": "برای جلوگیری از تحمیل گزارش‌های تکراری به داوطلبان، لطفاً بررسی کنید که این مشکل قبلاً گزارش نشده باشد. <b>توجه:</b> کلیک بر روی این دکمه باعث می‌شود که مبدأ صفحه به گیت‌هاب ارسال شود.",
-    "description": "A paragraph in the filter issue reporter section"
-  },
-  "supportFindSpecificButton": {
-    "message": "یافتن گزارش‌های مشابه در گیت‌هاب",
-    "description": "A clickable link in the filter issue reporter section"
-  },
-  "supportS6URL": {
-    "message": "آدرس صفحه‌ی وب:",
-    "description": "Label for the URL of the page"
-  },
-  "supportS6Select1": {
-    "message": "صفحه وب...",
-    "description": "Label for widget to select type of issue"
-  },
-  "supportS6Select1Option0": {
-    "message": "-- یک گزینه را انتخاب کنید --",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option1": {
-    "message": "تبلیغات یا باقی‌مانده‌هایی از آن نشان می‌دهد",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option2": {
-    "message": "دارای لایه‌های اضافی یا مشکلات مزاحم دیگر",
-    "description": "An entry in the widget used to select the type of issue"
-  },
   "supportS6Select1Option3": {
     "message": "شناسایی Purgis Lite",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option4": {
-    "message": "دارای ایراد مربوط به حریم خصوصی است",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
     "message": "هنگام فعال بودن Purgis Lite دچار نقص می‌شود",
     "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option6": {
-    "message": "تب یا پنجره‌ی ناخواسته باز می‌کند",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option7": {
-    "message": "منجر به بدافزار یا فیشینگ می‌شود",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Checkbox1": {
-    "message": "برچسب‌گذاری صفحه وب به عنوان \"NSFW\" (<a href=\"https://wikipedia.org/wiki/Not_safe_for_work\">\"نامناسب برای محیط کار\"</a>)",
-    "description": "A checkbox to use for NSFW sites"
-  },
-  "supportReportSpecificButton": {
-    "message": "ایجاد گزارش جدید در گیت‌هاب",
-    "description": "Text for button which opens an external web page in Support pane"
   },
   "defaultFilteringModeSectionLabel": {
     "message": "حالت پیش‌فرض فیلتر کردن",
@@ -446,18 +322,6 @@
   "pickerSliderLabel": {
     "message": "نوار لغزنده را حرکت دهید تا بهترین تطابق را انتخاب کنید",
     "description": "Label to describe the purpose of the slider"
-  },
-  "pickerPick": {
-    "message": "انتخاب",
-    "description": "Text for the button to re-enter element-picking mode"
-  },
-  "pickerPreview": {
-    "message": "پیش‌نمایش",
-    "description": "Text for the button to activate preview mode"
-  },
-  "pickerCreate": {
-    "message": "ایجاد",
-    "description": "Text for the button to create the filter"
   },
   "unpickerUsage": {
     "message": "یک فیلتر را در زیر انتخاب کنید تا عناصر منطبق در صفحه وب برجسته شوند. روی سطل زباله کلیک کنید تا یک فیلتر حذف شود.",

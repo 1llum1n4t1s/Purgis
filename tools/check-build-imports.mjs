@@ -2,7 +2,7 @@
 // <script src> / <link href> が実在するファイルを指しているかを調べる。
 // src/js/shared などのコピー漏れはビルドが成功しても実行時まで分からないため、CI で確かめる。
 //
-// 使い方: node tools/check-build-imports.mjs dist/build/Purgis.chromium dist/build/PurgisLite.chromium ...
+// 使い方: bun tools/check-build-imports.mjs dist/build/Purgis.chromium dist/build/PurgisLite.chromium ...
 
 import fs from 'node:fs';
 import path from 'node:path';

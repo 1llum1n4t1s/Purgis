@@ -48,6 +48,6 @@ rm $DES/lib/publicsuffixlist/wasm/*.wasm
 rm $DES/lib/publicsuffixlist/wasm/*.wat
 
 echo "*** Purgis.opera: Generating meta..."
-python3 tools/make-opera-meta.py $DES/
+bun tools/make-meta.mjs opera $DES/
 
 echo "*** Purgis.opera: Package done."

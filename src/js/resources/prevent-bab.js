@@ -1,3 +1,4 @@
+// @bun
 /*******************************************************************************
 
     uBlock Origin - a browser extension to block requests.

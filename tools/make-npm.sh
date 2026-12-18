@@ -25,8 +25,8 @@ cd $DES
 cd tests/data
 tar xzf bundle.tgz
 cd -
-npm run build
-tarballname=$(npm pack 2> /dev/null)
+bun --bun run build
+tarballname=$(bun pm pack --quiet)
 if [ "$1" ]; then
     echo "*** Purgis.npm: Creating versioned package..."
     mv $tarballname ../Purgis_$1.npm.tgz
@@ -36,7 +36,7 @@ else
 fi
 ln -sf "$TMPDIR/node_modules"
 if [ -z "$GITHUB_ACTIONS" ]; then
-    npm install
+    bun install
 fi
 cd -
 

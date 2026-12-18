@@ -1,3 +1,4 @@
+// @bun
 /*******************************************************************************
 
     uBlock Origin - a comprehensive, efficient content blocker

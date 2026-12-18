@@ -133,7 +133,8 @@ cp platform/mv3/"$PLATFORM"/css-api.js "$UBOL_DIR"/js/scripting/ 2>/dev/null || 
 cp platform/mv3/"$PLATFORM"/css-user.js "$UBOL_DIR"/js/scripting/ 2>/dev/null || :
 cp platform/mv3/extension/img/* "$UBOL_DIR"/img/
 cp platform/mv3/"$PLATFORM"/img/* "$UBOL_DIR"/img/ 2>/dev/null || :
-cp -R platform/mv3/extension/_locales "$UBOL_DIR"/
+# Purgis: 両版で使う文言は src/_locales が正本。MV3 版だけの文言と合わせて組み立てる
+bun tools/mv3-locales.mjs build "$UBOL_DIR"/_locales
 cp platform/mv3/README.md "$UBOL_DIR/"
 
 # Libraries
@@ -179,12 +180,12 @@ cp "$UBO_DIR"/src/web_accessible_resources/* "$UBOL_BUILD_DIR"/web_accessible_re
 cp -R platform/mv3/"$PLATFORM" "$UBOL_BUILD_DIR"/
 
 cd "$UBOL_BUILD_DIR"
-node --no-warnings make-rulesets.js output="$UBOL_DIR" platform="$PLATFORM"
+bun make-rulesets.js output="$UBOL_DIR" platform="$PLATFORM"
 if [ -n "$BEFORE" ]; then
     echo "*** PurgisLite.mv3: salvaging rule ids to minimize diff size"
     echo "    before=$BEFORE/$PLATFORM"
     echo "    after=$UBOL_DIR"
-    node salvage-ruleids.mjs before="$BEFORE"/"$PLATFORM" after="$UBOL_DIR"
+    bun salvage-ruleids.mjs before="$BEFORE"/"$PLATFORM" after="$UBOL_DIR"
 fi
 cd - > /dev/null
 rm -rf "$UBOL_BUILD_DIR"
@@ -218,10 +219,10 @@ if [ "$PLATFORM" = "edge" ]; then
     echo "*** PurgisLite.edge: Modify reference implementation for Edge compatibility"
     mv "$UBOL_DIR"/rulesets/main/* "$UBOL_DIR/"
     rmdir "$UBOL_DIR/rulesets/main"
-    node platform/mv3/edge/patch-extension.js packageDir="$UBOL_DIR"
+    bun platform/mv3/edge/patch-extension.js packageDir="$UBOL_DIR"
 elif [ "$PLATFORM" = "safari" ]; then
     # For Safari, we must fix the package for compliance
-    node platform/mv3/safari/patch-extension.js packageDir="$UBOL_DIR"
+    bun platform/mv3/safari/patch-extension.js packageDir="$UBOL_DIR"
 fi
 
 if [ "$FULL" = "yes" ]; then

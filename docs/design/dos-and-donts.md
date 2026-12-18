@@ -16,7 +16,7 @@
 - **Do** keep counts, where an edition has them, in one secondary line of 14px/600 tabular values over 12px muted captions.
 - **Do** make the safe action primary on block pages: "Back" in Deep Teal leads, and "Proceed" stays on the neutral button surface at the far end.
 - **Do** use the same concepts, words and layout in Purgis and Purgis Lite, and differ only where the engines differ (MV3 segmented strength against MV2 per-site switches and stats).
-- **Do** add new Purgis strings to `src/_locales/*/messages.json` before the `"dummy"` entry.
+- **Do** add new Purgis strings to `src/_locales/*/messages.json` before the `"dummy"` entry. A string Purgis Lite also shows is written only there and listed in `platform/mv3/shared-locale-keys.json`; `platform/mv3/extension/_locales` keeps only Lite-only strings and Lite-specific wording of a shared key name (the edition name).
 - **Do** keep layouts loose enough for longer translations: equal-width tools shrink with `minmax(0, 1fr)`, and the site pill ellipsizes.
 
 ### Don't:

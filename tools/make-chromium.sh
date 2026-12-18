@@ -23,7 +23,7 @@ cp platform/chromium/*.json $DES/
 cp -R $DES/_locales/nb $DES/_locales/no
 
 echo "*** Purgis.chromium: Generating meta..."
-python3 tools/make-chromium-meta.py $DES/
+bun tools/make-meta.mjs chromium $DES/
 
 if [ "$1" = all ]; then
     echo "*** Purgis.chromium: Creating plain package..."

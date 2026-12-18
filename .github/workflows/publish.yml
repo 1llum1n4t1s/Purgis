@@ -33,7 +33,7 @@ jobs:
       - name: バージョンを取得
         id: version
         run: |
-          version=$(node -p "require('./package.json').version")
+          version=$(jq -r .version package.json)
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "📦 公開対象バージョン: $version"
 
@@ -59,12 +59,12 @@ jobs:
           [[ "$cmp" == "ahead 0" || "$cmp" == "identical 0" ]] || { echo "::error::$default の祖先ではありません ($cmp)"; exit 1; }
           echo "✅ 配信対象: $GITHUB_REF_NAME ($GITHUB_SHA)"
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          node-version: 22
+          bun-version-file: package.json
 
       - name: 依存インストール
-        run: npm ci
+        run: bun install --frozen-lockfile
 
       - name: MV3 パッケージを作成
         env:

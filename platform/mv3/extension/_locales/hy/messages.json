@@ -15,10 +15,6 @@
     "message": "Purgis Lite — Կառավահան",
     "description": "English: Purgis Lite — Dashboard"
   },
-  "settingsPageName": {
-    "message": "Կարգավորումներ",
-    "description": "appears as tab name in dashboard"
-  },
   "customFiltersPageName": {
     "message": "Անհատական զտիչներ",
     "description": "appears as tab name in dashboard"
@@ -31,10 +27,6 @@
     "message": "Ընդլայնման մասին",
     "description": "appears as tab name in dashboard"
   },
-  "aboutPrivacyPolicy": {
-    "message": "Գաղտնիության քաղաքականություն",
-    "description": "Link to privacy policy on GitHub (English)"
-  },
   "aboutDocumentation": {
     "message": "Փաստաթղթավորում",
     "description": "Link to documentation in About pane"
@@ -46,14 +38,6 @@
   "popupLocalToolsLabel": {
     "message": "Այս կայքում",
     "description": "Label in the popup panel for the local tools section"
-  },
-  "popupTipReport": {
-    "message": "Զեկուցել կայքի հետ խնդրի մասին",
-    "description": "Tooltip used for the 'chat' icon in the panel"
-  },
-  "popupTipDashboard": {
-    "message": "Բացել կառավահանը",
-    "description": "English: Click to open the dashboard"
   },
   "popupMoreButton": {
     "message": "Ավելին",
@@ -71,28 +55,8 @@
     "message": "Լռելյայն",
     "description": "Header for a ruleset section in 'Filter lists pane'"
   },
-  "3pGroupAds": {
-    "message": "Գովազդ",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupPrivacy": {
-    "message": "Գաղտնիություն",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupMalware": {
-    "message": "Վնասակար ծրագրերից պաշտպանություն, անվտանգություն",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupAnnoyances": {
-    "message": "Ջղայնացնող տարրեր",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
   "3pGroupMisc": {
     "message": "Տարբեր",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupRegions": {
-    "message": "Տարածաշրջաններ, լեզուներ",
     "description": "Header for a ruleset section in 'Filter lists pane'"
   },
   "3pGroupImported": {
@@ -123,101 +87,13 @@
     "message": "Բացեք ձեր դիտարկչի ընդլայնումների էջը (<code>chrome://extensions</code> Chrome-ում կամ <code>about:addons</code> Firefox-ում), բացեք <b>Purgis Lite</b>-ի մանրամասները և միացրեք <b>Թույլատրել օգտատիրոջ սկրիպտները</b> (նաև կոչվում է “չստուգված երրորդ կողմի սկրիպտներ”)։",
     "description": "A notice to inform user on how to enable 'user scripts' permission"
   },
-  "aboutChangelog": {
-    "message": "Փոփոխությունների մատյան",
-    "description": ""
-  },
-  "aboutCode": {
-    "message": "Աղբյուրի կոդ (GPLv3)",
-    "description": "English: Source code (GPLv3)"
-  },
-  "aboutContributors": {
-    "message": "Մասնակիցներ",
-    "description": "English: Contributors"
-  },
-  "aboutSourceCode": {
-    "message": "Աղբյուրի կոդ",
-    "description": "Link text to source code repo"
-  },
-  "aboutTranslations": {
-    "message": "Թարգմանություն",
-    "description": "Link text to translations repo"
-  },
-  "aboutFilterLists": {
-    "message": "Զտիչների ցանկեր",
-    "description": "Link text to Purgis's own filter lists repo"
-  },
-  "aboutDependencies": {
-    "message": "Արտաքին կախվածություններ (GPLv3-համատեղելի)՝",
-    "description": "Shown in the About pane"
-  },
-  "supportS6H": {
-    "message": "Հաղորդել զտիչի խնդրի մասին",
-    "description": "Header of 'Report a filter issue' section in Support pane"
-  },
-  "supportS3P1": {
-    "message": "Հաղորդել կոնկրետ կայքերի հետ կապված զտիչների խնդիրների մասին <span data-url=\"https://github.com/uBlockOrigin/uAssets/issues?q=is%3Aissue\"><code>uBlockOrigin/uAssets</code> խնդիրների հետագծման համակարգին</span>։ <u>Պահանջվում է GitHub հաշիվ։</u>",
-    "description": "First paragraph of 'Filter issues' section in Support pane"
-  },
-  "supportS5H": {
-    "message": "Խնդիրների լուծման տեղեկատվություն",
-    "description": "Label of 'Troubleshooting information' section in 'Report a filter issue' page"
-  },
-  "supportS6P1S1": {
-    "message": "Կամավորներին կրկնվող հաղորդումներով չծանրաբեռնելու համար, խնդրում ենք ստուգել, որ խնդիրը դեռ չի հաղորդվել։ <b>Նշում.</b> կոճակի սեղմումը կհանգեցնի էջի ծագման (origin) ուղարկմանը GitHub։",
-    "description": "A paragraph in the filter issue reporter section"
-  },
-  "supportFindSpecificButton": {
-    "message": "Գտնել նման զեկույցներ GitHub-ում",
-    "description": "A clickable link in the filter issue reporter section"
-  },
-  "supportS6URL": {
-    "message": "Վեբ էջի հասցեն՝",
-    "description": "Label for the URL of the page"
-  },
-  "supportS6Select1": {
-    "message": "Վեբկայքը՝",
-    "description": "Label for widget to select type of issue"
-  },
-  "supportS6Select1Option0": {
-    "message": "-- Ընտրեք տարբերակ --",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option1": {
-    "message": "Ցուցադրում է գովազդ կամ գովազդի մնացորդներ",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option2": {
-    "message": "Ունի ծածկույթներ կամ այլ անհարմարություններ",
-    "description": "An entry in the widget used to select the type of issue"
-  },
   "supportS6Select1Option3": {
-    "message": "Հայտնաբերում է Purgis Lite-ը",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option4": {
-    "message": "Ունի գաղտնիության հետ կապված խնդիրներ",
+    "message": "Հայտնաբերվում է Purgis Lite-ը",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
-    "message": "Խափանվում է, երբ Purgis Lite-ը միացված է",
+    "message": "Անսարքություններ, երբ Purgis Lite-ը միացված է",
     "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option6": {
-    "message": "Բացում է անցանկալի ներդիրներ կամ պատուհաններ",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option7": {
-    "message": "Բերում է վնասակար ծրագրերի, ֆիշինգի",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Checkbox1": {
-    "message": "Նշել վեբ էջը որպես “NSFW” (<a href=\"https://wikipedia.org/wiki/Not_safe_for_work\">“Անպատշաճ աշխատանքի համար”</a>)",
-    "description": "A checkbox to use for NSFW sites"
-  },
-  "supportReportSpecificButton": {
-    "message": "Նոր զեկույց ստեղծել GitHub-ում",
-    "description": "Text for button which opens an external web page in Support pane"
   },
   "defaultFilteringModeSectionLabel": {
     "message": "Զտման լռելյայն ռեժիմ",
@@ -446,18 +322,6 @@
   "pickerSliderLabel": {
     "message": "Տեղաշարժեք սահիչը՝ լավագույն համընկնումն ընտրելու համար",
     "description": "Label to describe the purpose of the slider"
-  },
-  "pickerPick": {
-    "message": "Ընտրել",
-    "description": "Text for the button to re-enter element-picking mode"
-  },
-  "pickerPreview": {
-    "message": "Նախադիտում",
-    "description": "Text for the button to activate preview mode"
-  },
-  "pickerCreate": {
-    "message": "Ստեղծել",
-    "description": "Text for the button to create the filter"
   },
   "unpickerUsage": {
     "message": "Ընտրեք ներքևում գտնվող զտիչը՝ վեբ էջում համապատասխան տարրերն ընդգծելու համար։ Սեղմեք աղբարկղի պատկերակը՝ զտիչը հեռացնելու համար։",

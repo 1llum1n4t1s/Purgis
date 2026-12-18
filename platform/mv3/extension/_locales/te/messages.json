@@ -12,12 +12,8 @@
     "description": "Appears aside each filter list in the _3rd-party filters_ pane"
   },
   "dashboardName": {
-    "message": "Purgis Lite — డాష్‌బోర్డ్",
+    "message": "Purgis Lite — నియంత్రణా వేదిక",
     "description": "English: Purgis Lite — Dashboard"
-  },
-  "settingsPageName": {
-    "message": "ఐచ్చికాలు",
-    "description": "appears as tab name in dashboard"
   },
   "customFiltersPageName": {
     "message": "అనుకూల ఫిల్టర్లు",
@@ -31,10 +27,6 @@
     "message": "మా గురించి",
     "description": "appears as tab name in dashboard"
   },
-  "aboutPrivacyPolicy": {
-    "message": "గోప్యతా",
-    "description": "Link to privacy policy on GitHub (English)"
-  },
   "aboutDocumentation": {
     "message": "డాక్యుమెంటేషన్",
     "description": "Link to documentation in About pane"
@@ -46,14 +38,6 @@
   "popupLocalToolsLabel": {
     "message": "ఈ వెబ్‌సైట్‌లో",
     "description": "Label in the popup panel for the local tools section"
-  },
-  "popupTipReport": {
-    "message": "సమస్యను నివేదించండి",
-    "description": "Tooltip used for the 'chat' icon in the panel"
-  },
-  "popupTipDashboard": {
-    "message": "డాష్‌బోర్డ్‌ను తెరవండి",
-    "description": "English: Click to open the dashboard"
   },
   "popupMoreButton": {
     "message": "మరిన్ని",
@@ -71,28 +55,8 @@
     "message": "డిఫాల్ట్",
     "description": "Header for a ruleset section in 'Filter lists pane'"
   },
-  "3pGroupAds": {
-    "message": "ప్రకటనలు",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupPrivacy": {
-    "message": "గోప్యత",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupMalware": {
-    "message": "మాల్వేర్ రక్షణ, భద్రత",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupAnnoyances": {
-    "message": "బాధించేవి",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
   "3pGroupMisc": {
     "message": "ఇతరములు",
-    "description": "Header for a ruleset section in 'Filter lists pane'"
-  },
-  "3pGroupRegions": {
-    "message": "ప్రాంతాలు, భాషలు",
     "description": "Header for a ruleset section in 'Filter lists pane'"
   },
   "3pGroupImported": {
@@ -123,101 +87,13 @@
     "message": "మీ బ్రౌజర్ యొక్క ఎక్స్‌టెన్షన్ పేజీని తెరవండి (<code>chrome://extensions</code> Chromeలో లేదా <code>about:addons</code> Firefoxలో), <b>Purgis Lite</b> వివరాలను తెరవండి, మరియు <b>Allow user scripts</b> (లేదా “unverified third-party scripts” అని కూడా పిలుస్తారు) టోగుల్ చేయండి.",
     "description": "A notice to inform user on how to enable 'user scripts' permission"
   },
-  "aboutChangelog": {
-    "message": "మార్పుల చరిత్ర",
-    "description": ""
-  },
-  "aboutCode": {
-    "message": "సోర్స్ కోడ్ (GPLv3)",
-    "description": "English: Source code (GPLv3)"
-  },
-  "aboutContributors": {
-    "message": "సహాయకులు",
-    "description": "English: Contributors"
-  },
-  "aboutSourceCode": {
-    "message": "సోర్స్ కోడ్",
-    "description": "Link text to source code repo"
-  },
-  "aboutTranslations": {
-    "message": "అనువాదాలు",
-    "description": "Link text to translations repo"
-  },
-  "aboutFilterLists": {
-    "message": "ఫిల్టర్ జాబితాలు",
-    "description": "Link text to Purgis's own filter lists repo"
-  },
-  "aboutDependencies": {
-    "message": "బాహ్య ఆధారాలు (GPLv3-అనుకూలమైనవి):",
-    "description": "Shown in the About pane"
-  },
-  "supportS6H": {
-    "message": "ఫిల్టర్ సమస్యను నివేదించండి",
-    "description": "Header of 'Report a filter issue' section in Support pane"
-  },
-  "supportS3P1": {
-    "message": "నిర్దిష్ట వెబ్‌సైట్లతో ఫిల్టర్ సమస్యలను <span data-url=\"https://github.com/uBlockOrigin/uAssets/issues?q=is%3Aissue\"><code>uBlockOrigin/uAssets</code> ఇష్యూ ట్రాకర్‌కు</span> నివేదించండి. <u>GitHub ఖాతా అవసరం.</u>",
-    "description": "First paragraph of 'Filter issues' section in Support pane"
-  },
-  "supportS5H": {
-    "message": "సమస్య పరిష్కార సమాచారం",
-    "description": "Label of 'Troubleshooting information' section in 'Report a filter issue' page"
-  },
-  "supportS6P1S1": {
-    "message": "నకిలీ నివేదికలతో స్వచ్ఛంద సేవకులకు భారం కలగకుండా ఉండటానికి, సమస్య ఇప్పటికే నివేదించబడలేదని ధృవీకరించండి. <b>గమనిక:</b> బటన్‌ను క్లిక్ చేయడం వలన పేజీ యొక్క మూలం GitHubకు పంపబడుతుంది.",
-    "description": "A paragraph in the filter issue reporter section"
-  },
-  "supportFindSpecificButton": {
-    "message": "GitHubలో సారూప్య నివేదికలను కనుగొనండి",
-    "description": "A clickable link in the filter issue reporter section"
-  },
-  "supportS6URL": {
-    "message": "వెబ్ పేజీ చిరునామా:",
-    "description": "Label for the URL of the page"
-  },
-  "supportS6Select1": {
-    "message": "వెబ్ పేజీ…",
-    "description": "Label for widget to select type of issue"
-  },
-  "supportS6Select1Option0": {
-    "message": "-- ఒక ఎంపికను ఎంచుకోండి --",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option1": {
-    "message": "ప్రకటనలు లేదా ప్రకటన అవశేషాలను చూపిస్తుంది",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option2": {
-    "message": "ఓవర్లేలు లేదా ఇతర అసౌకర్యాలు ఉన్నాయి",
-    "description": "An entry in the widget used to select the type of issue"
-  },
   "supportS6Select1Option3": {
     "message": "Purgis Liteను గుర్తిస్తుంది",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option4": {
-    "message": "గోప్యత-సంబంధిత సమస్యలు ఉన్నాయి",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
     "message": "Purgis Lite ప్రారంభించబడినప్పుడు పనిచేయకపోవడం",
     "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option6": {
-    "message": "అవాంఛిత టాబ్‌లు లేదా విండోలను తెరుస్తుంది",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Select1Option7": {
-    "message": "చెడు సాఫ్ట్‌వేర్, ఫిషింగ్‌కు దారితీస్తుంది",
-    "description": "An entry in the widget used to select the type of issue"
-  },
-  "supportS6Checkbox1": {
-    "message": "వెబ్ పేజీని “NSFW” (<a href=\"https://wikipedia.org/wiki/Not_safe_for_work\">“పనికి సురక్షితం కాదు”</a>) గా లేబుల్ చేయండి",
-    "description": "A checkbox to use for NSFW sites"
-  },
-  "supportReportSpecificButton": {
-    "message": "GitHubలో కొత్త నివేదికను సృష్టించండి",
-    "description": "Text for button which opens an external web page in Support pane"
   },
   "defaultFilteringModeSectionLabel": {
     "message": "డిఫాల్ట్ ఫిల్టరింగ్ మోడ్",
@@ -446,18 +322,6 @@
   "pickerSliderLabel": {
     "message": "ఉత్తమ మ్యాచ్‌ను ఎంచుకోవడానికి స్లయిడర్‌ను తరలించండి",
     "description": "Label to describe the purpose of the slider"
-  },
-  "pickerPick": {
-    "message": "ఎంచుకోండి",
-    "description": "Text for the button to re-enter element-picking mode"
-  },
-  "pickerPreview": {
-    "message": "ప్రివ్యూ",
-    "description": "Text for the button to activate preview mode"
-  },
-  "pickerCreate": {
-    "message": "సృష్టించు",
-    "description": "Text for the button to create the filter"
   },
   "unpickerUsage": {
     "message": "వెబ్ పేజీలో సరిపోలే మూలకాలను హైలైట్ చేయడానికి క్రింద ఒక ఫిల్టర్‌ను ఎంచుకోండి. ఫిల్టర్‌ను తొలగించడానికి చెత్త డబ్బాపై క్లిక్ చేయండి.",

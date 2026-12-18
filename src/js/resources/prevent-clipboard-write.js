@@ -1,3 +1,4 @@
+// @bun
 /*******************************************************************************
 
     uBlock Origin - a browser extension to block requests.
@@ -58,7 +59,7 @@ function preventClipboardWrite(matches = '', ...varargs) {
     const htmlTemplate = [
         '<div style="background-color:beige;color:black;border:1px solid black;color-scheme:light;display:flex;font-family:sans-serif;font-size:medium;margin:0;position:fixed;top:0;white-space:pre-wrap;width:100%;z-index:2147483647">',
             '<span style="flex-grow:1;padding:0.5em 0 0.5em 0.5em;">${warning}</span>\n',
-            '<button style="background-color:#8880;border:0;font-size:24px;padding:0.5em;">×</button>',
+            '<button style="background-color:#8880;border:0;font-size:24px;padding:0.5em;">\u00d7</button>',
         '</div>',
     ].join('');
     const domAlert = clipboardText => {
