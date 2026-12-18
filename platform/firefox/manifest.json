@@ -98,12 +98,12 @@
   "default_locale": "en",
   "description": "__MSG_extShortDesc__",
   "icons": {
-    "16": "img/ublock.svg",
-    "32": "img/ublock.svg",
-    "48": "img/ublock.svg",
-    "64": "img/ublock.svg",
-    "96": "img/ublock.svg",
-    "128": "img/ublock.svg"
+    "16": "img/icon_16.png",
+    "32": "img/icon_32.png",
+    "48": "img/icon_48.png",
+    "64": "img/icon_64.png",
+    "96": "img/icon_96.png",
+    "128": "img/icon_128.png"
   },
   "manifest_version": 2,
   "name": "Purgis",
@@ -129,7 +129,7 @@
   "sidebar_action": {
     "default_title": "__MSG_statsPageName__",
     "default_panel": "logger-ui.html",
-    "default_icon": "img/ublock.svg",
+    "default_icon": "img/icon_32.png",
     "open_at_install": false
   },
   "version": "1.9.15.101",

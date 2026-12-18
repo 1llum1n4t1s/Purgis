@@ -65,9 +65,9 @@
   "default_locale": "en",
   "description": "__MSG_extShortDesc__",
   "icons": {
-    "16": "img/ublock.svg",
-    "48": "img/ublock.svg",
-    "96": "img/ublock.svg"
+    "16": "img/icon_16.png",
+    "48": "img/icon_48.png",
+    "96": "img/icon_96.png"
   },
   "manifest_version": 2,
   "name": "Purgis",
