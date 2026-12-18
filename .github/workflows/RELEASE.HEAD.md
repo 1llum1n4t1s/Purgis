@@ -1,4 +1,4 @@
-[Commits to Master Since This Release](https://github.com/1llum1n4t1s/Purgis/compare/%version%...master)
+[Commits to Main Since This Release](https://github.com/1llum1n4t1s/Purgis/compare/%version%...main)
 
 #### How to Install the Developer Build:
 

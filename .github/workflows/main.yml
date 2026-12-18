@@ -2,7 +2,7 @@ name: Purgis release
 
 on:
   create:
-    branches: master
+    branches: main
 
 permissions:
   contents: read

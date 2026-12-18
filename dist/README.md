@@ -74,9 +74,9 @@ Your Purgis settings are preserved even after uninstalling the addon.
    ```bash
    cd Purgis
    ```
-3. The official version of Purgis is in the `master` branch:
+3. The official version of Purgis is in the `main` branch:
    ```bash
-   git checkout master
+   git checkout main
    ```
 4. Build the plugin:
    - Chromium: 
