@@ -1,0 +1,100 @@
+name: Publish packages
+# 版タグ v<x.y.z> を main の commit へ付けて push すると、MV3 パッケージ（Chromium / Firefox / Edge）を
+# 検証して workflow の成果物として保存する。GitHub Release は作らない。
+# TODO: Chrome Web Store・Firefox AMO・Edge Add-ons の登録と Secrets が揃ったら、
+#       他の拡張機能（CleanReload など）の publish.yml / cws-submit.yml と同じ形でアップロード工程を足す。
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+  # push の run が出なかったときの再実行専用。一部 job の失敗は `gh run rerun <id> --failed` を使う。
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: MV3 パッケージを作成
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: recursive
+
+      - name: バージョンを取得
+        id: version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "📦 公開対象バージョン: $version"
+
+      - name: タグと package.json バージョンの整合性を確認
+        # タグ（厳密な v<x.y.z>・軽量タグがこの commit を指す・既定ブランチの祖先）と版ファイルの一致を、無条件に確認する。
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          version="$RELEASE_VERSION"
+          [[ "$GITHUB_REF_TYPE" == tag ]] || { echo "::error::タグ以外では配信しません: $GITHUB_REF"; exit 1; }
+          [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || { echo "::error::版タグ v<x.y.z> の形ではありません: $GITHUB_REF_NAME"; exit 1; }
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::commit id が不正です"; exit 1; }
+          [[ "$GITHUB_REF_NAME" == "v$version" ]] || { echo "::error::タグ ($GITHUB_REF_NAME) と package.json の版 ($version) が一致しません。期待値: v$version"; exit 1; }
+          # 軽量タグで、いまもこの commit を指すこと（注釈付きタグ・付け替え済みのタグを拒否する）。
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$GITHUB_REF_NAME" --jq '.object.type + " " + .object.sha')" == "commit $GITHUB_SHA" ]] \
+            || { echo "::error::タグ $GITHUB_REF_NAME が $GITHUB_SHA を指す軽量タグではありません"; exit 1; }
+          # 既定ブランチの祖先であること（compare API で判定する）。
+          default="$(gh api "repos/$GITHUB_REPOSITORY" --jq .default_branch)"
+          [[ "$default" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "::error::既定ブランチ名が不正です"; exit 1; }
+          cmp="$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...$default?per_page=1" --jq '.status + " " + (.behind_by | tostring)')"
+          [[ "$cmp" == "ahead 0" || "$cmp" == "identical 0" ]] || { echo "::error::$default の祖先ではありません ($cmp)"; exit 1; }
+          echo "✅ 配信対象: $GITHUB_REF_NAME ($GITHUB_SHA)"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: 依存インストール
+        run: npm ci
+
+      - name: MV3 パッケージを作成
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          make ubol-codemirror
+          mkdir -p dist/build/mv3-data
+          for p in chromium firefox edge; do
+            tools/make-mv3.sh "$RELEASE_VERSION" "$p"
+          done
+          cd dist/build
+          ls -l PurgisLite_"$RELEASE_VERSION".*
+          sha256sum PurgisLite_"$RELEASE_VERSION".* | tee SHA256SUMS.txt
+
+      - name: マニフェストの版と名前を確認
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          for p in chromium firefox edge; do
+            ext=zip; [ "$p" = firefox ] && ext=xpi
+            unzip -p "dist/build/PurgisLite_${RELEASE_VERSION}.${p}.${ext}" manifest.json | jq -e --arg v "$RELEASE_VERSION" '.version == $v and (.short_name == "Purgis Lite")'
+          done
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: purgis-lite-${{ steps.version.outputs.version }}
+          path: |
+            dist/build/PurgisLite_*.zip
+            dist/build/PurgisLite_*.xpi
+            dist/build/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30

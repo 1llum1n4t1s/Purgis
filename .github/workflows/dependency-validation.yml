@@ -1,0 +1,49 @@
+name: Dependency validation
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  validate:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          submodules: recursive
+      - name: validated-pr ${{ github.event.pull_request.number }} action ${{ github.event.action }} sender ${{ github.event.sender.id }} head ${{ github.event.pull_request.head.sha }} merge ${{ github.sha }}
+        if: github.event_name == 'pull_request'
+        env:
+          EXPECTED_MERGE: ${{ github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_MERGE"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Validate 1 (MV3 builds)
+        run: make mv3-chromium mv3-firefox mv3-edge mv3-safari
+      - name: Validate 2 (MV2 builds)
+        run: |
+          tools/pull-assets.sh
+          make chromium firefox
+      - name: Validate 3 (MV3 packaging)
+        run: |
+          mkdir -p dist/build/mv3-data
+          for p in chromium firefox edge; do
+            tools/make-mv3.sh 0.0.0 "$p"
+          done
+          ls dist/build/PurgisLite_0.0.0.*
