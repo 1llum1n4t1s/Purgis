@@ -20,6 +20,7 @@
 */
 
 import { dom, qs$, qsa$ } from './dom.js';
+import { openFilePicker, readFileAsText } from './shared/file-io.js';
 import { setAccentColor, setTheme } from './theme.js';
 import { i18n$ } from './i18n.js';
 
@@ -42,12 +43,14 @@ function handleImportFilePicker() {
     }
 
     const filename = file.name;
-    const fr = new FileReader();
 
-    fr.onload = function() {
+    readFileAsText(file).then(text => {
+        if ( text === undefined ) {
+            return reportError();
+        }
         let userData;
         try {
-            userData = JSON.parse(this.result);
+            userData = JSON.parse(text);
             if ( typeof userData !== 'object' ) {
                 throw 'Invalid';
             }
@@ -83,20 +86,13 @@ function handleImportFilePicker() {
             userData,
             file: filename,
         });
-    };
-
-    fr.readAsText(file);
+    });
 }
 
 /******************************************************************************/
 
 function startImportFilePicker() {
-    const input = qs$('#restoreFilePicker');
-    // Reset to empty string, this will ensure an change event is properly
-    // triggered if the user pick a file, even if it is the same as the last
-    // one picked.
-    input.value = '';
-    input.click();
+    openFilePicker(qs$('#restoreFilePicker'));
 }
 
 /******************************************************************************/

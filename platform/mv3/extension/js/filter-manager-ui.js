@@ -21,6 +21,7 @@
 
 import { browser, sendMessage } from './ext.js';
 import { dom, qs$, qsa$ } from './dom.js';
+import { downloadText, openFilePicker, readFileAsText } from './shared/file-io.js';
 import { nodeFromTemplate } from './dashboard.js';
 import punycode from './punycode.js';
 
@@ -541,18 +542,12 @@ function importFromFile() {
         input.onchange = null;
         const file = ev.target.files[0];
         if ( file === undefined || file.name === '' ) { return; }
-        const fr = new FileReader();
-        fr.onload = ( ) => {
-            if ( typeof fr.result !== 'string' ) { return; }
-            importFromText(fr.result);
-        };
-        fr.readAsText(file);
+        readFileAsText(file).then(text => {
+            if ( text === undefined ) { return; }
+            importFromText(text);
+        });
     };
-    // Reset to empty string, this will ensure a change event is properly
-    // triggered if the user pick a file, even if it's the same as the last
-    // one picked.
-    input.value = '';
-    input.click();
+    openFilePicker(input);
     dom.prop('section[data-pane="filters"] details', 'open', false);
 }
 
@@ -571,11 +566,7 @@ function exportToFile() {
     }
     const text = lines.join('\n').trim();
     if ( text.length === 0 ) { return; }
-    const a = document.createElement('a');
-    a.href = `data:text/plain;charset=utf-8,${encodeURIComponent(text + '\n')}`;
-    dom.attr(a, 'download', 'my-ubol-filters.txt');
-    dom.attr(a, 'type', 'text/plain');
-    a.click();
+    downloadText(text + '\n', { filename: 'my-ubol-filters.txt' });
     dom.prop('section[data-pane="filters"] details', 'open', false);
 }
 

@@ -22,6 +22,7 @@
 /* global CodeMirror, uBlockDashboard */
 
 import { dom, qs$ } from './dom.js';
+import { openFilePicker, readFileAsText } from './shared/file-io.js';
 import { TrustedSiteParser } from './trusted-sites.js';
 import { i18n$ } from './i18n.js';
 
@@ -148,27 +149,20 @@ function handleImportFilePicker() {
     const file = this.files[0];
     if ( file === undefined || file.name === '' ) { return; }
     if ( file.type.indexOf('text') !== 0 ) { return; }
-    const fr = new FileReader();
-    fr.onload = ev => {
-        if ( ev.type !== 'load' ) { return; }
+    readFileAsText(file).then(text => {
+        if ( text === undefined ) { return; }
         const content = uBlockDashboard.mergeNewLines(
             getEditorText().trim(),
-            fr.result.trim()
+            text.trim()
         );
         setEditorText(content);
-    };
-    fr.readAsText(file);
+    });
 }
 
 /******************************************************************************/
 
 function startImportFilePicker() {
-    const input = qs$('#importFilePicker');
-    // Reset to empty string, this will ensure an change event is properly
-    // triggered if the user pick a file, even if it is the same as the last
-    // one picked.
-    input.value = '';
-    input.click();
+    openFilePicker(qs$('#importFilePicker'));
 }
 
 /******************************************************************************/

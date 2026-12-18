@@ -23,6 +23,7 @@
 
 import './codemirror/ubo-dynamic-filtering.js';
 import { dom, qs$, qsa$ } from './dom.js';
+import { openFilePicker, readFileAsText } from './shared/file-io.js';
 import { hostnameFromURI } from './uri-utils.js';
 import { i18n$ } from './i18n.js';
 import publicSuffixList from './publicsuffix.js';
@@ -318,11 +319,11 @@ mergeView.options.revertChunk = function(
 /******************************************************************************/
 
 function handleImportFilePicker() {
-    const fileReaderOnLoadHandler = function() {
-        if ( typeof this.result !== 'string' || this.result === '' ) { return; }
+    const onTextLoaded = function(text) {
+        if ( typeof text !== 'string' || text === '' ) { return; }
         // https://github.com/chrisaljoudi/uBlock/issues/757
         // Support RequestPolicy rule syntax
-        let result = this.result;
+        let result = text;
         let matches = /\[origins-to-destinations\]([^[]+)/.exec(result);
         if ( matches && matches.length === 2 ) {
             result = matches[1].trim()
@@ -334,20 +335,13 @@ function handleImportFilePicker() {
     const file = this.files[0];
     if ( file === undefined || file.name === '' ) { return; }
     if ( file.type.indexOf('text') !== 0 ) { return; }
-    const fr = new FileReader();
-    fr.onload = fileReaderOnLoadHandler;
-    fr.readAsText(file);
+    readFileAsText(file).then(onTextLoaded);
 }
 
 /******************************************************************************/
 
 function startImportFilePicker() {
-    const input = qs$('#importFilePicker');
-    // Reset to empty string, this will ensure an change event is properly
-    // triggered if the user pick a file, even if it is the same as the last
-    // one picked.
-    input.value = '';
-    input.click();
+    openFilePicker(qs$('#importFilePicker'));
 }
 
 /******************************************************************************/

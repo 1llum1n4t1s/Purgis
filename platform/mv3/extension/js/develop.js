@@ -20,6 +20,7 @@
 */
 
 import { dom, qs$, qsa$ } from './dom.js';
+import { downloadText, openFilePicker, readFileAsText } from './shared/file-io.js';
 import { localRead, localWrite, sendMessage } from './ext.js';
 import { faIconsInit } from './fa-icons.js';
 import { i18n } from './i18n.js';
@@ -529,18 +530,12 @@ class Editor {
             input.onchange = null;
             const file = ev.target.files[0];
             if ( file === undefined || file.name === '' ) { return; }
-            const fr = new FileReader();
-            fr.onload = ( ) => {
-                if ( typeof fr.result !== 'string' ) { return; }
-                editor.importFromFile(this, fr.result);
-            };
-            fr.readAsText(file);
+            readFileAsText(file).then(text => {
+                if ( text === undefined ) { return; }
+                editor.importFromFile(this, text);
+            });
         };
-        // Reset to empty string, this will ensure a change event is properly
-        // triggered if the user pick a file, even if it's the same as the last
-        // one picked.
-        input.value = '';
-        input.click();
+        openFilePicker(input);
     }
 
     exportToFile() {
@@ -550,11 +545,7 @@ class Editor {
         const result = editor.exportToFile(text);
         if ( result === undefined ) { return; }
         const { fname, data, mime } = result;
-        const a = document.createElement('a');
-        a.href = `data:${mime};charset=utf-8,${encodeURIComponent(data)}`;
-        dom.attr(a, 'download', fname || '');
-        dom.attr(a, 'type', mime);
-        a.click();
+        downloadText(data, { filename: fname || '', mime });
     }
 
     streamParser = {
