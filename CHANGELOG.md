@@ -1,3 +1,9 @@
+# 未リリース
+
+- 拡張機能の名前を uBlock Origin から Purgis（MV3 版は Purgis Lite）に変更し、専用のアイコンに置き換え
+- ポップアップ・ダッシュボード・ブロック画面を両版共通の新しいデザイン（ティール基調、OS のライト／ダーク表示に追従）に変更
+- MV3 版の Chromium の最小対応バージョンを 128 に引き上げ
+
 - [Add `zee-media-video` scriptlet](https://github.com/gorhill/uBlock/commit/0fd4494c7a)
 - [Add new static filter class for long patterns](https://github.com/gorhill/uBlock/commit/60517b083b)
 - [Do not replace `contentWindow` of cross-origin frames in `trusted-prevent-dom-bypass`](https://github.com/gorhill/uBlock/commit/7a4d125899) by @rigaz29 <https://github.com/rigaz29>
