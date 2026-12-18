@@ -47,3 +47,9 @@ jobs:
             tools/make-mv3.sh 0.0.0 "$p"
           done
           ls dist/build/PurgisLite_0.0.0.*
+      - name: Validate 4 (references inside builds)
+        run: |
+          node tools/check-build-imports.mjs \
+            dist/build/Purgis.chromium dist/build/Purgis.firefox \
+            dist/build/PurgisLite.chromium dist/build/PurgisLite.firefox \
+            dist/build/PurgisLite.edge dist/build/PurgisLite.safari

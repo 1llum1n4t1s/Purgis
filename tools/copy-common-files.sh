@@ -13,6 +13,7 @@ cp -R src/img                      $DES/
 mkdir $DES/js
 cp -R src/js/*.js                  $DES/js/
 cp -R src/js/resources             $DES/js/
+cp -R src/js/shared                $DES/js/
 cp -R src/js/codemirror            $DES/js/
 cp -R src/js/scriptlets            $DES/js/
 cp -R src/lib                      $DES/

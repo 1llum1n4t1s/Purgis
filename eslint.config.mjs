@@ -44,6 +44,24 @@ export default [ includeIgnoreFile(gitignorePath), {
         "no-extra-semi": "error",
     },
 }, {
+    // Purgis: MV2 版と MV3 版で共有する UI 部品。拡張機能 API とメッセージ送信は
+    // 各版の入口 JS に任せ、ここからは使わせない。
+    files: ["src/js/shared/**/*.js"],
+    languageOptions: {
+        globals: {
+            ...globals.browser,
+            vAPI: "off",
+        },
+    },
+    rules: {
+        "no-restricted-imports": ["error", {
+            patterns: [{
+                group: ["**/ext.js", "**/ext-*.js", "**/vapi*.js", "**/messaging.js"],
+                message: "共有 UI 部品から拡張機能 API・メッセージ送信を使わないでください。",
+            }],
+        }],
+    },
+}, {
     files: ["**/*.json"],
     ignores: ["package-lock.json"],
     language: "json/json",

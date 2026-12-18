@@ -78,10 +78,7 @@ echo "*** PurgisLite.mv3: Copying common files"
 cp -R "$UBO_DIR"/src/css/fonts/Inter "$UBOL_DIR"/css/fonts/
 cp "$UBO_DIR"/src/css/themes/default.css "$UBOL_DIR"/css/
 cp "$UBO_DIR"/src/css/common.css "$UBOL_DIR"/css/
-cp "$UBO_DIR"/src/css/dashboard-base.css "$UBOL_DIR"/css/
-cp "$UBO_DIR"/src/css/popup-common.css "$UBOL_DIR"/css/
 cp "$UBO_DIR"/src/css/fa-icons.css "$UBOL_DIR"/css/
-cp "$UBO_DIR"/src/css/blocked-page-common.css "$UBOL_DIR"/css/
 
 cp "$UBO_DIR"/src/js/arglist-parser.js "$UBOL_DIR"/js/
 cp "$UBO_DIR"/src/js/dom.js "$UBOL_DIR"/js/
@@ -105,12 +102,19 @@ cp -R "$UBO_DIR"/src/lib/regexanalyzer "$UBOL_DIR"/lib/
 
 cp -R "$UBO_DIR/src/img/flags-of-the-world" "$UBOL_DIR"/img
 
-# アイコンは MV2 版（src/img）と同じ画像を共有する。MV3 側では _off の表記が異なる。
+# Purgis が MV2 版と共有するファイル。上流（UBO_VERSION 指定時の $UBO_DIR）には無い、
+# または上流とは中身が違うため、常にこのリポジトリ（.）からコピーする。
+echo "*** PurgisLite.mv3: Copying Purgis shared files"
+cp src/css/dashboard-base.css "$UBOL_DIR"/css/
+cp src/css/popup-common.css "$UBOL_DIR"/css/
+cp src/css/blocked-page-common.css "$UBOL_DIR"/css/
+cp -R src/js/shared "$UBOL_DIR"/js/
+# アイコンは MV2 版（src/img）と同じ画像を使う。MV3 側では _off の表記が異なる。
 for size in 16 32 64 128; do
-    cp "$UBO_DIR"/src/img/icon_$size.png "$UBOL_DIR"/img/
+    cp src/img/icon_$size.png "$UBOL_DIR"/img/
 done
 for size in 16 32 64; do
-    cp "$UBO_DIR"/src/img/icon_$size-off.png "$UBOL_DIR"/img/icon_${size}_off.png
+    cp src/img/icon_$size-off.png "$UBOL_DIR"/img/icon_${size}_off.png
 done
 
 cp LICENSE.txt "$UBOL_DIR"/
