@@ -10,7 +10,7 @@
       "64": "img/icon_64.png"
     },
     "default_popup": "popup-fenix.html",
-    "default_title": "uBlock Origin"
+    "default_title": "Purgis"
   },
   "commands": {
     "launch-element-picker": {
@@ -89,7 +89,7 @@
   "incognito": "split",
   "manifest_version": 2,
   "minimum_opera_version": "104.0",
-  "name": "uBlock Origin",
+  "name": "Purgis",
   "options_page": "dashboard.html",
   "permissions": [
     "alarms",
@@ -103,7 +103,7 @@
     "webRequestBlocking",
     "<all_urls>"
   ],
-  "short_name": "uBlock₀",
+  "short_name": "Purgis",
   "sidebar_action": {
     "default_icon": {
       "16": "img/icon_16.png",

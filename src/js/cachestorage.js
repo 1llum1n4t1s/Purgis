@@ -29,7 +29,7 @@ import µb from './background.js';
 
 /******************************************************************************/
 
-const STORAGE_NAME = 'uBlock0CacheStorage';
+const STORAGE_NAME = 'PurgisCacheStorage';
 const extensionStorage = webext.storage.local;
 const pendingWrite = new Map();
 

@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin",
+    "message": "Purgis",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -8,8 +8,8 @@
     "description": "this will be in the Chrome web store: must be 132 characters or less"
   },
   "dashboardName": {
-    "message": "uBlock₀ — کنٹرول پینل",
-    "description": "English: uBlock₀ — Dashboard"
+    "message": "Purgis — کنٹرول پینل",
+    "description": "English: Purgis — Dashboard"
   },
   "dashboardUnsavedWarning": {
     "message": "! خبردار! آپ نے محفوظ نہیں کیا!",
@@ -48,7 +48,7 @@
     "description": "appears as tab name in dashboard"
   },
   "statsPageName": {
-    "message": "uBlock₀ — ریکارڈ",
+    "message": "Purgis — ریکارڈ",
     "description": "Title for the logger window"
   },
   "aboutPageName": {
@@ -60,7 +60,7 @@
     "description": "appears as tab name in dashboard"
   },
   "assetViewerPageName": {
-    "message": "uBlock₀ — اثاثے",
+    "message": "Purgis — اثاثے",
     "description": "Title for the asset viewer page"
   },
   "advancedSettingsPageName": {
@@ -68,15 +68,15 @@
     "description": "Title for the advanced settings page"
   },
   "popupPowerSwitchInfo": {
-    "message": "کلک: uBlock اس سائٹ کے لیے فعال/ غیرفعال کریں.\n\nکنٹرول + کلک: uBlock صرف اس صفحہ پر غیرفعال کریں.",
-    "description": "English: Click: disable/enable uBlock₀ for this site.\n\nCtrl+click: disable uBlock₀ only on this page."
+    "message": "کلک: Purgis اس سائٹ کے لیے فعال/ غیرفعال کریں.\n\nکنٹرول + کلک: Purgis صرف اس صفحہ پر غیرفعال کریں.",
+    "description": "English: Click: disable/enable Purgis for this site.\n\nCtrl+click: disable Purgis only on this page."
   },
   "popupPowerSwitchInfo1": {
-    "message": "کلک کر کے uBlock اس سائٹ کے لیے غیرفعال کریں.\n\nکنٹرول + کلک: uBlock صرف اس صفحے کے لیے غیرفعال کریں.",
+    "message": "کلک کر کے Purgis اس سائٹ کے لیے غیرفعال کریں.\n\nکنٹرول + کلک: Purgis صرف اس صفحے کے لیے غیرفعال کریں.",
     "description": "Message to be read by screen readers"
   },
   "popupPowerSwitchInfo2": {
-    "message": "کلک کر کے uBlock اس سائٹ کے لیے فعال کریں.",
+    "message": "کلک کر کے Purgis اس سائٹ کے لیے فعال کریں.",
     "description": "Message to be read by screen readers"
   },
   "popupBlockedRequestPrompt": {
@@ -449,7 +449,7 @@
   },
   "3pIgnoreGenericCosmeticFilters": {
     "message": "عام کاسمیٹک فلٹرز کو نظر انداز کریں",
-    "description": "This will cause uBO to ignore all generic cosmetic filters."
+    "description": "This will cause Purgis to ignore all generic cosmetic filters."
   },
   "3pIgnoreGenericCosmeticFiltersInfo": {
     "message": "عام کاسمیٹک فلٹرز وہ کاسمیٹک فلٹرز ہیں جو تمام ویب سائٹس پر لاگو ہونے کے لیے ہیں۔ اس آپشن کو فعال کرنے سے عام کاسمیٹک فلٹرز کو ہینڈل کرنے کے نتیجے میں ویب صفحات پر شامل میموری اور سی پی یو کے بوجھ کو ختم کر دیا جائے گا۔\n\nکم طاقت والے آلات پر اس آپشن کو فعال کرنے کی سفارش کی جاتی ہے۔",
@@ -556,8 +556,8 @@
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
-    "message": "میرے-ublock-جامد-فلٹرز_{{datetime}}.txt",
-    "description": "English: my-ublock-static-filters_{{datetime}}.txt"
+    "message": "میرے-purgis-جامد-فلٹرز_{{datetime}}.txt",
+    "description": "English: my-purgis-static-filters_{{datetime}}.txt"
   },
   "1pApplyChanges": {
     "message": "تبدیلیاں لاگو کریں",
@@ -600,7 +600,7 @@
     "description": "Button in the 'My rules' pane"
   },
   "rulesDefaultFileName": {
-    "message": "میرے-ublock-متحرک-قواعد_{{datetime}}.txt",
+    "message": "میرے-purgis-متحرک-قواعد_{{datetime}}.txt",
     "description": "default file name to use"
   },
   "rulesHint": {
@@ -628,7 +628,7 @@
     "description": "English: a sort option for list of rules."
   },
   "whitelistPrompt": {
-    "message": "قابل اعتماد سائٹ کی ہدایات بتاتی ہیں کہ کن ویب صفحات پر uBlock Origin کو غیر فعال کیا جانا چاہیے۔ ایک اندراج فی لائن۔",
+    "message": "قابل اعتماد سائٹ کی ہدایات بتاتی ہیں کہ کن ویب صفحات پر Purgis کو غیر فعال کیا جانا چاہیے۔ ایک اندراج فی لائن۔",
     "description": "A concise description of the 'Trusted sites' pane."
   },
   "whitelistImport": {
@@ -640,7 +640,7 @@
     "description": "Button in the 'Trusted sites' pane"
   },
   "whitelistExportFilename": {
-    "message": "میرے-ublock-قابل-اعتماد-سائٹس_{{datetime}}.txt",
+    "message": "میرے-purgis-قابل-اعتماد-سائٹس_{{datetime}}.txt",
     "description": "The default filename to use for import/export purpose"
   },
   "whitelistApply": {
@@ -688,7 +688,7 @@
     "description": "Tooltip for the popup panel button in the logger page"
   },
   "loggerInfoTip": {
-    "message": "uBlock Origin وکی: لاگر",
+    "message": "Purgis وکی: لاگر",
     "description": "Tooltip for the top-right info label in the logger page"
   },
   "loggerClearTip": {
@@ -721,7 +721,7 @@
   },
   "loggerRowFiltererBuiltinEventful": {
     "message": "eventful",
-    "description": "A keyword in the built-in row filtering expression: all items corresponding to uBO doing something (blocked, allowed, redirected, etc.)"
+    "description": "A keyword in the built-in row filtering expression: all items corresponding to Purgis doing something (blocked, allowed, redirected, etc.)"
   },
   "loggerRowFiltererBuiltinBlocked": {
     "message": "روکے ہوئے",
@@ -912,7 +912,7 @@
     "description": "Header of 'Documentation' section in Support pane"
   },
   "supportS1P1": {
-    "message": "uBlock Origin کی تمام خصوصیات کے بارے میں جاننے کے لیے <code>uBlock/wiki</code> پر دستاویزات پڑھیں۔",
+    "message": "Purgis کی تمام خصوصیات کے بارے میں جاننے کے لیے <code>uBlock/wiki</code> پر دستاویزات پڑھیں۔",
     "description": "First paragraph of 'Documentation' section in Support pane"
   },
   "supportS2H": {
@@ -932,7 +932,7 @@
     "description": "First paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P2": {
-    "message": "<b>اہم:</b> uBlock Origin کے ساتھ دیگر اسی طرح کے مقاصد کے بلاکرز استعمال کرنے سے گریز کریں، کیونکہ اس سے مخصوص ویب سائٹس پر فلٹر کے مسائل پیدا ہو سکتے ہیں۔",
+    "message": "<b>اہم:</b> Purgis کے ساتھ دیگر اسی طرح کے مقاصد کے بلاکرز استعمال کرنے سے گریز کریں، کیونکہ اس سے مخصوص ویب سائٹس پر فلٹر کے مسائل پیدا ہو سکتے ہیں۔",
     "description": "Second paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P3": {
@@ -944,7 +944,7 @@
     "description": "Header of 'Bug report' section in Support pane"
   },
   "supportS4P1": {
-    "message": "خود uBlock Origin کے ساتھ مسائل کو <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code> ایشو ٹریکر</span> کو رپورٹ کریں۔ <u>GitHub اکاؤنٹ درکار ہے۔</u>",
+    "message": "خود Purgis کے ساتھ مسائل کو <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code> ایشو ٹریکر</span> کو رپورٹ کریں۔ <u>GitHub اکاؤنٹ درکار ہے۔</u>",
     "description": "First paragraph of 'Bug report' section in Support pane"
   },
   "supportS5H": {
@@ -992,7 +992,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option3": {
-    "message": "uBlock Origin کا پتہ لگاتا ہے",
+    "message": "Purgis کا پتہ لگاتا ہے",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option4": {
@@ -1000,7 +1000,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
-    "message": "جب uBlock Origin فعال ہو تو خرابی پیدا کرتا ہے",
+    "message": "جب Purgis فعال ہو تو خرابی پیدا کرتا ہے",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option6": {
@@ -1041,14 +1041,14 @@
   },
   "aboutFilterLists": {
     "message": "فلٹر لسٹیں",
-    "description": "Link text to uBO's own filter lists repo"
+    "description": "Link text to Purgis's own filter lists repo"
   },
   "aboutDependencies": {
     "message": "خارجی انحصارات (GPLv3-مطابق):",
     "description": "Shown in the About pane"
   },
   "aboutCDNs": {
-    "message": "uBO کی اپنی فلٹر لسٹیں درج ذیل <a href=\"https://wikipedia.org/wiki/Content_delivery_network\">CDNs</a> پر مفت میزبانی کرتی ہیں:",
+    "message": "Purgis کی اپنی فلٹر لسٹیں درج ذیل <a href=\"https://wikipedia.org/wiki/Content_delivery_network\">CDNs</a> پر مفت میزبانی کرتی ہیں:",
     "description": "Shown in the About pane"
   },
   "aboutCDNsInfo": {
@@ -1060,8 +1060,8 @@
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
-    "message": "میرے-ublock-بیک اپ_{{datetime}}.txt",
-    "description": "English: my-ublock-backup_{{datetime}}.txt"
+    "message": "میرے-purgis-بیک اپ_{{datetime}}.txt",
+    "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
     "message": "فائل سے بحال کریں…",
@@ -1072,7 +1072,7 @@
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
-    "message": "آپ کی تمام ترتیبات {{time}} کو بیک اپ کیے گئے ڈیٹا کا استعمال کرتے ہوئے تبدیل کر دی جائیں گی، اور uBlock₀ دوبارہ شروع ہو جائے گا۔\n\nکیا بیک اپ ڈیٹا کا استعمال کرتے ہوئے تمام موجودہ ترتیبات کو تبدیل کیا جائے؟",
+    "message": "آپ کی تمام ترتیبات {{time}} کو بیک اپ کیے گئے ڈیٹا کا استعمال کرتے ہوئے تبدیل کر دی جائیں گی، اور Purgis دوبارہ شروع ہو جائے گا۔\n\nکیا بیک اپ ڈیٹا کا استعمال کرتے ہوئے تمام موجودہ ترتیبات کو تبدیل کیا جائے؟",
     "description": "Message asking user to confirm restore"
   },
   "aboutRestoreDataError": {
@@ -1080,7 +1080,7 @@
     "description": "Message to display when an error occurred during restore"
   },
   "aboutResetDataConfirm": {
-    "message": "آپ کی تمام ترتیبات ہٹا دی جائیں گی، اور uBlock₀ دوبارہ شروع ہو جائے گا۔\n\nکیا uBlock₀ کو فیکٹری ترتیبات پر ری سیٹ کیا جائے؟",
+    "message": "آپ کی تمام ترتیبات ہٹا دی جائیں گی، اور Purgis دوبارہ شروع ہو جائے گا۔\n\nکیا Purgis کو فیکٹری ترتیبات پر ری سیٹ کیا جائے؟",
     "description": "Message asking user to confirm reset"
   },
   "errorCantConnectTo": {
@@ -1125,14 +1125,14 @@
   },
   "fennecMenuItemBlockingOff": {
     "message": "بند",
-    "description": "Firefox-specific: appears as 'uBlock₀ (off)'"
+    "description": "Firefox-specific: appears as 'Purgis (off)'"
   },
   "docblockedTitle": {
     "message": "صفحہ مسدود ہے",
     "description": "Used as a title for the document-blocked page"
   },
   "docblockedPrompt1": {
-    "message": "uBlock Origin نے درج ذیل صفحہ کو لوڈ ہونے سے روک دیا ہے:",
+    "message": "Purgis نے درج ذیل صفحہ کو لوڈ ہونے سے روک دیا ہے:",
     "description": "Used in the strict-blocking page"
   },
   "docblockedPrompt2": {

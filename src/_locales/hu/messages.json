@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin",
+    "message": "Purgis",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -8,8 +8,8 @@
     "description": "this will be in the Chrome web store: must be 132 characters or less"
   },
   "dashboardName": {
-    "message": "uBlock₀ — Vezérlőpult",
-    "description": "English: uBlock₀ — Dashboard"
+    "message": "Purgis — Vezérlőpult",
+    "description": "English: Purgis — Dashboard"
   },
   "dashboardUnsavedWarning": {
     "message": "Figyelem! Mentetlen változtatásai vannak.",
@@ -48,7 +48,7 @@
     "description": "appears as tab name in dashboard"
   },
   "statsPageName": {
-    "message": "uBlock₀ — Hálózati lekérések naplója",
+    "message": "Purgis — Hálózati lekérések naplója",
     "description": "Title for the logger window"
   },
   "aboutPageName": {
@@ -60,7 +60,7 @@
     "description": "appears as tab name in dashboard"
   },
   "assetViewerPageName": {
-    "message": "uBlock₀ - Eszköznézet",
+    "message": "Purgis - Eszköznézet",
     "description": "Title for the asset viewer page"
   },
   "advancedSettingsPageName": {
@@ -68,15 +68,15 @@
     "description": "Title for the advanced settings page"
   },
   "popupPowerSwitchInfo": {
-    "message": "Klikk: uBlock₀ tiltása/engedélyezése ezen a webhelyen.\n\nCtrl+klikk: csak a jelenlegi oldal tiltása/engedélyezése.",
-    "description": "English: Click: disable/enable uBlock₀ for this site.\n\nCtrl+click: disable uBlock₀ only on this page."
+    "message": "Klikk: Purgis tiltása/engedélyezése ezen a webhelyen.\n\nCtrl+klikk: csak a jelenlegi oldal tiltása/engedélyezése.",
+    "description": "English: Click: disable/enable Purgis for this site.\n\nCtrl+click: disable Purgis only on this page."
   },
   "popupPowerSwitchInfo1": {
-    "message": "Kattints a uBlock₀ letiltásához ezen a webhelyen.\n\nCtrl+kattintás a uBlock₀ letiltásához csak a jelenlegi oldalon.",
+    "message": "Kattints a Purgis letiltásához ezen a webhelyen.\n\nCtrl+kattintás a Purgis letiltásához csak a jelenlegi oldalon.",
     "description": "Message to be read by screen readers"
   },
   "popupPowerSwitchInfo2": {
-    "message": "Kattintson a uBlock₀ engedélyezéséhez ezen a webhelyen.",
+    "message": "Kattintson a Purgis engedélyezéséhez ezen a webhelyen.",
     "description": "Message to be read by screen readers"
   },
   "popupBlockedRequestPrompt": {
@@ -449,10 +449,10 @@
   },
   "3pIgnoreGenericCosmeticFilters": {
     "message": "Általános kozmetikai szűrők figyelmen kívül hagyása",
-    "description": "This will cause uBO to ignore all generic cosmetic filters."
+    "description": "This will cause Purgis to ignore all generic cosmetic filters."
   },
   "3pIgnoreGenericCosmeticFiltersInfo": {
-    "message": "<p>Az általános kozmetikai szűrők azok a kozmetikai szűrők, amelyek minden weboldalra érvényesek.<p>Ugyan a uBlock₀ hatékonyan kezeli őket, az általános kozmetikai szűrők mégis mérhetően magasabb memória és CPU használatot eredményezhetnek néhány weboldalon, főleg nagy, és régóta futóak esetében.<p>Ennek az opciónak a bekapcsolása kiküszöböli az általános kozmetikai szűrők kezeléséből a weboldalakon adódó memória és CPU használat többletet, továbbá csökkenti a uBlock₀ által foglalt memóriát is.<p>Ajánlott bekapcsolni ezt az opciót a gyengébb eszközökön.",
+    "message": "<p>Az általános kozmetikai szűrők azok a kozmetikai szűrők, amelyek minden weboldalra érvényesek.<p>Ugyan a Purgis hatékonyan kezeli őket, az általános kozmetikai szűrők mégis mérhetően magasabb memória és CPU használatot eredményezhetnek néhány weboldalon, főleg nagy, és régóta futóak esetében.<p>Ennek az opciónak a bekapcsolása kiküszöböli az általános kozmetikai szűrők kezeléséből a weboldalakon adódó memória és CPU használat többletet, továbbá csökkenti a Purgis által foglalt memóriát is.<p>Ajánlott bekapcsolni ezt az opciót a gyengébb eszközökön.",
     "description": "Describes the purpose of the 'Ignore generic cosmetic filters' feature."
   },
   "3pSuspendUntilListsAreLoaded": {
@@ -556,8 +556,8 @@
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
-    "message": "ublock-statikus-szabalyaim_{{datetime}}.txt",
-    "description": "English: my-ublock-static-filters_{{datetime}}.txt"
+    "message": "purgis-statikus-szabalyaim_{{datetime}}.txt",
+    "description": "English: my-purgis-static-filters_{{datetime}}.txt"
   },
   "1pApplyChanges": {
     "message": "Módosítások alkalmazása",
@@ -600,7 +600,7 @@
     "description": "Button in the 'My rules' pane"
   },
   "rulesDefaultFileName": {
-    "message": "ublock-dinamikus-szabalyaim_{{datetime}}.txt",
+    "message": "purgis-dinamikus-szabalyaim_{{datetime}}.txt",
     "description": "default file name to use"
   },
   "rulesHint": {
@@ -640,7 +640,7 @@
     "description": "Button in the 'Trusted sites' pane"
   },
   "whitelistExportFilename": {
-    "message": "ublock-megbizhato-oldalak_{{datetime}}.txt",
+    "message": "purgis-megbizhato-oldalak_{{datetime}}.txt",
     "description": "The default filename to use for import/export purpose"
   },
   "whitelistApply": {
@@ -688,7 +688,7 @@
     "description": "Tooltip for the popup panel button in the logger page"
   },
   "loggerInfoTip": {
-    "message": "uBlock Origin wiki: A naplózó",
+    "message": "Purgis wiki: A naplózó",
     "description": "Tooltip for the top-right info label in the logger page"
   },
   "loggerClearTip": {
@@ -721,7 +721,7 @@
   },
   "loggerRowFiltererBuiltinEventful": {
     "message": "eventful",
-    "description": "A keyword in the built-in row filtering expression: all items corresponding to uBO doing something (blocked, allowed, redirected, etc.)"
+    "description": "A keyword in the built-in row filtering expression: all items corresponding to Purgis doing something (blocked, allowed, redirected, etc.)"
   },
   "loggerRowFiltererBuiltinBlocked": {
     "message": "blokkolva",
@@ -912,7 +912,7 @@
     "description": "Header of 'Documentation' section in Support pane"
   },
   "supportS1P1": {
-    "message": "A uBlock Origin további funkcióihoz olvassa el a dokumentációt itt: <code>uBlock/wiki</code>.",
+    "message": "A Purgis további funkcióihoz olvassa el a dokumentációt itt: <code>uBlock/wiki</code>.",
     "description": "First paragraph of 'Documentation' section in Support pane"
   },
   "supportS2H": {
@@ -932,7 +932,7 @@
     "description": "First paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P2": {
-    "message": "<b>Fontos:</b> Ne használjon hasonló célú reklámblokkolókat a uBlock Originnel egyidőben, mert ez szűrőhibákat okozhat bizonyos weboldalakon.",
+    "message": "<b>Fontos:</b> Ne használjon hasonló célú reklámblokkolókat a Purgisnel egyidőben, mert ez szűrőhibákat okozhat bizonyos weboldalakon.",
     "description": "Second paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P3": {
@@ -944,7 +944,7 @@
     "description": "Header of 'Bug report' section in Support pane"
   },
   "supportS4P1": {
-    "message": "A uBlock Origin hibáit jelentse a <span data-url=\"https://github.com/uBlockOrigin/uAssets/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code> hibakövetőben</span>. <u>GitHub-fiók szükséges.</u>",
+    "message": "A Purgis hibáit jelentse a <span data-url=\"https://github.com/uBlockOrigin/uAssets/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code> hibakövetőben</span>. <u>GitHub-fiók szükséges.</u>",
     "description": "First paragraph of 'Bug report' section in Support pane"
   },
   "supportS5H": {
@@ -992,7 +992,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option3": {
-    "message": "Észleli a uBlock Origint",
+    "message": "Észleli a Purgist",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option4": {
@@ -1000,7 +1000,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
-    "message": "Hibásan működik, amikor a uBlock Origin be van kapcsolva",
+    "message": "Hibásan működik, amikor a Purgis be van kapcsolva",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option6": {
@@ -1041,14 +1041,14 @@
   },
   "aboutFilterLists": {
     "message": "Szűrőlisták",
-    "description": "Link text to uBO's own filter lists repo"
+    "description": "Link text to Purgis's own filter lists repo"
   },
   "aboutDependencies": {
     "message": "Külső függőségek (GPLv3-kompatibilis):",
     "description": "Shown in the About pane"
   },
   "aboutCDNs": {
-    "message": "A uBO saját szűrőlistáit a következő ingyenes <a href=\"https://wikipedia.org/wiki/Content_delivery_network\">CDN-ek (angol)</a> szolgáltatják:",
+    "message": "A Purgis saját szűrőlistáit a következő ingyenes <a href=\"https://wikipedia.org/wiki/Content_delivery_network\">CDN-ek (angol)</a> szolgáltatják:",
     "description": "Shown in the About pane"
   },
   "aboutCDNsInfo": {
@@ -1060,8 +1060,8 @@
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
-    "message": "ublock-mentesem_{{datetime}}.txt",
-    "description": "English: my-ublock-backup_{{datetime}}.txt"
+    "message": "purgis-mentesem_{{datetime}}.txt",
+    "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
     "message": "Visszaállítás fájlból...",
@@ -1072,7 +1072,7 @@
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
-    "message": "A jelenlegi beállítások felülíródnak a mentett adatokkal (mentési idő: {{time}}), utána a uBlock₀ újraindul.\n\nFelülírja a jelenlegi beállításokat a biztonsági mentéssel?",
+    "message": "A jelenlegi beállítások felülíródnak a mentett adatokkal (mentési idő: {{time}}), utána a Purgis újraindul.\n\nFelülírja a jelenlegi beállításokat a biztonsági mentéssel?",
     "description": "Message asking user to confirm restore"
   },
   "aboutRestoreDataError": {
@@ -1080,7 +1080,7 @@
     "description": "Message to display when an error occurred during restore"
   },
   "aboutResetDataConfirm": {
-    "message": "Az összes beállítás törlődik, utána a uBlock₀ újraindul.\n\nÁllítsa vissza a gyári beállításokat?",
+    "message": "Az összes beállítás törlődik, utána a Purgis újraindul.\n\nÁllítsa vissza a gyári beállításokat?",
     "description": "Message asking user to confirm reset"
   },
   "errorCantConnectTo": {
@@ -1125,14 +1125,14 @@
   },
   "fennecMenuItemBlockingOff": {
     "message": "kikapcsolva",
-    "description": "Firefox-specific: appears as 'uBlock₀ (off)'"
+    "description": "Firefox-specific: appears as 'Purgis (off)'"
   },
   "docblockedTitle": {
     "message": "Oldal blokkolva",
     "description": "Used as a title for the document-blocked page"
   },
   "docblockedPrompt1": {
-    "message": "uBlock Origin nem engedte a következő lap betöltését:",
+    "message": "Purgis nem engedte a következő lap betöltését:",
     "description": "Used in the strict-blocking page"
   },
   "docblockedPrompt2": {

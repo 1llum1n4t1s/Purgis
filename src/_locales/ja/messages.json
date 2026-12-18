@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin",
+    "message": "Purgis",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -8,8 +8,8 @@
     "description": "this will be in the Chrome web store: must be 132 characters or less"
   },
   "dashboardName": {
-    "message": "uBlock₀ — ダッシュボード",
-    "description": "English: uBlock₀ — Dashboard"
+    "message": "Purgis — ダッシュボード",
+    "description": "English: Purgis — Dashboard"
   },
   "dashboardUnsavedWarning": {
     "message": "警告！ 保存していない変更があります",
@@ -48,11 +48,11 @@
     "description": "appears as tab name in dashboard"
   },
   "statsPageName": {
-    "message": "uBlock₀ — ログ",
+    "message": "Purgis — ログ",
     "description": "Title for the logger window"
   },
   "aboutPageName": {
-    "message": "uBlock₀ について",
+    "message": "Purgis について",
     "description": "appears as tab name in dashboard"
   },
   "supportPageName": {
@@ -60,7 +60,7 @@
     "description": "appears as tab name in dashboard"
   },
   "assetViewerPageName": {
-    "message": "uBlock₀ — アセットビューアー",
+    "message": "Purgis — アセットビューアー",
     "description": "Title for the asset viewer page"
   },
   "advancedSettingsPageName": {
@@ -68,15 +68,15 @@
     "description": "Title for the advanced settings page"
   },
   "popupPowerSwitchInfo": {
-    "message": "クリック: このサイトで uBlock₀ を無効または有効にします。\n\nCtrl+クリック: このページだけで uBlock₀ を無効にします。",
-    "description": "English: Click: disable/enable uBlock₀ for this site.\n\nCtrl+click: disable uBlock₀ only on this page."
+    "message": "クリック: このサイトで Purgis を無効または有効にします。\n\nCtrl+クリック: このページだけで Purgis を無効にします。",
+    "description": "English: Click: disable/enable Purgis for this site.\n\nCtrl+click: disable Purgis only on this page."
   },
   "popupPowerSwitchInfo1": {
-    "message": "クリックするとこのサイトで uBlock₀ を無効にします。\n\nCtrl+クリックでこのページだけで uBlock₀ を無効にします。",
+    "message": "クリックするとこのサイトで Purgis を無効にします。\n\nCtrl+クリックでこのページだけで Purgis を無効にします。",
     "description": "Message to be read by screen readers"
   },
   "popupPowerSwitchInfo2": {
-    "message": "クリックするとこのサイトで uBlock₀ を有効にします。",
+    "message": "クリックするとこのサイトで Purgis を有効にします。",
     "description": "Message to be read by screen readers"
   },
   "popupBlockedRequestPrompt": {
@@ -449,7 +449,7 @@
   },
   "3pIgnoreGenericCosmeticFilters": {
     "message": "汎用整形フィルターを無視する",
-    "description": "This will cause uBO to ignore all generic cosmetic filters."
+    "description": "This will cause Purgis to ignore all generic cosmetic filters."
   },
   "3pIgnoreGenericCosmeticFiltersInfo": {
     "message": "汎用整形フィルターとは、すべてのウェブサイトに適用することを目的とした整形フィルターです。このオプションを有効にすると、汎用整形フィルターを処理する結果としてウェブページに加わる、メモリーと CPU のオーバーヘッドが削減されます。\n\n性能の低い端末ではこのオプションを有効にすることをお勧めします。",
@@ -556,8 +556,8 @@
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
-    "message": "my-ublock-static-filters_{{datetime}}.txt",
-    "description": "English: my-ublock-static-filters_{{datetime}}.txt"
+    "message": "my-purgis-static-filters_{{datetime}}.txt",
+    "description": "English: my-purgis-static-filters_{{datetime}}.txt"
   },
   "1pApplyChanges": {
     "message": "変更を適用",
@@ -600,7 +600,7 @@
     "description": "Button in the 'My rules' pane"
   },
   "rulesDefaultFileName": {
-    "message": "my-ublock-dynamic-rules_{{datetime}}.txt",
+    "message": "my-purgis-dynamic-rules_{{datetime}}.txt",
     "description": "default file name to use"
   },
   "rulesHint": {
@@ -628,7 +628,7 @@
     "description": "English: a sort option for list of rules."
   },
   "whitelistPrompt": {
-    "message": "[信頼するサイト] では uBlock Origin を無効にするウェブページを指定します。1 行につき 1 つです。",
+    "message": "[信頼するサイト] では Purgis を無効にするウェブページを指定します。1 行につき 1 つです。",
     "description": "A concise description of the 'Trusted sites' pane."
   },
   "whitelistImport": {
@@ -640,7 +640,7 @@
     "description": "Button in the 'Trusted sites' pane"
   },
   "whitelistExportFilename": {
-    "message": "my-ublock-trusted-sites_{{datetime}}.txt",
+    "message": "my-purgis-trusted-sites_{{datetime}}.txt",
     "description": "The default filename to use for import/export purpose"
   },
   "whitelistApply": {
@@ -688,7 +688,7 @@
     "description": "Tooltip for the popup panel button in the logger page"
   },
   "loggerInfoTip": {
-    "message": "uBlock Origin wiki: ログ",
+    "message": "Purgis wiki: ログ",
     "description": "Tooltip for the top-right info label in the logger page"
   },
   "loggerClearTip": {
@@ -721,7 +721,7 @@
   },
   "loggerRowFiltererBuiltinEventful": {
     "message": "フィルタリングした",
-    "description": "A keyword in the built-in row filtering expression: all items corresponding to uBO doing something (blocked, allowed, redirected, etc.)"
+    "description": "A keyword in the built-in row filtering expression: all items corresponding to Purgis doing something (blocked, allowed, redirected, etc.)"
   },
   "loggerRowFiltererBuiltinBlocked": {
     "message": "ブロックした",
@@ -912,7 +912,7 @@
     "description": "Header of 'Documentation' section in Support pane"
   },
   "supportS1P1": {
-    "message": "uBlock Origin のすべての機能については <code>uBlock/wiki</code> のドキュメントをお読みください。",
+    "message": "Purgis のすべての機能については <code>uBlock/wiki</code> のドキュメントをお読みください。",
     "description": "First paragraph of 'Documentation' section in Support pane"
   },
   "supportS2H": {
@@ -932,7 +932,7 @@
     "description": "First paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P2": {
-    "message": "<b>重要:</b> 似た機能を持つブロッカーを uBlock Origin と併用することは控えてください。特定のウェブサイトでフィルターの問題を引き起こすことがあります。",
+    "message": "<b>重要:</b> 似た機能を持つブロッカーを Purgis と併用することは控えてください。特定のウェブサイトでフィルターの問題を引き起こすことがあります。",
     "description": "Second paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P3": {
@@ -944,7 +944,7 @@
     "description": "Header of 'Bug report' section in Support pane"
   },
   "supportS4P1": {
-    "message": "uBlock Origin 自体の問題は <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code> の Issue トラッカー</span>に報告してください。<u>GitHub のアカウントが必要です。</u>",
+    "message": "Purgis 自体の問題は <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code> の Issue トラッカー</span>に報告してください。<u>GitHub のアカウントが必要です。</u>",
     "description": "First paragraph of 'Bug report' section in Support pane"
   },
   "supportS5H": {
@@ -992,7 +992,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option3": {
-    "message": "uBlock Origin を検出します",
+    "message": "Purgis を検出します",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option4": {
@@ -1000,7 +1000,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
-    "message": "uBlock Origin を有効にすると誤動作します",
+    "message": "Purgis を有効にすると誤動作します",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option6": {
@@ -1041,14 +1041,14 @@
   },
   "aboutFilterLists": {
     "message": "フィルターリスト",
-    "description": "Link text to uBO's own filter lists repo"
+    "description": "Link text to Purgis's own filter lists repo"
   },
   "aboutDependencies": {
     "message": "外部依存関係 (GPLv3 と両立):",
     "description": "Shown in the About pane"
   },
   "aboutCDNs": {
-    "message": "uBO の内製フィルターリストは以下の <a href=\"https://ja.wikipedia.org/wiki/%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF\">CDN</a> に無料でホストしています:",
+    "message": "Purgis の内製フィルターリストは以下の <a href=\"https://ja.wikipedia.org/wiki/%E3%82%B3%E3%83%B3%E3%83%86%E3%83%B3%E3%83%84%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF\">CDN</a> に無料でホストしています:",
     "description": "Shown in the About pane"
   },
   "aboutCDNsInfo": {
@@ -1060,8 +1060,8 @@
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
-    "message": "my-ublock-backup_{{datetime}}.txt",
-    "description": "English: my-ublock-backup_{{datetime}}.txt"
+    "message": "my-purgis-backup_{{datetime}}.txt",
+    "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
     "message": "ファイルから復元...",
@@ -1072,7 +1072,7 @@
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
-    "message": "すべての設定を {{time}} にバックアップしたデータを使用して上書きした後、uBlock₀ が再起動します。\n\nバックアップデータを使用して既存の設定をすべて上書きしますか？",
+    "message": "すべての設定を {{time}} にバックアップしたデータを使用して上書きした後、Purgis が再起動します。\n\nバックアップデータを使用して既存の設定をすべて上書きしますか？",
     "description": "Message asking user to confirm restore"
   },
   "aboutRestoreDataError": {
@@ -1080,7 +1080,7 @@
     "description": "Message to display when an error occurred during restore"
   },
   "aboutResetDataConfirm": {
-    "message": "すべての設定を削除した後、uBlock₀ が再起動します。\n\nuBlock₀ を初期設定にリセットしますか？",
+    "message": "すべての設定を削除した後、Purgis が再起動します。\n\nPurgis を初期設定にリセットしますか？",
     "description": "Message asking user to confirm reset"
   },
   "errorCantConnectTo": {
@@ -1125,14 +1125,14 @@
   },
   "fennecMenuItemBlockingOff": {
     "message": "オフ",
-    "description": "Firefox-specific: appears as 'uBlock₀ (off)'"
+    "description": "Firefox-specific: appears as 'Purgis (off)'"
   },
   "docblockedTitle": {
     "message": "ブロックしたページ",
     "description": "Used as a title for the document-blocked page"
   },
   "docblockedPrompt1": {
-    "message": "uBlock Origin は、 以下のサイトの読み込みを防止しました:",
+    "message": "Purgis は、 以下のサイトの読み込みを防止しました:",
     "description": "Used in the strict-blocking page"
   },
   "docblockedPrompt2": {

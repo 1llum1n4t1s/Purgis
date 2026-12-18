@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin",
+    "message": "Purgis",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -8,8 +8,8 @@
     "description": "this will be in the Chrome web store: must be 132 characters or less"
   },
   "dashboardName": {
-    "message": "uBlock₀ — Prietaisų skydas",
-    "description": "English: uBlock₀ — Dashboard"
+    "message": "Purgis — Prietaisų skydas",
+    "description": "English: Purgis — Dashboard"
   },
   "dashboardUnsavedWarning": {
     "message": "Dėmesio! Turite neišsaugotų pakeitimų",
@@ -48,7 +48,7 @@
     "description": "appears as tab name in dashboard"
   },
   "statsPageName": {
-    "message": "uBlock₀ — Žurnalas",
+    "message": "Purgis — Žurnalas",
     "description": "Title for the logger window"
   },
   "aboutPageName": {
@@ -60,7 +60,7 @@
     "description": "appears as tab name in dashboard"
   },
   "assetViewerPageName": {
-    "message": "uBlock₀ — resursų žiūryklė",
+    "message": "Purgis — resursų žiūryklė",
     "description": "Title for the asset viewer page"
   },
   "advancedSettingsPageName": {
@@ -68,15 +68,15 @@
     "description": "Title for the advanced settings page"
   },
   "popupPowerSwitchInfo": {
-    "message": "Spustelėjimas: įjungti/išjungti uBlock₀ šiam puslapiui.\n\nVald+spustelėjimas: išjungti uBlock₀ tik šiam puslapiui.",
-    "description": "English: Click: disable/enable uBlock₀ for this site.\n\nCtrl+click: disable uBlock₀ only on this page."
+    "message": "Spustelėjimas: įjungti/išjungti Purgis šiam puslapiui.\n\nVald+spustelėjimas: išjungti Purgis tik šiam puslapiui.",
+    "description": "English: Click: disable/enable Purgis for this site.\n\nCtrl+click: disable Purgis only on this page."
   },
   "popupPowerSwitchInfo1": {
-    "message": "Spustelėkite, kad išjungtumėte uBlock₀ šiai svetainei.\n\nVald+spustelėkite, kad išjungtumėte uBlock₀ tik šiam puslapiui.",
+    "message": "Spustelėkite, kad išjungtumėte Purgis šiai svetainei.\n\nVald+spustelėkite, kad išjungtumėte Purgis tik šiam puslapiui.",
     "description": "Message to be read by screen readers"
   },
   "popupPowerSwitchInfo2": {
-    "message": "Spustelėkite, kad įjungtumėte uBlock₀ šiai svetainei.",
+    "message": "Spustelėkite, kad įjungtumėte Purgis šiai svetainei.",
     "description": "Message to be read by screen readers"
   },
   "popupBlockedRequestPrompt": {
@@ -444,15 +444,15 @@
     "description": "English: Parse and enforce Adblock+ element hiding filters."
   },
   "3pParseAllABPHideFiltersInfo": {
-    "message": "<p>Ši nuostata įjungia <a href=\"https://adblockplus.org/en/faq_internal#elemhide\">Su Adblock Plus suderinamų „elementų slėpimo“ filtrų</a> analizę ir taikymą. Šie filtrai iš esmės yra kosmetiniai, jie naudojami tinklalapio elementams, kurie yra laikomi vaizdiniais nepatogumais ir kurių negalima užblokuoti tinklo užklausomis paremtais filtrais, paslėpti.</p><p>Šios nuostatos įjungimas padidina uBlock₀ atminties naudojimą.</p>",
+    "message": "<p>Ši nuostata įjungia <a href=\"https://adblockplus.org/en/faq_internal#elemhide\">Su Adblock Plus suderinamų „elementų slėpimo“ filtrų</a> analizę ir taikymą. Šie filtrai iš esmės yra kosmetiniai, jie naudojami tinklalapio elementams, kurie yra laikomi vaizdiniais nepatogumais ir kurių negalima užblokuoti tinklo užklausomis paremtais filtrais, paslėpti.</p><p>Šios nuostatos įjungimas padidina Purgis atminties naudojimą.</p>",
     "description": "Describes the purpose of the 'Parse and enforce cosmetic filters' feature."
   },
   "3pIgnoreGenericCosmeticFilters": {
     "message": "Ignoruoti daugybinius kosmetinius filtrus.",
-    "description": "This will cause uBO to ignore all generic cosmetic filters."
+    "description": "This will cause Purgis to ignore all generic cosmetic filters."
   },
   "3pIgnoreGenericCosmeticFiltersInfo": {
-    "message": "<p>Daugybiniai kosmetiniai filtrai yra tokie kosmetiniai filtrai, kurie taikomi visoms svetainėms.<p>Nors uBlock₀ juos apdoroja efektyviai, daugybiniai kosmetiniai filtrai vis tiek gali prisidėti prie pamatuojamo atminties ir procesoriaus panaudojimo kai kuriose svetainėse, ypač didelėse ir ilgai gyvuojančiose.<p>Šio nustatymo įjungimas sumažins atminties ir procesoriaus naudojimą, kurį sukelia svetainės dėl daugybinių kosmetinių filtrų apdorojimo, bei sumažins bendrą uBlock₀ atminties naudojimą.<p>Rekomenduojama įjungti šį nustatymą mažiau galinguose įrenginiuose.",
+    "message": "<p>Daugybiniai kosmetiniai filtrai yra tokie kosmetiniai filtrai, kurie taikomi visoms svetainėms.<p>Nors Purgis juos apdoroja efektyviai, daugybiniai kosmetiniai filtrai vis tiek gali prisidėti prie pamatuojamo atminties ir procesoriaus panaudojimo kai kuriose svetainėse, ypač didelėse ir ilgai gyvuojančiose.<p>Šio nustatymo įjungimas sumažins atminties ir procesoriaus naudojimą, kurį sukelia svetainės dėl daugybinių kosmetinių filtrų apdorojimo, bei sumažins bendrą Purgis atminties naudojimą.<p>Rekomenduojama įjungti šį nustatymą mažiau galinguose įrenginiuose.",
     "description": "Describes the purpose of the 'Ignore generic cosmetic filters' feature."
   },
   "3pSuspendUntilListsAreLoaded": {
@@ -556,8 +556,8 @@
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
-    "message": "mano-ublock-statiniai-filtrai_{{datetime}}.txt",
-    "description": "English: my-ublock-static-filters_{{datetime}}.txt"
+    "message": "mano-purgis-statiniai-filtrai_{{datetime}}.txt",
+    "description": "English: my-purgis-static-filters_{{datetime}}.txt"
   },
   "1pApplyChanges": {
     "message": "Taikyti pakeitimus",
@@ -600,7 +600,7 @@
     "description": "Button in the 'My rules' pane"
   },
   "rulesDefaultFileName": {
-    "message": "mano-ublock-dinaminės-taisyklės_{{datetime}}.txt",
+    "message": "mano-purgis-dinaminės-taisyklės_{{datetime}}.txt",
     "description": "default file name to use"
   },
   "rulesHint": {
@@ -628,7 +628,7 @@
     "description": "English: a sort option for list of rules."
   },
   "whitelistPrompt": {
-    "message": "Baltojo sąrašo direktyvos nurodo, kurioms svetainėms uBlock Origin turėtų būti išjungtas. Vienas įrašas eilutėje. Neteisingos direktyvos bus tyliai ignoruotos ir užkomentuotos.",
+    "message": "Baltojo sąrašo direktyvos nurodo, kurioms svetainėms Purgis turėtų būti išjungtas. Vienas įrašas eilutėje. Neteisingos direktyvos bus tyliai ignoruotos ir užkomentuotos.",
     "description": "A concise description of the 'Trusted sites' pane."
   },
   "whitelistImport": {
@@ -640,7 +640,7 @@
     "description": "Button in the 'Trusted sites' pane"
   },
   "whitelistExportFilename": {
-    "message": "mano-ublock-išimtys_{{datetime}}.txt",
+    "message": "mano-purgis-išimtys_{{datetime}}.txt",
     "description": "The default filename to use for import/export purpose"
   },
   "whitelistApply": {
@@ -688,7 +688,7 @@
     "description": "Tooltip for the popup panel button in the logger page"
   },
   "loggerInfoTip": {
-    "message": "„uBlock Origin“ viki: žurnalas",
+    "message": "„Purgis“ viki: žurnalas",
     "description": "Tooltip for the top-right info label in the logger page"
   },
   "loggerClearTip": {
@@ -721,7 +721,7 @@
   },
   "loggerRowFiltererBuiltinEventful": {
     "message": "eventful",
-    "description": "A keyword in the built-in row filtering expression: all items corresponding to uBO doing something (blocked, allowed, redirected, etc.)"
+    "description": "A keyword in the built-in row filtering expression: all items corresponding to Purgis doing something (blocked, allowed, redirected, etc.)"
   },
   "loggerRowFiltererBuiltinBlocked": {
     "message": "užblokuota",
@@ -912,7 +912,7 @@
     "description": "Header of 'Documentation' section in Support pane"
   },
   "supportS1P1": {
-    "message": "Skaitykite dokumentaciją adresu <code>uBlock/wiki</code>, kad sužinotumėte apie visas uBlock Origin funkcijas.",
+    "message": "Skaitykite dokumentaciją adresu <code>uBlock/wiki</code>, kad sužinotumėte apie visas Purgis funkcijas.",
     "description": "First paragraph of 'Documentation' section in Support pane"
   },
   "supportS2H": {
@@ -932,7 +932,7 @@
     "description": "First paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P2": {
-    "message": "<b>Svarbu:</b> Venkite naudoti kitus panašios paskirties blokuoklius kartu su uBlock Origin, nes tai gali sukelti filtrų problemų konkrečiose svetainėse.",
+    "message": "<b>Svarbu:</b> Venkite naudoti kitus panašios paskirties blokuoklius kartu su Purgis, nes tai gali sukelti filtrų problemų konkrečiose svetainėse.",
     "description": "Second paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P3": {
@@ -944,7 +944,7 @@
     "description": "Header of 'Bug report' section in Support pane"
   },
   "supportS4P1": {
-    "message": "Praneškite apie problemas su pačiu uBlock Origin <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code> problemų sekimo sistemoje</span>. <u>Reikia GitHub paskyros.</u>",
+    "message": "Praneškite apie problemas su pačiu Purgis <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code> problemų sekimo sistemoje</span>. <u>Reikia GitHub paskyros.</u>",
     "description": "First paragraph of 'Bug report' section in Support pane"
   },
   "supportS5H": {
@@ -992,7 +992,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option3": {
-    "message": "Aptinka uBlock Origin",
+    "message": "Aptinka Purgis",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option4": {
@@ -1000,7 +1000,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
-    "message": "Veikia netinkamai, kai įjungtas uBlock Origin",
+    "message": "Veikia netinkamai, kai įjungtas Purgis",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option6": {
@@ -1041,14 +1041,14 @@
   },
   "aboutFilterLists": {
     "message": "Filtrų sąrašai",
-    "description": "Link text to uBO's own filter lists repo"
+    "description": "Link text to Purgis's own filter lists repo"
   },
   "aboutDependencies": {
     "message": "Išorinės priklausomybės (suderinamos su „GPLv3“):",
     "description": "Shown in the About pane"
   },
   "aboutCDNs": {
-    "message": "uBO nuosavi filtrų sąrašai yra nemokamai talpinami šiuose <a href=\"https://wikipedia.org/wiki/Content_delivery_network\">CDN</a>:",
+    "message": "Purgis nuosavi filtrų sąrašai yra nemokamai talpinami šiuose <a href=\"https://wikipedia.org/wiki/Content_delivery_network\">CDN</a>:",
     "description": "Shown in the About pane"
   },
   "aboutCDNsInfo": {
@@ -1060,8 +1060,8 @@
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
-    "message": "mano-ublock-atsarginė_kopija_{{datetime}}.txt",
-    "description": "English: my-ublock-backup_{{datetime}}.txt"
+    "message": "mano-purgis-atsarginė_kopija_{{datetime}}.txt",
+    "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
     "message": "Atkurti iš failo...",
@@ -1072,7 +1072,7 @@
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
-    "message": "Visi jūsų nustatymai bus perrašyti naudojant duomenis iš {{time}} atsarginės kopijos, o uBlock₀ bus perleistas.\n\nPerrašyti visus nustatymus naudojant atsarginės kopijos duomenis?",
+    "message": "Visi jūsų nustatymai bus perrašyti naudojant duomenis iš {{time}} atsarginės kopijos, o Purgis bus perleistas.\n\nPerrašyti visus nustatymus naudojant atsarginės kopijos duomenis?",
     "description": "Message asking user to confirm restore"
   },
   "aboutRestoreDataError": {
@@ -1080,7 +1080,7 @@
     "description": "Message to display when an error occurred during restore"
   },
   "aboutResetDataConfirm": {
-    "message": "Visi jūsų nustatymai bus pašalinti, o uBlock₀ bus perleistas.\n\nAtkurti uBlock₀ pradinius nustatymus?",
+    "message": "Visi jūsų nustatymai bus pašalinti, o Purgis bus perleistas.\n\nAtkurti Purgis pradinius nustatymus?",
     "description": "Message asking user to confirm reset"
   },
   "errorCantConnectTo": {
@@ -1125,14 +1125,14 @@
   },
   "fennecMenuItemBlockingOff": {
     "message": "išjungta",
-    "description": "Firefox-specific: appears as 'uBlock₀ (off)'"
+    "description": "Firefox-specific: appears as 'Purgis (off)'"
   },
   "docblockedTitle": {
     "message": "Puslapis užblokuotas",
     "description": "Used as a title for the document-blocked page"
   },
   "docblockedPrompt1": {
-    "message": "uBlock Origin neleido įkelti šio puslapio:",
+    "message": "Purgis neleido įkelti šio puslapio:",
     "description": "Used in the strict-blocking page"
   },
   "docblockedPrompt2": {

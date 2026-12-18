@@ -1,10 +1,10 @@
-uBlock Origin (uBO) is a CPU and memory-efficient wide-spectrum content blocker that blocks ads, trackers, coin miners, popups, annoying anti-blockers, etc., using the following list of filters, enabled by default:
+Purgis is a CPU and memory-efficient wide-spectrum content blocker that blocks ads, trackers, coin miners, popups, annoying anti-blockers, etc., using the following list of filters, enabled by default:
 
 - EasyList (ads)
 - EasyPrivacy (tracking)
 - Peter Lowe's Blocklist
 - Online Malicious URL Blocklist
-- uBO filter lists
+- Purgis filter lists
 
 More lists are available for you to select if you wish:
 
@@ -22,7 +22,7 @@ Free. Open source with public license (GPLv3). For users by users. No donations 
 
 If you ever want to contribute something, think about the people working hard to maintain the filter lists you are using, which were made available to use by all for free.
 
-You can help contribute by translating uBO on Crowdin.
+You can help contribute by translating Purgis on Crowdin.
 
 ***
 

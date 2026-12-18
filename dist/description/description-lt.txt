@@ -3,7 +3,7 @@ Efektyvus blokatorius: neapkraunantis procesoriaus ir atminties, bet galintis ta
 Iliustruota efektyvumo apžvalga:
 https://github.com/gorhill/uBlock/wiki/uBlock-vs.-ABP:-efficiency-compared
 
-Naudojimas: didelis įjungimo mygtukas iškylančiame lange skirtas įjungti/išjungti uBlock dabartiniam puslapiui. Jis skirtas tik dabartiniam puslapiui ir nėra naudojamas visiškai išjungti plėtinį.
+Naudojimas: didelis įjungimo mygtukas iškylančiame lange skirtas įjungti/išjungti Purgis dabartiniam puslapiui. Jis skirtas tik dabartiniam puslapiui ir nėra naudojamas visiškai išjungti plėtinį.
 
 ***
 
@@ -25,7 +25,7 @@ Jei tik norite, galite pasirinkti dar daugiau sąrašų:
 - Spam404
 - Ir daugybę kitų
 
-Žinoma, kuo daugiau įjungsite filtrų, tuo labiau bus apkrauta operatyvioji atmintinė. Tačiau, net ir pridėjus du Fanboy sąrašus bei hpHosts reklamų ir sekimo serverius, uBlock naudoja žymiai mažiau atminties nei kiti populiarūs blokatoriai.
+Žinoma, kuo daugiau įjungsite filtrų, tuo labiau bus apkrauta operatyvioji atmintinė. Tačiau, net ir pridėjus du Fanboy sąrašus bei hpHosts reklamų ir sekimo serverius, Purgis naudoja žymiai mažiau atminties nei kiti populiarūs blokatoriai.
 
 Taip pat žinokite, kad pridėjus kelis kitus sąrašus, padidėja tikimybė, kad puslapis nebus rodomas tvarkingai, tai ypač galioja sąrašams, kurie dažniausiai naudojami kaip „hosts“ failai.
 

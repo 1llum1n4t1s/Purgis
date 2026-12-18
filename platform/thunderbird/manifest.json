@@ -1,7 +1,7 @@
 {
   "browser_specific_settings": {
     "gecko": {
-      "id": "uBlock0@raymondhill.net",
+      "id": "purgis@1llum1n4t1s.github.io",
       "strict_min_version": "91.0"
     }
   },
@@ -15,7 +15,7 @@
       "16": "img/icon_16.png",
       "32": "img/icon_32.png"
     },
-    "default_title": "uBlock Origin",
+    "default_title": "Purgis",
     "default_popup": "popup-fenix.html"
   },
   "content_scripts": [
@@ -70,7 +70,7 @@
     "96": "img/ublock.svg"
   },
   "manifest_version": 2,
-  "name": "uBlock Origin",
+  "name": "Purgis",
   "options_ui": {
     "page": "dashboard.html",
     "browser_style": false,
@@ -86,7 +86,7 @@
     "webRequestBlocking",
     "<all_urls>"
   ],
-  "short_name": "uBlock₀",
+  "short_name": "Purgis",
   "version": "1.9.15.101",
   "web_accessible_resources": [
     "/web_accessible_resources/*"

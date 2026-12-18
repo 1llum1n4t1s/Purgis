@@ -4,7 +4,7 @@
 
 set -e
 
-DES=dist/build/uBlock0.browser
+DES=dist/build/Purgis.browser
 
 mkdir -p $DES/js
 cp src/js/base64-custom.js           $DES/js

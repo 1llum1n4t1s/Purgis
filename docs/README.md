@@ -1,3 +1,3 @@
-## uBlock Origin pages
+## Purgis pages
 
 HTML: <https://gorhill.github.io/uBlock/>.

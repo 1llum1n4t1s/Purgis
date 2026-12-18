@@ -4,11 +4,11 @@
 !
 ! Description:
 ! To verify that the static filtering parser is properly parsing valid and
-! invalid cases, by typically adding the list to uBO, disabling the list,
-! and viewing it in uBO's asset viewer.
+! invalid cases, by typically adding the list to Purgis, disabling the list,
+! and viewing it in Purgis's asset viewer.
 !
 ! Feel free to add more entries to more thoroughly validate the static
-! filtering parser, submit the changes in your fork of uBO by opening an
+! filtering parser, submit the changes in your fork of Purgis by opening an
 ! issue at https://github.com/uBlockOrigin/uBlock-issues/issues
 
 

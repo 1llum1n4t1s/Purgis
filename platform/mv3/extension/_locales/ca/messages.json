@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin Lite",
+    "message": "Purgis Lite",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -12,8 +12,8 @@
     "description": "Appears aside each filter list in the _3rd-party filters_ pane"
   },
   "dashboardName": {
-    "message": "uBO Lite — Tauler",
-    "description": "English: uBO Lite — Dashboard"
+    "message": "Purgis Lite — Tauler",
+    "description": "English: Purgis Lite — Dashboard"
   },
   "settingsPageName": {
     "message": "Configuració",
@@ -108,7 +108,7 @@
     "description": "Placeholder text which describes the purpose of the textarea widget"
   },
   "customListImportUserScriptsInfo": {
-    "message": "Per a aplicar filtres cosmètics o scripts a les llistes importades, doneu permís a l'uBO Lite d'execució de scripts d'usuari.",
+    "message": "Per a aplicar filtres cosmètics o scripts a les llistes importades, doneu permís a l'Purgis Lite d'execució de scripts d'usuari.",
     "description": "A notice to inform user that the enforcement of some filters requires permission to execute 'user scripts'"
   },
   "customFiltersImportExportLabel": {
@@ -120,7 +120,7 @@
     "description": "Placeholder text which describes the purpose of the textarea widget"
   },
   "userScriptsInfo": {
-    "message": "Obriu la pàgina d'extensions del navegador (<code>chrome://extensions</code> al Chrome o <code>about:addons</code> al Firefox), obriu els detalls d'<b>uBO Lite</b> i activeu <b>Permet scripts d'usuari</b> (també anomenat «scripts de tercers no verificats»).",
+    "message": "Obriu la pàgina d'extensions del navegador (<code>chrome://extensions</code> al Chrome o <code>about:addons</code> al Firefox), obriu els detalls d'<b>Purgis Lite</b> i activeu <b>Permet scripts d'usuari</b> (també anomenat «scripts de tercers no verificats»).",
     "description": "A notice to inform user on how to enable 'user scripts' permission"
   },
   "aboutChangelog": {
@@ -145,7 +145,7 @@
   },
   "aboutFilterLists": {
     "message": "Llistat de filtres",
-    "description": "Link text to uBO's own filter lists repo"
+    "description": "Link text to Purgis's own filter lists repo"
   },
   "aboutDependencies": {
     "message": "Dependències externes (compatibles amb GPLv3):",
@@ -192,7 +192,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option3": {
-    "message": "Detecta l'ús de l'uBO Lite",
+    "message": "Detecta l'ús de l'Purgis Lite",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option4": {
@@ -200,7 +200,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
-    "message": "No es mostra correctament amb l'uBO Lite habilitat",
+    "message": "No es mostra correctament amb l'Purgis Lite habilitat",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option6": {
@@ -296,7 +296,7 @@
     "description": "Header for filter-creation section in the dashboard"
   },
   "sandboxEditorUserScriptsInfo": {
-    "message": "Per a aplicar filtres cosmètics o scripts des de l'entorn de proves, doneu permís a l'uBO Lite d'execució de scripts d'usuari.",
+    "message": "Per a aplicar filtres cosmètics o scripts des de l'entorn de proves, doneu permís a l'Purgis Lite d'execució de scripts d'usuari.",
     "description": "A notice to inform user that the enforcement of some filters requires permission to execute 'user scripts'"
   },
   "developerModeLabel": {
@@ -328,7 +328,7 @@
     "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
-    "message": "L'uBO Lite ha evitat la càrrega d'aquesta pàgina:",
+    "message": "L'Purgis Lite ha evitat la càrrega d'aquesta pàgina:",
     "description": "Sentence used in the strict-blocked page"
   },
   "strictblockReasonSentence1": {

@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin",
+    "message": "Purgis",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -8,8 +8,8 @@
     "description": "this will be in the Chrome web store: must be 132 characters or less"
   },
   "dashboardName": {
-    "message": "uBlock₀ — Dashboard",
-    "description": "English: uBlock₀ — Dashboard"
+    "message": "Purgis — Dashboard",
+    "description": "English: Purgis — Dashboard"
   },
   "dashboardUnsavedWarning": {
     "message": "Babala! Hindi pa na-save ang ilan mong mga pagbabago",
@@ -48,7 +48,7 @@
     "description": "appears as tab name in dashboard"
   },
   "statsPageName": {
-    "message": "uBlock₀ — Talaan",
+    "message": "Purgis — Talaan",
     "description": "Title for the logger window"
   },
   "aboutPageName": {
@@ -60,7 +60,7 @@
     "description": "appears as tab name in dashboard"
   },
   "assetViewerPageName": {
-    "message": "uBlock₀ — Tingnan ang mga Asset",
+    "message": "Purgis — Tingnan ang mga Asset",
     "description": "Title for the asset viewer page"
   },
   "advancedSettingsPageName": {
@@ -68,15 +68,15 @@
     "description": "Title for the advanced settings page"
   },
   "popupPowerSwitchInfo": {
-    "message": "Click: patayin/paandarin ang uBlock₀ para sa site na ito.\n\nCtrl+click: patayin ang uBlock₀ sa pahinang ito lang.",
-    "description": "English: Click: disable/enable uBlock₀ for this site.\n\nCtrl+click: disable uBlock₀ only on this page."
+    "message": "Click: patayin/paandarin ang Purgis para sa site na ito.\n\nCtrl+click: patayin ang Purgis sa pahinang ito lang.",
+    "description": "English: Click: disable/enable Purgis for this site.\n\nCtrl+click: disable Purgis only on this page."
   },
   "popupPowerSwitchInfo1": {
-    "message": "I-click para patayin ang uBlock₀ sa site na ito.\n\nI-Ctrl+click para patayin ang uBlock₀ sa pahinang ito lang.",
+    "message": "I-click para patayin ang Purgis sa site na ito.\n\nI-Ctrl+click para patayin ang Purgis sa pahinang ito lang.",
     "description": "Message to be read by screen readers"
   },
   "popupPowerSwitchInfo2": {
-    "message": "I-click para paandarin ang uBlock₀ sa site na ito.",
+    "message": "I-click para paandarin ang Purgis sa site na ito.",
     "description": "Message to be read by screen readers"
   },
   "popupBlockedRequestPrompt": {
@@ -449,7 +449,7 @@
   },
   "3pIgnoreGenericCosmeticFilters": {
     "message": "Huwag pansinin ang mga generikong kosmetikong filter",
-    "description": "This will cause uBO to ignore all generic cosmetic filters."
+    "description": "This will cause Purgis to ignore all generic cosmetic filters."
   },
   "3pIgnoreGenericCosmeticFiltersInfo": {
     "message": "Ang generikong kosmetikong filter ay ang mga kosmetikong filter na para sa lahat ng mga website. Nakakatipid ito ng memorya at CPU sapagkat ihihinto ang pagproseso sa mga generikong kosmetikong filter.\n\nMainam na gamitin ang opsyong ito sa mga device na hindi ganoon kalakas.",
@@ -556,8 +556,8 @@
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
-    "message": "mga-static-filter-ko-sa-ublock_{{datetime}}.txt",
-    "description": "English: my-ublock-static-filters_{{datetime}}.txt"
+    "message": "mga-static-filter-ko-sa-purgis_{{datetime}}.txt",
+    "description": "English: my-purgis-static-filters_{{datetime}}.txt"
   },
   "1pApplyChanges": {
     "message": "Ilapat ang mga pagbabago",
@@ -600,7 +600,7 @@
     "description": "Button in the 'My rules' pane"
   },
   "rulesDefaultFileName": {
-    "message": "mga-dynamikong-patakaran-ko-sa-ublock_{{datetime}}.txt",
+    "message": "mga-dynamikong-patakaran-ko-sa-purgis_{{datetime}}.txt",
     "description": "default file name to use"
   },
   "rulesHint": {
@@ -628,7 +628,7 @@
     "description": "English: a sort option for list of rules."
   },
   "whitelistPrompt": {
-    "message": "Idinidikta nito kung sa aling mga webpage papatayin ang uBlock Origin. Isang entry kada linya.",
+    "message": "Idinidikta nito kung sa aling mga webpage papatayin ang Purgis. Isang entry kada linya.",
     "description": "A concise description of the 'Trusted sites' pane."
   },
   "whitelistImport": {
@@ -640,7 +640,7 @@
     "description": "Button in the 'Trusted sites' pane"
   },
   "whitelistExportFilename": {
-    "message": "mga-pinagkakatiwalaan-kong-site-sa-ublock_{{datetime}}.txt",
+    "message": "mga-pinagkakatiwalaan-kong-site-sa-purgis_{{datetime}}.txt",
     "description": "The default filename to use for import/export purpose"
   },
   "whitelistApply": {
@@ -688,7 +688,7 @@
     "description": "Tooltip for the popup panel button in the logger page"
   },
   "loggerInfoTip": {
-    "message": "wiki ng uBlock Origin: Ang talaan",
+    "message": "wiki ng Purgis: Ang talaan",
     "description": "Tooltip for the top-right info label in the logger page"
   },
   "loggerClearTip": {
@@ -721,7 +721,7 @@
   },
   "loggerRowFiltererBuiltinEventful": {
     "message": "inaksyunan",
-    "description": "A keyword in the built-in row filtering expression: all items corresponding to uBO doing something (blocked, allowed, redirected, etc.)"
+    "description": "A keyword in the built-in row filtering expression: all items corresponding to Purgis doing something (blocked, allowed, redirected, etc.)"
   },
   "loggerRowFiltererBuiltinBlocked": {
     "message": "hinarang",
@@ -912,7 +912,7 @@
     "description": "Header of 'Documentation' section in Support pane"
   },
   "supportS1P1": {
-    "message": "Basahin ang dokumentasyon sa <code>uBlock/wiki</code> upang matuto tungkol sa lahat ng mga feature ng uBlock Origin.",
+    "message": "Basahin ang dokumentasyon sa <code>uBlock/wiki</code> upang matuto tungkol sa lahat ng mga feature ng Purgis.",
     "description": "First paragraph of 'Documentation' section in Support pane"
   },
   "supportS2H": {
@@ -932,7 +932,7 @@
     "description": "First paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P2": {
-    "message": "<b>Mahalaga:</b> Upang maiwasan ang mga problema sa ilang mga website, iwasang gumamit ng iba pang mga katulad na pangharang sa content kasabay ng uBlock Origin.",
+    "message": "<b>Mahalaga:</b> Upang maiwasan ang mga problema sa ilang mga website, iwasang gumamit ng iba pang mga katulad na pangharang sa content kasabay ng Purgis.",
     "description": "Second paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P3": {
@@ -944,7 +944,7 @@
     "description": "Header of 'Bug report' section in Support pane"
   },
   "supportS4P1": {
-    "message": "Iulat ang mga problema ng mismong uBlock Origin sa <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\">issue tracker ng <code>uBlockOrigin/uBlock-issues</code></span>. <u>Kailangan mo ng account sa GitHub.</u>",
+    "message": "Iulat ang mga problema ng mismong Purgis sa <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\">issue tracker ng <code>uBlockOrigin/uBlock-issues</code></span>. <u>Kailangan mo ng account sa GitHub.</u>",
     "description": "First paragraph of 'Bug report' section in Support pane"
   },
   "supportS5H": {
@@ -992,7 +992,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option3": {
-    "message": "Nade-detect ang uBlock Origin",
+    "message": "Nade-detect ang Purgis",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option4": {
@@ -1000,7 +1000,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
-    "message": "Nasisira kung umaandar ang uBlock Origin",
+    "message": "Nasisira kung umaandar ang Purgis",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option6": {
@@ -1041,18 +1041,18 @@
   },
   "aboutFilterLists": {
     "message": "Listahan ng mga filter",
-    "description": "Link text to uBO's own filter lists repo"
+    "description": "Link text to Purgis's own filter lists repo"
   },
   "aboutDependencies": {
     "message": "Mga panlabas na dependency (angkop sa GPLv3)",
     "description": "Shown in the About pane"
   },
   "aboutCDNs": {
-    "message": "Naka-host sa mga <a href=\"https://wikipedia.org/wiki/Content_delivery_network\">CDN</a> na ito ang mga listahan ng mga filter ng uBO:",
+    "message": "Naka-host sa mga <a href=\"https://wikipedia.org/wiki/Content_delivery_network\">CDN</a> na ito ang mga listahan ng mga filter ng Purgis:",
     "description": "Shown in the About pane"
   },
   "aboutCDNsInfo": {
-    "message": "Random na pumipili ng CDN ang uBO kung may listahan ng mga filter na kailangang i-update",
+    "message": "Random na pumipili ng CDN ang Purgis kung may listahan ng mga filter na kailangang i-update",
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
@@ -1060,8 +1060,8 @@
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
-    "message": "ublock-backup-ko_{{datetime}}.txt",
-    "description": "English: my-ublock-backup_{{datetime}}.txt"
+    "message": "purgis-backup-ko_{{datetime}}.txt",
+    "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
     "message": "Ibalik mula sa file…",
@@ -1072,7 +1072,7 @@
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
-    "message": "Papalitan ng datos na binack-up noong {{time}} ang mga setting mo, at magre-restart ang uBlock₀.\n\nPayagang palitan ng naka-back up na data ang kasalukuyan mong mga setting?",
+    "message": "Papalitan ng datos na binack-up noong {{time}} ang mga setting mo, at magre-restart ang Purgis.\n\nPayagang palitan ng naka-back up na data ang kasalukuyan mong mga setting?",
     "description": "Message asking user to confirm restore"
   },
   "aboutRestoreDataError": {
@@ -1080,7 +1080,7 @@
     "description": "Message to display when an error occurred during restore"
   },
   "aboutResetDataConfirm": {
-    "message": "Tatanggalin lahat ng mga setting mo, at magre-restart ang uBlock₀.\n\nI-reset ang uBlock₀ sa default na mga setting?",
+    "message": "Tatanggalin lahat ng mga setting mo, at magre-restart ang Purgis.\n\nI-reset ang Purgis sa default na mga setting?",
     "description": "Message asking user to confirm reset"
   },
   "errorCantConnectTo": {
@@ -1125,14 +1125,14 @@
   },
   "fennecMenuItemBlockingOff": {
     "message": "hindi umaandar",
-    "description": "Firefox-specific: appears as 'uBlock₀ (off)'"
+    "description": "Firefox-specific: appears as 'Purgis (off)'"
   },
   "docblockedTitle": {
     "message": "Hinarang ang pahina",
     "description": "Used as a title for the document-blocked page"
   },
   "docblockedPrompt1": {
-    "message": "Hinarang ng uBlock Origin ang sumusunod na pahina sa paglo-load:",
+    "message": "Hinarang ng Purgis ang sumusunod na pahina sa paglo-load:",
     "description": "Used in the strict-blocking page"
   },
   "docblockedPrompt2": {

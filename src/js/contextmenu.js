@@ -134,22 +134,22 @@ const onViewSource = function(details, tab) {
 /******************************************************************************/
 
 const onEntryClicked = function(details, tab) {
-    if ( details.menuItemId === 'uBlock0-blockElement' ) {
+    if ( details.menuItemId === 'Purgis-blockElement' ) {
         return onBlockElement(details, tab);
     }
-    if ( details.menuItemId === 'uBlock0-blockElementInFrame' ) {
+    if ( details.menuItemId === 'Purgis-blockElementInFrame' ) {
         return onBlockElementInFrame(details, tab);
     }
-    if ( details.menuItemId === 'uBlock0-blockResource' ) {
+    if ( details.menuItemId === 'Purgis-blockResource' ) {
         return onBlockElement(details, tab);
     }
-    if ( details.menuItemId === 'uBlock0-subscribeToList' ) {
+    if ( details.menuItemId === 'Purgis-subscribeToList' ) {
         return onSubscribeToList(details);
     }
-    if ( details.menuItemId === 'uBlock0-temporarilyAllowLargeMediaElements' ) {
+    if ( details.menuItemId === 'Purgis-temporarilyAllowLargeMediaElements' ) {
         return onTemporarilyAllowLargeMediaElements(details, tab);
     }
-    if ( details.menuItemId === 'uBlock0-viewSource' ) {
+    if ( details.menuItemId === 'Purgis-viewSource' ) {
         return onViewSource(details, tab);
     }
 };
@@ -158,37 +158,37 @@ const onEntryClicked = function(details, tab) {
 
 const menuEntries = {
     blockElement: {
-        id: 'uBlock0-blockElement',
+        id: 'Purgis-blockElement',
         title: i18n$('pickerContextMenuEntry'),
         contexts: [ 'all' ],
         documentUrlPatterns: [ 'http://*/*', 'https://*/*' ],
     },
     blockElementInFrame: {
-        id: 'uBlock0-blockElementInFrame',
+        id: 'Purgis-blockElementInFrame',
         title: i18n$('contextMenuBlockElementInFrame'),
         contexts: [ 'frame' ],
         documentUrlPatterns: [ 'http://*/*', 'https://*/*' ],
     },
     blockResource: {
-        id: 'uBlock0-blockResource',
+        id: 'Purgis-blockResource',
         title: i18n$('pickerContextMenuEntry'),
         contexts: [ 'audio', 'frame', 'image', 'video' ],
         documentUrlPatterns: [ 'http://*/*', 'https://*/*' ],
     },
     subscribeToList: {
-        id: 'uBlock0-subscribeToList',
+        id: 'Purgis-subscribeToList',
         title: i18n$('contextMenuSubscribeToList'),
         contexts: [ 'link' ],
         targetUrlPatterns: [ 'abp:*', 'https://subscribe.adblockplus.org/*' ],
     },
     temporarilyAllowLargeMediaElements: {
-        id: 'uBlock0-temporarilyAllowLargeMediaElements',
+        id: 'Purgis-temporarilyAllowLargeMediaElements',
         title: i18n$('contextMenuTemporarilyAllowLargeMediaElements'),
         contexts: [ 'all' ],
         documentUrlPatterns: [ 'http://*/*', 'https://*/*' ],
     },
     viewSource: {
-        id: 'uBlock0-viewSource',
+        id: 'Purgis-viewSource',
         title: i18n$('contextMenuViewSource'),
         contexts: [ 'page', 'frame', 'link' ],
         documentUrlPatterns: [ 'http://*/*', 'https://*/*' ],

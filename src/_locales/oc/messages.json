@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin",
+    "message": "Purgis",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -8,8 +8,8 @@
     "description": "this will be in the Chrome web store: must be 132 characters or less"
   },
   "dashboardName": {
-    "message": "uBlock₀ — Tablèu de bòrd",
-    "description": "English: uBlock₀ — Dashboard"
+    "message": "Purgis — Tablèu de bòrd",
+    "description": "English: Purgis — Dashboard"
   },
   "dashboardUnsavedWarning": {
     "message": "Atencion ! Avètz de modificacions pas enregistradas",
@@ -48,7 +48,7 @@
     "description": "appears as tab name in dashboard"
   },
   "statsPageName": {
-    "message": "uBlock₀ — Jornals d’eveniments",
+    "message": "Purgis — Jornals d’eveniments",
     "description": "Title for the logger window"
   },
   "aboutPageName": {
@@ -60,7 +60,7 @@
     "description": "appears as tab name in dashboard"
   },
   "assetViewerPageName": {
-    "message": "uBlock₀ — Visualizaira d’elements",
+    "message": "Purgis — Visualizaira d’elements",
     "description": "Title for the asset viewer page"
   },
   "advancedSettingsPageName": {
@@ -68,15 +68,15 @@
     "description": "Title for the advanced settings page"
   },
   "popupPowerSwitchInfo": {
-    "message": "Clic: desactivar/activar uBlock₀ per aqueste site.\n\nCtrl+clic: desactivar uBlock₀ solament sus aquesta pagina.",
-    "description": "English: Click: disable/enable uBlock₀ for this site.\n\nCtrl+click: disable uBlock₀ only on this page."
+    "message": "Clic: desactivar/activar Purgis per aqueste site.\n\nCtrl+clic: desactivar Purgis solament sus aquesta pagina.",
+    "description": "English: Click: disable/enable Purgis for this site.\n\nCtrl+click: disable Purgis only on this page."
   },
   "popupPowerSwitchInfo1": {
-    "message": "Clicatz per desactivar uBlock₀ per aqueste site\n\nCtrl+Clic per desactivar uBlock₀ sonque per aquesta pagina",
+    "message": "Clicatz per desactivar Purgis per aqueste site\n\nCtrl+Clic per desactivar Purgis sonque per aquesta pagina",
     "description": "Message to be read by screen readers"
   },
   "popupPowerSwitchInfo2": {
-    "message": "Clicatz per activar uBlock₀ per aqueste site",
+    "message": "Clicatz per activar Purgis per aqueste site",
     "description": "Message to be read by screen readers"
   },
   "popupBlockedRequestPrompt": {
@@ -449,7 +449,7 @@
   },
   "3pIgnoreGenericCosmeticFilters": {
     "message": "Ignorar los filtres cosmetics generics",
-    "description": "This will cause uBO to ignore all generic cosmetic filters."
+    "description": "This will cause Purgis to ignore all generic cosmetic filters."
   },
   "3pIgnoreGenericCosmeticFiltersInfo": {
     "message": "Los filtres cosmetics generics son aqueles filtres cosmetics que son destinats a s'aplicar sus totes los sites web. Activar aquesta opcion eliminarà lo subrecarg de memòria e de CPU apondut a las paginas web en resultant del tractament dels filtres cosmetics generics.\n\nEs recomandat d'activar aquesta opcion sus los dispositius mens poderoses.",
@@ -556,8 +556,8 @@
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
-    "message": "mos-filtres-estatics-ublock_{{datetime}}.txt",
-    "description": "English: my-ublock-static-filters_{{datetime}}.txt"
+    "message": "mos-filtres-estatics-purgis_{{datetime}}.txt",
+    "description": "English: my-purgis-static-filters_{{datetime}}.txt"
   },
   "1pApplyChanges": {
     "message": "Aplicar las modificacions",
@@ -600,7 +600,7 @@
     "description": "Button in the 'My rules' pane"
   },
   "rulesDefaultFileName": {
-    "message": "my-ublock-dynamic-rules_{{datetime}}.txt",
+    "message": "my-purgis-dynamic-rules_{{datetime}}.txt",
     "description": "default file name to use"
   },
   "rulesHint": {
@@ -628,7 +628,7 @@
     "description": "English: a sort option for list of rules."
   },
   "whitelistPrompt": {
-    "message": "Las directivas dels sites fisables indican sus qualas paginas web uBlock Origin deu èsser desactivat. Una entrada per linha.",
+    "message": "Las directivas dels sites fisables indican sus qualas paginas web Purgis deu èsser desactivat. Una entrada per linha.",
     "description": "A concise description of the 'Trusted sites' pane."
   },
   "whitelistImport": {
@@ -640,7 +640,7 @@
     "description": "Button in the 'Trusted sites' pane"
   },
   "whitelistExportFilename": {
-    "message": "my-ublock-trusted-sites_{{datetime}}.txt",
+    "message": "my-purgis-trusted-sites_{{datetime}}.txt",
     "description": "The default filename to use for import/export purpose"
   },
   "whitelistApply": {
@@ -688,7 +688,7 @@
     "description": "Tooltip for the popup panel button in the logger page"
   },
   "loggerInfoTip": {
-    "message": "Wiki uBlock Origin: Lo registre",
+    "message": "Wiki Purgis: Lo registre",
     "description": "Tooltip for the top-right info label in the logger page"
   },
   "loggerClearTip": {
@@ -721,7 +721,7 @@
   },
   "loggerRowFiltererBuiltinEventful": {
     "message": "eventful",
-    "description": "A keyword in the built-in row filtering expression: all items corresponding to uBO doing something (blocked, allowed, redirected, etc.)"
+    "description": "A keyword in the built-in row filtering expression: all items corresponding to Purgis doing something (blocked, allowed, redirected, etc.)"
   },
   "loggerRowFiltererBuiltinBlocked": {
     "message": "blocat",
@@ -912,7 +912,7 @@
     "description": "Header of 'Documentation' section in Support pane"
   },
   "supportS1P1": {
-    "message": "Legir la documentacion sus <code>uBlock/wiki</code> per aprene totas las foncionalitats d'uBlock Origin.",
+    "message": "Legir la documentacion sus <code>uBlock/wiki</code> per aprene totas las foncionalitats d'Purgis.",
     "description": "First paragraph of 'Documentation' section in Support pane"
   },
   "supportS2H": {
@@ -932,7 +932,7 @@
     "description": "First paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P2": {
-    "message": "<b>Important:</b> Evitar d'utilizar d'autres blocaires amb de finalitats similaras amb uBlock Origin, que aquò pòt causar de problèmas de filtres sus de sites web especifics.",
+    "message": "<b>Important:</b> Evitar d'utilizar d'autres blocaires amb de finalitats similaras amb Purgis, que aquò pòt causar de problèmas de filtres sus de sites web especifics.",
     "description": "Second paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P3": {
@@ -944,7 +944,7 @@
     "description": "Header of 'Bug report' section in Support pane"
   },
   "supportS4P1": {
-    "message": "Senhalar los problèmas amb uBlock Origin meteis al seguidor de problèmas <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code></span>. <u>Require un compte GitHub.</u>",
+    "message": "Senhalar los problèmas amb Purgis meteis al seguidor de problèmas <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code></span>. <u>Require un compte GitHub.</u>",
     "description": "First paragraph of 'Bug report' section in Support pane"
   },
   "supportS5H": {
@@ -992,7 +992,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option3": {
-    "message": "Detecta uBlock Origin",
+    "message": "Detecta Purgis",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option4": {
@@ -1000,7 +1000,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
-    "message": "Malaise quand uBlock Origin es activat",
+    "message": "Malaise quand Purgis es activat",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option6": {
@@ -1041,14 +1041,14 @@
   },
   "aboutFilterLists": {
     "message": "Listas de filtres",
-    "description": "Link text to uBO's own filter lists repo"
+    "description": "Link text to Purgis's own filter lists repo"
   },
   "aboutDependencies": {
     "message": "Dependéncias extèrnas (compatiblas GPLv3):",
     "description": "Shown in the About pane"
   },
   "aboutCDNs": {
-    "message": "Las pròprias listas de filtres d'uBO son albergadas gratuitament sus los <a href=\"https://wikipedia.org/wiki/Content_delivery_network\">CDN</a> seguents:",
+    "message": "Las pròprias listas de filtres d'Purgis son albergadas gratuitament sus los <a href=\"https://wikipedia.org/wiki/Content_delivery_network\">CDN</a> seguents:",
     "description": "Shown in the About pane"
   },
   "aboutCDNsInfo": {
@@ -1060,8 +1060,8 @@
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
-    "message": "my-ublock-backup_{{datetime}}.txt",
-    "description": "English: my-ublock-backup_{{datetime}}.txt"
+    "message": "my-purgis-backup_{{datetime}}.txt",
+    "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
     "message": "Restaurar dempuèi un fichièr…",
@@ -1072,7 +1072,7 @@
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
-    "message": "Totes vòstres paramètres seràn subrescrits amb las donadas salvadas lo {{time}}, e uBlock₀ se reaviarà.\n\nSubrescríser totes los paramètres existents amb las donadas salvadas ?",
+    "message": "Totes vòstres paramètres seràn subrescrits amb las donadas salvadas lo {{time}}, e Purgis se reaviarà.\n\nSubrescríser totes los paramètres existents amb las donadas salvadas ?",
     "description": "Message asking user to confirm restore"
   },
   "aboutRestoreDataError": {
@@ -1080,7 +1080,7 @@
     "description": "Message to display when an error occurred during restore"
   },
   "aboutResetDataConfirm": {
-    "message": "Totes vòstres paramètres seràn suprimits, e uBlock₀ se reaviarà.\n\nReïnicializar uBlock₀ als paramètres d'usina ?",
+    "message": "Totes vòstres paramètres seràn suprimits, e Purgis se reaviarà.\n\nReïnicializar Purgis als paramètres d'usina ?",
     "description": "Message asking user to confirm reset"
   },
   "errorCantConnectTo": {
@@ -1125,14 +1125,14 @@
   },
   "fennecMenuItemBlockingOff": {
     "message": "desactivat",
-    "description": "Firefox-specific: appears as 'uBlock₀ (off)'"
+    "description": "Firefox-specific: appears as 'Purgis (off)'"
   },
   "docblockedTitle": {
     "message": "Pagina blocada",
     "description": "Used as a title for the document-blocked page"
   },
   "docblockedPrompt1": {
-    "message": "uBlock Origin a empachat lo cargament de la pagina seguenta :",
+    "message": "Purgis a empachat lo cargament de la pagina seguenta :",
     "description": "Used in the strict-blocking page"
   },
   "docblockedPrompt2": {

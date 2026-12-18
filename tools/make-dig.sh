@@ -4,7 +4,7 @@
 
 set -e
 
-DES="dist/build/uBlock0.dig"
+DES="dist/build/Purgis.dig"
 
 ./tools/make-nodejs.sh $DES
 ./tools/make-assets.sh $DES
@@ -14,4 +14,4 @@ cp -R platform/dig/*   $DES/
 cd $DES
 npm run build
 
-echo "*** uBlock0.dig: Package done."
+echo "*** Purgis.dig: Package done."

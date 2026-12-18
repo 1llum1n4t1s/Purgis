@@ -2,7 +2,7 @@ Blokeatzaile eraginkor bat: Memoria eta PUZ erabileran arina da, eta hala ere be
 
 Bere eraginkortasunaren adibide grafikoa: https://github.com/gorhill/uBlock/wiki/uBlock-vs.-ABP:-efficiency-compared
 
-Erabilera: Laster-leihoko pizte botoi handia uBlock uneko gunean behin betiko gaitu edo desgaitzeko da. Uneko guneari dagokio soilik, ez da botoi orokor bat.
+Erabilera: Laster-leihoko pizte botoi handia Purgis uneko gunean behin betiko gaitu edo desgaitzeko da. Uneko guneari dagokio soilik, ez da botoi orokor bat.
 
 ***
 
@@ -24,7 +24,7 @@ Zerrenda gehiago dituzu eskura hautatzeko hala nahiez gero:
 - Spam404
 - Eta beste hainbat gehiago
 
-Jakina, iragazki gehiago kargatuta memoria erabilera handiagoa da. Hala ere, Fanboyren bi zerrenda gehigarriak eta hpHostsen iragarki eta jarraipen zerbitzariak kargatuta, uBlockek beste blokeatzaile ezagun batzuk baino memoria gutxiago erabiltzen du.
+Jakina, iragazki gehiago kargatuta memoria erabilera handiagoa da. Hala ere, Fanboyren bi zerrenda gehigarriak eta hpHostsen iragarki eta jarraipen zerbitzariak kargatuta, Purgisek beste blokeatzaile ezagun batzuk baino memoria gutxiago erabiltzen du.
 
 Bestalde, kontuan izan zerrenda gehigarri hauetako batzuk gaitzeak guneren bat hausteko aukerak handitzen dituela, batez ere ostalari fitxategi gisa erabili ohi diren zerrendak.
 

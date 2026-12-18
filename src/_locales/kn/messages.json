@@ -8,8 +8,8 @@
     "description": "this will be in the Chrome web store: must be 132 characters or less"
   },
   "dashboardName": {
-    "message": "uBlock₀ - ಡ್ಯಾಶ್ಬೋರ್ಡು",
-    "description": "English: uBlock₀ — Dashboard"
+    "message": "Purgis - ಡ್ಯಾಶ್ಬೋರ್ಡು",
+    "description": "English: Purgis — Dashboard"
   },
   "dashboardUnsavedWarning": {
     "message": "ಎಚ್ಚರಿಕೆ! ನೀವು ಉಳಿಸದ ಬದಲಾವಣೆಗಳನ್ನು ಹೊಂದಿದ್ದೀರಿ",
@@ -48,7 +48,7 @@
     "description": "appears as tab name in dashboard"
   },
   "statsPageName": {
-    "message": "uBlock₀ —  ಲಾಗರ್",
+    "message": "Purgis —  ಲಾಗರ್",
     "description": "Title for the logger window"
   },
   "aboutPageName": {
@@ -60,7 +60,7 @@
     "description": "appears as tab name in dashboard"
   },
   "assetViewerPageName": {
-    "message": "uBlock₀ — ಆಸ್ತಿ ವೀಕ್ಷಕ",
+    "message": "Purgis — ಆಸ್ತಿ ವೀಕ್ಷಕ",
     "description": "Title for the asset viewer page"
   },
   "advancedSettingsPageName": {
@@ -69,14 +69,14 @@
   },
   "popupPowerSwitchInfo": {
     "message": "ಕ್ಲಿಕ್: ಈ ಜಾಲತಾಣಕ್ಕೆ ನಿಷ್ಕ್ರಿಯ/ಸಕ್ರಿಯಗೊಳಿಸಲು.\nಕಂಟ್ರೋಲ್ + ಕ್ಲಿಕ್: ಈ ಜಾಲತಾಣಕ್ಕೆ ಮಾತ್ರ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲು.",
-    "description": "English: Click: disable/enable uBlock₀ for this site.\n\nCtrl+click: disable uBlock₀ only on this page."
+    "description": "English: Click: disable/enable Purgis for this site.\n\nCtrl+click: disable Purgis only on this page."
   },
   "popupPowerSwitchInfo1": {
-    "message": "ಈ ಸೈಟ್‌ಗಾಗಿ uBlock₀ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ.\n\nಈ ಪುಟದಲ್ಲಿ ಮಾತ್ರ uBlock₀ ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲು Ctrl+ಕ್ಲಿಕ್ ಮಾಡಿ.",
+    "message": "ಈ ಸೈಟ್‌ಗಾಗಿ Purgis ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ.\n\nಈ ಪುಟದಲ್ಲಿ ಮಾತ್ರ Purgis ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಲು Ctrl+ಕ್ಲಿಕ್ ಮಾಡಿ.",
     "description": "Message to be read by screen readers"
   },
   "popupPowerSwitchInfo2": {
-    "message": "ಈ ಸೈಟ್‌ಗಾಗಿ uBlock₀ ಸಕ್ರಿಯಗೊಳಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ.",
+    "message": "ಈ ಸೈಟ್‌ಗಾಗಿ Purgis ಸಕ್ರಿಯಗೊಳಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ.",
     "description": "Message to be read by screen readers"
   },
   "popupBlockedRequestPrompt": {
@@ -449,7 +449,7 @@
   },
   "3pIgnoreGenericCosmeticFilters": {
     "message": "ಸಾಮಾನ್ಯ ಸೌಂದರ್ಯ ಶೋಧಕಗಳನ್ನು ನಿರ್ಲಕ್ಷಿಸು",
-    "description": "This will cause uBO to ignore all generic cosmetic filters."
+    "description": "This will cause Purgis to ignore all generic cosmetic filters."
   },
   "3pIgnoreGenericCosmeticFiltersInfo": {
     "message": "ಸಾಮಾನ್ಯ ಸೌಂದರ್ಯ ಶೋಧಕಗಳು ಎಂದರೆ ಎಲ್ಲಾ ವೆಬ್ ಸೈಟ್ಗಳಿಗೆ ಅನ್ವಯಿಸಲು ಉದ್ದೇಶಿಸಲಾದ ಆ ಸೌಂದರ್ಯ ಶೋಧಕಗಳು. ಈ ಆಯ್ಕೆಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುವುದರಿಂದ ಸಾಮಾನ್ಯ ಸೌಂದರ್ಯ ಶೋಧಕಗಳನ್ನು ನಿರ್ವಹಿಸುವ ಪರಿಣಾಮವಾಗಿ ವೆಬ್ ಪುಟಗಳಿಗೆ ಸೇರುವ ಮೆಮೊರಿ ಮತ್ತು CPU ಹೊರೆಯನ್ನು ನಿವಾರಿಸುತ್ತದೆ.\n\nಕಡಿಮೆ ಶಕ್ತಿಯುತ ಸಾಧನಗಳಲ್ಲಿ ಈ ಆಯ್ಕೆಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲು ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ.",
@@ -556,8 +556,8 @@
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
-    "message": "ನನ್ನ-ublock-ಸ್ಥಿರ-ಶೋಧಕಗಳು_{{datetime}}.txt",
-    "description": "English: my-ublock-static-filters_{{datetime}}.txt"
+    "message": "ನನ್ನ-purgis-ಸ್ಥಿರ-ಶೋಧಕಗಳು_{{datetime}}.txt",
+    "description": "English: my-purgis-static-filters_{{datetime}}.txt"
   },
   "1pApplyChanges": {
     "message": "ಬದಲಾವಣೆಗಳನ್ನು ಅನ್ವಯಿಸಿ",
@@ -600,7 +600,7 @@
     "description": "Button in the 'My rules' pane"
   },
   "rulesDefaultFileName": {
-    "message": "ನನ್ನ-ublock-ಡೈನಾಮಿಕ್-ಫಿಲ್ಟರ್-ನಿಯಮಗಳು_{{datetime}}.txt",
+    "message": "ನನ್ನ-purgis-ಡೈನಾಮಿಕ್-ಫಿಲ್ಟರ್-ನಿಯಮಗಳು_{{datetime}}.txt",
     "description": "default file name to use"
   },
   "rulesHint": {
@@ -628,7 +628,7 @@
     "description": "English: a sort option for list of rules."
   },
   "whitelistPrompt": {
-    "message": "ವಿಶ್ವಾಸಾರ್ಹ ಸೈಟ್ ನಿರ್ದೇಶನಗಳು ಯಾವ ವೆಬ್ ಪುಟಗಳಲ್ಲಿ uBlock Origin ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಬೇಕೆಂದು ಸೂಚಿಸುತ್ತವೆ. ಪ್ರತಿ ಸಾಲಿಗೆ ಒಂದು ನಮೂದು.",
+    "message": "ವಿಶ್ವಾಸಾರ್ಹ ಸೈಟ್ ನಿರ್ದೇಶನಗಳು ಯಾವ ವೆಬ್ ಪುಟಗಳಲ್ಲಿ Purgis ಅನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಬೇಕೆಂದು ಸೂಚಿಸುತ್ತವೆ. ಪ್ರತಿ ಸಾಲಿಗೆ ಒಂದು ನಮೂದು.",
     "description": "A concise description of the 'Trusted sites' pane."
   },
   "whitelistImport": {
@@ -640,7 +640,7 @@
     "description": "Button in the 'Trusted sites' pane"
   },
   "whitelistExportFilename": {
-    "message": "ನನ್ನ-ublock-ವಿಶ್ವಾಸಾರ್ಹ-ಸೈಟ್ಗಳು_{{datetime}}.txt",
+    "message": "ನನ್ನ-purgis-ವಿಶ್ವಾಸಾರ್ಹ-ಸೈಟ್ಗಳು_{{datetime}}.txt",
     "description": "The default filename to use for import/export purpose"
   },
   "whitelistApply": {
@@ -688,7 +688,7 @@
     "description": "Tooltip for the popup panel button in the logger page"
   },
   "loggerInfoTip": {
-    "message": "uBlock Origin ವಿಕಿ: ದ ಲಾಗರ್",
+    "message": "Purgis ವಿಕಿ: ದ ಲಾಗರ್",
     "description": "Tooltip for the top-right info label in the logger page"
   },
   "loggerClearTip": {
@@ -721,7 +721,7 @@
   },
   "loggerRowFiltererBuiltinEventful": {
     "message": "eventful",
-    "description": "A keyword in the built-in row filtering expression: all items corresponding to uBO doing something (blocked, allowed, redirected, etc.)"
+    "description": "A keyword in the built-in row filtering expression: all items corresponding to Purgis doing something (blocked, allowed, redirected, etc.)"
   },
   "loggerRowFiltererBuiltinBlocked": {
     "message": "ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ",
@@ -912,7 +912,7 @@
     "description": "Header of 'Documentation' section in Support pane"
   },
   "supportS1P1": {
-    "message": "uBlock Origin ನ ಎಲ್ಲಾ ವೈಶಿಷ್ಟ್ಯಗಳ ಬಗ್ಗೆ ತಿಳಿಯಲು <code>uBlock/wiki</code> ನಲ್ಲಿ ದಸ್ತಾವೇಜನ್ನು ಓದಿ.",
+    "message": "Purgis ನ ಎಲ್ಲಾ ವೈಶಿಷ್ಟ್ಯಗಳ ಬಗ್ಗೆ ತಿಳಿಯಲು <code>uBlock/wiki</code> ನಲ್ಲಿ ದಸ್ತಾವೇಜನ್ನು ಓದಿ.",
     "description": "First paragraph of 'Documentation' section in Support pane"
   },
   "supportS2H": {
@@ -932,7 +932,7 @@
     "description": "First paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P2": {
-    "message": "<b>ಮುಖ್ಯ:</b> uBlock Origin ಜೊತೆಗೆ ಇತರ ರೀತಿಯ ಉದ್ದೇಶದ ನಿರ್ಬಂಧಕಗಳನ್ನು ಬಳಸುವುದನ್ನು ತಪ್ಪಿಸಿ, ಏಕೆಂದರೆ ಇದು ನಿರ್ದಿಷ್ಟ ವೆಬ್ಸೈಟ್ಗಳಲ್ಲಿ ಶೋಧಕ ಸಮಸ್ಯೆಗಳಿಗೆ ಕಾರಣವಾಗಬಹುದು.",
+    "message": "<b>ಮುಖ್ಯ:</b> Purgis ಜೊತೆಗೆ ಇತರ ರೀತಿಯ ಉದ್ದೇಶದ ನಿರ್ಬಂಧಕಗಳನ್ನು ಬಳಸುವುದನ್ನು ತಪ್ಪಿಸಿ, ಏಕೆಂದರೆ ಇದು ನಿರ್ದಿಷ್ಟ ವೆಬ್ಸೈಟ್ಗಳಲ್ಲಿ ಶೋಧಕ ಸಮಸ್ಯೆಗಳಿಗೆ ಕಾರಣವಾಗಬಹುದು.",
     "description": "Second paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P3": {
@@ -944,7 +944,7 @@
     "description": "Header of 'Bug report' section in Support pane"
   },
   "supportS4P1": {
-    "message": "uBlock Origin ನಲ್ಲಿನ ಸಮಸ್ಯೆಗಳನ್ನು <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code> ಸಮಸ್ಯೆ ಟ್ರ್ಯಾಕರ್ಗೆ</span> ವರದಿ ಮಾಡಿ. <u>GitHub ಖಾತೆಯ ಅಗತ್ಯವಿದೆ.</u>",
+    "message": "Purgis ನಲ್ಲಿನ ಸಮಸ್ಯೆಗಳನ್ನು <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code> ಸಮಸ್ಯೆ ಟ್ರ್ಯಾಕರ್ಗೆ</span> ವರದಿ ಮಾಡಿ. <u>GitHub ಖಾತೆಯ ಅಗತ್ಯವಿದೆ.</u>",
     "description": "First paragraph of 'Bug report' section in Support pane"
   },
   "supportS5H": {
@@ -992,7 +992,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option3": {
-    "message": "uBlock Origin ಅನ್ನು ಪತ್ತೆ ಮಾಡುತ್ತದೆ",
+    "message": "Purgis ಅನ್ನು ಪತ್ತೆ ಮಾಡುತ್ತದೆ",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option4": {
@@ -1000,7 +1000,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
-    "message": "uBlock Origin ಸಕ್ರಿಯವಾಗಿರುವಾಗ ಅಸಮರ್ಪಕವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ",
+    "message": "Purgis ಸಕ್ರಿಯವಾಗಿರುವಾಗ ಅಸಮರ್ಪಕವಾಗಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option6": {
@@ -1041,14 +1041,14 @@
   },
   "aboutFilterLists": {
     "message": "ಫಿಲ್ಟರ್ ಪಟ್ಟಿಗಳು",
-    "description": "Link text to uBO's own filter lists repo"
+    "description": "Link text to Purgis's own filter lists repo"
   },
   "aboutDependencies": {
     "message": "ಬಾಹ್ಯ ಅವಲಂಬನೆಗಳು (GPLv3-ಹೊಂದಾಣಿಕೆ):",
     "description": "Shown in the About pane"
   },
   "aboutCDNs": {
-    "message": "uBO ನ ಸ್ವಂತ ಶೋಧಕ ಪಟ್ಟಿಗಳನ್ನು ಈ ಕೆಳಗಿನ <a href=\"https://wikipedia.org/wiki/Content_delivery_network\">CDN ಗಳಲ್ಲಿ</a> ಉಚಿತವಾಗಿ ಹೋಸ್ಟ್ ಮಾಡಲಾಗಿದೆ:",
+    "message": "Purgis ನ ಸ್ವಂತ ಶೋಧಕ ಪಟ್ಟಿಗಳನ್ನು ಈ ಕೆಳಗಿನ <a href=\"https://wikipedia.org/wiki/Content_delivery_network\">CDN ಗಳಲ್ಲಿ</a> ಉಚಿತವಾಗಿ ಹೋಸ್ಟ್ ಮಾಡಲಾಗಿದೆ:",
     "description": "Shown in the About pane"
   },
   "aboutCDNsInfo": {
@@ -1060,8 +1060,8 @@
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
-    "message": "my-ublock-backup_{{datetime}}.txt",
-    "description": "English: my-ublock-backup_{{datetime}}.txt"
+    "message": "my-purgis-backup_{{datetime}}.txt",
+    "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
     "message": "ಫೈಲ್ನಿಂದ ಮರುಸ್ಥಾಪಿಸು…",
@@ -1072,7 +1072,7 @@
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
-    "message": "ನಿಮ್ಮ ಎಲ್ಲಾ ಸೆಟ್ಟಿಂಗ್ಗಳನ್ನು {{time}} ರಂದು ಬ್ಯಾಕಪ್ ಮಾಡಿದ ದತ್ತಾಂಶವನ್ನು ಬಳಸಿಕೊಂಡು ಅತಿಕ್ರಮಿಸಲಾಗುವುದು, ಮತ್ತು uBlock₀ ಮರುಪ್ರಾರಂಭವಾಗುತ್ತದೆ.\n\nಬ್ಯಾಕಪ್ ಮಾಡಿದ ದತ್ತಾಂಶವನ್ನು ಬಳಸಿಕೊಂಡು ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಎಲ್ಲಾ ಸೆಟ್ಟಿಂಗ್ಗಳನ್ನು ಅತಿಕ್ರಮಿಸುವುದೇ?",
+    "message": "ನಿಮ್ಮ ಎಲ್ಲಾ ಸೆಟ್ಟಿಂಗ್ಗಳನ್ನು {{time}} ರಂದು ಬ್ಯಾಕಪ್ ಮಾಡಿದ ದತ್ತಾಂಶವನ್ನು ಬಳಸಿಕೊಂಡು ಅತಿಕ್ರಮಿಸಲಾಗುವುದು, ಮತ್ತು Purgis ಮರುಪ್ರಾರಂಭವಾಗುತ್ತದೆ.\n\nಬ್ಯಾಕಪ್ ಮಾಡಿದ ದತ್ತಾಂಶವನ್ನು ಬಳಸಿಕೊಂಡು ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಎಲ್ಲಾ ಸೆಟ್ಟಿಂಗ್ಗಳನ್ನು ಅತಿಕ್ರಮಿಸುವುದೇ?",
     "description": "Message asking user to confirm restore"
   },
   "aboutRestoreDataError": {
@@ -1080,7 +1080,7 @@
     "description": "Message to display when an error occurred during restore"
   },
   "aboutResetDataConfirm": {
-    "message": "ನಿಮ್ಮ ಎಲ್ಲಾ ಸೆಟ್ಟಿಂಗ್ಗಳನ್ನು ತೆಗೆದುಹಾಕಲಾಗುವುದು, ಮತ್ತು uBlock₀ ಮರುಪ್ರಾರಂಭವಾಗುತ್ತದೆ.\n\nuBlock₀ ಅನ್ನು ಕಾರ್ಖಾನೆ ಸೆಟ್ಟಿಂಗ್ಗಳಿಗೆ ಮರುಹೊಂದಿಸುವುದೇ?",
+    "message": "ನಿಮ್ಮ ಎಲ್ಲಾ ಸೆಟ್ಟಿಂಗ್ಗಳನ್ನು ತೆಗೆದುಹಾಕಲಾಗುವುದು, ಮತ್ತು Purgis ಮರುಪ್ರಾರಂಭವಾಗುತ್ತದೆ.\n\nPurgis ಅನ್ನು ಕಾರ್ಖಾನೆ ಸೆಟ್ಟಿಂಗ್ಗಳಿಗೆ ಮರುಹೊಂದಿಸುವುದೇ?",
     "description": "Message asking user to confirm reset"
   },
   "errorCantConnectTo": {
@@ -1125,14 +1125,14 @@
   },
   "fennecMenuItemBlockingOff": {
     "message": "ಆಫ್",
-    "description": "Firefox-specific: appears as 'uBlock₀ (off)'"
+    "description": "Firefox-specific: appears as 'Purgis (off)'"
   },
   "docblockedTitle": {
     "message": "ಪುಟ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ",
     "description": "Used as a title for the document-blocked page"
   },
   "docblockedPrompt1": {
-    "message": "uBlock Origin ಈ ಕೆಳಗಿನ ಪುಟವನ್ನು ಲೋಡ್ ಮಾಡುವುದನ್ನು ತಡೆಯುತ್ತದೆ:",
+    "message": "Purgis ಈ ಕೆಳಗಿನ ಪುಟವನ್ನು ಲೋಡ್ ಮಾಡುವುದನ್ನು ತಡೆಯುತ್ತದೆ:",
     "description": "Used in the strict-blocking page"
   },
   "docblockedPrompt2": {

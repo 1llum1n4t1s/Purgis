@@ -4,22 +4,22 @@
 
 set -e
 
-echo "*** uBlock0.opera: Creating web store package"
+echo "*** Purgis.opera: Creating web store package"
 
-DES=dist/build/uBlock0.opera
+DES=dist/build/Purgis.opera
 rm -rf $DES
 mkdir -p $DES
 
-echo "*** uBlock0.opera: Copying common files"
+echo "*** Purgis.opera: Copying common files"
 bash ./tools/copy-common-files.sh $DES
 
 # Chromium-specific
-echo "*** uBlock0.opera: Copying chromium-specific files"
+echo "*** Purgis.opera: Copying chromium-specific files"
 cp platform/chromium/*.js   $DES/js/
 cp platform/chromium/*.html $DES/
 
 # Opera-specific
-echo "*** uBlock0.opera: Copying opera-specific files"
+echo "*** Purgis.opera: Copying opera-specific files"
 cp platform/opera/manifest.json $DES/
 
 rm -r $DES/_locales/az
@@ -47,7 +47,7 @@ rm $DES/lib/lz4/*.wat
 rm $DES/lib/publicsuffixlist/wasm/*.wasm
 rm $DES/lib/publicsuffixlist/wasm/*.wat
 
-echo "*** uBlock0.opera: Generating meta..."
+echo "*** Purgis.opera: Generating meta..."
 python3 tools/make-opera-meta.py $DES/
 
-echo "*** uBlock0.opera: Package done."
+echo "*** Purgis.opera: Package done."

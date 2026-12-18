@@ -195,7 +195,7 @@
   },
   {
     "id": "ubol-tests",
-    "name": "uBO Lite Test Filters",
+    "name": "Purgis Lite Test Filters",
     "enabled": false,
     "trusted": true,
     "urls": [

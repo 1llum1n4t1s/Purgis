@@ -50,7 +50,7 @@
     "unlimitedStorage",
     "userScripts"
   ],
-  "short_name": "uBO Lite",
+  "short_name": "Purgis Lite",
   "storage": {
     "managed_schema": "managed_storage.json"
   },

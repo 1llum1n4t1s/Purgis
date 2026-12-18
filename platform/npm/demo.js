@@ -6,8 +6,8 @@
  * 
  *   mkdir myproject
  *   cd myproject
- *   npm install @gorhill/ubo-core
- *   cp node_modules/@gorhill/ubo-core/demo.js .
+ *   npm install purgis-core
+ *   cp node_modules/purgis-core/demo.js .
  * 
  * There will be a `demo.js` file in your `myproject` folder, which you can
  * modify and execute:
@@ -31,7 +31,7 @@
  * 
  * */
 
-import { StaticNetFilteringEngine } from '@gorhill/ubo-core';
+import { StaticNetFilteringEngine } from 'purgis-core';
 import fs from 'fs/promises';
 
 /******************************************************************************/

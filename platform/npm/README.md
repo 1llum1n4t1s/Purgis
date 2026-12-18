@@ -1,11 +1,11 @@
-# uBlock Origin Core
+# Purgis Core
 
-The core filtering engines used in the uBlock Origin ("uBO") extension, and has
+The core filtering engines used in the Purgis extension, and has
 no external dependencies.
 
 ## Installation
 
-Install: `npm install @gorhill/ubo-core`
+Install: `npm install purgis-core`
 
 This is a very early version and the API is subject to change at any time.
 
@@ -14,7 +14,7 @@ This package uses [native JavaScript modules](https://developer.mozilla.org/en-U
 
 ## Description
 
-The package contains uBO's static network filtering engine ("SNFE"), which
+The package contains Purgis's static network filtering engine ("SNFE"), which
 purpose is to parse and enforce filter lists. The matching algorithm is highly
 efficient, and _especially_ optimized to match against large sets of pure
 hostnames.
@@ -33,13 +33,13 @@ At the moment, there can be only one instance of the static network filtering
 engine ("SNFE"), which proxy API must be imported as follow:
 
 ```js
-import { StaticNetFilteringEngine } from '@gorhill/ubo-core';
+import { StaticNetFilteringEngine } from 'purgis-core';
 ```
 
 If you must import as a NodeJS module:
 
 ```js
-const { StaticNetFilteringEngine } = await import('@gorhill/ubo-core');
+const { StaticNetFilteringEngine } = await import('purgis-core');
 ```
 
 
@@ -112,7 +112,7 @@ await snfe.deserialize(serializedData);
 ## Extras
 
 You can directly use specific APIs exposed by this package, here are some of 
-them, which are used internally by uBO's SNFE.
+them, which are used internally by Purgis's SNFE.
 
 ### HNTrieContainer
 
@@ -125,12 +125,12 @@ with be a match if `example.org` is stored into the trie, while
 `anotherexample.org` won't be a match.
 
 `HNTrieContainer` is designed to store a large number of hostnames with CPU and 
-memory efficiency as a main concern -- and is a key component of uBO.
+memory efficiency as a main concern -- and is a key component of Purgis.
 
 To create and use a standalone `HNTrieContainer` object:
 
 ```js
-import HNTrieContainer from '@gorhill/ubo-core/js/hntrie.js';
+import HNTrieContainer from 'purgis-core/js/hntrie.js';
 
 const trieContainer = new HNTrieContainer();
 

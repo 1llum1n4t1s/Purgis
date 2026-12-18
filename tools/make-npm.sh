@@ -4,7 +4,7 @@
 
 set -e
 
-DES="dist/build/uBlock0.npm"
+DES="dist/build/Purgis.npm"
 
 TMPDIR="$PWD/tmp"
 mkdir -p "$TMPDIR/node_modules"
@@ -28,11 +28,11 @@ cd -
 npm run build
 tarballname=$(npm pack 2> /dev/null)
 if [ "$1" ]; then
-    echo "*** uBlock0.npm: Creating versioned package..."
-    mv $tarballname ../uBlock0_$1.npm.tgz
+    echo "*** Purgis.npm: Creating versioned package..."
+    mv $tarballname ../Purgis_$1.npm.tgz
 else
-    echo "*** uBlock0.npm: Creating plain package..."
-    mv $tarballname ../uBlock0.npm.tgz
+    echo "*** Purgis.npm: Creating plain package..."
+    mv $tarballname ../Purgis.npm.tgz
 fi
 ln -sf "$TMPDIR/node_modules"
 if [ -z "$GITHUB_ACTIONS" ]; then
@@ -40,4 +40,4 @@ if [ -z "$GITHUB_ACTIONS" ]; then
 fi
 cd -
 
-echo "*** uBlock0.npm: Package done."
+echo "*** Purgis.npm: Package done."

@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "uBlock Origin",
+    "message": "Purgis",
     "description": "extension name."
   },
   "extShortDesc": {
@@ -8,8 +8,8 @@
     "description": "this will be in the Chrome web store: must be 132 characters or less"
   },
   "dashboardName": {
-    "message": "uBlock₀ — Dangosfwrdd",
-    "description": "English: uBlock₀ — Dashboard"
+    "message": "Purgis — Dangosfwrdd",
+    "description": "English: Purgis — Dashboard"
   },
   "dashboardUnsavedWarning": {
     "message": "Rhybudd: mae gennych newidiadau heb eu cadw!",
@@ -48,7 +48,7 @@
     "description": "appears as tab name in dashboard"
   },
   "statsPageName": {
-    "message": "uBlock₀ — Logiwr",
+    "message": "Purgis — Logiwr",
     "description": "Title for the logger window"
   },
   "aboutPageName": {
@@ -60,7 +60,7 @@
     "description": "appears as tab name in dashboard"
   },
   "assetViewerPageName": {
-    "message": "uBlock₀ — Gweld ased",
+    "message": "Purgis — Gweld ased",
     "description": "Title for the asset viewer page"
   },
   "advancedSettingsPageName": {
@@ -68,15 +68,15 @@
     "description": "Title for the advanced settings page"
   },
   "popupPowerSwitchInfo": {
-    "message": "Clic: analluogi/galluogi uBlock₀ ar y wefan hon.\n\nCtrl+clic: analluogi uBlock₀ ar y dudalen hon yn unig.",
-    "description": "English: Click: disable/enable uBlock₀ for this site.\n\nCtrl+click: disable uBlock₀ only on this page."
+    "message": "Clic: analluogi/galluogi Purgis ar y wefan hon.\n\nCtrl+clic: analluogi Purgis ar y dudalen hon yn unig.",
+    "description": "English: Click: disable/enable Purgis for this site.\n\nCtrl+click: disable Purgis only on this page."
   },
   "popupPowerSwitchInfo1": {
-    "message": "Cliciwch i analluogi uBlock₀ ar y wefan hon.\n\nDefnyddiwch ctrl+clic i analluogi uBlock₀ ar y dudalen hon yn unig.",
+    "message": "Cliciwch i analluogi Purgis ar y wefan hon.\n\nDefnyddiwch ctrl+clic i analluogi Purgis ar y dudalen hon yn unig.",
     "description": "Message to be read by screen readers"
   },
   "popupPowerSwitchInfo2": {
-    "message": "Cliciwch i alluogi uBlock₀ ar y wefan hon.",
+    "message": "Cliciwch i alluogi Purgis ar y wefan hon.",
     "description": "Message to be read by screen readers"
   },
   "popupBlockedRequestPrompt": {
@@ -449,7 +449,7 @@
   },
   "3pIgnoreGenericCosmeticFilters": {
     "message": "Anwybyddu hidlyddion arwynebol cyffredinol",
-    "description": "This will cause uBO to ignore all generic cosmetic filters."
+    "description": "This will cause Purgis to ignore all generic cosmetic filters."
   },
   "3pIgnoreGenericCosmeticFiltersInfo": {
     "message": "Hidlyddion arwynebol cyffredinol yw'r hidlyddion arwynebol hynny sy'n gweithredu ar bob gwefan. Mae galluogi'r dewisiad hwn yn dileu'r pwysau a roddir ar y cof a'r CPU gan wefannau o ganlyniad i drin hidlyddion arwynebol cyffredinol.\n\nArgymhellir galluogi'r dewisiad hwn ar ddyfeisiau llai pwerus.",
@@ -557,7 +557,7 @@
   },
   "1pExportFilename": {
     "message": "fy-hidlyddion-statig_{{datetime}}.txt",
-    "description": "English: my-ublock-static-filters_{{datetime}}.txt"
+    "description": "English: my-purgis-static-filters_{{datetime}}.txt"
   },
   "1pApplyChanges": {
     "message": "Rhoi'r newidiadau ar waith",
@@ -628,7 +628,7 @@
     "description": "English: a sort option for list of rules."
   },
   "whitelistPrompt": {
-    "message": "Mae cyfarwyddiadau safle dibynadwy yn pennu ar ba dudalennau gwe y dylid analluogi uBlock Origin. Un cofnod fesul llinell.",
+    "message": "Mae cyfarwyddiadau safle dibynadwy yn pennu ar ba dudalennau gwe y dylid analluogi Purgis. Un cofnod fesul llinell.",
     "description": "A concise description of the 'Trusted sites' pane."
   },
   "whitelistImport": {
@@ -640,7 +640,7 @@
     "description": "Button in the 'Trusted sites' pane"
   },
   "whitelistExportFilename": {
-    "message": "my-ublock-trusted-sites_{{datetime}}.txt",
+    "message": "my-purgis-trusted-sites_{{datetime}}.txt",
     "description": "The default filename to use for import/export purpose"
   },
   "whitelistApply": {
@@ -688,7 +688,7 @@
     "description": "Tooltip for the popup panel button in the logger page"
   },
   "loggerInfoTip": {
-    "message": "Wici uBlock Origin: Y logiwr",
+    "message": "Wici Purgis: Y logiwr",
     "description": "Tooltip for the top-right info label in the logger page"
   },
   "loggerClearTip": {
@@ -721,7 +721,7 @@
   },
   "loggerRowFiltererBuiltinEventful": {
     "message": "eventful",
-    "description": "A keyword in the built-in row filtering expression: all items corresponding to uBO doing something (blocked, allowed, redirected, etc.)"
+    "description": "A keyword in the built-in row filtering expression: all items corresponding to Purgis doing something (blocked, allowed, redirected, etc.)"
   },
   "loggerRowFiltererBuiltinBlocked": {
     "message": "wedi rhwystro",
@@ -912,7 +912,7 @@
     "description": "Header of 'Documentation' section in Support pane"
   },
   "supportS1P1": {
-    "message": "Darllenwch y ddogfennaeth yn <code>uBlock/wiki</code> i ddysgu am holl nodweddion uBlock Origin.",
+    "message": "Darllenwch y ddogfennaeth yn <code>uBlock/wiki</code> i ddysgu am holl nodweddion Purgis.",
     "description": "First paragraph of 'Documentation' section in Support pane"
   },
   "supportS2H": {
@@ -932,7 +932,7 @@
     "description": "First paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P2": {
-    "message": "<b>Pwysig:</b> Osgowch ddefnyddio rhwystrwyr eraill o ddiben tebyg ochr yn ochr ag uBlock Origin, gan y gallai hyn achosi problemau hidlo ar wefannau penodol.",
+    "message": "<b>Pwysig:</b> Osgowch ddefnyddio rhwystrwyr eraill o ddiben tebyg ochr yn ochr ag Purgis, gan y gallai hyn achosi problemau hidlo ar wefannau penodol.",
     "description": "Second paragraph of 'Filter issues' section in Support pane"
   },
   "supportS3P3": {
@@ -944,7 +944,7 @@
     "description": "Header of 'Bug report' section in Support pane"
   },
   "supportS4P1": {
-    "message": "Adroddwch am broblemau gydag uBlock Origin ei hun i <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code> olrheiniwr materion</span>. <u>Mae angen cyfrif GitHub.</u>",
+    "message": "Adroddwch am broblemau gydag Purgis ei hun i <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code> olrheiniwr materion</span>. <u>Mae angen cyfrif GitHub.</u>",
     "description": "First paragraph of 'Bug report' section in Support pane"
   },
   "supportS5H": {
@@ -992,7 +992,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option3": {
-    "message": "Yn canfod uBlock Origin",
+    "message": "Yn canfod Purgis",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option4": {
@@ -1000,7 +1000,7 @@
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option5": {
-    "message": "Yn camweithio pan fydd uBlock Origin wedi'i alluogi",
+    "message": "Yn camweithio pan fydd Purgis wedi'i alluogi",
     "description": "An entry in the widget used to select the type of issue"
   },
   "supportS6Select1Option6": {
@@ -1041,14 +1041,14 @@
   },
   "aboutFilterLists": {
     "message": "Rhestri hidlo",
-    "description": "Link text to uBO's own filter lists repo"
+    "description": "Link text to Purgis's own filter lists repo"
   },
   "aboutDependencies": {
     "message": "Gofynion allanol (cydnaws â GPLv3):",
     "description": "Shown in the About pane"
   },
   "aboutCDNs": {
-    "message": "Mae rhestrau hidl uBO eu hunain yn cael eu cynnal am ddim ar y <a href=\"https://wikipedia.org/wiki/Content_delivery_network\">CDNs</a> canlynol:",
+    "message": "Mae rhestrau hidl Purgis eu hunain yn cael eu cynnal am ddim ar y <a href=\"https://wikipedia.org/wiki/Content_delivery_network\">CDNs</a> canlynol:",
     "description": "Shown in the About pane"
   },
   "aboutCDNsInfo": {
@@ -1060,8 +1060,8 @@
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
-    "message": "copi-wrth-gefn-ublock_{{datetime}}.txt",
-    "description": "English: my-ublock-backup_{{datetime}}.txt"
+    "message": "copi-wrth-gefn-purgis_{{datetime}}.txt",
+    "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
     "message": "Adfer o ffeil...",
@@ -1072,7 +1072,7 @@
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
-    "message": "Bydd eich holl osodiadau'n cael eu trosysgrifo gan ddefnyddio data a gopïwyd wrth gefn ar {{time}}, a bydd uBlock₀ yn ailgychwyn.\n\nA ydych am drosysgrifo pob gosodiad presennol gan ddefnyddio data wrth gefn?",
+    "message": "Bydd eich holl osodiadau'n cael eu trosysgrifo gan ddefnyddio data a gopïwyd wrth gefn ar {{time}}, a bydd Purgis yn ailgychwyn.\n\nA ydych am drosysgrifo pob gosodiad presennol gan ddefnyddio data wrth gefn?",
     "description": "Message asking user to confirm restore"
   },
   "aboutRestoreDataError": {
@@ -1080,7 +1080,7 @@
     "description": "Message to display when an error occurred during restore"
   },
   "aboutResetDataConfirm": {
-    "message": "Caiff eich holl osodiadau eu tynnu, a bydd uBlock₀ yn ailgychwyn.\n\nAilgychwyn uBlock₀ i osodiadau ffatri?",
+    "message": "Caiff eich holl osodiadau eu tynnu, a bydd Purgis yn ailgychwyn.\n\nAilgychwyn Purgis i osodiadau ffatri?",
     "description": "Message asking user to confirm reset"
   },
   "errorCantConnectTo": {
@@ -1125,14 +1125,14 @@
   },
   "fennecMenuItemBlockingOff": {
     "message": "na",
-    "description": "Firefox-specific: appears as 'uBlock₀ (off)'"
+    "description": "Firefox-specific: appears as 'Purgis (off)'"
   },
   "docblockedTitle": {
     "message": "Tudalen wedi'i blocio",
     "description": "Used as a title for the document-blocked page"
   },
   "docblockedPrompt1": {
-    "message": "Mae uBlock Origin wedi atal y dudalen ganlynol rhag llwytho:",
+    "message": "Mae Purgis wedi atal y dudalen ganlynol rhag llwytho:",
     "description": "Used in the strict-blocking page"
   },
   "docblockedPrompt2": {

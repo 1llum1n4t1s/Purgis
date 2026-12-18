@@ -1,12 +1,12 @@
-uBO Lite (uBOL) je blokovač obsahu založený na MV3.
+Purgis Lite je blokovač obsahu založený na MV3.
 
-Výchozí sada pravidel odpovídá výchozím sadám filtrů uBlock Origin:
+Výchozí sada pravidel odpovídá výchozím sadám filtrů Purgis:
 
-- Vestavěný seznam filtrů uBlock Origin
+- Vestavěný seznam filtrů Purgis
 - EasyList
 - EasyPrivacy
 - Seznam reklamních a sledovacích serverů Petera Lowea
 
 Další sady pravidel můžete povolit na stránce nastavení - klepněte na ikonu _Ozubeného kolečka_ ve vyskakovacím panelu.
 
-uBOL je zcela deklarativní, což znamená, že pro filtrování není potřeba permanentní proces uBOL a filtrování obsahu založené na vstřikování CSS/JS je spolehlivě prováděno samotným prohlížečem, nikoli rozšířením. To znamená, že samotný uBOL nespotřebovává zdroje CPU/paměti, zatímco probíhá blokování obsahu - proces servisního pracovníka uBOL je vyžadován _jen_ při interakci s vyskakovacím panelem nebo stránkami nastavení.
+Purgis Lite je zcela deklarativní, což znamená, že pro filtrování není potřeba permanentní proces Purgis Lite a filtrování obsahu založené na vstřikování CSS/JS je spolehlivě prováděno samotným prohlížečem, nikoli rozšířením. To znamená, že samotný Purgis Lite nespotřebovává zdroje CPU/paměti, zatímco probíhá blokování obsahu - proces servisního pracovníka Purgis Lite je vyžadován _jen_ při interakci s vyskakovacím panelem nebo stránkami nastavení.

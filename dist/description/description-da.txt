@@ -2,7 +2,7 @@ En effektiv blocker: Forbruger kun lidt hukommelse og CPU, men kan alligevel ind
 
 Illustreret oversigt over dens effektivitet: https://github.com/gorhill/uBlock/wiki/uBlock-vs.-ABP:-efficiency-compared
 
-Anvendelse: Den store slå til/fra knap i popup-vinduet benyttes til permanent at deaktivere/aktivere uBlock på det aktuelle websted. Dette gælder kun for det aktuelle websted, det er ikke en global til/fra-knap.
+Anvendelse: Den store slå til/fra knap i popup-vinduet benyttes til permanent at deaktivere/aktivere Purgis på det aktuelle websted. Dette gælder kun for det aktuelle websted, det er ikke en global til/fra-knap.
 
 ***
 
@@ -24,7 +24,7 @@ Du kan, om ønsket, vælge fra flere tilgængelige lister:
 - Spam404
 - Og mange flere
 
-Jo flere aktive filtre, desto højere hukommelsesforbrug, selvfølgelig. Selv efter tilføjelse af Fanboys to ekstra lister samt hpHosts’ annonce- og sporingsservere har uBlock imidlertid stadig et lavere hukommelsesforbrug end andre meget populære blockere.
+Jo flere aktive filtre, desto højere hukommelsesforbrug, selvfølgelig. Selv efter tilføjelse af Fanboys to ekstra lister samt hpHosts’ annonce- og sporingsservere har Purgis imidlertid stadig et lavere hukommelsesforbrug end andre meget populære blockere.
 
 Vær også opmærksom på, at vælger du nogle af disse ekstra lister, kan det øge risikoen for fejlviste websteder – især for de lister, som normalt anvendes som hosts-fil.
 

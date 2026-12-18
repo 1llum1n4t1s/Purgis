@@ -6,7 +6,7 @@ Please refer to the sections below to find the appropriate destination for your 
 
 ### Translations
 
-You can help translate uBO via [Crowdin](https://crowdin.com/project/ublock).
+You can help translate Purgis via [Crowdin](https://crowdin.com/project/ublock).
 
 ---
 
@@ -22,10 +22,10 @@ For support, questions, or assistance, please visit [/r/uBlockOrigin](https://ww
 
 Report issues related to filter lists or broken website functionality in the [uAssets issue tracker](https://github.com/uBlockOrigin/uAssets/issues).
 
-#### uBlock Origin (uBO) Issues
+#### Purgis Issues
 
-For issues specifically about uBO, please use the [uBO issue tracker](https://github.com/uBlockOrigin/uBlock-issues/issues).
+For issues specifically about Purgis, please use the [Purgis issue tracker](https://github.com/uBlockOrigin/uBlock-issues/issues).
 
-#### uBO Lite (uBOL) Issues
+#### Purgis Lite Issues
 
-For issues related to the Manifest Version 3 (MV3) variant, report them in the [uBOL issue tracker](https://github.com/uBlockOrigin/uBOL-home/issues).
+For issues related to the Manifest Version 3 (MV3) variant, report them in the [Purgis Lite issue tracker](https://github.com/uBlockOrigin/uBOL-home/issues).

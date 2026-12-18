@@ -2,7 +2,7 @@ Un bloqueador eficiente: baixo consumo da memoria e da CPU, é capaz de cargar e
 
 Ilustración da súa eficiencia: https://github.com/gorhill/uBlock/wiki/uBlock-vs.-ABP:-efficiency-compared
 
-Uso: o botón grande da xanela emerxente activa/desactiva o uBlock para a páxina en uso. Isto só afecta a páxina na que estés, non ten un efecto global.
+Uso: o botón grande da xanela emerxente activa/desactiva o Purgis para a páxina en uso. Isto só afecta a páxina na que estés, non ten un efecto global.
 
 ***
 
@@ -24,7 +24,7 @@ Hai máis listas para seleccionar se o queres:
 - A Spam404
 - E unha morea máis delas
 
-Ten en conta que cantos máis listos teñas activos, más memoria comerá o programa. Aínda así, despois de engadir dúas listas extra (a <i>hpHosts’s Ad</i> e a <i>tracking servers</i>, o uBlock consume aínda menos memoria que outros famosos bloqueadores.
+Ten en conta que cantos máis listos teñas activos, más memoria comerá o programa. Aínda así, despois de engadir dúas listas extra (a <i>hpHosts’s Ad</i> e a <i>tracking servers</i>, o Purgis consume aínda menos memoria que outros famosos bloqueadores.
 
 Ten en conta tamén que seleccionar todas estas listas extra pode xenerar problemas ó visualizar unha páxina web — sobre todo nas listas empregadas normalmente como arquivo host.
 

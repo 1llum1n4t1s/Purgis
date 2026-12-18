@@ -25,8 +25,8 @@ if 'sidebar_action' in firefox_manifest:
     if not match:
         # https://bugzilla.mozilla.org/show_bug.cgi?id=1459007
         # By design Firefox opens the sidebar with new installation of
-        # uBO when sidebar_action is present in the manifest.
-        # Remove sidebarAction support for stable release of uBO.
+        # Purgis when sidebar_action is present in the manifest.
+        # Remove sidebarAction support for stable release of Purgis.
         del firefox_manifest['sidebar_action']
 
 firefox_manifest['version'] = version
