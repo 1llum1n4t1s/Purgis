@@ -23,6 +23,7 @@ import { browser, runtime, sendMessage } from './ext.js';
 import { dom, qs$ } from './dom.js';
 import { i18n$ } from './i18n.js';
 import punycode from './punycode.js';
+import { renderHostname } from './shared/hostname.js';
 
 /******************************************************************************/
 
@@ -329,7 +330,10 @@ async function init() {
 
     setFilteringMode(popupPanelData.level);
 
-    dom.text('#hostname', punycode.toUnicode(tabURL.hostname));
+    renderHostname(qs$('#hostname'), {
+        hostname: tabURL.hostname,
+        toUnicode: punycode.toUnicode,
+    });
 
     dom.cl.toggle('#gotoMatchedRules', 'enabled',
         popupPanelData.isSideloaded === true &&
