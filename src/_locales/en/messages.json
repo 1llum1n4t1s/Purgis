@@ -1308,6 +1308,54 @@
     "message": "Could not filter properly at browser launch. Reload the page to ensure proper filtering.",
     "description": "A warning which will appear in the popup panel if needed"
   },
+  "popupPowerOn": {
+    "message": "Purgis is on for this site",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "Purgis is off for this site",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "Turn off on this site",
+    "description": "Title above the per-site switches (popups, large media, cosmetic filtering, remote fonts, JavaScript)"
+  },
+  "popupTipRefresh": {
+    "message": "Reload the page",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "Dismiss",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "Pick",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "Zap",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "Report",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "Logger",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "Auto",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "Light",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "Dark",
+    "description": "Dark theme option"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

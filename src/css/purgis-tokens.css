@@ -1,0 +1,61 @@
+/* Purgis: MV2 版と MV3 版で共通の見た目の基本値（色・文字・角丸・間隔）。
+   ライト／ダークは theme.js がルート要素に付ける .light / .dark に従う。
+   各画面の CSS より先に読み込む。 */
+
+:root {
+    --p-font: "Yu Gothic UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Meiryo", system-ui, sans-serif;
+    --p-font-num: ui-monospace, "Cascadia Mono", "Consolas", "SF Mono", monospace;
+    --p-radius: 12px;
+    --p-radius-sm: 8px;
+    --p-space-1: 4px;
+    --p-space-2: 8px;
+    --p-space-3: 12px;
+    --p-space-4: 16px;
+    --p-space-5: 24px;
+    --p-text-sm: 12px;
+    --p-text: 14px;
+    --p-text-lg: 17px;
+    --p-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* ライト（既定） */
+    --p-bg: #f4f7f7;
+    --p-surface: #ffffff;
+    --p-surface-2: #e9efee;
+    --p-surface-hover: #dfe7e6;
+    --p-seg-on: #ffffff;
+    --p-ink: #142322;
+    --p-ink-2: #4f6260;
+    --p-line: rgba(20, 35, 34, 0.12);
+    --p-accent: #0f8f86;
+    --p-accent-text: #0a756e;
+    --p-accent-ink: #ffffff;
+    --p-accent-soft: #d8efec;
+    --p-off: #7c8987;
+    --p-danger: #c23a30;
+    --p-focus: #0f8f86;
+    --p-shadow: 0 1px 2px rgba(20, 35, 34, 0.06), 0 4px 12px rgba(20, 35, 34, 0.06);
+}
+
+:root.dark {
+    --p-bg: #16181c;
+    --p-surface: #212429;
+    --p-surface-2: #2a2e34;
+    --p-surface-hover: #343941;
+    --p-seg-on: #3d434c;
+    --p-ink: #f1f3f4;
+    --p-ink-2: #a5adb3;
+    --p-line: rgba(255, 255, 255, 0.10);
+    --p-accent: #2bb3a8;
+    --p-accent-text: #4cc9be;
+    --p-accent-ink: #062320;
+    --p-accent-soft: rgba(43, 179, 168, 0.16);
+    --p-off: #6c747b;
+    --p-danger: #ef6a5f;
+    --p-focus: #4cc9be;
+    --p-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+::selection {
+    background-color: var(--p-accent-soft);
+    color: var(--p-ink);
+}

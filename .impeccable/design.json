@@ -1,0 +1,730 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-18T12:43:44.089Z",
+  "title": "Design System: Purgis",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Mist Ground",
+        "canonical": "#f4f7f7",
+        "source": "--p-bg in src/css/purgis-tokens.css",
+        "tonalRamp": [
+          "#142322",
+          "#4f6260",
+          "#7c8987",
+          "#aab6b4",
+          "#dfe7e6",
+          "#e9efee",
+          "#f4f7f7",
+          "#ffffff"
+        ]
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Slate Ground",
+        "canonical": "#16181c",
+        "source": "--p-bg in src/css/purgis-tokens.css (:root.dark)",
+        "tonalRamp": [
+          "#16181c",
+          "#212429",
+          "#2a2e34",
+          "#343941",
+          "#3d434c",
+          "#6c747b",
+          "#a5adb3",
+          "#f1f3f4"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "source": "--p-surface in src/css/purgis-tokens.css",
+        "tonalRamp": [
+          "#142322",
+          "#4f6260",
+          "#7c8987",
+          "#aab6b4",
+          "#dfe7e6",
+          "#e9efee",
+          "#f4f7f7",
+          "#ffffff"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface (dark)",
+        "canonical": "#212429",
+        "source": "--p-surface in src/css/purgis-tokens.css (:root.dark)",
+        "tonalRamp": [
+          "#16181c",
+          "#212429",
+          "#2a2e34",
+          "#343941",
+          "#3d434c",
+          "#6c747b",
+          "#a5adb3",
+          "#f1f3f4"
+        ]
+      },
+      "well": {
+        "role": "neutral",
+        "displayName": "Well",
+        "canonical": "#e9efee",
+        "source": "--p-surface-2 in src/css/purgis-tokens.css",
+        "tonalRamp": [
+          "#142322",
+          "#4f6260",
+          "#7c8987",
+          "#aab6b4",
+          "#dfe7e6",
+          "#e9efee",
+          "#f4f7f7",
+          "#ffffff"
+        ]
+      },
+      "well-dark": {
+        "role": "neutral",
+        "displayName": "Well (dark)",
+        "canonical": "#2a2e34",
+        "source": "--p-surface-2 in src/css/purgis-tokens.css (:root.dark)",
+        "tonalRamp": [
+          "#16181c",
+          "#212429",
+          "#2a2e34",
+          "#343941",
+          "#3d434c",
+          "#6c747b",
+          "#a5adb3",
+          "#f1f3f4"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Hover",
+        "canonical": "#dfe7e6",
+        "source": "--p-surface-hover in src/css/purgis-tokens.css",
+        "tonalRamp": [
+          "#142322",
+          "#4f6260",
+          "#7c8987",
+          "#aab6b4",
+          "#dfe7e6",
+          "#e9efee",
+          "#f4f7f7",
+          "#ffffff"
+        ]
+      },
+      "hover-dark": {
+        "role": "neutral",
+        "displayName": "Hover (dark)",
+        "canonical": "#343941",
+        "source": "--p-surface-hover in src/css/purgis-tokens.css (:root.dark)",
+        "tonalRamp": [
+          "#16181c",
+          "#212429",
+          "#2a2e34",
+          "#343941",
+          "#3d434c",
+          "#6c747b",
+          "#a5adb3",
+          "#f1f3f4"
+        ]
+      },
+      "segment-thumb": {
+        "role": "neutral",
+        "displayName": "Segment Thumb",
+        "canonical": "#ffffff",
+        "source": "--p-seg-on in src/css/purgis-tokens.css",
+        "tonalRamp": [
+          "#142322",
+          "#4f6260",
+          "#7c8987",
+          "#aab6b4",
+          "#dfe7e6",
+          "#e9efee",
+          "#f4f7f7",
+          "#ffffff"
+        ]
+      },
+      "segment-thumb-dark": {
+        "role": "neutral",
+        "displayName": "Segment Thumb (dark)",
+        "canonical": "#3d434c",
+        "source": "--p-seg-on in src/css/purgis-tokens.css (:root.dark)",
+        "tonalRamp": [
+          "#16181c",
+          "#212429",
+          "#2a2e34",
+          "#343941",
+          "#3d434c",
+          "#6c747b",
+          "#a5adb3",
+          "#f1f3f4"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Pine Ink",
+        "canonical": "#142322",
+        "source": "--p-ink in src/css/purgis-tokens.css",
+        "tonalRamp": [
+          "#142322",
+          "#4f6260",
+          "#7c8987",
+          "#aab6b4",
+          "#dfe7e6",
+          "#e9efee",
+          "#f4f7f7",
+          "#ffffff"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Pine Ink (dark)",
+        "canonical": "#f1f3f4",
+        "source": "--p-ink in src/css/purgis-tokens.css (:root.dark)",
+        "tonalRamp": [
+          "#16181c",
+          "#212429",
+          "#2a2e34",
+          "#343941",
+          "#3d434c",
+          "#6c747b",
+          "#a5adb3",
+          "#f1f3f4"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#4f6260",
+        "source": "--p-ink-2 in src/css/purgis-tokens.css",
+        "tonalRamp": [
+          "#142322",
+          "#4f6260",
+          "#7c8987",
+          "#aab6b4",
+          "#dfe7e6",
+          "#e9efee",
+          "#f4f7f7",
+          "#ffffff"
+        ]
+      },
+      "ink-muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted Ink (dark)",
+        "canonical": "#a5adb3",
+        "source": "--p-ink-2 in src/css/purgis-tokens.css (:root.dark)",
+        "tonalRamp": [
+          "#16181c",
+          "#212429",
+          "#2a2e34",
+          "#343941",
+          "#3d434c",
+          "#6c747b",
+          "#a5adb3",
+          "#f1f3f4"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(20, 35, 34, 0.12)",
+        "source": "--p-line in src/css/purgis-tokens.css",
+        "tonalRamp": [
+          "#142322",
+          "#4f6260",
+          "#7c8987",
+          "#aab6b4",
+          "#dfe7e6",
+          "#e9efee",
+          "#f4f7f7",
+          "#ffffff"
+        ]
+      },
+      "hairline-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "rgba(255, 255, 255, 0.10)",
+        "source": "--p-line in src/css/purgis-tokens.css (:root.dark)",
+        "tonalRamp": [
+          "#16181c",
+          "#212429",
+          "#2a2e34",
+          "#343941",
+          "#3d434c",
+          "#6c747b",
+          "#a5adb3",
+          "#f1f3f4"
+        ]
+      },
+      "teal": {
+        "role": "primary",
+        "displayName": "Purgis Teal",
+        "canonical": "#0f8f86",
+        "source": "--p-accent in src/css/purgis-tokens.css",
+        "tonalRamp": [
+          "#083835",
+          "#0c524d",
+          "#0d6e67",
+          "#0f8f86",
+          "#1aa399",
+          "#4cc9be",
+          "#80d8ce",
+          "#e0f6f3"
+        ]
+      },
+      "teal-dark": {
+        "role": "primary",
+        "displayName": "Purgis Teal (dark)",
+        "canonical": "#2bb3a8",
+        "source": "--p-accent in src/css/purgis-tokens.css (:root.dark)",
+        "tonalRamp": [
+          "#083835",
+          "#0c524d",
+          "#0d6e67",
+          "#0f8f86",
+          "#1aa399",
+          "#4cc9be",
+          "#80d8ce",
+          "#e0f6f3"
+        ]
+      },
+      "teal-text": {
+        "role": "primary",
+        "displayName": "Teal Text",
+        "canonical": "#0a756e",
+        "source": "--p-accent-text in src/css/purgis-tokens.css",
+        "tonalRamp": [
+          "#083835",
+          "#0c524d",
+          "#0d6e67",
+          "#0f8f86",
+          "#1aa399",
+          "#4cc9be",
+          "#80d8ce",
+          "#e0f6f3"
+        ]
+      },
+      "teal-text-dark": {
+        "role": "primary",
+        "displayName": "Teal Text (dark)",
+        "canonical": "#4cc9be",
+        "source": "--p-accent-text in src/css/purgis-tokens.css (:root.dark)",
+        "tonalRamp": [
+          "#083835",
+          "#0c524d",
+          "#0d6e67",
+          "#0f8f86",
+          "#1aa399",
+          "#4cc9be",
+          "#80d8ce",
+          "#e0f6f3"
+        ]
+      },
+      "teal-ink": {
+        "role": "primary",
+        "displayName": "Teal Ink",
+        "canonical": "#ffffff",
+        "source": "--p-accent-ink in src/css/purgis-tokens.css",
+        "tonalRamp": [
+          "#083835",
+          "#0c524d",
+          "#0d6e67",
+          "#0f8f86",
+          "#1aa399",
+          "#4cc9be",
+          "#80d8ce",
+          "#e0f6f3"
+        ]
+      },
+      "teal-ink-dark": {
+        "role": "primary",
+        "displayName": "Teal Ink (dark)",
+        "canonical": "#062320",
+        "source": "--p-accent-ink in src/css/purgis-tokens.css (:root.dark)",
+        "tonalRamp": [
+          "#083835",
+          "#0c524d",
+          "#0d6e67",
+          "#0f8f86",
+          "#1aa399",
+          "#4cc9be",
+          "#80d8ce",
+          "#e0f6f3"
+        ]
+      },
+      "teal-halo": {
+        "role": "primary",
+        "displayName": "Teal Halo",
+        "canonical": "#d8efec",
+        "source": "--p-accent-soft in src/css/purgis-tokens.css",
+        "tonalRamp": [
+          "#083835",
+          "#0c524d",
+          "#0d6e67",
+          "#0f8f86",
+          "#1aa399",
+          "#4cc9be",
+          "#80d8ce",
+          "#e0f6f3"
+        ]
+      },
+      "teal-halo-dark": {
+        "role": "primary",
+        "displayName": "Teal Halo (dark)",
+        "canonical": "rgba(43, 179, 168, 0.16)",
+        "source": "--p-accent-soft in src/css/purgis-tokens.css (:root.dark)",
+        "tonalRamp": [
+          "#083835",
+          "#0c524d",
+          "#0d6e67",
+          "#0f8f86",
+          "#1aa399",
+          "#4cc9be",
+          "#80d8ce",
+          "#e0f6f3"
+        ]
+      },
+      "teal-deep": {
+        "role": "primary",
+        "displayName": "Deep Teal",
+        "canonical": "#0d6e67",
+        "source": "--accent-surface-1 (bridged --primary-40 light / --primary-70 dark in src/css/purgis-theme.css)",
+        "tonalRamp": [
+          "#083835",
+          "#0c524d",
+          "#0d6e67",
+          "#0f8f86",
+          "#1aa399",
+          "#4cc9be",
+          "#80d8ce",
+          "#e0f6f3"
+        ]
+      },
+      "teal-deep-dark": {
+        "role": "primary",
+        "displayName": "Deep Teal (dark)",
+        "canonical": "#4cc9be",
+        "source": "--accent-surface-1 (bridged --primary-40 light / --primary-70 dark in src/css/purgis-theme.css) (:root.dark)",
+        "tonalRamp": [
+          "#083835",
+          "#0c524d",
+          "#0d6e67",
+          "#0f8f86",
+          "#1aa399",
+          "#4cc9be",
+          "#80d8ce",
+          "#e0f6f3"
+        ]
+      },
+      "off-grey": {
+        "role": "neutral",
+        "displayName": "Resting Grey",
+        "canonical": "#7c8987",
+        "source": "--p-off in src/css/purgis-tokens.css",
+        "tonalRamp": [
+          "#142322",
+          "#4f6260",
+          "#7c8987",
+          "#aab6b4",
+          "#dfe7e6",
+          "#e9efee",
+          "#f4f7f7",
+          "#ffffff"
+        ]
+      },
+      "off-grey-dark": {
+        "role": "neutral",
+        "displayName": "Resting Grey (dark)",
+        "canonical": "#6c747b",
+        "source": "--p-off in src/css/purgis-tokens.css (:root.dark)",
+        "tonalRamp": [
+          "#16181c",
+          "#212429",
+          "#2a2e34",
+          "#343941",
+          "#3d434c",
+          "#6c747b",
+          "#a5adb3",
+          "#f1f3f4"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus",
+        "canonical": "#0f8f86",
+        "source": "--p-focus in src/css/purgis-tokens.css",
+        "tonalRamp": [
+          "#083835",
+          "#0c524d",
+          "#0d6e67",
+          "#0f8f86",
+          "#1aa399",
+          "#4cc9be",
+          "#80d8ce",
+          "#e0f6f3"
+        ]
+      },
+      "focus-dark": {
+        "role": "primary",
+        "displayName": "Focus (dark)",
+        "canonical": "#4cc9be",
+        "source": "--p-focus in src/css/purgis-tokens.css (:root.dark)",
+        "tonalRamp": [
+          "#083835",
+          "#0c524d",
+          "#0d6e67",
+          "#0f8f86",
+          "#1aa399",
+          "#4cc9be",
+          "#80d8ce",
+          "#e0f6f3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The one-sentence lead on a block page."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Site pill, power status, segment labels, dashboard tabs, button labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and site-switch captions; popup base size (MV2 user-adjustable)."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Changing counts in the MV2 stats line, with tabular numerals."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Panel titles naming the control below."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Hints, captions of numbers, the version line."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Short captions under tool icons."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Blocked URLs and filter text on block pages."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 1px 2px rgba(20, 35, 34, 0.06), 0 4px 12px rgba(20, 35, 34, 0.06)",
+        "purpose": "Block-page card and the selected segment thumb (light). Token --p-shadow."
+      },
+      {
+        "name": "lift-dark",
+        "value": "0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.25)",
+        "purpose": "Same uses under :root.dark."
+      },
+      {
+        "name": "power-halo",
+        "value": "0 0 0 8px var(--p-accent-soft)",
+        "purpose": "Ring around the power button when on; transparent when off."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Token --p-ease-out; every Purgis transition."
+      },
+      {
+        "name": "power-state",
+        "value": "background-color 0.25s, box-shadow 0.25s",
+        "purpose": "Power button on/off fill and halo."
+      },
+      {
+        "name": "power-press",
+        "value": "transform 0.2s; :active scale(0.96)",
+        "purpose": "Power button press feedback."
+      },
+      {
+        "name": "switch-toggle",
+        "value": "background-color 0.2s, transform 0.2s",
+        "purpose": "MV2 site-switch track and knob."
+      },
+      {
+        "name": "busy-spinner",
+        "value": "rotate 1s steps(8) infinite, shown after 1s",
+        "purpose": "Popup busy overlay; appears only when work takes over a second."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce) { transition: none }",
+        "purpose": "Applied to the power button."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "settings-stack",
+        "value": "480px",
+        "purpose": "MV3 settings filtering-mode cards go from three columns to one at max-width 480px."
+      }
+    ],
+    "focusRing": {
+      "value": "2px solid var(--p-focus)",
+      "offset": "2px",
+      "purpose": "Every focus-visible interactive element."
+    },
+    "layout": {
+      "popupWidth": "340px",
+      "contentColumn": "min(640px, 100%)",
+      "blockedCardWidth": "min(100%, 640px)",
+      "blockedTopPadding": "clamp(16px, 8vh, 72px)"
+    }
+  },
+  "components": [
+    {
+      "name": "Power Button",
+      "kind": "custom",
+      "refersTo": "power-button",
+      "description": "The popup's hero: on/off for this site, teal with a halo when on, grey when off.",
+      "html": "<div class=\"ds-power\"><button class=\"ds-power-btn\" type=\"button\" aria-pressed=\"true\" aria-label=\"Turn Purgis on or off for this site\"><svg viewBox=\"0 0 24 24\" width=\"36\" height=\"36\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 3v9\"/><path d=\"M6.3 6.3a8 8 0 1 0 11.4 0\"/></svg></button><p class=\"ds-power-status\" aria-live=\"polite\">Purgis is on for this site</p></div>",
+      "css": ".ds-power { display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--p-font, \"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif); } .ds-power-btn { display: flex; align-items: center; justify-content: center; width: 88px; height: 88px; padding: 0; border: 0; border-radius: 50%; background-color: var(--p-accent, #0f8f86); color: var(--p-accent-ink, #ffffff); box-shadow: 0 0 0 8px var(--p-accent-soft, #d8efec); cursor: pointer; transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-power-btn:active { transform: scale(0.96); } .ds-power-btn:focus-visible { outline: 2px solid var(--p-focus, #0f8f86); outline-offset: 2px; } .ds-power-btn[aria-pressed=\"false\"] { background-color: var(--p-surface-2, #e9efee); color: var(--p-off, #7c8987); box-shadow: 0 0 0 8px transparent; } .ds-power-btn[aria-pressed=\"false\"]:hover { background-color: var(--p-surface-hover, #dfe7e6); } .ds-power-status { margin: 8px 0 0; font-size: 14px; font-weight: 600; color: var(--p-accent-text, #0a756e); } @media (prefers-reduced-motion: reduce) { .ds-power-btn { transition: none; } }"
+    },
+    {
+      "name": "Site Pill",
+      "kind": "chip",
+      "refersTo": "site-pill",
+      "description": "The current host name; the registrable domain is bolder.",
+      "html": "<div class=\"ds-site\"><span>www.</span><span>example.com</span></div>",
+      "css": ".ds-site { box-sizing: border-box; max-width: 240px; padding: 5px 12px; border: 1px solid var(--p-line, rgba(20, 35, 34, 0.12)); border-radius: 999px; background-color: var(--p-surface, #ffffff); color: var(--p-ink, #142322); font-family: var(--p-font, \"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif); font-size: 14px; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-site > span + span { font-weight: 700; }"
+    },
+    {
+      "name": "Strength Control (MV3)",
+      "kind": "custom",
+      "refersTo": "segmented",
+      "description": "Panel with a three-way segmented filtering mode; Off is the power button, not a segment.",
+      "html": "<section class=\"ds-panel\"><h2 class=\"ds-panel-title\">Filtering mode</h2><div class=\"ds-seg\" role=\"radiogroup\" aria-label=\"Filtering mode\"><button type=\"button\" role=\"radio\" aria-checked=\"false\">Basic</button><button type=\"button\" role=\"radio\" aria-checked=\"true\">Optimal</button><button type=\"button\" role=\"radio\" aria-checked=\"false\">Complete</button></div><p class=\"ds-hint\">Stronger blocks more, but some sites may break.</p></section>",
+      "css": ".ds-panel { box-sizing: border-box; width: 308px; padding: 12px 16px 16px; border: 1px solid var(--p-line, rgba(20, 35, 34, 0.12)); border-radius: 12px; background-color: var(--p-surface, #ffffff); color: var(--p-ink, #142322); font-family: var(--p-font, \"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif); font-size: 14px; line-height: 1.5; } .ds-panel-title { margin: 0 0 8px; font-size: 12px; font-weight: 600; color: var(--p-ink-2, #4f6260); } .ds-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 3px; border-radius: 8px; background-color: var(--p-surface-2, #e9efee); } .ds-seg > button { min-height: 34px; padding: 4px 8px; border: 0; border-radius: 6px; background: none; color: var(--p-ink-2, #4f6260); font: inherit; font-weight: 600; cursor: pointer; } .ds-seg > button:hover { color: var(--p-ink, #142322); } .ds-seg > button:active { transform: scale(0.98); } .ds-seg > button:focus-visible { outline: 2px solid var(--p-focus, #0f8f86); outline-offset: 2px; } .ds-seg > button[aria-checked=\"true\"] { background-color: var(--p-seg-on, #ffffff); color: var(--p-accent-text, #0a756e); box-shadow: 0 1px 2px rgba(20, 35, 34, 0.06), 0 4px 12px rgba(20, 35, 34, 0.06); } .ds-hint { margin: 8px 0 0; font-size: 12px; color: var(--p-ink-2, #4f6260); }"
+    },
+    {
+      "name": "Site Switch (MV2)",
+      "kind": "custom",
+      "refersTo": "site-switch",
+      "description": "One of five per-site switches: icon, caption, pill toggle; teal track when on.",
+      "html": "<button class=\"ds-switch ds-on\" type=\"button\" role=\"switch\" aria-checked=\"true\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><rect x=\"3\" y=\"7\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M8 7V4h13v13h-3\"/></svg><span class=\"ds-switch-caption\">Pop-up windows</span><span class=\"ds-toggle\" aria-hidden=\"true\"></span></button>",
+      "css": ".ds-switch { display: flex; align-items: center; gap: 12px; width: 308px; min-height: 36px; padding: 4px 8px; border: 0; border-radius: 8px; background: none; color: var(--p-ink, #142322); font-family: var(--p-font, \"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif); font-size: 14px; text-align: start; cursor: pointer; } .ds-switch > svg { flex-shrink: 0; color: var(--p-ink-2, #4f6260); } .ds-switch:hover { background-color: var(--p-surface-hover, #dfe7e6); } .ds-switch:active { background-color: var(--p-surface-2, #e9efee); } .ds-switch:focus-visible { outline: 2px solid var(--p-focus, #0f8f86); outline-offset: 2px; } .ds-switch-caption { flex: 1; } .ds-toggle { position: relative; flex-shrink: 0; width: 34px; height: 20px; border-radius: 999px; background-color: var(--p-off, #7c8987); transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-toggle::after { content: \"\"; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background-color: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-on .ds-toggle { background-color: var(--p-accent, #0f8f86); } .ds-on .ds-toggle::after { transform: translateX(14px); } .ds-on > svg { color: var(--p-accent-text, #0a756e); }"
+    },
+    {
+      "name": "Tool Strip",
+      "kind": "nav",
+      "refersTo": "tool",
+      "description": "One quiet row of equal-width icon-over-caption tools; same short captions in both editions.",
+      "html": "<nav class=\"ds-tools\"><button class=\"ds-tool\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M19.4 2.6a2 2 0 0 0-2.8 0L14 5.2l-1.3-1.3-1.4 1.4 1.3 1.3-8.2 8.2V20h5.2l8.2-8.2 1.3 1.3 1.4-1.4-1.3-1.3 2.6-2.6a2 2 0 0 0 0-2.8zM8.8 18H6v-2.8l7.6-7.6 2.8 2.8z\"/></svg><span>Pick</span></button><button class=\"ds-tool\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13 2 4 14h7l-1 8 9-12h-7z\"/></svg><span>Zap</span></button><button class=\"ds-tool\" type=\"button\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h16v11H9l-5 4z\"/></svg><span>Report</span></button></nav>",
+      "css": ".ds-tools { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; width: 308px; font-family: var(--p-font, \"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif); } .ds-tool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 56px; padding: 8px 4px; border: 0; border-radius: 8px; background: none; color: var(--p-ink, #142322); font: inherit; font-size: 12px; line-height: 1.3; text-align: center; cursor: pointer; } .ds-tool > svg { color: var(--p-ink-2, #4f6260); } .ds-tool:hover { background-color: var(--p-surface-hover, #dfe7e6); } .ds-tool:active { background-color: var(--p-surface-2, #e9efee); } .ds-tool:focus-visible { outline: 2px solid var(--p-focus, #0f8f86); outline-offset: 2px; }"
+    },
+    {
+      "name": "Primary Button (Back)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The safe action on block pages; Deep Teal fill, leads the action row.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Go back</button>",
+      "css": ".ds-btn-primary { min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background-color: #0d6e67; color: #ffffff; font-family: var(--p-font, \"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif); font-size: 14px; font-weight: 600; cursor: pointer; } .ds-btn-primary:hover, .ds-btn-primary:active { background-image: linear-gradient(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.04)); } .ds-btn-primary:focus-visible { outline: 2px solid var(--p-focus, #0f8f86); outline-offset: 2px; }"
+    },
+    {
+      "name": "Subdued Button (Proceed)",
+      "kind": "button",
+      "refersTo": "button-subdued",
+      "description": "Proceeding past a block; neutral surface, far end of the action row.",
+      "html": "<button class=\"ds-btn-subdued\" type=\"button\">Proceed</button>",
+      "css": ".ds-btn-subdued { min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background-color: var(--p-surface-hover, #dfe7e6); color: var(--p-ink, #142322); font-family: var(--p-font, \"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif); font-size: 14px; font-weight: 600; cursor: pointer; } .ds-btn-subdued:hover, .ds-btn-subdued:active { background-image: linear-gradient(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.16)); } .ds-btn-subdued:focus-visible { outline: 2px solid var(--p-focus, #0f8f86); outline-offset: 2px; }"
+    },
+    {
+      "name": "Block Page Card",
+      "kind": "card",
+      "refersTo": "blocked-card",
+      "description": "The single lifted card on a block page: badge, headline, URL well, actions.",
+      "html": "<div class=\"ds-blocked\"><div class=\"ds-badge\"><svg viewBox=\"0 0 24 24\" width=\"36\" height=\"36\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2 1 21h22zm-1 7h2v6h-2zm0 8h2v2h-2z\"/></svg></div><p class=\"ds-blocked-lead\">Purgis has prevented the following page from loading:</p><p class=\"ds-well\">https://tracker.example.com/collect</p><div class=\"ds-actions\"><button class=\"ds-btn-primary\" type=\"button\">Go back</button><button class=\"ds-btn-subdued\" type=\"button\">Proceed</button></div></div>",
+      "css": ".ds-blocked { box-sizing: border-box; width: min(100%, 640px); padding: 24px; border: 1px solid var(--p-line, rgba(20, 35, 34, 0.12)); border-radius: 12px; background-color: var(--p-surface, #ffffff); color: var(--p-ink, #142322); box-shadow: 0 1px 2px rgba(20, 35, 34, 0.06), 0 4px 12px rgba(20, 35, 34, 0.06); font-family: var(--p-font, \"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif); font-size: 14px; } .ds-badge { display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; margin-bottom: 16px; border-radius: 50%; background-color: var(--p-accent-soft, #d8efec); color: var(--p-accent-text, #0a756e); } .ds-blocked-lead { margin: 0 0 12px; font-size: 17px; font-weight: 700; line-height: 1.5; } .ds-well { margin: 0 0 16px; padding: 8px 12px; border-radius: 8px; background-color: var(--p-surface-2, #e9efee); font-family: ui-monospace, \"Cascadia Mono\", Consolas, monospace; word-break: break-all; } .ds-actions { display: flex; gap: 8px; padding-top: 16px; border-top: 1px solid var(--p-line, rgba(20, 35, 34, 0.12)); } .ds-actions > :last-child { margin-inline-start: auto; } .ds-btn-primary { min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background-color: #0d6e67; color: #ffffff; font: inherit; font-weight: 600; cursor: pointer; } .ds-btn-primary:hover, .ds-btn-primary:active { background-image: linear-gradient(rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.04)); } .ds-btn-subdued { min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background-color: var(--p-surface-hover, #dfe7e6); color: var(--p-ink, #142322); font: inherit; font-weight: 600; cursor: pointer; } .ds-btn-subdued:hover, .ds-btn-subdued:active { background-image: linear-gradient(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.16)); } .ds-btn-primary:focus-visible, .ds-btn-subdued:focus-visible { outline: 2px solid var(--p-focus, #0f8f86); outline-offset: 2px; }"
+    },
+    {
+      "name": "Dashboard Tabs",
+      "kind": "nav",
+      "refersTo": "dashboard-tab",
+      "description": "Full-width tab strip; the selected tab has a 2px teal underline and Teal Text.",
+      "html": "<nav class=\"ds-tabs\"><button class=\"ds-tab ds-selected\" type=\"button\" aria-current=\"page\">Settings</button><button class=\"ds-tab\" type=\"button\">Filter lists</button><button class=\"ds-tab\" type=\"button\">My filters</button><button class=\"ds-tab\" type=\"button\">About</button></nav>",
+      "css": ".ds-tabs { display: flex; align-items: center; gap: 4px; padding: 0 12px; border-bottom: 1px solid var(--p-line, rgba(20, 35, 34, 0.12)); background-color: var(--p-surface, #ffffff); font-family: var(--p-font, \"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif); } .ds-tab { min-height: 48px; padding: 2px 12px 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--p-ink-2, #4f6260); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; } .ds-tab:hover { border-bottom-color: var(--p-line, rgba(20, 35, 34, 0.12)); color: var(--p-ink, #142322); } .ds-tab:active { color: var(--p-ink, #142322); } .ds-tab:focus-visible { outline: 2px solid var(--p-focus, #0f8f86); outline-offset: 2px; } .ds-tab.ds-selected { border-bottom-color: var(--p-accent, #0f8f86); color: var(--p-accent-text, #0a756e); cursor: default; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Dashboard selects and text inputs on Surface with a hairline border.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"example.com\">",
+      "css": ".ds-input { box-sizing: border-box; min-height: 30px; padding: 2px 8px; border: 1px solid var(--p-line, rgba(20, 35, 34, 0.12)); border-radius: 6px; background-color: var(--p-surface, #ffffff); color: var(--p-ink, #142322); font-family: var(--p-font, \"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif); font-size: 14px; } .ds-input:hover { border-color: var(--p-ink-2, #4f6260); } .ds-input:focus-visible { outline: 2px solid var(--p-focus, #0f8f86); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Switch",
+    "overview": "Purgis looks like the familiar ad-blocker, done carefully. Every surface answers one question first, whether Purgis is protecting this site and how hard, and answers it with one large control rather than a panel of numbers. The popup leads with the site name, then a big round power button in teal (grey when off), then the strength control, then one quiet row of tools. Everything else sits one deliberate step away in the dashboard.\n\nThe world is deliberately the category standard: a near-white, faintly teal-tinted ground in light mode and a dark slate ground in dark mode, both following the OS. Surfaces are calm and flat, one card level deep, with 12px corners and hairline borders. A single brand teal carries meaning, and the type is the system's Japanese UI sans with no display face. It must hold its own next to Ghostery, AdGuard and Bitwarden on craft, without borrowing their looks.\n\nThe system rejects the uBlock Origin dashboard-in-a-popup, with its rows of counts and buttons that leave the user unsure where to look. It also rejects per-category pie and donut charts, decoration that competes with the on/off state, and orange as a brand colour.",
+    "keyCharacteristics": [
+      "One hero control per surface: the power button in the popup, the safe \"Back\" button on block pages.",
+      "Teal means on: one accent, reserved for state, links and the primary action.",
+      "Flat, one-level cards with 12px corners, hairline borders and tonal wells inside.",
+      "One system Japanese UI sans, three sizes (12, 14, 17px), hierarchy by weight.",
+      "OS light and dark, both fully specified for every colour.",
+      "The same layout, words and captions in both editions (Purgis and Purgis Lite)."
+    ],
+    "rules": [
+      {
+        "name": "The Teal Means On Rule",
+        "body": "Teal marks state and action and nothing else: on, selected, the one primary action and links, plus the warning badge that identifies a Purgis block page. Idle, informational and decorative elements stay neutral, and switching protection off turns the hero grey.",
+        "section": "colors"
+      },
+      {
+        "name": "The Text Teal Rule",
+        "body": "Words and small glyphs in teal always use Teal Text (#0a756e light / #4cc9be dark). Purgis Teal (#0f8f86) is a fill tone for shapes, and Deep Teal fills buttons that carry text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Both Modes Rule",
+        "body": "No colour ships without its `-dark` sibling. A screen follows the OS preference through the `.light` and `.dark` classes that `theme.js` sets on the root element.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "One family at three text sizes (12, 14, 17px), with 9px reserved for count badges. Hierarchy comes from weight (400, 600, 700) and colour (ink against muted ink), never from a display face or remote font.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Card Rule",
+        "body": "Cards are one level deep: a panel, a block-page card or a mode card never sits inside another card. Grouping inside a card uses tonal wells (Well colour, 8px corners), not bordered boxes. The one exception is the URL breakdown on block pages, which hangs from its well as a single shape.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give each surface one hero answer: the 88px power button in the popup, and the \"Back\" button on block pages.",
+      "Do take every colour, radius, space and font from `src/css/purgis-tokens.css` (`--p-*`). Dashboards and block pages receive the same values through `src/css/purgis-theme.css`, which maps the upstream theme variables and the teal `--primary-*` ramp. The popups load only the tokens, so upstream variables there are not bridged.",
+      "Do define a light value and a `-dark` sibling for every new colour.",
+      "Do keep the tool strip to one row of icon-over-caption tools with the same short captions in both editions.",
+      "Do keep counts, where an edition has them, in one secondary line of 14px/600 tabular values over 12px muted captions.",
+      "Do make the safe action primary on block pages: \"Back\" in Deep Teal leads, and \"Proceed\" stays on the neutral button surface at the far end.",
+      "Do use the same concepts, words and layout in Purgis and Purgis Lite, and differ only where the engines differ (MV3 segmented strength against MV2 per-site switches and stats).",
+      "Do add new Purgis strings to `src/_locales/*/messages.json` before the `\"dummy\"` entry.",
+      "Do keep layouts loose enough for longer translations: equal-width tools shrink with `minmax(0, 1fr)`, and the site pill ellipsizes."
+    ],
+    "donts": [
+      "Don't put a dashboard in the popup: no rows of numbers and buttons like uBlock Origin's popup.",
+      "Don't add per-category pie or donut charts, or per-category counts. Neither edition has that data.",
+      "Don't use teal for idle or decorative elements or for plain information that is not a link, and don't introduce a second brand accent (orange is not part of the identity).",
+      "Don't nest a card inside a card. Group with wells instead.",
+      "Don't load remote fonts or add a display face. Use the system UI stack only.",
+      "Don't claim Purgis is lighter or faster, or show speed or memory numbers, until they are measured."
+    ]
+  }
+}

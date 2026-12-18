@@ -1,4 +1,6 @@
 /* MV2 版と MV3 版（Lite）のダッシュボード系画面で共通の規則。各版の dashboard-common.css より先に読み込む。 */
+@import url("purgis-theme.css");
+
 h2, h3 {
     margin: 1em 0;
     }

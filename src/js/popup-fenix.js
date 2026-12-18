@@ -553,12 +553,27 @@ const renderPrivacyExposure = function() {
 
 /******************************************************************************/
 
+// The `on` class drives the styling; mirror it to aria-checked for the
+// switch role.
+const syncHnSwitchState = function(elem) {
+    dom.attr(elem, 'aria-checked', dom.cl.has(elem, 'on') ? 'true' : 'false');
+};
+
 const updateHnSwitches = function() {
     dom.cl.toggle('#no-popups', 'on', popupData.noPopups === true);
     dom.cl.toggle('#no-large-media', 'on', popupData.noLargeMedia === true);
     dom.cl.toggle('#no-cosmetic-filtering', 'on',popupData.noCosmeticFiltering === true);
     dom.cl.toggle('#no-remote-fonts', 'on', popupData.noRemoteFonts === true);
     dom.cl.toggle('#no-scripting', 'on', popupData.noScripting === true);
+    for ( const elem of qsa$('.hnSwitch') ) {
+        syncHnSwitchState(elem);
+    }
+};
+
+// The status line below the power button.
+const renderPowerStatus = function() {
+    const isOff = dom.cl.has(dom.body, 'off');
+    dom.text('#powerStatus', i18n$(isOff ? 'popupPowerOff' : 'popupPowerOn'));
 };
 
 /******************************************************************************/
@@ -575,6 +590,7 @@ const renderPopup = function() {
     dom.cl.toggle(dom.body, 'advancedUser', popupData.advancedUserEnabled === true);
     dom.cl.toggle(dom.body, 'off', popupData.pageURL === '' || isTrustedSite);
     dom.cl.toggle(dom.body, 'needSave', popupData.matrixIsDirty === true);
+    renderPowerStatus();
 
     // The hostname information below the power switch
     renderHostname(qs$('#hostname'), {
@@ -847,6 +863,7 @@ const toggleTrustSwitch = function(ev) {
         tabId: popupData.tabId,
     });
     renderTooltips('#switch');
+    renderPowerStatus();
     hashFromPopupData();
 };
 
@@ -981,9 +998,23 @@ const sectionBitsToAttribute = function(bits) {
     return attr.join('');
 };
 
+// Sections which have no element in the panel are always on: toggling them
+// would make the more/less buttons appear to do nothing.
+const unusedSectionBits = (( ) => {
+    let bits = 0;
+    for ( let i = 0; i < maxNumberOfSections; i++ ) {
+        const c = String.fromCharCode(97 + i);
+        if ( qs$(`[data-more="${c}"]`) !== null ) { continue; }
+        bits |= 1 << i;
+    }
+    return bits;
+})();
+
 const setSections = function(bits) {
-    const value = sectionBitsToAttribute(bits);
-    const min = sectionBitsToAttribute(popupData.popupPanelLockedSections);
+    const value = sectionBitsToAttribute(bits | unusedSectionBits);
+    const min = sectionBitsToAttribute(
+        popupData.popupPanelLockedSections | unusedSectionBits
+    );
     const max = sectionBitsToAttribute(
         (1 << maxNumberOfSections) - 1 & ~popupData.popupPanelDisabledSections
     );
@@ -994,7 +1025,7 @@ const setSections = function(bits) {
 
 const toggleSections = function(more) {
     const offbits = ~popupData.popupPanelDisabledSections;
-    const onbits = popupData.popupPanelLockedSections;
+    const onbits = popupData.popupPanelLockedSections | unusedSectionBits;
     let currentBits = sectionBitsFromAttribute();
     let newBits = currentBits;
     for ( let i = 0; i < maxNumberOfSections; i++ ) {
@@ -1304,6 +1335,7 @@ const toggleHostnameSwitch = async function(ev) {
         return;
     }
     dom.cl.toggle(target, 'on');
+    syncHnSwitchState(target);
     renderTooltips(`#${switchName}`);
 
     const response = await messaging.send('popupPanel', {

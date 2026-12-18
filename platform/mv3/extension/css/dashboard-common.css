@@ -8,6 +8,19 @@ body {
 body > * {
     width: min(640px, 100%);
     }
+/* 見出しの帯は画面いっぱいに広げ、中身は本文と同じ幅にそろえる */
+body > header {
+    width: 100%;
+    }
+body > header > * {
+    box-sizing: border-box;
+    margin-inline: auto;
+    width: min(640px, 100%);
+    }
+body > header > #dashboard-nav {
+    padding-inline: max(var(--p-space-3), calc((100% - 640px) / 2));
+    width: 100%;
+    }
 
 summary {
     cursor: pointer;

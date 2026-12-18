@@ -462,5 +462,41 @@
   "unpickerUsage": {
     "message": "下のフィルターを選択すると、ウェブページ内の一致する要素がハイライトされます。フィルタを削除するには、ゴミ箱をクリックしてください。",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "popupPowerOn": {
+    "message": "このサイトで有効",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "このサイトでは停止中",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupPowerToggle": {
+    "message": "このサイトでのオン／オフを切り替える",
+    "description": "Accessible label of the power button"
+  },
+  "popupStrengthHint": {
+    "message": "強いほど多く止めますが、表示が崩れるサイトもあります。",
+    "description": "Hint under the filtering mode choices"
+  },
+  "popupToolPicker": {
+    "message": "要素を選択",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "要素を消す",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "報告",
+    "description": "Short caption of the report button"
+  },
+  "popupToolUnpicker": {
+    "message": "選択を戻す",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "ルール",
+    "description": "Short caption of the matched rules button (developer mode)"
   }
 }

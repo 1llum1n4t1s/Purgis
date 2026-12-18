@@ -20,7 +20,7 @@
 */
 
 import { browser, runtime, sendMessage } from './ext.js';
-import { dom, qs$ } from './dom.js';
+import { dom, qs$, qsa$ } from './dom.js';
 import { i18n$ } from './i18n.js';
 import punycode from './punycode.js';
 import { renderHostname } from './shared/hostname.js';
@@ -42,28 +42,36 @@ function renderAdminRules() {
 /******************************************************************************/
 
 const BLOCKING_MODE_MAX = 3;
+let currentLevel = 0;
+let lastOnLevel = 0;
+
+// オン／オフのボタンと、強さの3択を今のレベルに合わせる。
+// レベル 0（フィルタリングなし）をオフとして扱う。
+function renderFilteringMode(level) {
+    const isOn = level > 0;
+    dom.cl.toggle(dom.body, 'off', isOn === false);
+    dom.attr('#powerSwitch', 'aria-pressed', isOn ? 'true' : 'false');
+    dom.text('#powerStatus', i18n$(isOn ? 'popupPowerOn' : 'popupPowerOff'));
+    for ( const button of qsa$('.p-segmented > button[data-level]') ) {
+        const checked = parseInt(button.dataset.level, 10) === level;
+        dom.attr(button, 'aria-checked', checked ? 'true' : 'false');
+    }
+    if ( isOn ) { lastOnLevel = level; }
+}
 
 async function setFilteringMode(level, commit = false) {
-    const modeSlider = qs$('.filteringModeSlider');
-    modeSlider.dataset.level = level;
-    if ( qs$('.filteringModeSlider.moving') === null ) {
-        dom.text(
-            '#filteringModeText > span:nth-of-type(1)',
-            i18n$(`filteringMode${level}Name`)
-        );
-    }
+    const beforeLevel = currentLevel;
+    currentLevel = level;
+    renderFilteringMode(level);
     if ( commit !== true ) { return; }
     dom.cl.add(dom.body, 'busy');
-    await commitFilteringMode();
+    await commitFilteringMode(beforeLevel, level);
     dom.cl.remove(dom.body, 'busy');
 }
 
-async function commitFilteringMode() {
+async function commitFilteringMode(beforeLevel, afterLevel) {
     if ( tabURL.hostname === '' ) { return; }
     const targetHostname = tabURL.hostname;
-    const modeSlider = qs$('.filteringModeSlider');
-    const afterLevel = parseInt(modeSlider.dataset.level, 10);
-    const beforeLevel = parseInt(modeSlider.dataset.levelBefore, 10);
     if ( afterLevel > 1 ) {
         if ( beforeLevel <= 1 ) {
             sendMessage({
@@ -87,10 +95,6 @@ async function commitFilteringMode() {
             return;
         }
     }
-    dom.text(
-        '#filteringModeText > span:nth-of-type(1)',
-        i18n$(`filteringMode${afterLevel}Name`)
-    );
     const actualLevel = await sendMessage({
         what: 'setFilteringMode',
         hostname: targetHostname,
@@ -111,108 +115,23 @@ async function commitFilteringMode() {
     }
 }
 
-{
-    let mx0 = 0;
-    let mx1 = 0;
-    let l0 = 0;
-    let lMax = 0;
-    let timer;
-
-    const move = ( ) => {
-        timer = undefined;
-        const l1 = Math.min(Math.max(l0 + mx1 - mx0, 0), lMax);
-        let level = Math.floor(l1 * BLOCKING_MODE_MAX / lMax);
-        if ( qs$('body[dir="rtl"]') !== null ) {
-            level = 3 - level;
-        }
-        const modeSlider = qs$('.filteringModeSlider');
-        if ( `${level}` === modeSlider.dataset.level ) { return; }
-        dom.text(
-            '#filteringModeText > span:nth-of-type(2)',
-            i18n$(`filteringMode${level}Name`)
-        );
-        setFilteringMode(level);
-    };
-
-    const moveAsync = ev => {
-        if ( timer !== undefined ) { return; }
-        mx1 = ev.pageX;
-        timer = self.requestAnimationFrame(move);
-    };
-
-    const stop = ev => {
-        if ( ev.button !== 0 ) { return; }
-        const modeSlider = qs$('.filteringModeSlider');
-        if ( dom.cl.has(modeSlider, 'moving') === false ) { return; }
-        dom.cl.remove(modeSlider, 'moving');
-        self.removeEventListener('mousemove', moveAsync, { capture: true });
-        self.removeEventListener('mouseup', stop, { capture: true });
-        dom.text('#filteringModeText > span:nth-of-type(2)', '');
-        commitFilteringMode();
-        ev.stopPropagation();
-        ev.preventDefault();
-        if ( timer !== undefined ) {
-            self.cancelAnimationFrame(timer);
-            timer = undefined;
-        }
-    };
-
-    const startSliding = ev => {
-        if ( ev.button !== 0 ) { return; }
-        const modeButton = qs$('.filteringModeButton');
-        if ( ev.currentTarget !== modeButton ) { return; }
-        const modeSlider = qs$('.filteringModeSlider');
-        if ( dom.cl.has(modeSlider, 'moving') ) { return; }
-        modeSlider.dataset.levelBefore = modeSlider.dataset.level;
-        mx0 = ev.pageX;
-        const buttonRect = modeButton.getBoundingClientRect();
-        l0 = buttonRect.left + buttonRect.width / 2;
-        const sliderRect = modeSlider.getBoundingClientRect();
-        lMax = sliderRect.width - buttonRect.width ;
-        dom.cl.add(modeSlider, 'moving');
-        self.addEventListener('mousemove', moveAsync, { capture: true });
-        self.addEventListener('mouseup', stop, { capture: true });
-        ev.stopPropagation();
-        ev.preventDefault();
-    };
-
-    dom.on('.filteringModeButton', 'mousedown', startSliding);
-}
-
-dom.on(
-    '.filteringModeSlider',
-    'click',
-    '.filteringModeSlider span[data-level]',
-    ev => {
-        const modeSlider = qs$('.filteringModeSlider');
-        modeSlider.dataset.levelBefore = modeSlider.dataset.level;
-        const span = ev.target;
-        const level = parseInt(span.dataset.level, 10);
-        setFilteringMode(level, true);
+// オフにするとレベル 0、オンに戻すと直前のレベル（なければ既定のレベル）にする。
+dom.on('#powerSwitch', 'click', ( ) => {
+    let level = 0;
+    if ( currentLevel === 0 ) {
+        level = lastOnLevel || (popupPanelData.hasOmnipotence ? 2 : 1);
     }
-);
+    setFilteringMode(Math.min(level, BLOCKING_MODE_MAX), true);
+});
 
-if ( dom.cl.has(dom.html, 'mobile') === false ) {
-    dom.on('.filteringModeSlider',
-        'mouseenter',
-        '.filteringModeSlider span[data-level]',
-        ev => {
-            const span = ev.target;
-            const level = parseInt(span.dataset.level, 10);
-            dom.text('#filteringModeText > span:nth-of-type(2)',
-                i18n$(`filteringMode${level}Name`)
-            );
-        }
-    );
-
-    dom.on('.filteringModeSlider',
-        'mouseleave',
-        '.filteringModeSlider span[data-level]',
-        ( ) => {
-            dom.text('#filteringModeText > span:nth-of-type(2)', '');
-        }
-    );
-}
+// ボタンの中の文字を押した場合も拾うため、委譲ではなく closest() で探す。
+dom.on('.p-segmented', 'click', ev => {
+    const button = ev.target.closest('button[data-level]');
+    if ( button === null ) { return; }
+    const level = parseInt(button.dataset.level, 10);
+    if ( level === currentLevel ) { return; }
+    setFilteringMode(level, true);
+});
 
 /******************************************************************************/
 

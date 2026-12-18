@@ -1,6 +1,6 @@
 /* MV2 版だけの規則。 共通部分は dashboard-base.css（先に読み込む）。 */
 body > div.body {
-    padding: 0 0.5em;
+    padding: 0 var(--p-space-4);
     }
 .info.very-important {
     color: var(--info3-ink);

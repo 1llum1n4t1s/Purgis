@@ -1,0 +1,114 @@
+/* Purgis: 設定画面（ダッシュボードとその各ページ）を Purgis の見た目にそろえる。
+   上流から来た themes/default.css の変数を purgis-tokens.css の値に置き換え、
+   ダッシュボードのタブを両版で同じ形にする。
+   default.css と common.css より後に読み込む（dashboard-base.css から @import する）。 */
+
+@import url("purgis-tokens.css");
+
+/* 強調色の段階をティールにする。設定で独自の強調色を選んだときは
+   :root.accented の値（theme.js が作る）がこちらより優先される。 */
+:root {
+    --primary-5:   2  20  19;
+    --primary-10:  4  32  30;
+    --primary-20:  8  56  53;
+    --primary-30: 12  82  77;
+    --primary-40: 13 110 103;
+    --primary-50: 15 143 134;
+    --primary-60: 26 163 153;
+    --primary-70: 76 201 190;
+    --primary-80: 128 216 206;
+    --primary-90: 192 237 231;
+    --primary-95: 224 246 243;
+    --font-family: var(--p-font);
+    --button-border-radius: var(--p-radius-sm);
+    }
+:root,
+:root.light {
+    --surface-0-rgb: 255 255 255;
+    --surface-1: var(--p-bg);
+    --surface-2: var(--p-surface-2);
+    --surface-3: var(--p-surface-hover);
+    --ink-rgb: 20 35 34;
+    --button-surface-rgb: 223 231 230;
+    }
+:root.dark {
+    --surface-0-rgb: 33 36 41;
+    --surface-1: var(--p-bg);
+    --surface-2: var(--p-surface-2);
+    --surface-3: var(--p-surface-hover);
+    --ink-rgb: 241 243 244;
+    --button-surface-rgb: 52 57 65;
+    }
+
+h2, h3 {
+    color: var(--p-ink);
+    font-weight: 700;
+    }
+:root :focus-visible {
+    outline: 2px solid var(--p-focus);
+    outline-offset: 2px;
+    }
+select,
+input[type="number"],
+input[type="search"],
+input[type="text"],
+input[type="url"] {
+    background-color: var(--p-surface);
+    border: 1px solid var(--p-line);
+    border-radius: 6px;
+    color: var(--p-ink);
+    font: inherit;
+    min-height: 30px;
+    padding: 2px 8px;
+    }
+
+/* ダッシュボードのタブ（MV2 版は .selected、MV3 版は body[data-pane] で選択中を示す） */
+#dashboard-nav {
+    align-items: center;
+    background-color: var(--p-surface);
+    border: 0;
+    border-bottom: 1px solid var(--p-line);
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--p-space-1);
+    padding: 0 var(--p-space-3);
+    }
+#dashboard-nav .logo {
+    padding: 0 var(--p-space-2) 0 0;
+    width: 24px;
+    }
+#dashboard-nav .tabButton {
+    background-color: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    color: var(--p-ink-2);
+    cursor: pointer;
+    fill: currentColor;
+    font-family: var(--p-font);
+    font-size: var(--p-text);
+    font-weight: 600;
+    letter-spacing: 0;
+    min-height: 48px;
+    padding: 2px var(--p-space-3) 0;
+    white-space: nowrap;
+    }
+#dashboard-nav .tabButton:hover {
+    background-color: transparent;
+    border-bottom-color: var(--p-line);
+    color: var(--p-ink);
+    }
+#dashboard-nav .tabButton.selected,
+body[data-pane="settings"] #dashboard-nav .tabButton[data-pane="settings"],
+body[data-pane="rulesets"] #dashboard-nav .tabButton[data-pane="rulesets"],
+body[data-pane="filters"] #dashboard-nav .tabButton[data-pane="filters"],
+body[data-pane="develop"] #dashboard-nav .tabButton[data-pane="develop"],
+body[data-pane="about"] #dashboard-nav .tabButton[data-pane="about"] {
+    background-color: transparent;
+    border-bottom-color: var(--p-accent);
+    color: var(--p-accent-text);
+    cursor: default;
+    }
+#dashboard-nav .tabButton > .hover {
+    display: none;
+    }

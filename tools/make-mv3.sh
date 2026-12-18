@@ -106,6 +106,8 @@ cp -R "$UBO_DIR/src/img/flags-of-the-world" "$UBOL_DIR"/img
 # または上流とは中身が違うため、常にこのリポジトリ（.）からコピーする。
 echo "*** PurgisLite.mv3: Copying Purgis shared files"
 cp src/css/dashboard-base.css "$UBOL_DIR"/css/
+cp src/css/purgis-tokens.css "$UBOL_DIR"/css/
+cp src/css/purgis-theme.css "$UBOL_DIR"/css/
 cp src/css/popup-common.css "$UBOL_DIR"/css/
 cp src/css/blocked-page-common.css "$UBOL_DIR"/css/
 cp -R src/js/shared "$UBOL_DIR"/js/

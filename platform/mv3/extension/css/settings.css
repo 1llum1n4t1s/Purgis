@@ -60,16 +60,20 @@ label:has(input[type="checkbox"][disabled]) + legend {
     grid: auto-flow dense / 1fr 1fr 1fr;
     }
 .filteringModeCard {
-    border: 1px solid var(--surface-3);
-    border-radius: 4px;
+    background-color: var(--p-surface);
+    border: 1px solid var(--p-line);
+    border-radius: var(--p-radius);
+    cursor: pointer;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
     }
 .filteringModeCard:hover {
-    background-color: color-mix(in hsl, var(--surface-1) 75%, var(--surface-0) 25%);
+    border-color: var(--p-ink-2);
     }
 .filteringModeCard:has(.radio > [type="radio"]:checked) {
-    background-color: var(--surface-0);
+    border-color: var(--p-accent);
+    box-shadow: 0 0 0 1px var(--p-accent);
     }
 .filteringModeCard .input.radio ~ [data-i18n] {
     text-transform: capitalize;
@@ -89,7 +93,8 @@ label:has(input[type="checkbox"][disabled]) + legend {
     justify-content: center;
     }
 .filteringModeCard > div:nth-of-type(3) {
-    border-top: 1px solid var(--surface-2);
+    border-top: 1px solid var(--p-line);
+    color: var(--p-ink-2);
     font-size: var(--font-size-smaller);
     white-space: pre-line;
     }
@@ -411,7 +416,7 @@ section[data-pane="filters"] aside#sandboxEditor .cm-scroller {
 
 @media (max-width: 480px) {
     #defaultFilteringMode {
-        grid: 1fr 1fr 1fr / auto-flow dense;
+        grid: auto-flow / 1fr;
     }
     .filteringModeCard > div:nth-of-type(2) {
         justify-content: flex-start;

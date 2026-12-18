@@ -110,7 +110,7 @@ const userSettingsDefault = {
     colorBlindFriendly: false,
     contextMenuEnabled: true,
     uiAccentCustom: false,
-    uiAccentCustom0: '#aca0f7',
+    uiAccentCustom0: '#0f8f86',
     uiTheme: 'auto',
     externalLists: '',
     firewallPaneMinimized: true,

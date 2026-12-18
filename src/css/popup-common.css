@@ -1,35 +1,275 @@
-/* MV2 版（popup-fenix）と MV3 版（Lite の popup）のポップアップで共通の規則。各版のポップアップ CSS より先に読み込む。 */
-/* External CSS values override */
-.fa-icon.fa-icon-badged > .fa-icon-badge {
-    bottom: auto;
-    top: -20%;
+/* Purgis: MV2 版と MV3 版で共通のポップアップの見た目。
+   purgis-tokens.css の後、各版のポップアップ CSS の前に読み込む。 */
+
+:root body {
+    --font-size: var(--p-text);
+    background-color: var(--p-bg);
+    color: var(--p-ink);
+    font-family: var(--p-font);
+    /* MV2 版は設定の「ポップアップの文字の大きさ」で --font-size を上書きする */
+    font-size: var(--font-size);
+    line-height: 1.5;
+    margin: 0;
     }
-a {
-    color: var(--ink-1);
-        fill: var(--ink-1);
+:root body.loading {
+    visibility: hidden;
+    }
+body.busy main {
+    pointer-events: none;
+    }
+
+/* 見出し：アイコン・サイト名・設定 */
+.p-header {
+    align-items: center;
+    display: flex;
+    gap: var(--p-space-3);
+    padding: var(--p-space-3) var(--p-space-4);
+    }
+.p-logo {
+    flex-shrink: 0;
+    height: 24px;
+    width: 24px;
+    }
+.p-site {
+    background-color: var(--p-surface);
+    border: 1px solid var(--p-line);
+    border-radius: 999px;
+    flex: 1;
+    font-size: var(--p-text);
+    font-weight: 600;
+    min-width: 0;
+    overflow: hidden;
+    padding: 5px var(--p-space-3);
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    }
+.p-site > span + span {
+    font-weight: 700;
+    }
+.p-iconbtn,
+.p-power-btn,
+.p-tool {
+    fill: currentColor;
     text-decoration: none;
     }
-:focus {
-    outline: 0;
+.p-iconbtn {
+    align-items: center;
+    background: none;
+    border: 0;
+    border-radius: var(--p-radius-sm);
+    color: var(--p-ink-2);
+    cursor: pointer;
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: 18px;
+    height: 34px;
+    justify-content: center;
+    padding: 0;
+    width: 34px;
     }
-#hostname > span {
-    word-break: break-all;
+/* common.css のリンク色より優先する */
+a.p-iconbtn,
+a.p-tool {
+    color: var(--p-ink);
     }
-#hostname > span + span {
+a.p-iconbtn {
+    color: var(--p-ink-2);
+    }
+a.p-iconbtn:hover,
+a.p-tool:hover {
+    color: var(--p-ink);
+    }
+a.p-iconbtn,
+a.p-tool,
+a.p-iconbtn:hover,
+a.p-tool:hover {
+    fill: currentColor;
+    }
+.p-iconbtn:hover {
+    background-color: var(--p-surface-hover);
+    color: var(--p-ink);
+    }
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-3);
+    padding: 0 var(--p-space-4) var(--p-space-4);
+    }
+
+/* オン／オフ */
+.p-power {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-2);
+    padding: var(--p-space-4) 0 var(--p-space-2);
+    }
+.p-power-btn {
+    align-items: center;
+    background-color: var(--p-accent);
+    border: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 8px var(--p-accent-soft);
+    color: var(--p-accent-ink);
+    cursor: pointer;
+    display: flex;
+    font-size: 36px;
+    height: 88px;
+    justify-content: center;
+    padding: 0;
+    transition: background-color 0.25s var(--p-ease-out), box-shadow 0.25s var(--p-ease-out), transform 0.2s var(--p-ease-out);
+    width: 88px;
+    }
+.p-power-btn:active {
+    transform: scale(0.96);
+    }
+body.off .p-power-btn {
+    background-color: var(--p-surface-2);
+    box-shadow: 0 0 0 8px transparent;
+    color: var(--p-off);
+    }
+body.off .p-power-btn:hover {
+    background-color: var(--p-surface-hover);
+    }
+.p-power-status {
+    color: var(--p-accent-text);
+    font-size: var(--p-text);
     font-weight: 600;
-    }
-.toolRibbon .tool:hover {
-    color: var(--ink-1);
-        fill: var(--ink-1);
-    }
-.toolRibbon .tool.enabled {
-    visibility: visible;
-    }
-.toolRibbon .tool .caption {
-    font: 10px/12px sans-serif;
-    margin-top: 6px;
+    margin: var(--p-space-2) 0 0;
     text-align: center;
     }
-:root.desktop .tool:hover {
-    background-color: var(--popup-toolbar-surface-hover);
+body.off .p-power-status {
+    color: var(--p-ink-2);
+    }
+
+/* 枠 */
+.p-panel {
+    background-color: var(--p-surface);
+    border: 1px solid var(--p-line);
+    border-radius: var(--p-radius);
+    padding: var(--p-space-3) var(--p-space-4) var(--p-space-4);
+    }
+.p-panel-title {
+    color: var(--p-ink-2);
+    font-size: var(--p-text-sm);
+    font-weight: 600;
+    margin: 0 0 var(--p-space-2);
+    }
+.p-hint {
+    color: var(--p-ink-2);
+    font-size: var(--p-text-sm);
+    margin: var(--p-space-2) 0 0;
+    }
+
+/* 3択の切り替え */
+.p-segmented {
+    background-color: var(--p-surface-2);
+    border-radius: var(--p-radius-sm);
+    display: grid;
+    gap: 2px;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    padding: 3px;
+    }
+.p-segmented > button {
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    color: var(--p-ink-2);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    min-height: 34px;
+    padding: var(--p-space-1) var(--p-space-2);
+    }
+.p-segmented > button:hover {
+    color: var(--p-ink);
+    }
+.p-segmented > button[aria-checked="true"] {
+    background-color: var(--p-seg-on);
+    box-shadow: var(--p-shadow);
+    color: var(--p-accent-text);
+    }
+body.off .p-segmented > button {
+    color: var(--p-ink-2);
+    }
+
+/* 道具の行。使える道具だけが等幅で横に並ぶ */
+.p-tools {
+    display: grid;
+    gap: var(--p-space-1);
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    }
+.p-tool {
+    align-items: center;
+    background: none;
+    border: 0;
+    border-radius: var(--p-radius-sm);
+    color: var(--p-ink);
+    cursor: pointer;
+    display: none;
+    flex-direction: column;
+    font: inherit;
+    font-size: var(--p-text-sm);
+    gap: var(--p-space-1);
+    justify-content: center;
+    line-height: 1.3;
+    min-height: 56px;
+    padding: var(--p-space-2) var(--p-space-1);
+    text-align: center;
+    }
+.p-tool.enabled {
+    display: flex;
+    }
+.p-tool:hover {
+    background-color: var(--p-surface-hover);
+    }
+.p-tool .fa-icon {
+    color: var(--p-ink-2);
+    flex-shrink: 0;
+    font-size: 15px;
+    text-align: center;
+    width: 18px;
+    }
+
+/* キーボード操作の枠 */
+:root button:focus-visible {
+    outline: 2px solid var(--p-focus);
+    outline-offset: 2px;
+    }
+
+/* 読み込み中の表示 */
+@keyframes p-spin {
+    to { transform: rotate(360deg); }
+    }
+@keyframes p-busy {
+    to { opacity: 0.9; }
+    }
+aside {
+    background-color: var(--p-bg);
+    display: none;
+    inset: 0;
+    opacity: 0;
+    position: absolute;
+    z-index: 1000;
+    }
+aside .fa-icon {
+    animation: p-spin 1s steps(8) infinite;
+    color: var(--p-ink-2);
+    font-size: 48px;
+    margin: 48px auto;
+    }
+body.busy aside {
+    animation: p-busy 0s step-start 1s forwards;
+    display: flex;
+    justify-content: center;
+    }
+
+@media (prefers-reduced-motion: reduce) {
+    .p-power-btn {
+        transition: none;
+        }
     }

@@ -1307,6 +1307,54 @@
     "message": "ブラウザー起動時に正しくフィルターできませんでした。\nページを再読み込みしてください。",
     "description": "A warning which will appear in the popup panel if needed"
   },
+  "popupPowerOn": {
+    "message": "このサイトで有効",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "このサイトでは停止中",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "このサイトで無効にするもの",
+    "description": "Title above the per-site switches (popups, large media, cosmetic filtering, remote fonts, JavaScript)"
+  },
+  "popupTipRefresh": {
+    "message": "ページを再読み込み",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "閉じる",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "要素を選択",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "要素を消す",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "報告",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "ログ",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "自動",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "ライト",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "ダーク",
+    "description": "Dark theme option"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"
