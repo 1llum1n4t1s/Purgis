@@ -80,6 +80,7 @@ cp "$UBO_DIR"/src/css/themes/default.css "$UBOL_DIR"/css/
 cp "$UBO_DIR"/src/css/common.css "$UBOL_DIR"/css/
 cp "$UBO_DIR"/src/css/dashboard-common.css "$UBOL_DIR"/css/
 cp "$UBO_DIR"/src/css/fa-icons.css "$UBOL_DIR"/css/
+cp "$UBO_DIR"/src/css/blocked-page-common.css "$UBOL_DIR"/css/
 
 cp "$UBO_DIR"/src/js/arglist-parser.js "$UBOL_DIR"/js/
 cp "$UBO_DIR"/src/js/dom.js "$UBOL_DIR"/js/
