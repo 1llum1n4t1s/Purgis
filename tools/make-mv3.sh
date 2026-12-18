@@ -103,6 +103,14 @@ cp -R "$UBO_DIR"/src/lib/regexanalyzer "$UBOL_DIR"/lib/
 
 cp -R "$UBO_DIR/src/img/flags-of-the-world" "$UBOL_DIR"/img
 
+# アイコンは MV2 版（src/img）と同じ画像を共有する。MV3 側では _off の表記が異なる。
+for size in 16 32 64 128; do
+    cp "$UBO_DIR"/src/img/icon_$size.png "$UBOL_DIR"/img/
+done
+for size in 16 32 64; do
+    cp "$UBO_DIR"/src/img/icon_$size-off.png "$UBOL_DIR"/img/icon_${size}_off.png
+done
+
 cp LICENSE.txt "$UBOL_DIR"/
 
 echo "*** PurgisLite.mv3: Copying mv3-specific files"
