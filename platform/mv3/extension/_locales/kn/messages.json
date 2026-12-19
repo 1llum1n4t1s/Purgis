@@ -195,10 +195,6 @@
     "message": "ಮರುಸ್ಥಾಪಿಸುವುದು ನಿಮ್ಮ ಎಲ್ಲಾ ಪ್ರಸ್ತುತ ಕಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್ಗಳನ್ನು ಅತಿಕ್ರಮಿಸುತ್ತದೆ.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "ಪಟ್ಟಿಗಳನ್ನು ಹುಡುಕು",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "ಪುಟ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ",
     "description": "Web page title for the strict-blocked page"

@@ -195,10 +195,6 @@
     "message": "복원 시 현재의 모든 설정이 덮어쓰여집니다.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "목록 검색",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "페이지 차단됨",
     "description": "Web page title for the strict-blocked page"

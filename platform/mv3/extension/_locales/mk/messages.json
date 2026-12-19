@@ -195,10 +195,6 @@
     "message": "Враќањето ќе ги пребрише сите ваши тековни сопствени поставки.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Најди листи",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Блокирана страница",
     "description": "Web page title for the strict-blocked page"

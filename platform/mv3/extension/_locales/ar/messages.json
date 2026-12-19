@@ -195,10 +195,6 @@
     "message": "ستؤدي عملية الاستعادة إلى استبدال جميع إعداداتك المخصصة الحالية.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "البحث عن قوائم",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "الصفحة محجوبة",
     "description": "Web page title for the strict-blocked page"

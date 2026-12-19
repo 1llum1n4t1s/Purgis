@@ -1307,6 +1307,10 @@
     "message": "Det gick inte att filtrera ordentligt vid webbläsarstart. Ladda om sidan för att säkerställa korrekt filtrering.",
     "description": "A warning which will appear in the popup panel if needed"
   },
+  "findListsPlaceholder": {
+    "message": "Hitta listor",
+    "description": "Placeholder for the input field used to find lists"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

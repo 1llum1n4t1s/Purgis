@@ -456,6 +456,92 @@ body > .editorFrame.cm-maximized {
     overflow: auto;
     }
 
+/* 警告・補足の文 */
+.groupNote.warn {
+    color: var(--p-danger);
+    margin-block: var(--p-space-2) 0;
+    }
+.pageLead {
+    color: var(--p-ink-2);
+    font-size: var(--p-text-sm);
+    margin: 0 0 var(--p-space-3);
+    max-width: 70ch;
+    }
+
+/* アイコンのボタン（span から button に変えた操作） */
+.p-shell button.fa-icon {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    }
+.p-shell button.fa-icon > * {
+    pointer-events: none;
+    }
+
+/* サイトごとの設定（MV3） */
+.siteModeList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    }
+.siteModeList > li {
+    align-items: center;
+    display: flex;
+    gap: var(--p-space-3);
+    min-height: 44px;
+    padding: var(--p-space-2) var(--p-space-4);
+    }
+.siteModeList > li ~ li {
+    border-top: 1px solid var(--p-line);
+    }
+.siteModeList .siteName {
+    flex: 1 1 auto;
+    font-weight: 600;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    }
+.siteModeList .siteMode {
+    color: var(--p-ink-2);
+    font-size: var(--p-text-sm);
+    white-space: nowrap;
+    }
+.siteModeList:empty {
+    display: none;
+    }
+.siteModeEmpty {
+    color: var(--p-ink-2);
+    margin: 0;
+    padding: var(--p-space-3) var(--p-space-4);
+    }
+#siteModes:not(.isEmpty) .siteModeEmpty {
+    display: none;
+    }
+
+/* グループの未使用リストの表示切り替え */
+.listEntry > .unusedToggle {
+    align-self: flex-start;
+    background: transparent;
+    border: 0;
+    border-radius: var(--p-radius-sm);
+    color: var(--p-accent-text);
+    cursor: pointer;
+    font: inherit;
+    font-size: var(--p-text-sm);
+    font-weight: 600;
+    margin: 0 var(--p-space-3) var(--p-space-2);
+    padding: var(--p-space-1) var(--p-space-2);
+    }
+.listEntry > .unusedToggle:hover {
+    background-color: var(--p-surface-2);
+    }
+.listEntry > .unusedToggle[hidden],
+#lists.searchMode .unusedToggle {
+    display: none;
+    }
+
 @media (max-width: 760px) {
     :root {
         --d-gutter: 16px;
@@ -469,10 +555,10 @@ body > .editorFrame.cm-maximized {
         border-block-end: 1px solid var(--p-line);
         border-inline-end: 0;
         flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--p-space-1);
         height: auto;
-        overflow: auto hidden;
         padding: var(--p-space-2) var(--p-space-3);
-        scrollbar-width: thin;
         z-index: 20;
         }
     #dashboard-nav .brand {

@@ -23,3 +23,86 @@ body {
 #whitelist {
     text-align: left;
     }
+#whitelist[hidden],
+#whitelistList[hidden] {
+    display: none;
+    }
+
+/* 一覧 / テキストで編集 の切り替え */
+.viewSwitch {
+    background-color: var(--p-surface-2);
+    border: 1px solid var(--p-line);
+    border-radius: var(--p-radius-sm);
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    }
+.viewSwitch > button {
+    background-color: transparent;
+    border: 0;
+    border-radius: calc(var(--p-radius-sm) - 2px);
+    color: var(--p-ink-2);
+    cursor: pointer;
+    min-height: 32px;
+    padding: 0 var(--p-space-4);
+    }
+.viewSwitch > button:hover {
+    background-color: var(--p-surface-hover);
+    color: var(--p-ink);
+    }
+.viewSwitch > button[aria-pressed="true"] {
+    background-color: var(--p-accent-soft);
+    color: var(--p-accent-text);
+    cursor: default;
+    }
+
+/* 行ごとの一覧。保存の仕組みは編集欄のテキストのまま、行を外すとテキストからその行が消える */
+.whitelistList {
+    flex-basis: 0;
+    flex-grow: 1;
+    min-height: 8em;
+    overflow-y: auto;
+    text-align: start;
+    }
+#whitelistEntries {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    }
+#whitelistEntries > li {
+    align-items: center;
+    display: flex;
+    gap: var(--p-space-3);
+    min-height: 44px;
+    padding: var(--p-space-1) var(--p-space-4);
+    }
+#whitelistEntries > li ~ li {
+    border-top: 1px solid var(--p-line);
+    }
+#whitelistEntries .entryName {
+    color: var(--p-ink);
+    flex-grow: 1;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    }
+#whitelistEntries .entryNote {
+    color: var(--p-danger);
+    flex-shrink: 0;
+    font-size: var(--p-text-sm);
+    }
+#whitelistEntries > li.invalid .entryName {
+    color: var(--p-danger);
+    }
+#whitelistEntries .entryRemove {
+    flex-shrink: 0;
+    min-height: 32px;
+    }
+#whitelistEmpty {
+    color: var(--p-ink-2);
+    margin: 0;
+    padding: var(--p-space-5) var(--p-space-4);
+    }
+#whitelistEmpty[hidden] {
+    display: none;
+    }

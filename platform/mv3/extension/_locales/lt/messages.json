@@ -195,10 +195,6 @@
     "message": "Atkūrimas perrašys visus jūsų dabartinius pasirinktinius nustatymus.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Ieškoti sąrašų",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Puslapis užblokuotas",
     "description": "Web page title for the strict-blocked page"

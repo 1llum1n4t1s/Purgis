@@ -1307,6 +1307,10 @@
     "message": "تعذر إجراء التصفية بشكل صحيح عند تشغيل المتصفح. أعد تحميل الصفحة لضمان التصفية الصحيحة.",
     "description": "A warning which will appear in the popup panel if needed"
   },
+  "findListsPlaceholder": {
+    "message": "البحث عن قوائم",
+    "description": "Placeholder for the input field used to find lists"
+  },
   "dummy": {
     "message": "يجب أن يكون هذا الإدخال آخر واحد",
     "description": "so we dont need to deal with comma for last entry"

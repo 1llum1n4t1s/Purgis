@@ -22,9 +22,6 @@ body.loading {
     visibility: hidden;
     }
 
-q {
-    font-weight: bold;
-    }
 .code {
     font-size: var(--font-size-smaller);
     }

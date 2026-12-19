@@ -1307,6 +1307,10 @@
     "message": "Suodatus ei onnistunut kunnolla selaimen käynnistyessä. Päivitä sivu varmistaaksesi kunnollisen suodatuksen.",
     "description": "A warning which will appear in the popup panel if needed"
   },
+  "findListsPlaceholder": {
+    "message": "Etsi listoja",
+    "description": "Placeholder for the input field used to find lists"
+  },
   "dummy": {
     "message": "Tämän on oltava viimeinen merkintä",
     "description": "so we dont need to deal with comma for last entry"

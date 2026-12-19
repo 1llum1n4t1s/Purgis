@@ -51,7 +51,7 @@
         <div class="rootstats expandable" data-key="*">
             <span class="stats" id="listsOfBlockedHostsPrompt"></span><button type="button" aria-labelledby="listsOfBlockedHostsPrompt" class="fa-icon listExpander">angle-up</button>
         </div>
-        <div class="searchfield"><input type="search" spellcheck="false" placeholder="" /><span class="fa-icon">search</span></div>
+        <div class="searchfield"><input type="search" spellcheck="false" placeholder="findListsPlaceholder" aria-label="findListsPlaceholder" /><span class="fa-icon">search</span></div>
     </div>
     <div class="listEntries"></div>
     <div class="li listEntry expandable" data-role="import">
@@ -74,8 +74,8 @@
             </span></label>
             <span class="iconbar"><!--
              --><a class="fa-icon content" href="#" type="text/plain" target="_blank" data-i18n-title="3pViewContent">eye-open</a><!--
-             --><a class="fa-icon support" href="#" target="_blank">home</a><!--
-             --><span class="fa-icon remove">trash-o</span><!--
+             --><a class="fa-icon support" href="#" target="_blank" data-i18n-title="listHomeLinkLabel" aria-label="listHomeLinkLabel">home</a><!--
+             --><button type="button" class="fa-icon remove" data-i18n-title="customFilterRemoveLabel" aria-label="customFilterRemoveLabel">trash-o</button><!--
              --><a class="fa-icon mustread" href="#" target="_blank">info-circle</a><!--
              --><span class="fa-icon status unsecure" title="http">unlock-alt</span><!--
              --><span class="fa-icon status obsolete" data-i18n-title="3pExternalListObsolete">exclamation-triangle</span><!--
@@ -92,7 +92,7 @@
             <span class="nodestats"></span>
             <button type="button" class="fa-icon listExpander">angle-up</button>
             <span class="iconbar"><!--
-             --><a class="fa-icon support" href="#" target="_blank">home</a><!--
+             --><a class="fa-icon support" href="#" target="_blank" data-i18n-title="listHomeLinkLabel" aria-label="listHomeLinkLabel">home</a><!--
              --><a class="fa-icon mustread" href="#" target="_blank">info-circle</a><!--
              --><span class="fa-icon status obsolete" data-i18n-title="3pExternalListObsolete">exclamation-triangle</span><!--
              --><span class="fa-icon status cache">clock-o</span><!--

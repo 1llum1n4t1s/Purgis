@@ -195,10 +195,6 @@
     "message": "Weromsette oerskriuwt al jo aktuele oanpaste ynstellingen.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Listen sykje",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Side blokkearre",
     "description": "Web page title for the strict-blocked page"

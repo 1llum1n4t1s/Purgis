@@ -1307,6 +1307,10 @@
     "message": "No s'ha pogut filtrar correctament en iniciar el navegador.\nTorneu a carregar la pàgina per garantir un filtratge correcte",
     "description": "A warning which will appear in the popup panel if needed"
   },
+  "findListsPlaceholder": {
+    "message": "Cerca llistes",
+    "description": "Placeholder for the input field used to find lists"
+  },
   "dummy": {
     "message": "Aquesta entrada ha de ser l'última",
     "description": "so we dont need to deal with comma for last entry"

@@ -1307,6 +1307,10 @@
     "message": "Nebylo možné správně filtrovat při spuštění prohlížeče. Načtěte stránku znovu, abyste zajistili správné filtrování.",
     "description": "A warning which will appear in the popup panel if needed"
   },
+  "findListsPlaceholder": {
+    "message": "Najít seznamy",
+    "description": "Placeholder for the input field used to find lists"
+  },
   "dummy": {
     "message": "Tento záznam musí být poslední",
     "description": "so we dont need to deal with comma for last entry"

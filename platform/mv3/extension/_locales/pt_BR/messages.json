@@ -195,10 +195,6 @@
     "message": "A restauração sobrescreverá todas as suas configurações personalizadas atuais.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Procurar listas",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Página bloqueada",
     "description": "Web page title for the strict-blocked page"

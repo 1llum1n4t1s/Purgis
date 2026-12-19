@@ -195,10 +195,6 @@
     "message": "Il ripristino sovrascriverà le impostazioni personali in uso.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Trova elenchi",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Pagina bloccata",
     "description": "Web page title for the strict-blocked page"

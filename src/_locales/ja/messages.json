@@ -32,7 +32,7 @@
     "description": "appears as tab name in dashboard"
   },
   "1pPageName": {
-    "message": "マイフィルター",
+    "message": "カスタムフィルター",
     "description": "appears as tab name in dashboard"
   },
   "rulesPageName": {
@@ -188,23 +188,23 @@
     "description": "Tooltip for the no-scripting per-site switch"
   },
   "popupNoPopups_v2": {
-    "message": "ポップアップウィンドウ",
+    "message": "ポップアップを止める",
     "description": "Caption for the no-popups per-site switch"
   },
   "popupNoLargeMedia_v2": {
-    "message": "大きなメディア要素",
+    "message": "大きなメディアを止める",
     "description": "Caption for the no-large-media per-site switch"
   },
   "popupNoCosmeticFiltering_v2": {
-    "message": "整形フィルタリング",
+    "message": "要素を隠す",
     "description": "Caption for the no-cosmetic-filtering per-site switch"
   },
   "popupNoRemoteFonts_v2": {
-    "message": "リモートフォント",
+    "message": "リモートフォントを止める",
     "description": "Caption for the no-remote-fonts per-site switch"
   },
   "popupNoScripting_v2": {
-    "message": "JavaScript",
+    "message": "JavaScript を止める",
     "description": "Caption for the no-scripting per-site switch"
   },
   "popupMoreButton_v2": {
@@ -334,6 +334,18 @@
   "settingsColorBlindPrompt": {
     "message": "色覚多様性に配慮した色を使用する",
     "description": "English: Color-blind friendly"
+  },
+  "settingsBehavior": {
+    "message": "動作",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "バックアップ",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "詳しい説明",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
   },
   "settingsAppearance": {
     "message": "外観",
@@ -646,6 +658,30 @@
   "whitelistApply": {
     "message": "変更を適用",
     "description": "English: Apply changes"
+  },
+  "whitelistViewList": {
+    "message": "一覧",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "テキストで編集",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "信頼するサイトはありません。「テキストで編集」から追加するか、一覧をインポートできます。",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "外す",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "{{name}} を外す",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "書式が正しくありません",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
   },
   "logRequestsHeaderType": {
     "message": "タイプ",
@@ -1316,8 +1352,8 @@
     "description": "Status line under the power button when filtering is off"
   },
   "popupSiteSwitchesTitle": {
-    "message": "このサイトで無効にするもの",
-    "description": "Title above the per-site switches (popups, large media, cosmetic filtering, remote fonts, JavaScript)"
+    "message": "このサイトの設定",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
   },
   "popupTipRefresh": {
     "message": "ページを再読み込み",
@@ -1354,6 +1390,34 @@
   "settingsThemeDark": {
     "message": "ダーク",
     "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "URL の詳細を表示・非表示",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "このサイトは{{listname}}に載っています。",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "このサイトはブロック用のフィルターに一致しました。",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "技術的な詳細",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "findListsPlaceholder": {
+    "message": "リストを検索",
+    "description": "Placeholder for the input field used to find lists"
+  },
+  "listHomeLinkLabel": {
+    "message": "このリストのホームページ",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "削除",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "This entry must be the last one",

@@ -1307,6 +1307,10 @@
     "message": "ಬ್ರೌಸರ್ ಪ್ರಾರಂಭದಲ್ಲಿ ಸರಿಯಾಗಿ ಶೋಧಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಸರಿಯಾದ ಶೋಧನೆಯನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು ಪುಟವನ್ನು ಮರುಲೋಡ್ ಮಾಡಿ.",
     "description": "A warning which will appear in the popup panel if needed"
   },
+  "findListsPlaceholder": {
+    "message": "ಪಟ್ಟಿಗಳನ್ನು ಹುಡುಕು",
+    "description": "Placeholder for the input field used to find lists"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

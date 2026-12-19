@@ -195,10 +195,6 @@
     "message": "Soo celintu waxay ku qori doontaa dhammaan dejintaada habaysan ee hadda jirta.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Raadi liisasyo",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Bog la xannibay",
     "description": "Web page title for the strict-blocked page"

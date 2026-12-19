@@ -195,10 +195,6 @@
     "message": "A helyreállítás felülírja a jelenlegi egyéni beállításokat.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Listák keresése",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Oldal blokkolva",
     "description": "Web page title for the strict-blocked page"

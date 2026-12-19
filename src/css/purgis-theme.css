@@ -54,7 +54,7 @@ input[type="search"],
 input[type="text"],
 input[type="url"] {
     background-color: var(--p-surface);
-    border: 1px solid var(--p-line);
+    border: 1px solid var(--p-line-strong);
     border-radius: 6px;
     color: var(--p-ink);
     font: inherit;

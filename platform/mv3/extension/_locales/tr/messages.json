@@ -195,10 +195,6 @@
     "message": "Yedekten geri yükleyince şu anki ayarlarınızın yerine geçecek.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Liste bul",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Sayfa engellendi",
     "description": "Web page title for the strict-blocked page"

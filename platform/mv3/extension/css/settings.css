@@ -224,9 +224,12 @@ body.committing #commit-spinner {
     }
 
 
-body.noMoreRuleset .listEntry:has(> .detailbar input:not(:checked)) {
-    opacity: 0.5;
-    pointer-events: none;
+body[data-forbid~="filteringMode"] #siteModes {
+    display: none;
+    }
+
+body.noMoreRuleset .listEntry[data-role="leaf"]:has(> .detailbar input:not(:checked)) {
+    opacity: 0.6;
 }
 
 #lists.searchMode > .listEntries .listEntries,
@@ -301,14 +304,14 @@ section[data-pane="filters"] li [contenteditable] {
 section[data-pane="filters"] li [contenteditable]:focus {
     background-color: var(--surface-0);
     }
-section[data-pane="filters"] li > div span.fa-icon {
+section[data-pane="filters"] li > div .fa-icon {
     align-self: baseline;
     font-size: calc(var(--font-size) + 2px);
     padding-inline: 0.3em;
     top: 2px;
     }
-section[data-pane="filters"] li > div span.remove,
-section[data-pane="filters"] li > div span.undo {
+section[data-pane="filters"] li > div .remove,
+section[data-pane="filters"] li > div .undo {
     padding-inline-end: 0.5em;
     }
 section[data-pane="filters"] li.selector:not(:first-of-type) {
@@ -318,17 +321,20 @@ section[data-pane="filters"] li.removed > div [contenteditable] {
     color: red;
     text-decoration-line: line-through;
     }
-section[data-pane="filters"] li.removed > div span.copy,
-section[data-pane="filters"] li.removed > div span.remove,
-section[data-pane="filters"] li:not(.removed) > div span.undo {
+section[data-pane="filters"] li.removed > div .copy,
+section[data-pane="filters"] li.removed > div .remove,
+section[data-pane="filters"] li:not(.removed) > div .undo {
     display: none;
     }
-section[data-pane="filters"] li > div span.copy.copied {
+section[data-pane="filters"] li > div .copy.copied {
     animation: copied 1s ease-out;
 }
 section[data-pane="filters"] span[contenteditable]:empty:not(:focus)::before {
-    color: gray;
+    color: var(--p-ink-2);
     content: '\2026';
+}
+section[data-pane="filters"] span[contenteditable][data-placeholder]:empty:not(:focus)::before {
+    content: attr(data-placeholder);
 }
 section[data-pane="filters"] span[contenteditable]:empty ~ * {
     display: none;
@@ -336,7 +342,7 @@ section[data-pane="filters"] span[contenteditable]:empty ~ * {
 html.desktop section[data-pane="filters"] li > div:hover {
     background-color: var(--surface-0);
     }
-html.desktop section[data-pane="filters"] li > div span.fa-icon:hover {
+html.desktop section[data-pane="filters"] li > div .fa-icon:hover {
     transform: scale(1.3);
     }
 section[data-pane="filters"] aside textarea {

@@ -195,10 +195,6 @@
     "message": "Відновлення призведе до перезапису всіх ваших поточних налаштувань.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Знайти списки",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Сторінку заблоковано",
     "description": "Web page title for the strict-blocked page"

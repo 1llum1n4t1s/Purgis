@@ -69,6 +69,7 @@ function renderWidgets() {
     }
 
     renderDefaultMode();
+    renderSiteModes();
 
     qs$('#autoReload input[type="checkbox"]').checked = data.autoReload;
 
@@ -106,6 +107,47 @@ function renderWidgets() {
 
 /******************************************************************************/
 
+async function renderSiteModes() {
+    const details = await sendMessage({ what: 'getFilteringModeDetails' });
+    if ( details instanceof Object === false ) { return; }
+    const levels = [ 'none', 'basic', 'optimal', 'complete' ];
+    const sites = [];
+    levels.forEach((name, level) => {
+        for ( const hostname of details[name] || [] ) {
+            if ( hostname === 'all-urls' ) { continue; }
+            sites.push({ hostname, level });
+        }
+    });
+    sites.sort((a, b) => a.hostname < b.hostname ? -1 : 1);
+    const list = qs$('#siteModes .siteModeList');
+    list.textContent = '';
+    for ( const { hostname, level } of sites ) {
+        const item = document.createElement('li');
+        const name = document.createElement('span');
+        name.className = 'siteName';
+        name.textContent = hostname;
+        const mode = document.createElement('span');
+        mode.className = 'siteMode';
+        mode.textContent = i18n.getMessage(`filteringMode${level}Name`);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.hostname = hostname;
+        button.textContent = i18n.getMessage('siteModeResetButton');
+        button.setAttribute('aria-label',
+            i18n.getMessage('siteModeResetLabel').replace('{{hostname}}', hostname)
+        );
+        item.append(name, mode, button);
+        list.append(item);
+    }
+    dom.cl.toggle('#siteModes', 'isEmpty', sites.length === 0);
+}
+
+function showModePermissionNote(show) {
+    const note = qs$('#modePermissionNote');
+    note.hidden = show === false;
+    note.textContent = show ? i18n.getMessage('modePermissionDenied') : '';
+}
+
 function renderDefaultMode() {
     const defaultLevel = self.cachedRulesetData.defaultFilteringMode;
     if ( defaultLevel !== 0 ) {
@@ -121,6 +163,7 @@ async function onFilteringModeChange(ev) {
     const input = ev.target;
     const newLevel = parseInt(input.value, 10);
     const data = self.cachedRulesetData;
+    showModePermissionNote(false);
 
     switch ( newLevel ) {
     case 1: {
@@ -143,6 +186,8 @@ async function onFilteringModeChange(ev) {
             });
             data.defaultFilteringMode = actualLevel;
             data.hasOmnipotence = true;
+        } else {
+            showModePermissionNote(true);
         }
         break;
     }
@@ -151,6 +196,17 @@ async function onFilteringModeChange(ev) {
     }
     renderWidgets();
 }
+
+dom.on('#siteModes .siteModeList', 'click', 'button', async ev => {
+    const hostname = ev.target.dataset.hostname;
+    if ( hostname === undefined ) { return; }
+    await sendMessage({
+        what: 'setFilteringMode',
+        hostname,
+        level: self.cachedRulesetData.defaultFilteringMode,
+    });
+    renderSiteModes();
+});
 
 dom.on('#defaultFilteringMode',
     'change',

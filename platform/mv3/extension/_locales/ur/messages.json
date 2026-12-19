@@ -195,10 +195,6 @@
     "message": "بحال کرنے سے آپ کی تمام موجودہ حسب ضرورت ترتیبات تبدیل ہو جائیں گی۔",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "فہرستیں تلاش کریں",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "صفحہ مسدود ہے",
     "description": "Web page title for the strict-blocked page"

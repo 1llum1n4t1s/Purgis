@@ -1307,6 +1307,10 @@
     "message": "無法在瀏覽器啟動的時候正確過濾頁面。請重新載入來確保過濾正確。",
     "description": "A warning which will appear in the popup panel if needed"
   },
+  "findListsPlaceholder": {
+    "message": "尋找清單",
+    "description": "Placeholder for the input field used to find lists"
+  },
   "dummy": {
     "message": "此條目須為最後一個",
     "description": "so we dont need to deal with comma for last entry"

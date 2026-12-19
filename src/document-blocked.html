@@ -13,18 +13,20 @@
 <link rel="icon" type="image/png" href="img/icon_64.png">
 </head>
 <body class="loading">
-<div id="rootContainer">
+<main id="rootContainer">
     <div id="warningSign">
-        <a class="fa-icon" href="https://github.com/gorhill/uBlock/wiki/Strict-blocking" target="_blank" rel="noopener noreferrer">exclamation-triangle</a>
+        <span class="fa-icon" aria-hidden="true">exclamation-triangle</span>
     </div>
 
     <div>
-        <p data-i18n="docblockedPrompt1">_</p>
+        <h1 data-i18n="docblockedPrompt1">_</h1>
         <div id="theURL" class="collapsed">
-            <p class="code"><span>&nbsp;</span><span id="toggleParse" class="hidden"><span class="fa-icon">zoom-in</span><span class="fa-icon">zoom-out</span></span></p>
+            <p class="code"><span>&nbsp;</span><button id="toggleParse" class="hidden" type="button" aria-controls="parsed" aria-expanded="false" aria-label="blockedUrlToggle"><span class="fa-icon">zoom-in</span><span class="fa-icon">zoom-out</span></button></p>
             <ul id="parsed"></ul>
         </div>
     </div>
+
+    <p id="reason" hidden></p>
 
     <div id="why"></div>
 
@@ -40,14 +42,11 @@
         <button id="bye" data-i18n="docblockedClose" type="button">_<span class="hover"></span></button>
         <button id="proceed" class="preferred" data-i18n="docblockedDisable" type="button"><span class="hover"></span></button>
     </div>
-</div>
+</main>
 
 <template class="why">
-    <p data-i18n="docblockedPrompt2">_</p>
-    <p class="why code">&nbsp;</p>
-</template>
-<template class="why-reason">
-    <details><summary><span data-i18n="docblockedReasonLabel"></span> <span></span></summary>
+    <details class="why-details">
+    <summary data-i18n="blockedDetailsLabel"></summary>
     <p data-i18n="docblockedPrompt2">_</p>
     <p class="why code">&nbsp;</p>
     </details>

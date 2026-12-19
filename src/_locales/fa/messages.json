@@ -1307,6 +1307,10 @@
     "message": "فیلترگذاری به‌درستی در هنگام راه‌اندازی مرورگر انجام نشد. صفحه را دوباره بارگذاری کنید تا از فیلترگذاری صحیح اطمینان حاصل کنید.",
     "description": "A warning which will appear in the popup panel if needed"
   },
+  "findListsPlaceholder": {
+    "message": "یافتن لیست‌ها",
+    "description": "Placeholder for the input field used to find lists"
+  },
   "dummy": {
     "message": "این باید آخرین مطلب باشد",
     "description": "so we dont need to deal with comma for last entry"

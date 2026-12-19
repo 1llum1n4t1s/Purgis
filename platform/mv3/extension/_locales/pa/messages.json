@@ -195,10 +195,6 @@
     "message": "ਰੀਸਟੋਰ ਕਰਨ ਨਾਲ ਤੁਹਾਡੀਆਂ ਸਾਰੀਆਂ ਮੌਜੂਦਾ ਕਸਟਮ ਸੈਟਿੰਗਾਂ ਓਵਰਰਾਈਟ ਹੋ ਜਾਣਗੀਆਂ।",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "ਸੂਚੀਆਂ ਲੱਭੋ",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "ਸਫ਼ੇ ਉੱਤੇ ਪਾਬੰਦੀ ਹੈ",
     "description": "Web page title for the strict-blocked page"

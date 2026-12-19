@@ -18,6 +18,8 @@ colors:
   ink-muted-dark: "#a5adb3"
   hairline: "rgba(20, 35, 34, 0.12)"
   hairline-dark: "rgba(255, 255, 255, 0.10)"
+  hairline-strong: "rgba(20, 35, 34, 0.5)"
+  hairline-strong-dark: "rgba(255, 255, 255, 0.42)"
   teal: "#0f8f86"
   teal-dark: "#2bb3a8"
   teal-text: "#0a756e"

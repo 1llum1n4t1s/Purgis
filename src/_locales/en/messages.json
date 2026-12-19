@@ -32,7 +32,7 @@
     "description": "appears as tab name in dashboard"
   },
   "1pPageName": {
-    "message": "My filters",
+    "message": "Custom filters",
     "description": "appears as tab name in dashboard"
   },
   "rulesPageName": {
@@ -188,23 +188,23 @@
     "description": "Tooltip for the no-scripting per-site switch"
   },
   "popupNoPopups_v2": {
-    "message": "Pop-up windows",
+    "message": "Block pop-ups",
     "description": "Caption for the no-popups per-site switch"
   },
   "popupNoLargeMedia_v2": {
-    "message": "Large media elements",
+    "message": "Block large media",
     "description": "Caption for the no-large-media per-site switch"
   },
   "popupNoCosmeticFiltering_v2": {
-    "message": "Cosmetic filtering",
+    "message": "Hide elements",
     "description": "Caption for the no-cosmetic-filtering per-site switch"
   },
   "popupNoRemoteFonts_v2": {
-    "message": "Remote fonts",
+    "message": "Block remote fonts",
     "description": "Caption for the no-remote-fonts per-site switch"
   },
   "popupNoScripting_v2": {
-    "message": "JavaScript",
+    "message": "Block JavaScript",
     "description": "Caption for the no-scripting per-site switch"
   },
   "popupMoreButton_v2": {
@@ -334,6 +334,18 @@
   "settingsColorBlindPrompt": {
     "message": "Color-blind friendly",
     "description": "English: Color-blind friendly"
+  },
+  "settingsBehavior": {
+    "message": "Behavior",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "Backup",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "Learn more",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
   },
   "settingsAppearance": {
     "message": "Appearance",
@@ -647,6 +659,30 @@
     "message": "Apply changes",
     "description": "English: Apply changes"
   },
+  "whitelistViewList": {
+    "message": "List",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "Edit as text",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "No trusted sites. Add one with \"Edit as text\", or import a list.",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "Remove",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "Remove {{name}}",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "Invalid",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
   "logRequestsHeaderType": {
     "message": "Type",
     "description": "English: Type"
@@ -895,7 +931,6 @@
     "message": "Markdown",
     "description": "Label for radio-button to pick export text format"
   },
-
   "supportOpenButton": {
     "message": "Open",
     "description": "Text for button which open an external web page in Support pane"
@@ -1317,8 +1352,8 @@
     "description": "Status line under the power button when filtering is off"
   },
   "popupSiteSwitchesTitle": {
-    "message": "Turn off on this site",
-    "description": "Title above the per-site switches (popups, large media, cosmetic filtering, remote fonts, JavaScript)"
+    "message": "Settings for this site",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
   },
   "popupTipRefresh": {
     "message": "Reload the page",
@@ -1355,6 +1390,34 @@
   "settingsThemeDark": {
     "message": "Dark",
     "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "Show or hide URL details",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "This site is listed in {{listname}}.",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "This site matches a blocking filter.",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "Technical details",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "findListsPlaceholder": {
+    "message": "Find lists",
+    "description": "Placeholder for the input field used to find lists"
+  },
+  "listHomeLinkLabel": {
+    "message": "Home page of this list",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "Remove",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "This entry must be the last one",

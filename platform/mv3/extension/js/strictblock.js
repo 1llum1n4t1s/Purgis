@@ -21,6 +21,7 @@
 
 import { dom, qs$ } from './dom.js';
 import {
+    renderBlockReason,
     renderBlockedURL,
     setupDisableWarning,
     setupLeaveButtons,
@@ -162,16 +163,16 @@ setupURLParams(toURL.href, {
         if ( Boolean(rulesetDetails[i].rules.strictblock) === false ) { continue; }
         toFetch.push(searchInList(i));
     }
-    if ( toFetch.length === 0 ) { return; }
-    await Promise.all(toFetch);
-    if ( iList === -1 ) { return; }
-    const fragment = fragmentFromTemplate(
-        i18n$('strictblockReasonSentence1'),
-        '{{listname}}', rulesetDetails[iList].name,
-        { tag: 'q' }
-    );
-    qs$('#reason').append(fragment);
-    dom.attr('#reason', 'hidden', null);
+    try {
+        await Promise.all(toFetch);
+    } catch {
+    }
+    // リストが特定できなくても、一般的な1文は必ず出す。
+    renderBlockReason({
+        listNames: iList === -1 ? [] : [ rulesetDetails[iList].name ],
+        listSentence: i18n$('blockedReasonList'),
+        genericSentence: i18n$('blockedReasonGeneric'),
+    });
 })();
 
 /******************************************************************************/

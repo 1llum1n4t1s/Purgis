@@ -195,10 +195,6 @@
     "message": "Restaŭrado anstataŭigas viajn nunajn proprajn agordojn.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Trovi listojn",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Paĝon blokis",
     "description": "Web page title for the strict-blocked page"

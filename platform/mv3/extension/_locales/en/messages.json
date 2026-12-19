@@ -195,10 +195,6 @@
     "message": "Restoring will overwrite all your current custom settings.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Find lists",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Page blocked",
     "description": "Web page title for the strict-blocked page"
@@ -354,5 +350,77 @@
   "popupToolMatchedRules": {
     "message": "Rules",
     "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Protection",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Display",
+    "description": "Purgis dashboard"
+  },
+  "advancedSectionLabel": {
+    "message": "Advanced",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Per-site settings",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Sites where you changed the filtering mode from the toolbar popup. Reset one to follow the default mode again.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "None yet. Every site follows the default mode.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Use default",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Use the default mode for {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Element-hiding rules you made with Pick, grouped by site. Pick an element from the toolbar popup, or add a site below.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Add a site (e.g. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "This mode needs permission to read and change data on websites, so the mode was not changed. Select it again to retry.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "This mode needs permission to read website data. The mode was not changed.",
+    "description": "Purgis dashboard"
+  },
+  "rulesetLimitReached": {
+    "message": "The browser allows up to {{count}} filter lists at once. Turn off another list to enable this one.",
+    "description": "Purgis dashboard"
+  },
+  "showUnusedLists": {
+    "message": "Show {{count}} unused",
+    "description": "Purgis dashboard"
+  },
+  "hideUnusedLists": {
+    "message": "Hide unused",
+    "description": "Purgis dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Toggle comment",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Copy",
+    "description": "Purgis dashboard"
+  },
+  "customFilterUndoLabel": {
+    "message": "Undo",
+    "description": "Purgis dashboard"
   }
 }

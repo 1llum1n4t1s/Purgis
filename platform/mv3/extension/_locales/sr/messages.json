@@ -195,10 +195,6 @@
     "message": "Враћање ће прегазити сва ваша тренутна прилагођена подешавања.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Пронађи листе",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Страница је блокирана",
     "description": "Web page title for the strict-blocked page"

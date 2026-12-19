@@ -195,10 +195,6 @@
     "message": "Khôi phục sẽ ghi đè lên những tùy chọn hiện tại của bạn.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Tìm danh sách",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Trang bị chặn",
     "description": "Web page title for the strict-blocked page"

@@ -195,10 +195,6 @@
     "message": "Durch das Wiederherstellen werden alle angepassten Einstellungen überschrieben.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Listen suchen",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Seite blockiert",
     "description": "Web page title for the strict-blocked page"

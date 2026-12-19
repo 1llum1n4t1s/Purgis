@@ -35,8 +35,16 @@
     <div id="cloudWidget" class="hide" data-cloud-entry="whitelistPane"></div>
     <p class="pageLead vverbose" data-i18n="whitelistPrompt">
     </p>
+    <div id="whitelistViews" class="viewSwitch">
+        <button id="whitelistViewList" type="button" aria-pressed="true" data-i18n="whitelistViewList">_</button>
+        <button id="whitelistViewText" type="button" aria-pressed="false" data-i18n="whitelistViewText">_</button>
+    </div>
 </div>
-<div id="whitelist" class="editorFrame codeMirrorContainer cm-theme-override"></div>
+<div id="whitelistList" class="editorFrame whitelistList" tabindex="-1">
+    <ul id="whitelistEntries"></ul>
+    <p id="whitelistEmpty" data-i18n="whitelistListEmpty" hidden>_</p>
+</div>
+<div id="whitelist" class="editorFrame codeMirrorContainer cm-theme-override" hidden></div>
 
 <div class="hidden">
     <input id="importFilePicker" type="file" accept="text/plain">

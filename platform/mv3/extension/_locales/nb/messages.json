@@ -195,10 +195,6 @@
     "message": "Gjenoppretting vil overskrive dine nåværende egendefinerte innstillinger.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Finn lister",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Side blokkert",
     "description": "Web page title for the strict-blocked page"

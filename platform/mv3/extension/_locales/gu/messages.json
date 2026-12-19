@@ -195,10 +195,6 @@
     "message": "પુનઃસ્થાપન તમારી બધી વર્તમાન કસ્ટમ સેટિંગ્સને ઓવરરાઇટ કરશે.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "યાદીઓ શોધો",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "પેજ અવરોધિત",
     "description": "Web page title for the strict-blocked page"

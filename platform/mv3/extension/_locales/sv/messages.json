@@ -195,10 +195,6 @@
     "message": "Återställningen kommer att skriva över alla dina nuvarande anpassade inställningar.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Hitta listor",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Sidan blockerad",
     "description": "Web page title for the strict-blocked page"

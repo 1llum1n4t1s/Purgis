@@ -195,10 +195,6 @@
     "message": "Վերականգնումը կվերագրի ձեր բոլոր ընթացիկ անհատական կարգավորումները։",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Գտնել ցանկեր",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Էջն արգելափակված է",
     "description": "Web page title for the strict-blocked page"

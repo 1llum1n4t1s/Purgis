@@ -127,6 +127,20 @@ export function setupURLParams(rawURL, { noParamsLabel, onToggle } = {}) {
         return false;
     }
     dom.cl.remove('#toggleParse', 'hidden');
+    // 展開状態は呼び出し側（MV2 は保存した値の復元）も #theURL の class で切り替えるので、
+    // class を見て aria-expanded をそろえる。
+    const syncExpanded = ( ) => {
+        dom.attr(
+            '#toggleParse',
+            'aria-expanded',
+            dom.cl.has('#theURL', 'collapsed') ? 'false' : 'true'
+        );
+    };
+    syncExpanded();
+    new MutationObserver(syncExpanded).observe(qs$('#theURL'), {
+        attributeFilter: [ 'class' ],
+        attributes: true,
+    });
     dom.on('#toggleParse', 'click', ( ) => {
         dom.cl.toggle('#theURL', 'collapsed');
         if ( typeof onToggle === 'function' ) {
@@ -134,6 +148,45 @@ export function setupURLParams(rawURL, { noParamsLabel, onToggle } = {}) {
         }
     });
     return true;
+}
+
+/******************************************************************************/
+
+// ブロックの理由を、フィルターの書式より前に出す人の言葉の1文として #reason に描画する。
+// listNames にフィルターリスト名（文字列、または国旗画像入りの Node）があれば
+// listSentence（{{listname}} を含む）に <q> で埋め込み、無ければ genericSentence を出す。
+// 文言は呼び出し側から受け取る。
+export function renderBlockReason({ listNames = [], listSentence = '', genericSentence = '' } = {}) {
+    const container = qs$('#reason');
+    if ( container === null ) { return; }
+    const names = listNames.filter(a =>
+        typeof a === 'string' ? a !== '' : a instanceof Node
+    );
+    const placeholder = '{{listname}}';
+    const pos = listSentence.indexOf(placeholder);
+    const fragment = new DocumentFragment();
+    if ( names.length === 0 || pos === -1 ) {
+        fragment.append(genericSentence);
+    } else {
+        const nameNodes = new Intl.ListFormat(undefined, {
+            style: 'long',
+            type: 'conjunction',
+        // 名前そのものではなく添字を並べさせ、あとで名前（Node を含む）へ戻す。
+        }).formatToParts(names.map((a, i) => `${i}`)).map(part => {
+            if ( part.type === 'literal' ) { return part.value; }
+            const q = document.createElement('q');
+            q.append(names[Number(part.value)]);
+            return q;
+        });
+        fragment.append(
+            listSentence.slice(0, pos),
+            ...nameNodes,
+            listSentence.slice(pos + placeholder.length)
+        );
+    }
+    dom.clear(container);
+    container.append(fragment);
+    dom.attr(container, 'hidden', null);
 }
 
 /******************************************************************************/
@@ -155,13 +208,20 @@ export function setupLeaveButtons({ onClose }) {
     }
 }
 
-// 「今後は警告しない」を選んでいる間は、戻る・閉じるを無効表示にする。
+// 「今後は警告しない」を選んでいる間は、戻る・閉じるを無効にする。
+// 見た目の .disabled だけでなく disabled 属性も付け、Enter・Space でも押せないようにする。
 export function setupDisableWarning() {
+    const apply = checked => {
+        for ( const selector of [ '#back', '#bye' ] ) {
+            dom.cl.toggle(selector, 'disabled', checked);
+            dom.attr(selector, 'disabled', checked ? '' : null);
+        }
+    };
     dom.on('#disableWarning', 'change', ev => {
-        const checked = ev.target.checked;
-        dom.cl.toggle('#back', 'disabled', checked);
-        dom.cl.toggle('#bye', 'disabled', checked);
+        apply(ev.target.checked);
     });
+    // ブラウザーがチェック状態を復元した場合は change が来ないので、最初にそろえる。
+    apply(qs$('#disableWarning').checked);
 }
 
 /******************************************************************************/

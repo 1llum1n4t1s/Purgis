@@ -1307,6 +1307,10 @@
     "message": "לא ניתן היה לסנן כראוי בעת הפעלת הדפדפן. נא לטעון את העמוד מחדש להבטחת סינון ראוי.",
     "description": "A warning which will appear in the popup panel if needed"
   },
+  "findListsPlaceholder": {
+    "message": "חיפוש רשימות",
+    "description": "Placeholder for the input field used to find lists"
+  },
   "dummy": {
     "message": "ערך זה חייב להיות האחרון",
     "description": "so we dont need to deal with comma for last entry"

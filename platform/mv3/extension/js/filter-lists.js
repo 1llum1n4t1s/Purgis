@@ -59,12 +59,44 @@ function renderTotalRuleCounts() {
         .replace('{{filterCount}}', renderNumber(filterCount))
     );
 
-    dom.cl.toggle(dom.body, 'noMoreRuleset',
-        rulesetCount === self.cachedRulesetData.maxNumberOfEnabledRulesets
-    );
+    const max = self.cachedRulesetData.maxNumberOfEnabledRulesets;
+    const atLimit = rulesetCount >= max;
+    dom.cl.toggle(dom.body, 'noMoreRuleset', atLimit);
+    for ( const input of qsa$('#lists .listEntry[data-role="leaf"][data-rulesetid]:not([data-imported]):not(.fromAdmin) > .detailbar input[type="checkbox"]') ) {
+        if ( atLimit && input.checked === false ) {
+            input.disabled = true;
+            input.dataset.limited = '';
+        } else if ( input.dataset.limited !== undefined ) {
+            input.disabled = false;
+            delete input.dataset.limited;
+        }
+    }
+    const note = qs$('#rulesetLimitNote');
+    if ( note !== null ) {
+        note.hidden = atLimit === false;
+        note.textContent = atLimit
+            ? i18n$('rulesetLimitReached').replace('{{count}}', renderNumber(max))
+            : '';
+    }
 }
 
 /******************************************************************************/
+
+function renderUnusedToggle(listEntry, unusedCount) {
+    if ( listEntry.dataset.role !== 'rootnode' ) { return; }
+    let button = qs$(listEntry, ':scope > .unusedToggle');
+    if ( button === null ) {
+        button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'unusedToggle';
+        listEntry.append(button);
+    }
+    button.hidden = unusedCount === 0;
+    const hiding = dom.cl.has(listEntry, 'hideUnused');
+    button.textContent = hiding
+        ? i18n$('showUnusedLists').replace('{{count}}', renderNumber(unusedCount))
+        : i18n$('hideUnusedLists');
+}
 
 function updateNodes(listEntries) {
     listEntries = listEntries || qs$('#lists');
@@ -77,6 +109,7 @@ function updateNodes(listEntries) {
         const totalCount = qsa$(listEntry, sublistSelector).length;
         const checkedCount = qsa$(listEntry, checkedSublistSelector).length;
         dom.text(countElem, `${checkedCount}/${totalCount}`);
+        renderUnusedToggle(listEntry, Array.from(qsa$(listEntry, ":scope > .listEntries > .listEntry:not(.isDefault)")).filter(e => qs$(e, ":scope > .detailbar input:not(:checked)") !== null).length);
         const checkboxElem = qs$(listEntry, ':scope > .detailbar .checkbox');
         if ( checkboxElem === null ) { continue; }
         const checkboxInput = qs$(checkboxElem, 'input');
@@ -375,6 +408,7 @@ function toggleHideUnusedLists(which) {
     }
 
     localWrite('hideUnusedFilterLists', Array.from(hideUnusedSet));
+    updateNodes();
 }
 
 // Initialize from saved state.
@@ -386,6 +420,7 @@ localRead('hideUnusedFilterLists').then(value => {
             hideUnusedSet.has(listEntry.dataset.nodeid)
         );
     }
+    updateNodes();
 });
 
 /******************************************************************************/
@@ -529,7 +564,7 @@ async function start() {
     await renderFilterLists();
 
     dom.on('#findInLists', 'input', searchFilterLists);
-    dom.on('#lists', 'click', '.listEntry[data-nodeid] > .detailbar, .listExpander', ev => {
+    dom.on('#lists', 'click', '.listEntry[data-nodeid] > .detailbar, .listExpander, .unusedToggle', ev => {
         toggleHideUnusedLists(
             dom.attr(ev.target.closest('[data-nodeid]'), 'data-nodeid')
         );
@@ -543,7 +578,9 @@ async function start() {
                 dom.cl.has(qs$(listEntry, ':scope > .detailbar .checkbox'), 'partial');
             for ( const subListEntry of qsa$(listEntry, ':scope > .listEntries .listEntry[data-rulesetid]') ) {
                 dom.cl.add(subListEntry, 'toggled');
-                dom.prop(qsa$(subListEntry, ':scope > .detailbar input'), 'checked', checkAll);
+                const subInput = qs$(subListEntry, ':scope > .detailbar input');
+                if ( subInput.disabled ) { continue; }
+                dom.prop(subInput, 'checked', checkAll);
             }
         } else {
             dom.cl.add(listEntry, 'toggled');

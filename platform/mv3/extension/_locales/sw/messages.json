@@ -195,10 +195,6 @@
     "message": "Kurejesha kutaandika juu ya mipangilio yako yote ya sasa maalum.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Tafuta orodha",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Ukurasa umezuiwa",
     "description": "Web page title for the strict-blocked page"

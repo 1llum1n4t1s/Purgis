@@ -12,7 +12,10 @@ Every page starts with its name at 24px/700 on the Ground. Page actions, or the 
 A group is a 14px/700 heading, an optional 12px muted note and one Surface card with a hairline border. Each row is at least 52px tall with the label on the left and the control at the far end, and hairlines separate rows. A muted 12px note may sit under a label. An on/off setting is a 42 by 24px switch: Resting Grey when off, Deep Teal when on. The whole row is the click target.
 
 ## Filter List Card
-One card per list group. Its 44px header holds the group name, the enabled count and the expander button, which reports its state with `aria-expanded`. Filter lists keep square checkboxes, not switches, because a group can be partly selected.
+One card per list group. Its 44px header holds the group name, the enabled count and the expander button, which reports its state with `aria-expanded`. Filter lists keep square checkboxes, not switches, because a group can be partly selected. The expander only hides or shows unused lists, so a text button under the group says which (“Show 37 unused” or “Hide unused”). At the browser's limit of enabled lists, the unchecked lists are disabled and a note under the page head says why.
+
+## Site Settings List (Purgis Lite)
+Under the default mode cards, a Setting Card lists every site whose filtering mode was changed from the popup: host name, its mode in Muted Ink, and a "Use default" button that removes the override. When there are none, one muted sentence says that every site follows the default mode.
 
 ## Editor Frame
 Filter, rule and developer editors fill the height left under the page head, inside a Surface frame with 12px corners and a hairline border. Maximizing an MV2 editor drops the frame.

@@ -195,10 +195,6 @@
     "message": "மீட்டமைப்பது உங்கள் தற்போதைய அனைத்து தனிப்பயன் அமைப்புகளையும் மேலெழுதும்.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "பட்டியல்களைக் கண்டறியவும்",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "பக்கம் தடுக்கப்பட்டது",
     "description": "Web page title for the strict-blocked page"

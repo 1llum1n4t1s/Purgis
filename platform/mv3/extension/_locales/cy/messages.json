@@ -195,10 +195,6 @@
     "message": "Bydd adfer yn trosysgrifo holl gosodiadau arferol presennol.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Dod o hyd i restrau",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Tudalen wedi'i blocio",
     "description": "Web page title for the strict-blocked page"

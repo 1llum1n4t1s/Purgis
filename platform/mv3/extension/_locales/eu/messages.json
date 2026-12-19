@@ -195,10 +195,6 @@
     "message": "Leheneratzeak zure egungo ezarpen pertsonalizatu guztiak gainidatziko ditu.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Bilatu zerrendak",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Blokeatutako orrialdea",
     "description": "Web page title for the strict-blocked page"

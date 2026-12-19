@@ -195,10 +195,6 @@
     "message": "Қалпына келтіру барлық ағымдағы пайдаланушылық баптауларыңыздың үстінен жазады.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Тізімдерді табу",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Бет блокталды",
     "description": "Web page title for the strict-blocked page"

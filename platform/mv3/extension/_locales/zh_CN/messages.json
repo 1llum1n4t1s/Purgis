@@ -195,10 +195,6 @@
     "message": "还原将覆盖当前所有自定义设置。",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "查找列表",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "页面已被拦截",
     "description": "Web page title for the strict-blocked page"

@@ -195,10 +195,6 @@
     "message": "পুনরুদ্ধার করলে আপনার বর্তমান সকল কাস্টম সেটিংস ওভাররাইট হবে।",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "তালিকা খুঁজো",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "পাতা অবরুদ্ধ",
     "description": "Web page title for the strict-blocked page"

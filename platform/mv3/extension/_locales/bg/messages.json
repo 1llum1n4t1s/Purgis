@@ -195,10 +195,6 @@
     "message": "Възстановяването ще презапише всичките ви текущи персонализирани настройки.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Намиране на списъци",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Страницата е блокирана",
     "description": "Web page title for the strict-blocked page"

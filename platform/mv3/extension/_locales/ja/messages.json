@@ -76,7 +76,7 @@
     "description": "A notice to inform user that the enforcement of some filters requires permission to execute 'user scripts'"
   },
   "customFiltersImportExportLabel": {
-    "message": "インポート又はエクスポート",
+    "message": "インポートまたはエクスポート",
     "description": "Text label heading the import/export area of custom filters"
   },
   "customFiltersImportTextareaPlaceholder": {
@@ -100,7 +100,7 @@
     "description": "The header text for the default filtering mode section"
   },
   "defaultFilteringModeDescription": {
-    "message": "デフォルトのフィルタリングモードは、サイト毎のフィルタリングモードで上書きされます。サイトにぴったりなモードにいつでも好きなように調整できます。どのモードも一長一短です。",
+    "message": "サイトごとにモードを変えない限り、このモードが使われます。迷ったら「最適」がおすすめです。サイトごとのモードは、ツールバーのポップアップでいつでも変えられます。",
     "description": "This describes the default filtering mode setting"
   },
   "filteringMode0Name": {
@@ -120,15 +120,15 @@
     "description": "Name of blocking mode 3"
   },
   "basicFilteringModeDescription": {
-    "message": "特定のフィルターリストを使った基本ネットワークフィルタリングです。\n\nウェブサイトのデータの読み書き権限を必要としません。",
+    "message": "広告や追跡を、フィルターリストだけで止めます。ウェブサイトのデータを読み書きする権限は要りません。いちばん軽く動きます。",
     "description": "This describes the 'basic' filtering mode"
   },
   "optimalFilteringModeDescription": {
-    "message": "特定のフィルターリストを使ったネットワークフィルタリングとサイト別の拡張フィルタリングです。\n\nすべてのウェブサイトのデータの読み書き権限を必要とします。",
+    "message": "フィルターリストに加えて、サイトごとに見た目の広告枠も消します。すべてのウェブサイトのデータを読み書きする権限が必要です。迷ったらこのモードがおすすめです。",
     "description": "This describes the 'optimal' filtering mode"
   },
   "completeFilteringModeDescription": {
-    "message": "特定のフィルターリストを使ったネットワークフィルタリングと一般的・サイト別の拡張フィルタリングです。\n\nすべてのウェブサイトのデータの読み書き権限を必要とします。\n\n一般的な拡張フィルタリングを使うとリソース消費量が増えるかもしれません。",
+    "message": "「最適」に加えて、一般的な広告枠も消します。すべてのウェブサイトのデータを読み書きする権限が必要で、動作が重くなることがあります。",
     "description": "This describes the 'complete' filtering mode"
   },
   "noFilteringModeDescription": {
@@ -194,10 +194,6 @@
   "settingsBackupRestoreLegend": {
     "message": "リストアすると現在のカスタムした設定がすべて上書きされます。",
     "description": "Important information about the back up/restore section."
-  },
-  "findListsPlaceholder": {
-    "message": "リストを検索",
-    "description": "Placeholder for the input field used to find lists"
   },
   "strictblockTitle": {
     "message": "ブロックしたページ",
@@ -300,7 +296,7 @@
     "description": "Text for buttons used to back up content"
   },
   "restoreButton": {
-    "message": "リストア…",
+    "message": "復元…",
     "description": "Text for buttons used to restore content"
   },
   "resetToDefaultButton": {
@@ -354,5 +350,77 @@
   "popupToolMatchedRules": {
     "message": "ルール",
     "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "保護",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "表示",
+    "description": "Purgis dashboard"
+  },
+  "advancedSectionLabel": {
+    "message": "詳細",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "サイトごとの設定",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "ツールバーのポップアップでフィルタリングモードを変えたサイトです。「既定に戻す」で、既定のモードに従うようになります。",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "まだありません。すべてのサイトが既定のモードに従っています。",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "既定に戻す",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "{{hostname}} を既定のモードに戻す",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "「要素を選択」で作った非表示ルールを、サイトごとに表示します。ツールバーのポップアップから要素を選ぶか、下でサイトを追加してください。",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "サイトを追加（例: example.com）",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "このモードには、ウェブサイトのデータを読み書きする権限が必要です。権限が許可されなかったので、モードは変わっていません。もう一度選ぶと、やり直せます。",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "このモードには、ウェブサイトのデータを読む権限が必要です。モードは変わっていません。",
+    "description": "Purgis dashboard"
+  },
+  "rulesetLimitReached": {
+    "message": "ブラウザーが同時に有効にできるフィルターリストは {{count}} 個までです。ほかのリストをオフにすると、このリストを有効にできます。",
+    "description": "Purgis dashboard"
+  },
+  "showUnusedLists": {
+    "message": "未使用の{{count}}件を表示",
+    "description": "Purgis dashboard"
+  },
+  "hideUnusedLists": {
+    "message": "未使用を隠す",
+    "description": "Purgis dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "コメントの切り替え",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "コピー",
+    "description": "Purgis dashboard"
+  },
+  "customFilterUndoLabel": {
+    "message": "取り消し",
+    "description": "Purgis dashboard"
   }
 }

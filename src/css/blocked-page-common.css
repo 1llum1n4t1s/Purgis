@@ -188,15 +188,27 @@ body {
     height: 56px;
     width: 56px;
     }
-#warningSign > a {
+#warningSign > .fa-icon {
     color: inherit;
         fill: inherit;
     }
-#rootContainer > div:nth-of-type(2) > p:first-child {
+#rootContainer h1 {
     font-size: var(--p-text-lg);
     font-weight: 700;
     line-height: 1.5;
     margin: 0 0 var(--p-space-3);
+    }
+/* 理由の1文。フィルターの書式（#why の「技術的な詳細」）より前に出す */
+#reason {
+    line-height: 1.6;
+    margin: 0 0 var(--p-space-4);
+    }
+#reason q {
+    font-weight: 700;
+    }
+#why summary {
+    color: var(--p-ink-2);
+    cursor: pointer;
     }
 .code {
     font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -211,9 +223,17 @@ body {
     padding-inline-end: 40px;
     }
 #theURL #toggleParse {
+    border: 0;
+    border-radius: var(--p-radius-sm);
     color: var(--p-ink-2);
         fill: var(--p-ink-2);
+    min-height: 0;
     top: 50%;
+    width: auto;
+    }
+/* 委譲の click は event.target 自身が一致したときだけ届くので、子は触れないようにする */
+#theURL #toggleParse > * {
+    pointer-events: none;
     }
 body[dir="ltr"] #theURL #toggleParse {
     right: var(--p-space-2);
@@ -253,12 +273,12 @@ p.why.code {
     padding: 0 var(--p-space-4);
     }
 /* 安全な「戻る」を主ボタンにし、ブロックを越えて進む操作は控えめに見せる */
-#actionContainer > #back:not([disabled]) {
+#actionContainer > :is(#back, #bye):not(.disabled):not([disabled]) {
     background-color: var(--button-preferred-surface);
     color: var(--button-preferred-ink);
         fill: var(--button-preferred-ink);
     }
-#actionContainer > #proceed.preferred:not([disabled]) {
+#actionContainer > #proceed.preferred:not(.disabled):not([disabled]) {
     background-color: var(--button-surface);
     color: var(--button-ink);
         fill: var(--button-ink);

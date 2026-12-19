@@ -195,10 +195,6 @@
     "message": "Obnovitev bo prepisala vse vaše trenutne nastavitve po meri.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Poišči sezname",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Stran blokirana",
     "description": "Web page title for the strict-blocked page"

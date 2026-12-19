@@ -195,10 +195,6 @@
     "message": "La restauració sobreescriurà tots els paràmetres personalitzats actuals.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Cerca llistes",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Pàgina blocada",
     "description": "Web page title for the strict-blocked page"

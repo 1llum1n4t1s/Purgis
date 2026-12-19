@@ -22,6 +22,7 @@
 import { dom, qs$ } from './dom.js';
 import { i18n, i18n$ } from './i18n.js';
 import {
+    renderBlockReason,
     renderBlockedURL,
     setupDisableWarning,
     setupLeaveButtons,
@@ -157,23 +158,29 @@ dom.on('#proceed', 'click', ( ) => {
 });
 
 lookupFilterLists().then((lists = []) => {
+    // フィルターの書式は「技術的な詳細」に畳み、理由は人の言葉の1文で先に見せる。
+    const why = qs$('template.why').content.cloneNode(true);
+    i18n.render(why);
+    dom.text(qs$(why, '.why'), details.fs);
+    qs$('#why').append(why);
+    renderBlockReason({
+        listNames: lists.map(list => i18n.patchUnicodeFlags(list.title)),
+        listSentence: i18n$('blockedReasonList'),
+        genericSentence: i18n$('blockedReasonGeneric'),
+    });
+    // フィルターの $reason= かリストの区分（悪質・トラッカーなど）があれば、理由の文に続けて出す。
     let reason = details.reason;
     if ( Boolean(reason) === false ) {
         reason = lists.reduce((a, b) => a || b.reason, undefined);
     }
     if ( reason ) {
         const msg = i18n$(`docblockedReason${reason.charAt(0).toUpperCase()}${reason.slice(1)}`);
-        if ( msg ) { reason = msg };
+        if ( msg ) { reason = msg; }
+        const extra = document.createElement('span');
+        extra.textContent = ` ${reason}`;
+        qs$('#reason').append(extra);
+        qs$('#reason').hidden = false;
     }
-    const why = qs$(reason ? 'template.why-reason' : 'template.why')
-        .content
-        .cloneNode(true);
-    i18n.render(why);
-    dom.text(qs$(why, '.why'), details.fs);
-    if ( reason ) {
-        dom.text(qs$(why, 'summary'), `${i18n$('docblockedReasonLabel')} ${reason}`);
-    }
-    qs$('#why').append(why);
     dom.cl.remove(dom.body, 'loading');
 
     if ( lists.length === 0 ) { return; }

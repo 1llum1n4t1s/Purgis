@@ -38,5 +38,12 @@
   "popupToolPicker",
   "popupToolZapper",
   "popupToolReport",
-  "pickerQuit"
+  "pickerQuit",
+  "blockedUrlToggle",
+  "blockedReasonList",
+  "blockedReasonGeneric",
+  "blockedDetailsLabel",
+  "findListsPlaceholder",
+  "listHomeLinkLabel",
+  "customFilterRemoveLabel"
 ]

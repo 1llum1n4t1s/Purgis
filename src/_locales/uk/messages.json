@@ -1307,6 +1307,10 @@
     "message": "Неможливо правильно фільтрувати під час запуску браузера.\nПерезапустіть сторінку для гарантії правильного фільтрування",
     "description": "A warning which will appear in the popup panel if needed"
   },
+  "findListsPlaceholder": {
+    "message": "Знайти списки",
+    "description": "Placeholder for the input field used to find lists"
+  },
   "dummy": {
     "message": "Цей запис має бути останнім",
     "description": "so we dont need to deal with comma for last entry"

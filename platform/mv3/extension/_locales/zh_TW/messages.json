@@ -195,10 +195,6 @@
     "message": "還原將覆寫你目前所有的自訂設定。",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "尋找清單",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "已封鎖頁面",
     "description": "Web page title for the strict-blocked page"

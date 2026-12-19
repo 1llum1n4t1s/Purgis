@@ -195,10 +195,6 @@
     "message": "Taastamine asendab olemasolevad seadistused.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Otsi nimekirju",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Lehe sirvimine piiratud",
     "description": "Web page title for the strict-blocked page"

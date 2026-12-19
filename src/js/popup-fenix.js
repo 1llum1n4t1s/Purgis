@@ -559,12 +559,27 @@ const syncHnSwitchState = function(elem) {
     dom.attr(elem, 'aria-checked', dom.cl.has(elem, 'on') ? 'true' : 'false');
 };
 
+// Every switch reads as "on = the feature named on the switch is working".
+// For four of them the stored `no-*` switch means the same thing (popups,
+// large media, remote fonts and JavaScript are blocked while it is set). For
+// `no-cosmetic-filtering` it is the opposite (element hiding is *off* while it
+// is set), so that one is shown inverted. The `on` class therefore follows
+// what the user sees, and the inversion is undone when the switch is toggled
+// (see toggleHostnameSwitch) and when the tooltip is chosen (renderTooltips).
+// Stored values and what is sent to the background do not change.
+const hnSwitches = new Map([
+    [ 'no-popups', { prop: 'noPopups', caption: 'popupNoPopups_v2' } ],
+    [ 'no-large-media', { prop: 'noLargeMedia', caption: 'popupNoLargeMedia_v2' } ],
+    [ 'no-cosmetic-filtering', { prop: 'noCosmeticFiltering', caption: 'popupNoCosmeticFiltering_v2', inverted: true } ],
+    [ 'no-remote-fonts', { prop: 'noRemoteFonts', caption: 'popupNoRemoteFonts_v2' } ],
+    [ 'no-scripting', { prop: 'noScripting', caption: 'popupNoScripting_v2' } ],
+]);
+
 const updateHnSwitches = function() {
-    dom.cl.toggle('#no-popups', 'on', popupData.noPopups === true);
-    dom.cl.toggle('#no-large-media', 'on', popupData.noLargeMedia === true);
-    dom.cl.toggle('#no-cosmetic-filtering', 'on',popupData.noCosmeticFiltering === true);
-    dom.cl.toggle('#no-remote-fonts', 'on', popupData.noRemoteFonts === true);
-    dom.cl.toggle('#no-scripting', 'on', popupData.noScripting === true);
+    for ( const [ id, details ] of hnSwitches ) {
+        const isSet = popupData[details.prop] === true;
+        dom.cl.toggle(`#${id}`, 'on', details.inverted === true ? isSet === false : isSet);
+    }
     for ( const elem of qsa$('.hnSwitch') ) {
         syncHnSwitchState(elem);
     }
@@ -697,11 +712,18 @@ const renderTooltips = function(selector) {
         if ( selector !== undefined && key !== selector ) { continue; }
         const elem = qs$(key);
         if ( elem.hasAttribute('title') === false ) { continue; }
+        // The tooltip says what a click does. For an inverted switch, the
+        // "on" class means the opposite of the stored switch.
+        const isOn = qs$(details.state) !== null;
         const text = i18n$(
             details.i18n +
-            (qs$(details.state) === null ? '1' : '2')
+            (isOn === (details.inverted === true) ? '1' : '2')
         );
-        dom.attr(elem, 'aria-label', text);
+        // A switch is named by its caption, not by the action of the tooltip:
+        // assistive technology reads the state from aria-checked.
+        if ( dom.cl.has(elem, 'hnSwitch') === false ) {
+            dom.attr(elem, 'aria-label', text);
+        }
         dom.attr(elem, 'title', text);
     }
 };
@@ -732,7 +754,8 @@ const tooltipTargetSelectors = new Map([
         '#no-cosmetic-filtering',
         {
             state: '#no-cosmetic-filtering.on',
-            i18n: 'popupTipNoCosmeticFiltering'
+            i18n: 'popupTipNoCosmeticFiltering',
+            inverted: true,
         }
     ],
     [
@@ -770,6 +793,10 @@ let renderOnce = function() {
     }
 
     dom.text('#version', popupData.appVersion);
+
+    for ( const [ id, details ] of hnSwitches ) {
+        dom.attr(`#${id}`, 'aria-label', i18n$(details.caption));
+    }
 
     setSections(computedSections());
 
@@ -1342,7 +1369,10 @@ const toggleHostnameSwitch = async function(ev) {
         what: 'toggleHostnameSwitch',
         name: switchName,
         hostname: popupData.pageHostname,
-        state: dom.cl.has(target, 'on'),
+        // Undo the inversion done for display (see `hnSwitches`)
+        state: hnSwitches.get(switchName)?.inverted === true
+            ? dom.cl.has(target, 'on') === false
+            : dom.cl.has(target, 'on'),
         tabId: popupData.tabId,
         persist: ev.ctrlKey || ev.metaKey,
     });

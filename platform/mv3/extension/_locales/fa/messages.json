@@ -195,10 +195,6 @@
     "message": "بازیابی باعث رونویسی روی تمام تنظیمات سفارشی فعلی شما خواهد شد.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "یافتن لیست‌ها",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "صفحه مسدود شد",
     "description": "Web page title for the strict-blocked page"

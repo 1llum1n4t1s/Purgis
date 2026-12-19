@@ -195,10 +195,6 @@
     "message": "Obnovení přepíše všechna Vaše aktuální vlastní nastavení.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Najít seznamy",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Stránka byla zablokována",
     "description": "Web page title for the strict-blocked page"

@@ -19,7 +19,7 @@
     Home: https://github.com/gorhill/uBlock
 */
 
-import { browser, sendMessage } from './ext.js';
+import { browser, i18n, sendMessage } from './ext.js';
 import { dom, qs$, qsa$ } from './dom.js';
 import { downloadText, openFilePicker, readFileAsText } from './shared/file-io.js';
 import { nodeFromTemplate } from './dashboard.js';
@@ -150,6 +150,12 @@ async function renderCustomFilters() {
         hostnameNode.dataset.pretty = pretty;
         const label = qs$(hostnameNode, 'span.hostname');
         dom.text(label, pretty);
+        if ( hostname === '' ) {
+            const text = i18n.getMessage('customFiltersAddSite');
+            label.dataset.placeholder = text;
+            label.setAttribute('role', 'textbox');
+            label.setAttribute('aria-label', text);
+        }
         return hostnameNode;
     };
     const nodeFromSelector = selector => {

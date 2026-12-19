@@ -195,10 +195,6 @@
     "message": "Restaurarea va suprascrie toate setările personalizate actuale.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Căutați liste",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Pagină blocată",
     "description": "Web page title for the strict-blocked page"

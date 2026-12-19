@@ -195,10 +195,6 @@
     "message": "पुनर्स्थापना आपकी सभी वर्तमान कस्टम सेटिंग्स को अधिलेखित कर देगी।",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "सूचियाँ खोजें",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "पृष्ठ ब्लॉक किया गया",
     "description": "Web page title for the strict-blocked page"

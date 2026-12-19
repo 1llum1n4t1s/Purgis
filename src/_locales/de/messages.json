@@ -1307,6 +1307,10 @@
     "message": "Beim Start des Browsers konnte nicht richtig gefiltert werden. Bitte die Seite neu laden, um ein korrektes Filtern zu gewährleisten.",
     "description": "A warning which will appear in the popup panel if needed"
   },
+  "findListsPlaceholder": {
+    "message": "Listen suchen",
+    "description": "Placeholder for the input field used to find lists"
+  },
   "dummy": {
     "message": "Dieser Eintrag muss der letzte sein",
     "description": "so we dont need to deal with comma for last entry"

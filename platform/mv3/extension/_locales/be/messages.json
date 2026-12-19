@@ -195,10 +195,6 @@
     "message": "Аднаўленне перазапіша ўсе вашыя бягучыя ўласныя налады.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Знайсці спісы",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Старонка заблакаваная",
     "description": "Web page title for the strict-blocked page"

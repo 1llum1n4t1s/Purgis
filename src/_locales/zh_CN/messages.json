@@ -1307,6 +1307,10 @@
     "message": "无法在浏览器启动时正常过滤。请重新加载此页面以确保正常过滤。",
     "description": "A warning which will appear in the popup panel if needed"
   },
+  "findListsPlaceholder": {
+    "message": "查找列表",
+    "description": "Placeholder for the input field used to find lists"
+  },
   "dummy": {
     "message": "此条目必须是最后一个",
     "description": "so we dont need to deal with comma for last entry"

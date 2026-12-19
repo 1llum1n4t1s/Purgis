@@ -27,6 +27,7 @@
     --p-ink: #142322;
     --p-ink-2: #4f6260;
     --p-line: rgba(20, 35, 34, 0.12);
+    --p-line-strong: rgba(20, 35, 34, 0.5);
     --p-accent: #0f8f86;
     --p-accent-text: #0a756e;
     --p-accent-ink: #ffffff;
@@ -46,6 +47,7 @@
     --p-ink: #f1f3f4;
     --p-ink-2: #a5adb3;
     --p-line: rgba(255, 255, 255, 0.10);
+    --p-line-strong: rgba(255, 255, 255, 0.42);
     --p-accent: #2bb3a8;
     --p-accent-text: #4cc9be;
     --p-accent-ink: #062320;

@@ -195,10 +195,6 @@
     "message": "Palautus korvaa kaikki nykyiset asetuksesi.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Etsi listoja",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Sivu estettiin",
     "description": "Web page title for the strict-blocked page"

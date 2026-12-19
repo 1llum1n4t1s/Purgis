@@ -195,10 +195,6 @@
     "message": "Восстановление перезапишет все ваши текущие пользовательские настройки.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Найти списки",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Страница заблокирована",
     "description": "Web page title for the strict-blocked page"

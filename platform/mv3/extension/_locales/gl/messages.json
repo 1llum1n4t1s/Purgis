@@ -195,10 +195,6 @@
     "message": "Ao restablecer vas sobrescribir a configuración actual.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Atopa listas",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Páxina bloqueada",
     "description": "Web page title for the strict-blocked page"

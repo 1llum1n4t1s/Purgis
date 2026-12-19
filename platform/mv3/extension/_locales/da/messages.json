@@ -195,10 +195,6 @@
     "message": "Gendannelse overskriver alle nuværende tilpassede indstillinger.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Find lister",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Side blokeret",
     "description": "Web page title for the strict-blocked page"

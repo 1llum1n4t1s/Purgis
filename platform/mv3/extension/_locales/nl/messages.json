@@ -195,10 +195,6 @@
     "message": "Terugzetten overschrijft al uw huidige aangepaste instellingen.",
     "description": "Important information about the back up/restore section."
   },
-  "findListsPlaceholder": {
-    "message": "Lijsten zoeken",
-    "description": "Placeholder for the input field used to find lists"
-  },
   "strictblockTitle": {
     "message": "Pagina geblokkeerd",
     "description": "Web page title for the strict-blocked page"

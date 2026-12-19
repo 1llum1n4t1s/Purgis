@@ -127,7 +127,7 @@ main {
     }
 body.off .p-power-btn {
     background-color: var(--p-surface-2);
-    box-shadow: 0 0 0 8px transparent;
+    box-shadow: 0 0 0 8px transparent, inset 0 0 0 2px var(--p-line-strong);
     color: var(--p-off);
     }
 body.off .p-power-btn:hover {

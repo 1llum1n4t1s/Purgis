@@ -1307,6 +1307,10 @@
     "message": "Kunne ikke filtrere korrekt ved webbrowserstart. Genindlæs siden for at sikre korrekt filtrering.",
     "description": "A warning which will appear in the popup panel if needed"
   },
+  "findListsPlaceholder": {
+    "message": "Find lister",
+    "description": "Placeholder for the input field used to find lists"
+  },
   "dummy": {
     "message": "Denne post skal være den sidste",
     "description": "so we dont need to deal with comma for last entry"

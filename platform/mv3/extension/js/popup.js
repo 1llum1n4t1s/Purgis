@@ -100,9 +100,11 @@ async function commitFilteringMode(beforeLevel, afterLevel) {
         }
         if ( granted !== true ) {
             setFilteringMode(beforeLevel);
+            dom.text('.p-strength .p-hint', i18n$('popupModePermissionDenied'));
             return;
         }
     }
+    dom.text('.p-strength .p-hint', i18n$('popupStrengthHint'));
     const actualLevel = await sendMessage({
         what: 'setFilteringMode',
         hostname: targetHostname,

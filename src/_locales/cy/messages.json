@@ -1307,6 +1307,10 @@
     "message": "Methwyd hidlo'n iawn wrth lansio'r porwr. Ail-lwythwch y dudalen i sicrhau hidlo priodol.",
     "description": "A warning which will appear in the popup panel if needed"
   },
+  "findListsPlaceholder": {
+    "message": "Dod o hyd i restrau",
+    "description": "Placeholder for the input field used to find lists"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"
