@@ -1,0 +1,12 @@
+# ベンチで開くページ（1行1つ、# で始まる行は無視）
+# 広告やトラッカーの多いニュース・まとめ系と、少ないページを混ぜている。
+https://www.itmedia.co.jp/
+https://gigazine.net/
+https://news.yahoo.co.jp/
+https://www.asahi.com/
+https://www.4gamer.net/
+https://kakaku.com/
+https://www.cnn.com/
+https://www.theverge.com/
+https://www.wikipedia.org/
+https://example.com/

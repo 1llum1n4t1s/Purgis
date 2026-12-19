@@ -193,25 +193,13 @@ rm -rf "$UBOL_BUILD_DIR"
 echo "*** PurgisLite.$PLATFORM: extension ready"
 echo "Extension location: $UBOL_DIR/"
 
-# Local build
-tmp_manifest=$(mktemp)
-chmod '=rw' "$tmp_manifest"
-if [ -z "$TAGNAME" ]; then
-    TAGNAME="$(jq -r .version "$UBOL_DIR"/manifest.json)"
-    # Enable DNR rule debugging
-    jq '.permissions += ["declarativeNetRequestFeedback"]' \
-        "$UBOL_DIR/manifest.json" > "$tmp_manifest" \
-        && mv "$tmp_manifest" "$UBOL_DIR/manifest.json"
-    # Use a different extension id than the official one
-    if [ "$PLATFORM" = "firefox" ]; then
-        jq '.browser_specific_settings.gecko.id = "purgis-lite.dev@1llum1n4t1s.github.io"' "$UBOL_DIR/manifest.json"  > "$tmp_manifest" \
-            && mv "$tmp_manifest" "$UBOL_DIR/manifest.json"
-    fi
-else
-    jq --arg version "${TAGNAME}" '.version = $version' "$UBOL_DIR/manifest.json"  > "$tmp_manifest" \
-        && mv "$tmp_manifest" "$UBOL_DIR/manifest.json"
+# Local build: enable DNR rule debugging (developer mode) and, on Firefox,
+# use a different extension id than the official one.
+# Release build: set the version from the tag.
+if [ -n "$TAGNAME" ]; then
     rm -rf "$UBOL_DIR/rulesets/debug"
 fi
+TAGNAME="$(bun tools/mv3-manifest.mjs "$UBOL_DIR/manifest.json" "$PLATFORM" "$TAGNAME")"
 
 # Platform-specific steps
 if [ "$PLATFORM" = "edge" ]; then

@@ -16,6 +16,7 @@ Purgis は uBlock Origin のフォークで、MV2 版（Purgis: `src/` と `plat
 - MV3 ビルド: `make mv3-chromium`（`mv3-firefox`・`mv3-edge`・`mv3-safari` も同様）。
 - MV2 ビルド: `tools/pull-assets.sh` のあと `make chromium firefox`。
 - 参照切れの確認: ビルド後に `bun tools/check-build-imports.mjs dist/build/Purgis.chromium dist/build/PurgisLite.chromium`。共有部品のコピー漏れはビルドが通っても実行時まで分からないため、共有部品やビルドスクリプトを変えたら確かめる。CI（`.github/workflows/dependency-validation.yml`）も同じ手順を回す。
+- 性能の比較: MV3 ビルドのあと `bun tools/bench/bench.mjs --ext purgis=dist/build/PurgisLite.chromium [--ext ubol=<展開した uBO Lite>] --runs 3`。インストール済みの Chrome を画面なしで起動し、拡張機能なしとありで `tools/bench/sites.txt` のページを開いて、読み込み時間・CPU・転送量などを比べる。結果は `dist/bench/<日時>/` の `summary.md`（中央値の表）と `results.json`（生データ）。通信の揺れが大きいので、1回だけの結果で判断しない。
 
 ## 規則
 
