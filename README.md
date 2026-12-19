@@ -15,6 +15,10 @@ Purgis is a fork of [uBlock Origin](https://github.com/gorhill/uBlock) by Raymon
 
 See [dist/README.md](dist/README.md) for the Manifest V2 edition and [platform/mv3/README.md](platform/mv3/README.md) for Purgis Lite.
 
+## Privacy
+
+Purgis does not collect browsing data or send it to the developer. See the [privacy policy](docs/privacy-policy.en.md) ([Japanese](docs/privacy-policy.md)).
+
 ## Fork notice
 
 - The code in this repository derives from uBlock Origin. Copyright notices in the source files are kept as they are.
@@ -23,4 +27,4 @@ See [dist/README.md](dist/README.md) for the Manifest V2 edition and [platform/m
 
 ## License
 
-[GPLv3](LICENSE.txt). The original [MANIFESTO.md](MANIFESTO.md) and [CHANGELOG.md](CHANGELOG.md) of uBlock Origin are kept for reference.
+[GPLv3](LICENSE.txt). The original [MANIFESTO.md](MANIFESTO.md) of uBlock Origin is kept for reference. [CHANGELOG.md](CHANGELOG.md) lists the Purgis releases first, followed by the uBlock Origin history.
