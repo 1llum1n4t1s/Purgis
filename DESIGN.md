@@ -85,7 +85,7 @@ spacing:
 
 # Design System: Purgis
 
-Purgis is a fork of uBlock Origin with two editions that share one look: Purgis (Manifest V2, `src/` + `platform/`, Firefox and others) and Purgis Lite (Manifest V3, `platform/mv3/`). The filtering engine stays upstream's; Purgis changes the screens, names and icons. Product goals and audiences are in [PRODUCT.md](PRODUCT.md).
+Purgis is a fork of uBlock Origin with two editions that share one look: Purgis (Manifest V2, `src/` + `platform/`, Firefox and others) and Purgis Lite (Manifest V3, `platform/mv3/`). The filtering engine follows upstream's, apart from targeted fixes and speed-ups; Purgis mainly changes the screens, names and icons. Product goals and audiences are in [PRODUCT.md](PRODUCT.md).
 
 Shared tokens (`src/css/purgis-tokens.css`) and shared CSS/JS parts under `src/` are copied into both builds at build time, so both editions render the same parts; see [Shared UI architecture](docs/design/shared-ui-architecture.md).
 
@@ -108,3 +108,4 @@ The system rejects the uBlock Origin dashboard-in-a-popup, with its rows of coun
 - [Layout, elevation and shapes](docs/design/layout-and-surfaces.md): spacing, flat one-level cards and corners.
 - [Components](docs/design/components.md): power button, site pill, strength control, block page, dashboard tabs and inputs.
 - [Do's and don'ts](docs/design/dos-and-donts.md): key characteristics and guard rails for new screens.
+- [Scriptlet injection data](docs/design/scriptlet-injection.md): the packed string format shared by the scriptlet generator and the injected template.
