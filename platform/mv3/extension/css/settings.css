@@ -284,6 +284,9 @@ section[data-pane="filters"] li.hostname > div {
     background-color: var(--p-surface-2);
     font-weight: 600;
     }
+section[data-pane="filters"] li.hostname:has(> div > span.hostname:empty) > ul.selectors {
+    display: none;
+    }
 section[data-pane="filters"] ul ul {
     padding-block: var(--p-space-1) var(--p-space-2);
     }
