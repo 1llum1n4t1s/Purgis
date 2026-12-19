@@ -1,6 +1,6 @@
 /* Purgis: 設定画面（ダッシュボードとその各ページ）を Purgis の見た目にそろえる。
-   上流から来た themes/default.css の変数を purgis-tokens.css の値に置き換え、
-   ダッシュボードのタブを両版で同じ形にする。
+   上流から来た themes/default.css の変数を purgis-tokens.css の値に置き換える。
+   サイドバーやカードなどの部品は purgis-dashboard.css にある。
    default.css と common.css より後に読み込む（dashboard-base.css から @import する）。 */
 
 @import url("purgis-tokens.css");
@@ -60,55 +60,4 @@ input[type="url"] {
     font: inherit;
     min-height: 30px;
     padding: 2px 8px;
-    }
-
-/* ダッシュボードのタブ（MV2 版は .selected、MV3 版は body[data-pane] で選択中を示す） */
-#dashboard-nav {
-    align-items: center;
-    background-color: var(--p-surface);
-    border: 0;
-    border-bottom: 1px solid var(--p-line);
-    box-sizing: border-box;
-    display: flex;
-    gap: var(--p-space-1);
-    padding: 0 var(--p-space-3);
-    }
-#dashboard-nav .logo {
-    padding: 0 var(--p-space-2) 0 0;
-    width: 24px;
-    }
-#dashboard-nav .tabButton {
-    background-color: transparent;
-    border: 0;
-    border-bottom: 2px solid transparent;
-    border-radius: 0;
-    color: var(--p-ink-2);
-    cursor: pointer;
-    fill: currentColor;
-    font-family: var(--p-font);
-    font-size: var(--p-text);
-    font-weight: 600;
-    letter-spacing: 0;
-    min-height: 48px;
-    padding: 2px var(--p-space-3) 0;
-    white-space: nowrap;
-    }
-#dashboard-nav .tabButton:hover {
-    background-color: transparent;
-    border-bottom-color: var(--p-line);
-    color: var(--p-ink);
-    }
-#dashboard-nav .tabButton.selected,
-body[data-pane="settings"] #dashboard-nav .tabButton[data-pane="settings"],
-body[data-pane="rulesets"] #dashboard-nav .tabButton[data-pane="rulesets"],
-body[data-pane="filters"] #dashboard-nav .tabButton[data-pane="filters"],
-body[data-pane="develop"] #dashboard-nav .tabButton[data-pane="develop"],
-body[data-pane="about"] #dashboard-nav .tabButton[data-pane="about"] {
-    background-color: transparent;
-    border-bottom-color: var(--p-accent);
-    color: var(--p-accent-text);
-    cursor: default;
-    }
-#dashboard-nav .tabButton > .hover {
-    display: none;
     }

@@ -57,6 +57,7 @@ The editions have different capabilities:
 Shared UI parts live in `src/js/shared/*.js` and the shared CSS files:
 
 - `src/css/dashboard-base.css`
+- `src/css/purgis-dashboard.css`
 - `src/css/popup-common.css`
 - `src/css/blocked-page-common.css`
 

@@ -108,6 +108,7 @@ echo "*** PurgisLite.mv3: Copying Purgis shared files"
 cp src/css/dashboard-base.css "$UBOL_DIR"/css/
 cp src/css/purgis-tokens.css "$UBOL_DIR"/css/
 cp src/css/purgis-theme.css "$UBOL_DIR"/css/
+cp src/css/purgis-dashboard.css "$UBOL_DIR"/css/
 cp src/css/popup-common.css "$UBOL_DIR"/css/
 cp src/css/blocked-page-common.css "$UBOL_DIR"/css/
 cp -R src/js/shared "$UBOL_DIR"/js/

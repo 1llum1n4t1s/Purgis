@@ -19,7 +19,7 @@
     Home: https://github.com/gorhill/uBlock
 */
 
-import { dom, qs$ } from './dom.js';
+import { dom, qs$, qsa$ } from './dom.js';
 import {
     localRead, localRemove, localWrite,
     runtime,
@@ -39,9 +39,26 @@ dom.body.dataset.platform = webextFlavor;
 
 dom.attr('a', 'target', '_blank');
 
+// Purgis: 選択中のページを読み上げソフトにも伝える
+const renderCurrentTab = ( ) => {
+    const { pane } = dom.body.dataset;
+    for ( const tab of qsa$('#dashboard-nav .tabButton') ) {
+        const current = tab.dataset.pane === pane;
+        dom.attr(tab, 'aria-current', current ? 'page' : null);
+        if ( current ) { tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+    }
+};
+new MutationObserver(renderCurrentTab).observe(dom.body, {
+    attributes: true,
+    attributeFilter: [ 'data-pane' ],
+});
+renderCurrentTab();
+
 dom.on('#dashboard-nav', 'click', '.tabButton', ev => {
-    const { pane } = ev.target.dataset;
+    const { pane } = ev.target.closest('.tabButton').dataset;
+    if ( pane === dom.body.dataset.pane ) { return; }
     dom.body.dataset.pane = pane;
+    self.scrollTo(0, 0);
     if ( pane === 'settings' ) {
         localRemove('dashboard.activePane');
     } else {

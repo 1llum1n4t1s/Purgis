@@ -1,0 +1,522 @@
+/* Purgis: ダッシュボードの外枠（サイドバー）と、各ページで使うカード・設定行・スイッチ・
+   リストの見た目。MV2 版は枠（dashboard.html）と iframe の中の各ページの両方から、
+   MV3 版は dashboard.html から読み込む。dashboard-base.css より後に読み込む。 */
+
+:root {
+    --d-content: 840px;
+    --d-gutter: 32px;
+    --d-sidebar: 232px;
+    }
+
+/* 固定した見出しの裏に、キーボードで選んだ項目が隠れないようにする */
+html:has(.pageHead.sticky) {
+    scroll-padding-top: 88px;
+    }
+
+/* 外枠 */
+body.p-shell {
+    background-color: var(--p-bg);
+    display: grid;
+    grid-template-columns: var(--d-sidebar) minmax(0, 1fr);
+    }
+#dashboard-nav {
+    background-color: var(--p-surface);
+    border-inline-end: 1px solid var(--p-line);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-1);
+    height: 100vh;
+        height: 100svh;
+    overflow-y: auto;
+    padding: var(--p-space-5) var(--p-space-3);
+    position: sticky;
+    top: 0;
+    }
+#dashboard-nav .brand {
+    align-items: center;
+    color: var(--p-ink);
+    display: flex;
+    flex-shrink: 0;
+    font-size: var(--p-text-lg);
+    font-weight: 700;
+    gap: var(--p-space-2);
+    padding: 0 var(--p-space-3) var(--p-space-5);
+    }
+#dashboard-nav .brand > img {
+    height: 28px;
+    width: 28px;
+    }
+#dashboard-nav :is(.tabButton, .wikilink) {
+    align-items: center;
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--p-radius-sm);
+    box-sizing: border-box;
+    color: var(--p-ink-2);
+    cursor: pointer;
+    display: flex;
+    fill: currentColor;
+    flex-shrink: 0;
+    font-family: var(--p-font);
+    font-size: var(--p-text);
+    font-weight: 600;
+    gap: var(--p-space-3);
+    justify-content: flex-start;
+    letter-spacing: 0;
+    line-height: 1.4;
+    min-height: 40px;
+    padding: var(--p-space-2) var(--p-space-3);
+    text-align: start;
+    text-decoration: none;
+    transition: background-color 150ms var(--p-ease-out), color 150ms var(--p-ease-out);
+    width: 100%;
+    }
+#dashboard-nav :is(.tabButton, .wikilink):hover {
+    background-color: var(--p-surface-2);
+    color: var(--p-ink);
+    }
+#dashboard-nav :is(.tabButton, .wikilink) > .fa-icon {
+    flex-shrink: 0;
+    font-size: 16px;
+    justify-content: center;
+    padding: 0;
+    width: 20px;
+    }
+/* dom.on() の振り分けは、押された要素そのものがタブのときだけ働く */
+#dashboard-nav .tabButton > * {
+    pointer-events: none;
+    }
+#dashboard-nav .tabButton[aria-current="page"] {
+    background-color: var(--p-accent-soft);
+    color: var(--p-accent-text);
+    cursor: default;
+    }
+#dashboard-nav .wikilink {
+    margin-top: auto;
+    }
+#dashboard-nav .wikilink[href=""] {
+    display: none;
+    }
+
+/* ページ */
+.p-page {
+    box-sizing: border-box;
+    margin-inline: auto;
+    max-width: calc(var(--d-content) + 2 * var(--d-gutter));
+    padding: 0 var(--d-gutter) 64px;
+    width: 100%;
+    }
+.p-page.wide {
+    max-width: none;
+    padding-bottom: var(--p-space-4);
+    }
+.pageHead {
+    align-items: center;
+    background-color: var(--p-bg);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--p-space-2) var(--p-space-4);
+    justify-content: space-between;
+    padding: 28px 0 var(--p-space-4);
+    }
+.pageHead.sticky {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    }
+.pageHead h1 {
+    color: var(--p-ink);
+    font-size: var(--p-text-xl);
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0;
+    text-wrap: balance;
+    }
+.pageActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--p-space-2);
+    margin: 0;
+    }
+.pageLead {
+    color: var(--p-ink-2);
+    margin: 0 0 var(--p-space-4);
+    max-width: 70ch;
+    }
+
+/* 見出しとカード */
+.settingGroup {
+    margin-block: 0 28px;
+    }
+.settingGroup > h2 {
+    color: var(--p-ink);
+    font-size: var(--p-text);
+    font-weight: 700;
+    letter-spacing: 0;
+    margin: 0 0 var(--p-space-2);
+    }
+.settingGroup > .groupNote {
+    color: var(--p-ink-2);
+    font-size: var(--p-text-sm);
+    margin: 0 0 var(--p-space-3);
+    max-width: 70ch;
+    }
+.settingCard {
+    background-color: var(--p-surface);
+    border: 1px solid var(--p-line);
+    border-radius: var(--p-radius);
+    }
+
+/* 設定1行: 左に説明、右端に操作。チェックボックスはスイッチの形で見せる */
+.settingRow {
+    align-items: center;
+    display: flex;
+    gap: var(--p-space-3);
+    margin: 0;
+    min-height: 52px;
+    box-sizing: border-box;
+    padding: var(--p-space-2) var(--p-space-4);
+    position: relative;
+    }
+.settingRow ~ .settingRow::before {
+    border-top: 1px solid var(--p-line);
+    content: '';
+    inset: 0 var(--p-space-4) auto;
+    position: absolute;
+    }
+.settingRow > label {
+    align-items: center;
+    column-gap: var(--p-space-4);
+    cursor: pointer;
+    display: flex;
+    flex-direction: row-reverse;
+    flex-grow: 1;
+    justify-content: space-between;
+    min-width: 0;
+    }
+.settingRow > label:has([disabled]) {
+    cursor: default;
+    }
+.settingRow .rowText {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    }
+.settingRow .rowNote {
+    color: var(--p-ink-2);
+    font-size: var(--p-text-sm);
+    line-height: 1.5;
+    }
+.settingRow .checkbox {
+    border-radius: 999px;
+    height: 24px;
+    margin: 0;
+    width: 42px;
+    }
+.settingRow label:hover .checkbox:not([disabled]) {
+    background-color: transparent;
+    }
+.settingRow .checkbox > input[type="checkbox"] {
+    cursor: inherit;
+    }
+.settingRow .checkbox > input[type="checkbox"] + svg {
+    background-color: var(--p-off);
+    border: 1px solid transparent;
+    border-radius: 999px;
+    transition: background-color 180ms var(--p-ease-out);
+    }
+.settingRow .checkbox > input[type="checkbox"] + svg > path {
+    display: none;
+    }
+.settingRow .checkbox > input[type="checkbox"]:checked + svg {
+    background-color: var(--checkbox-checked-ink);
+    border-color: transparent;
+    }
+.settingRow .checkbox::after {
+    background-color: #fff;
+    border-radius: 50%;
+    content: '';
+    height: 18px;
+    inset-block-start: 3px;
+    inset-inline-start: 3px;
+    opacity: calc(1 - var(--native-control-opacity));
+    pointer-events: none;
+    position: absolute;
+    transition: inset-inline-start 180ms var(--p-ease-out);
+    width: 18px;
+    }
+.settingRow .checkbox:has(input:checked)::after {
+    inset-inline-start: 21px;
+    }
+:root.dark .settingRow .checkbox:has(input:checked)::after {
+    background-color: var(--p-accent-ink);
+    }
+:is(.checkbox, .radio):has(> input:focus-visible) {
+    outline: 2px solid var(--p-focus);
+    outline-offset: 2px;
+    }
+.settingRow .fa-icon.info {
+    font-size: 100%;
+    vertical-align: -1px;
+    }
+.settingRow select {
+    max-width: 60%;
+    min-height: 34px;
+    }
+
+/* ボタン。言語によらず画面と同じ書体にする */
+body button,
+:root.hidpi body button {
+    font-family: var(--p-font);
+    font-weight: 600;
+    letter-spacing: 0;
+    }
+button.danger:not([disabled]) {
+    background-color: var(--p-surface);
+    border: 1px solid var(--p-line);
+    color: var(--p-danger);
+    fill: currentColor;
+    }
+
+/* フィルターリスト: グループごとに1枚のカード */
+#lists > .listEntries {
+    display: flex;
+    flex-direction: column;
+    gap: var(--p-space-3);
+    margin: 0;
+    }
+#lists > .listEntries > .listEntry,
+#lists > .listEntry {
+    align-items: stretch;
+    background-color: var(--p-surface);
+    border: 1px solid var(--p-line);
+    border-radius: var(--p-radius);
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--p-space-1);
+    }
+#lists > .listEntry {
+    margin-block-start: var(--p-space-3);
+    }
+#lists .listEntry > .detailbar {
+    align-items: center;
+    border-radius: var(--p-radius-sm);
+    box-sizing: border-box;
+    column-gap: var(--p-space-2);
+    display: flex;
+    margin: 0;
+    min-height: 36px;
+    padding: var(--p-space-1) var(--p-space-3);
+    white-space: normal;
+    width: 100%;
+    }
+#lists .listEntry > .detailbar:hover {
+    background-color: var(--p-surface-2);
+    }
+#lists .listEntry > .detailbar > label {
+    min-width: 0;
+    }
+#lists .listname {
+    margin: 0;
+    overflow-wrap: anywhere;
+    }
+#lists > .listEntries > .listEntry > .detailbar,
+#lists > .listEntry > .detailbar {
+    cursor: pointer;
+    min-height: 44px;
+    }
+#lists > .listEntries > .listEntry > .detailbar > .listname,
+#lists > .listEntry > .detailbar > .listname {
+    color: var(--p-ink);
+    flex-grow: 1;
+    font-size: var(--p-text);
+    font-weight: 700;
+    }
+#lists .listEntry:not([data-parent="root"], [data-role="rootnode"]) > .listEntries {
+    margin-inline-start: 26px;
+    }
+#lists :is(.count, .nodestats) {
+    align-self: center;
+    color: var(--p-ink-2);
+    font-size: var(--p-text-sm);
+    font-variant-numeric: tabular-nums;
+    }
+#lists .listExpander {
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--p-radius-sm);
+    color: var(--p-ink-2);
+    cursor: pointer;
+    fill: currentColor;
+    flex-shrink: 0;
+    font-size: 12px;
+    justify-content: center;
+    min-height: 24px;
+    min-width: 24px;
+    padding: 0;
+    top: 0;
+    }
+#lists .listExpander:hover {
+    background-color: var(--p-surface-hover);
+    transform: none;
+    }
+#lists .listExpander svg {
+    transition: transform 180ms var(--p-ease-out);
+    }
+#lists .iconbar {
+    align-items: center;
+    margin-inline-start: auto;
+    }
+.listTools {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--p-space-2) var(--p-space-4);
+    justify-content: space-between;
+    margin-block-end: var(--p-space-3);
+    }
+.listTools .stats {
+    color: var(--p-ink-2);
+    font-size: var(--p-text-sm);
+    font-variant-numeric: tabular-nums;
+    }
+.p-page .searchfield {
+    margin: 0;
+    max-width: 100%;
+    }
+.p-page .searchfield input {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 36px;
+    width: 280px;
+    }
+.p-page .searchfield .fa-icon {
+    color: var(--p-ink-2);
+    fill: currentColor;
+    inset-inline: auto 10px;
+    pointer-events: none;
+    }
+
+/* 編集画面の枠。画面の残りの高さを使い切る */
+.editorFrame {
+    background-color: var(--p-surface);
+    border: 1px solid var(--p-line);
+    border-radius: var(--p-radius);
+    box-sizing: border-box;
+    overflow: hidden;
+    }
+body > .editorFrame {
+    margin: 0 var(--d-gutter) var(--p-space-5);
+    }
+body > .editorFrame.cm-maximized {
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+    z-index: 20;
+    }
+
+/* 情報ページ */
+.aboutVersion {
+    color: var(--p-ink);
+    font-size: var(--p-text-lg);
+    font-weight: 700;
+    }
+.settingCard.prose {
+    padding: var(--p-space-4);
+    }
+.settingCard.prose > :first-child {
+    margin-top: 0;
+    }
+.settingCard.prose > :last-child {
+    margin-bottom: 0;
+    }
+.linkRow {
+    align-items: center;
+    display: flex;
+    min-height: 44px;
+    padding: 0 var(--p-space-4);
+    }
+.linkRow ~ .linkRow {
+    border-top: 1px solid var(--p-line);
+    }
+.settingCard > details {
+    padding: var(--p-space-3) var(--p-space-4);
+    }
+.settingCard > details ~ details {
+    border-top: 1px solid var(--p-line);
+    }
+.settingCard summary {
+    cursor: pointer;
+    font-weight: 600;
+    }
+.settingCard pre {
+    margin-bottom: 0;
+    overflow: auto;
+    }
+
+@media (max-width: 760px) {
+    :root {
+        --d-gutter: 16px;
+        }
+    body.p-shell {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        }
+    #dashboard-nav {
+        align-items: center;
+        border-block-end: 1px solid var(--p-line);
+        border-inline-end: 0;
+        flex-direction: row;
+        height: auto;
+        overflow: auto hidden;
+        padding: var(--p-space-2) var(--p-space-3);
+        scrollbar-width: thin;
+        z-index: 20;
+        }
+    #dashboard-nav .brand {
+        padding: 0 var(--p-space-2) 0 0;
+        }
+    #dashboard-nav .brand > span {
+        display: none;
+        }
+    #dashboard-nav :is(.tabButton, .wikilink) {
+        gap: var(--p-space-2);
+        white-space: nowrap;
+        width: auto;
+        }
+    #dashboard-nav .wikilink {
+        margin-top: 0;
+        }
+    .pageHead {
+        padding-top: var(--p-space-4);
+        }
+    body.p-shell .pageHead.sticky {
+        position: static;
+        }
+    .p-page {
+        padding-bottom: 40px;
+        }
+    }
+@media (prefers-reduced-motion: reduce) {
+    #dashboard-nav *,
+    .settingRow .checkbox > input[type="checkbox"] + svg,
+    .settingRow .checkbox::after,
+    #lists .listExpander svg {
+        transition: none;
+        }
+    }
+@media (forced-colors: active) {
+    .settingRow .checkbox > input[type="checkbox"] + svg {
+        border-color: ButtonText;
+        }
+    .settingRow .checkbox::after {
+        background-color: ButtonText;
+        forced-color-adjust: none;
+        }
+    #dashboard-nav .tabButton[aria-current="page"] {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+        }
+    }

@@ -13,18 +13,24 @@ body {
     overflow-y: auto;
     width: 100%;
     }
-.body {
+.p-page {
     flex-shrink: 0;
     }
 /* https://github.com/uBlockOrigin/uBlock-issues/issues/3058 */
 :root.mobile body {
     min-height: unset;
     }
-html:not(.mobile) [data-i18n="1pTrustWarning"] {
-    font-weight: bold;
+.editorOptions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    }
+.editorOptions > .settingRow::before {
+    content: none;
     }
 .codeMirrorContainer {
+    flex-basis: 0;
     flex-grow: 1;
+    min-height: 8em;
     }
 #userFilters {
     min-height: 8em;

@@ -107,15 +107,24 @@ components:
     rounded: "{rounded.radius-sm}"
     height: "40px"
     padding: "0 16px"
-  dashboard-tab:
+  dashboard-nav-item:
     textColor: "{colors.ink-muted}"
     typography: "{typography.title}"
-    height: "48px"
-    padding: "2px 12px 0"
-  dashboard-tab-hover:
+    rounded: "{rounded.radius-sm}"
+    height: "40px"
+    padding: "8px 12px"
+  dashboard-nav-item-hover:
+    backgroundColor: "{colors.well}"
     textColor: "{colors.ink}"
-  dashboard-tab-selected:
+  dashboard-nav-item-selected:
+    backgroundColor: "{colors.teal-halo}"
     textColor: "{colors.teal-text}"
+  setting-card:
+    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.radius}"
+  setting-row:
+    height: "52px"
+    padding: "8px 16px"
   mode-card:
     backgroundColor: "{colors.surface}"
     rounded: "{rounded.radius}"

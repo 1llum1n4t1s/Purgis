@@ -33,6 +33,11 @@ colors:
   focus: "#0f8f86"
   focus-dark: "#4cc9be"
 typography:
+  page-title:
+    fontFamily: "\"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 700
+    lineHeight: 1.3
   headline:
     fontFamily: &ui "\"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif"
     fontSize: "17px"
@@ -104,9 +109,9 @@ The system rejects the uBlock Origin dashboard-in-a-popup, with its rows of coun
 - [Design tokens](docs/design/design-tokens.md): the full token set (normative tokens are in the frontmatter above).
 - [Component tokens](docs/design/component-tokens.md): default `components` values that reference the token groups.
 - [Colors](docs/design/colors.md): the teal accent, neutrals and the Teal Means On / Both Modes rules.
-- [Typography](docs/design/typography.md): the system Japanese UI sans and the three-size hierarchy.
+- [Typography](docs/design/typography.md): the system Japanese UI sans and the size hierarchy.
 - [Layout, elevation and shapes](docs/design/layout-and-surfaces.md): spacing, flat one-level cards and corners.
-- [Components](docs/design/components.md): power button, site pill, strength control, block page, dashboard tabs and inputs.
+- [Components](docs/design/components.md): power button, site pill, strength control, block page, dashboard sidebar, setting cards and inputs.
 - [Do's and don'ts](docs/design/dos-and-donts.md): key characteristics and guard rails for new screens.
 - [Scriptlet injection data](docs/design/scriptlet-injection.md): the packed string format shared by the scriptlet generator and the injected template.
 - [Cosmetic filter data](docs/design/cosmetic-filter-data.md): how Purgis Lite stores and looks up element-hiding filters.

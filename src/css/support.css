@@ -3,20 +3,23 @@
     100% { transform: rotate(360deg); }
     }
 
-body {
-    margin-bottom: 6rem;
+.p-page > .settingCard {
+    margin-block-end: var(--p-space-3);
     }
-
-.body > div {
-    max-width: 800px;
+.settingCard > h2 {
+    font-size: var(--p-text);
+    margin: 0;
     }
-h3 {
-    color: var(--fieldset-header-ink);
-    margin-bottom: 0;
+.settingCard > .supportEntry p {
+    margin: 0;
+    }
+.settingCard > .supportEntry p ~ p {
+    margin-block-start: var(--p-space-2);
     }
 .supportEntry {
     display: flex;
-    margin-block: 1em;
+    gap: var(--p-space-3);
+    margin-block: var(--p-space-2) 0;
     }
 :root.mobile .supportEntry {
     flex-direction: column;
@@ -44,10 +47,10 @@ h3 {
     min-width: 50%;
     max-width: calc(100% - 1em);
     }
-body:not(.filterIssue) .body > div.e {
+body:not(.filterIssue) .p-page > div.e {
     display: none;
 }
-body.filterIssue .body > div:not(.e) {
+body.filterIssue .p-page > div:not(.e) {
     display: none;
 }
 body.filterIssue #moreButton {

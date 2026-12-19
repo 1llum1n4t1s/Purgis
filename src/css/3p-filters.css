@@ -2,15 +2,6 @@
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
     }
-body {
-    margin-bottom: 6rem;
-    }
-#actions {
-    background-color: var(--surface-1);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    }
 #buttonUpdate.active {
     pointer-events: none;
     }
@@ -29,24 +20,12 @@ body.working #actions button {
     pointer-events: none;
     }
 
-.listExpander {
-    font-size: 18px;
-    padding: 0;
-    }
-.listExpander:first-child {
-    justify-content: flex-start;
-    min-width: 20px;
-    }
-.listExpander:not(:first-child) {
-    color: var(--checkbox-checked-ink);
-        fill: var(--checkbox-checked-ink);
-    }
 .listExpander svg {
     transform: rotate(90deg);
     transform-origin: 50%;
     }
 
-#lists .fa-icon:hover {
+#lists .fa-icon:not(.listExpander):hover {
     transform: scale(1.25);
     }
 
@@ -54,10 +33,6 @@ body.working #actions button {
     transform: rotate(180deg);
     }
 
-#lists .searchfield {
-    margin-block-start: calc(var(--font-size) * 0.75);
-    margin-inline-start: var(--checkbox-size);
-    }
 #lists.searchMode > .listEntries .listEntries,
 #lists.searchMode > .listEntries .listEntry.searchMatch {
     display: flex !important;
@@ -72,28 +47,22 @@ body.working #actions button {
 #listsOfBlockedHostsPrompt {
     cursor: pointer;
     }
+#lists .rootstats {
+    align-items: center;
+    display: inline-flex;
+    gap: var(--p-space-1);
+    }
 
 #lists .listEntries {
     display: flex;
     flex-direction: column;
-    margin-inline-start: var(--checkbox-size);
-    }
-#lists > .listEntries {
-    margin-inline-start: 0;
     }
 #lists .listEntry {
-    align-items: flex-start;
+    align-items: stretch;
     flex-direction: column;
-    margin-bottom: 0;
-    margin-inline-start: 0;
-    white-space: nowrap;
     }
 #lists .listEntry[data-key="user"] {
     margin-top: 0;
-    }
-#lists .listEntry > .detailbar {
-    column-gap: calc(var(--default-gap-xxsmall) + 2px);
-    display: inline-flex;
     }
 #lists .listEntry[data-key="user"] > .detailbar {
     display: none;
@@ -107,13 +76,6 @@ body.working #actions button {
 #lists .listEntry:not([data-parent="root"]):not(.expanded) > .listEntries > .listEntry {
     display: none;
     }
-#lists .nodestats {
-    align-self: flex-end;
-    color: var(--info0-ink);
-        fill: var(--info0-ink);
-    cursor: default;
-    font-size: var(--font-size-smaller);
-}
 #lists .iconbar {
     column-gap: var(--default-gap-xxsmall);
     color: var(--info0-ink);
@@ -161,8 +123,7 @@ body.working #actions button {
     }
 #lists .listEntry .leafstats {
     align-items: flex-end;
-    color: var(--info0-ink);
-        fill: var(--info0-ink);
+    color: var(--p-ink-2);
     display: none;
     font-size: var(--font-size-xsmall);
     margin-inline-start: calc(var(--checkbox-size) + var(--checkbox-margin-end));
@@ -220,18 +181,18 @@ body.working #lists .listEntry.checked.obsolete:not(.cached) > .detailbar .iconb
 #lists .listEntry[data-role="import"].expanded .listExpander svg {
     transform: rotate(180deg);
     }
-#lists .listEntry[data-role="import"].expanded textarea {
-    visibility: visible;
+#lists .listEntry[data-role="import"]:not(.expanded) textarea {
+    display: none;
     }
 #lists .listEntry[data-role="import"] textarea {
-    border: 1px solid #ccc;
+    background-color: var(--p-bg);
+    border: 1px solid var(--p-line);
+    border-radius: var(--p-radius-sm);
     box-sizing: border-box;
-    display: block;
-    font-size: smaller;
-    height: 6em;
-    margin: 0;
+    color: var(--p-ink);
+    height: 8em;
+    margin: var(--p-space-1) var(--p-space-3) var(--p-space-3);
+    padding: var(--p-space-2) var(--p-space-3);
     resize: vertical;
-    visibility: hidden;
     white-space: pre;
-    width: 100%;
     }

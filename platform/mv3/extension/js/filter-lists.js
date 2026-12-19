@@ -23,6 +23,7 @@ import { dom, qs$, qsa$ } from './dom.js';
 import { hashFromIterable, nodeFromTemplate } from './dashboard.js';
 import { i18n, i18n$ } from './i18n.js';
 import { localRead, localWrite, sendMessage } from './ext.js';
+import { watchListExpanders } from './shared/list-expander.js';
 
 /******************************************************************************/
 
@@ -563,3 +564,8 @@ async function start() {
 }
 
 dom.onFirstShown(start, qs$('section[data-pane="rulesets"]'));
+
+// Purgis
+watchListExpanders(qs$('#lists'), entry => dom.cl.has(entry, 'hideUnused') === false);
+
+/******************************************************************************/

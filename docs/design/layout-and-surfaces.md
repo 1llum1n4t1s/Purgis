@@ -6,7 +6,7 @@ The popup is a single 340px column in both editions. The header holds the icon, 
 
 Spacing follows a 4px base: 4, 8, 12, 16 and 24px (`--p-space-1` to `--p-space-5`). Gaps between siblings are mostly 12px. Card padding is 12 to 16px in the popup and 24px on block pages (16px on mobile).
 
-Dashboard pages use a centred content column of `min(640px, 100%)`. The tab strip spans the full width while its tabs align with the content column. Block pages centre one card of `min(100%, 640px)` with top padding of `clamp(16px, 8vh, 72px)`. The MV3 settings mode cards sit three across and stack to one column at 480px and below. Touch devices get the upstream `:root.mobile` adjustments.
+The dashboard is a 232px sidebar beside the page. Settings, filter lists, support and about pages use a centred content column of 840px with 32px gutters; editor pages use the full width. Groups are 28px apart. At 760px and below the sidebar becomes a top bar and gutters shrink to 16px. These sizes are the `--d-*` properties in `src/css/purgis-dashboard.css`. Block pages centre one card of `min(100%, 640px)` with top padding of `clamp(16px, 8vh, 72px)`. The MV3 settings mode cards sit three across and wrap when a card would be narrower than 200px. Touch devices get the upstream `:root.mobile` adjustments.
 
 ## Elevation & Depth
 
@@ -25,5 +25,5 @@ Popups and dashboards are flat. Panels are separated by a surface tone and a hai
 - **Controls:** 8px corners (`--p-radius-sm`) on tools, icon buttons, switches, wells, segmented tracks and block-page buttons. Segments inside a track and dashboard inputs currently use a 6px corner, a literal value outside the token scale.
 - **Pills:** fully rounded (999px) for the site pill, switch tracks and count badges.
 - **Circles:** the power button (88px) and the block-page warning badge (72px, 56px on mobile).
-- **Tabs:** square, marked by a 2px bottom border instead of a fill.
+- **Sidebar items:** 8px corners, marked by a Teal Halo fill on the current page.
 

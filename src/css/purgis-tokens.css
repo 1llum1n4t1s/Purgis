@@ -15,6 +15,7 @@
     --p-text-sm: 12px;
     --p-text: 14px;
     --p-text-lg: 17px;
+    --p-text-xl: 24px;
     --p-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
     /* ライト（既定） */

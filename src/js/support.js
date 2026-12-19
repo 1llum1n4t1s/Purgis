@@ -261,7 +261,6 @@ async function updateFilterLists() {
 /******************************************************************************/
 
 const cmEditor = new CodeMirror(qs$('#supportData'), {
-    autofocus: true,
     readOnly: true,
     styleActiveLine: true,
 });

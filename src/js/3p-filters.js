@@ -22,6 +22,7 @@
 import { dom, qs$, qsa$ } from './dom.js';
 import { i18n, i18n$ } from './i18n.js';
 import { onBroadcast } from './broadcast.js';
+import { watchListExpanders } from './shared/list-expander.js';
 
 /******************************************************************************/
 
@@ -799,7 +800,7 @@ dom.on('#lists', 'click', '.listExpander', ev => {
     ev.preventDefault();
 });
 
-dom.on('#lists', 'click', '[data-parent="root"] > .detailbar .listname', ev => {
+dom.on('#lists', 'click', '[data-parent="root"] > .detailbar, [data-parent="root"] > .detailbar .listname', ev => {
     const listEntry = ev.target.closest('.listEntry');
     if ( listEntry === null ) { return; }
     const listkey = listEntry.dataset.key;
@@ -808,7 +809,7 @@ dom.on('#lists', 'click', '[data-parent="root"] > .detailbar .listname', ev => {
     ev.preventDefault();
 });
 
-dom.on('#lists', 'click', '[data-role="import"] > .detailbar .listname', ev => {
+dom.on('#lists', 'click', '[data-role="import"] > .detailbar, [data-role="import"] > .detailbar .listname', ev => {
     const expandable = ev.target.closest('.listEntry');
     if ( expandable === null ) { return; }
     dom.cl.toggle(expandable, 'expanded');
@@ -905,5 +906,10 @@ renderFilterLists().then(( ) => {
     if ( listsetDetails.autoUpdate !== true ) { return; }
     buttonUpdateHandler();
 });
+
+/******************************************************************************/
+
+// Purgis
+watchListExpanders(qs$('#lists'), entry => dom.cl.has(entry, 'expanded'));
 
 /******************************************************************************/

@@ -12,11 +12,13 @@ body {
     overflow: hidden;
     width: 100%;
     }
-.body {
+.p-page {
     flex-shrink: 0;
     }
 .codeMirrorContainer {
+    flex-basis: 0;
     flex-grow: 1;
+    min-height: 8em;
     }
 #whitelist {
     text-align: left;

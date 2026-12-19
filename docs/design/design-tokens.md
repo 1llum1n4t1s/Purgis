@@ -37,6 +37,11 @@ colors:
   focus: "#0f8f86"
   focus-dark: "#4cc9be"
 typography:
+  page-title:
+    fontFamily: "\"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif"
+    fontSize: "24px"
+    fontWeight: 700
+    lineHeight: 1.3
   headline:
     fontFamily: "\"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif"
     fontSize: "17px"

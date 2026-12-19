@@ -4,7 +4,7 @@
 - One hero control per surface: the power button in the popup, the safe "Back" button on block pages.
 - Teal means on: one accent, reserved for state, links and the primary action.
 - Flat, one-level cards with 12px corners, hairline borders and tonal wells inside.
-- One system Japanese UI sans, three sizes (12, 14, 17px), hierarchy by weight.
+- One system Japanese UI sans, three sizes (12, 14, 17px) plus 24px for dashboard page titles, hierarchy by weight.
 - OS light and dark, both fully specified for every colour.
 - The same layout, words and captions in both editions (Purgis and Purgis Lite).
 

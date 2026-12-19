@@ -12,7 +12,7 @@
 
 <link rel="stylesheet" href="css/dashboard-base.css">
 <link rel="stylesheet" href="css/dashboard-common.css">
-<link rel="stylesheet" href="css/filtering-mode.css">
+<link rel="stylesheet" href="css/purgis-dashboard.css">
 <link rel="stylesheet" href="css/settings.css">
 <link rel="stylesheet" href="css/filter-editor.css">
 <link rel="stylesheet" href="css/develop.css">
@@ -20,138 +20,115 @@
 <link rel="icon" type="image/png" href="img/icon_64.png"/>
 </head>
 
-<body data-pane="settings" class="loading">
+<body data-pane="settings" class="p-shell loading">
+
+<nav id="dashboard-nav">
+    <div class="brand"><img src="img/icon_64.png" alt=""><span data-i18n="extName"></span></div>
+    <button class="tabButton" type="button" data-pane="settings"><span class="fa-icon">cog</span><span data-i18n="settingsPageName"></span></button>
+    <button class="tabButton" type="button" data-pane="rulesets"><span class="fa-icon">list-alt</span><span data-i18n="aboutFilterLists"></span></button>
+    <button class="tabButton" type="button" data-pane="filters"><span class="fa-icon">filter</span><span data-i18n="customFiltersPageName"></span></button>
+    <button class="tabButton" type="button" data-pane="develop"><span class="fa-icon">code</span><span data-i18n="developPageName"></span></button>
+    <button class="tabButton" type="button" data-pane="about"><span class="fa-icon">info-circle</span><span data-i18n="aboutPageName"></span></button>
+</nav>
 
 <!-- -------- -->
-<header>
-    <nav id="dashboard-nav">
-        <span class="logo"><img data-i18n-title="extName" src="img/icon_64.png" alt="Purgis Lite"></span><!--
-     --><button class="tabButton" type="button" data-pane="settings" data-i18n="settingsPageName" tabindex="0"></button><!--
-     --><button class="tabButton" type="button" data-pane="rulesets" data-i18n="aboutFilterLists" tabindex="0"></button><!--
-     --><button class="tabButton" type="button" data-pane="filters" data-i18n="customFiltersPageName"tabindex="0"></button><!--
-     --><button class="tabButton" type="button" data-pane="develop" data-i18n="developPageName"tabindex="0"></button><!--
-     --><button class="tabButton" type="button" data-pane="about" data-i18n="aboutPageName" tabindex="0"></button>
-    </nav>
-    <!-- -------- -->
-    <div data-pane-related="rulesets">
-        <p><span id="commit-spinner" class="fa-icon">spinner</span> <span id="listsOfBlockedHostsPrompt"></span></p>
-        <p id="dnrError"></p>
-        <p><input id="findInLists" type="search" spellcheck="false" placeholder="findListsPlaceholder" /></p>
-    </div>
-</header>
-
-<!-- -------- -->
-<section data-pane="settings">
-    <div>
-        <h3 data-i18n="defaultFilteringModeSectionLabel"></h3>
-        <p data-i18n="defaultFilteringModeDescription"></p>
+<section data-pane="settings" class="p-page">
+    <header class="pageHead"><h1 data-i18n="settingsPageName"></h1></header>
+    <div id="modeGroup" class="settingGroup">
+        <h2 data-i18n="defaultFilteringModeSectionLabel"></h2>
+        <p class="groupNote" data-i18n="defaultFilteringModeDescription"></p>
         <div id="defaultFilteringMode">
             <label class="filteringModeCard">
-                <div>
-                    <span><span class="input radio"><input type="radio" name="filteringMode" value="1"><svg viewBox="0 0 24 24"><path d="M 12 0 A 12 12 0 0 0 0 12 A 12 12 0 0 0 12 24 A 12 12 0 0 0 24 12 A 12 12 0 0 0 12 0 z M 12 2.5 A 9.5 9.5 0 0 1 21.5 12 A 9.5 9.5 0 0 1 12 21.5 A 9.5 9.5 0 0 1 2.5 12 A 9.5 9.5 0 0 1 12 2.5 z"/><circle cx="12" cy="12" r="7"/></svg></span><span data-i18n="filteringMode1Name">_</span></span>
-                </div>
-                <div>
-                    <div class="filteringModeSlider" data-level="1">
-                        <div class="filteringModeButton"><div></div></div>
-                        <span data-level="0"></span>
-                        <span data-level="1"></span>
-                        <span data-level="2"></span>
-                        <span data-level="3"></span>
-                    </div>
-                </div>
-                <div data-i18n="basicFilteringModeDescription"></div>
+                <span class="modeHead"><span class="input radio"><input type="radio" name="filteringMode" value="1"><svg viewBox="0 0 24 24"><path d="M 12 0 A 12 12 0 0 0 0 12 A 12 12 0 0 0 12 24 A 12 12 0 0 0 24 12 A 12 12 0 0 0 12 0 z M 12 2.5 A 9.5 9.5 0 0 1 21.5 12 A 9.5 9.5 0 0 1 12 21.5 A 9.5 9.5 0 0 1 2.5 12 A 9.5 9.5 0 0 1 12 2.5 z"/><circle cx="12" cy="12" r="7"/></svg></span><span data-i18n="filteringMode1Name">_</span><span class="modeMeter" data-level="1" aria-hidden="true"><i></i><i></i><i></i></span></span>
+                <span class="modeNote" data-i18n="basicFilteringModeDescription"></span>
             </label>
             <label class="filteringModeCard">
-                <div>
-                    <span><span class="input radio"><input type="radio" name="filteringMode" value="2"><svg viewBox="0 0 24 24"><path d="M 12 0 A 12 12 0 0 0 0 12 A 12 12 0 0 0 12 24 A 12 12 0 0 0 24 12 A 12 12 0 0 0 12 0 z M 12 2.5 A 9.5 9.5 0 0 1 21.5 12 A 9.5 9.5 0 0 1 12 21.5 A 9.5 9.5 0 0 1 2.5 12 A 9.5 9.5 0 0 1 12 2.5 z"/><circle cx="12" cy="12" r="7"/></svg></span><span data-i18n="filteringMode2Name">_</span></span>
-                </div>
-                <div>
-                    <div class="filteringModeSlider" data-level="2">
-                        <div class="filteringModeButton"><div></div></div>
-                        <span data-level="0"></span>
-                        <span data-level="1"></span>
-                        <span data-level="2"></span>
-                        <span data-level="3"></span>
-                    </div>
-                </div>
-                <div data-i18n="optimalFilteringModeDescription"></div>
+                <span class="modeHead"><span class="input radio"><input type="radio" name="filteringMode" value="2"><svg viewBox="0 0 24 24"><path d="M 12 0 A 12 12 0 0 0 0 12 A 12 12 0 0 0 12 24 A 12 12 0 0 0 24 12 A 12 12 0 0 0 12 0 z M 12 2.5 A 9.5 9.5 0 0 1 21.5 12 A 9.5 9.5 0 0 1 12 21.5 A 9.5 9.5 0 0 1 2.5 12 A 9.5 9.5 0 0 1 12 2.5 z"/><circle cx="12" cy="12" r="7"/></svg></span><span data-i18n="filteringMode2Name">_</span><span class="modeMeter" data-level="2" aria-hidden="true"><i></i><i></i><i></i></span></span>
+                <span class="modeNote" data-i18n="optimalFilteringModeDescription"></span>
             </label>
             <label class="filteringModeCard">
-                <div>
-                    <span><span class="input radio"><input type="radio" name="filteringMode" value="3"><svg viewBox="0 0 24 24"><path d="M 12 0 A 12 12 0 0 0 0 12 A 12 12 0 0 0 12 24 A 12 12 0 0 0 24 12 A 12 12 0 0 0 12 0 z M 12 2.5 A 9.5 9.5 0 0 1 21.5 12 A 9.5 9.5 0 0 1 12 21.5 A 9.5 9.5 0 0 1 2.5 12 A 9.5 9.5 0 0 1 12 2.5 z"/><circle cx="12" cy="12" r="7"/></svg></span><span data-i18n="filteringMode3Name">_</span></span>
-                </div>
-                <div>
-                    <div class="filteringModeSlider" data-level="3">
-                        <div class="filteringModeButton"><div></div></div>
-                        <span data-level="0"></span>
-                        <span data-level="1"></span>
-                        <span data-level="2"></span>
-                        <span data-level="3"></span>
-                    </div>
-                </div>
-                <div data-i18n="completeFilteringModeDescription"></div>
+                <span class="modeHead"><span class="input radio"><input type="radio" name="filteringMode" value="3"><svg viewBox="0 0 24 24"><path d="M 12 0 A 12 12 0 0 0 0 12 A 12 12 0 0 0 12 24 A 12 12 0 0 0 24 12 A 12 12 0 0 0 12 0 z M 12 2.5 A 9.5 9.5 0 0 1 21.5 12 A 9.5 9.5 0 0 1 12 21.5 A 9.5 9.5 0 0 1 2.5 12 A 9.5 9.5 0 0 1 12 2.5 z"/><circle cx="12" cy="12" r="7"/></svg></span><span data-i18n="filteringMode3Name">_</span><span class="modeMeter" data-level="3" aria-hidden="true"><i></i><i></i><i></i></span></span>
+                <span class="modeNote" data-i18n="completeFilteringModeDescription"></span>
             </label>
         </div>
     </div>
-    <div>
-        <h3 data-i18n="behaviorSectionLabel"></h3>
-        <p><label id="autoReload" data-i18n="autoReloadLabel"><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span>_</label>
-        </p>
-        <p><label id="showBlockedCount" data-i18n="showBlockedCountLabel"><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span>_</label>
-        <p data-platform-exclude="safari"><label id="strictBlockMode" data-i18n="enableStrictBlockLabel"><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span>_</label><legend data-i18n="enableStrictBlockLegend"></legend>
-        <p><label id="popupBlockMode" data-i18n="enablePopupBlockLabel"><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span>_</label><legend data-i18n="enablePopupBlockLegend"></legend>
-        <p id="developerMode"><label data-i18n="developerModeLabel"><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span>_</label><legend data-i18n="developerModeLegend"></legend>
+    <div class="settingGroup">
+        <h2 data-i18n="behaviorSectionLabel"></h2>
+        <div class="settingCard">
+        <div class="settingRow"><label id="autoReload"><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span data-i18n="autoReloadLabel"></span></span></label></div>
+        <div class="settingRow"><label id="showBlockedCount"><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span data-i18n="showBlockedCountLabel"></span></span></label></div>
+        <div class="settingRow" data-platform-exclude="safari"><label id="strictBlockMode"><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span data-i18n="enableStrictBlockLabel"></span><span class="rowNote" data-i18n="enableStrictBlockLegend"></span></span></label></div>
+        <div class="settingRow"><label id="popupBlockMode"><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span data-i18n="enablePopupBlockLabel"></span><span class="rowNote" data-i18n="enablePopupBlockLegend"></span></span></label></div>
+        <div id="developerMode" class="settingRow"><label><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span data-i18n="developerModeLabel"></span><span class="rowNote" data-i18n="developerModeLegend"></span></span></label></div>
+        </div>
     </div>
-    <div>
-        <h3 data-i18n="settingsBackupRestoreLabel">_</h3>
-        <p data-i18n="settingsBackupRestoreSummary">_</p>
-        <p>
-            <button class="iconified dontshrink" type="button"><span class="fa-icon">download-alt</span><span data-i18n="backupButton">_</span><span class="hover"></span></button>
-            <button class="iconified dontshrink" type="button"><span class="fa-icon">upload-alt</span><span data-i18n="restoreButton">_</span><span class="hover"></span></button><input type="file" accept="application/json">
-            <button class="iconified dontshrink" type="button"><span class="fa-icon">undo</span><span data-i18n="resetToDefaultButton">_</span><span class="hover"></span></button><input type="file" accept="application/json">
-        </p>
+    <div class="settingGroup">
+        <h2 data-i18n="settingsBackupRestoreLabel">_</h2>
+        <div class="settingCard backupCard">
+            <p data-i18n="settingsBackupRestoreSummary">_</p>
+            <div class="pageActions">
+                <button class="iconified dontshrink" type="button"><span class="fa-icon">download-alt</span><span data-i18n="backupButton">_</span><span class="hover"></span></button>
+                <button class="iconified dontshrink" type="button"><span class="fa-icon">upload-alt</span><span data-i18n="restoreButton">_</span><span class="hover"></span></button><input type="file" accept="application/json">
+                <button class="iconified dontshrink danger" type="button"><span class="fa-icon">undo</span><span data-i18n="resetToDefaultButton">_</span><span class="hover"></span></button>
+            </div>
+        </div>
     </div>
 </section>
 
 <!-- -------- -->
-<section data-pane="rulesets">
+<section data-pane="rulesets" class="p-page">
+    <header class="pageHead sticky">
+        <h1 data-i18n="aboutFilterLists"></h1>
+        <div class="searchfield"><input id="findInLists" type="search" spellcheck="false" placeholder="findListsPlaceholder"></div>
+    </header>
+    <div class="listTools">
+        <span class="stats"><span id="listsOfBlockedHostsPrompt"></span> <span id="commit-spinner" class="fa-icon">spinner</span></span>
+    </div>
+    <p id="dnrError" role="alert"></p>
     <div id="lists"></div>
     <aside>
-        <p class="userScriptsInfo"><span data-i18n="customListImportUserScriptsInfo"></span> <span data-i18n="userScriptsInfo"></span></p>
-        <details class="importRulesetURL"><summary data-i18n="customListImportLabel">_</summary>
-        <p>
-            <input type="url" spellcheck="false" placeholder="customListImportPlaceholder">
-            <button class="iconified dontshrink" type="button"><span class="fa-icon">check</span><span data-i18n="addButton">_</span><span class="hover"></span></button>
-        </p>
-        </details>
-    </aside>
-</section>
-
-<!-- -------- -->
-<section data-pane="filters">
-    <ul class="hostnames"></ul>
-    <aside>
-        <details class="importFromText"><summary data-i18n="customFiltersImportExportLabel">_</summary>
-            <div><textarea spellcheck="false" placeholder="customFiltersImportTextareaPlaceholder"></textarea></div>
+        <div class="settingCard">
+            <details class="importRulesetURL"><summary data-i18n="customListImportLabel">_</summary>
+            <p class="userScriptsInfo"><span data-i18n="customListImportUserScriptsInfo"></span> <span data-i18n="userScriptsInfo"></span></p>
             <p>
+                <input type="url" spellcheck="false" placeholder="customListImportPlaceholder">
                 <button class="iconified dontshrink" type="button"><span class="fa-icon">check</span><span data-i18n="addButton">_</span><span class="hover"></span></button>
-                <button class="iconified dontshrink" type="button"><span class="fa-icon">download-alt</span><span data-i18n="importAndAppendButton">_</span><span class="hover"></span></button>
-                <button class="iconified dontshrink" type="button"><span class="fa-icon">upload-alt</span><span data-i18n="exportButton">_</span><span class="hover"></span></button><input type="file" accept="text/plain">
             </p>
-        </details>
-    </aside>
-    <aside id="sandboxEditor">
-        <h3 data-i18n="sandboxEditorLabel">_</h3>
-        <p class="userScriptsInfo"><span data-i18n="sandboxEditorUserScriptsInfo"></span> <span data-i18n="userScriptsInfo"></span></p>
-        <div class="cm-container"></div>
+            </details>
+        </div>
     </aside>
 </section>
 
 <!-- -------- -->
-<section data-pane="develop">
-    <div>
-        <p>
-            <label for="editors" data-i18n="developDropdownLabel"></label> <select id="editors">
+<section data-pane="filters" class="p-page">
+    <header class="pageHead"><h1 data-i18n="customFiltersPageName"></h1></header>
+    <ul class="hostnames settingCard"></ul>
+    <aside>
+        <div class="settingCard">
+            <details class="importFromText"><summary data-i18n="customFiltersImportExportLabel">_</summary>
+                <div><textarea spellcheck="false" placeholder="customFiltersImportTextareaPlaceholder"></textarea></div>
+                <p class="pageActions">
+                    <button class="iconified dontshrink" type="button"><span class="fa-icon">check</span><span data-i18n="addButton">_</span><span class="hover"></span></button>
+                    <button class="iconified dontshrink" type="button"><span class="fa-icon">download-alt</span><span data-i18n="importAndAppendButton">_</span><span class="hover"></span></button>
+                    <button class="iconified dontshrink" type="button"><span class="fa-icon">upload-alt</span><span data-i18n="exportButton">_</span><span class="hover"></span></button><input type="file" accept="text/plain">
+                </p>
+            </details>
+        </div>
+    </aside>
+    <aside id="sandboxEditor" class="settingGroup">
+        <h2 data-i18n="sandboxEditorLabel">_</h2>
+        <p class="userScriptsInfo"><span data-i18n="sandboxEditorUserScriptsInfo"></span> <span data-i18n="userScriptsInfo"></span></p>
+        <div class="cm-container editorFrame"></div>
+    </aside>
+</section>
+
+<!-- -------- -->
+<section data-pane="develop" class="p-page wide">
+    <header class="pageHead">
+        <h1 data-i18n="developPageName"></h1>
+        <div class="pageActions editorPicker">
+            <label for="editors" data-i18n="developDropdownLabel"></label>
+            <select id="editors">
                 <option value="modes" selected data-i18n="developOptionFilteringModeDetails"></option>
                 <option value="dnr.rw.user" data-i18n="developOptionCustomDnrRules"></option>
                 <hr>
@@ -159,30 +136,34 @@
                     <option value="dnr.ro.dynamic" data-i18n="developOptionDynamicRuleset"></option>
                     <option value="dnr.ro.session" data-i18n="developOptionSessionRuleset"></option>
                 </optgroup>
-            </select>&nbsp;
-        </p>
-        <div class="cm-container"></div>
-    </div>
+            </select>
+        </div>
+    </header>
+    <div class="cm-container editorFrame"></div>
 </section>
 
 <!-- -------- -->
-<section data-pane="about">
-    <div class="body">
-        <div id="aboutNameVer" class="li"></div>
-        <div class="liul">
-            <div class="li">Copyright (c) Raymond Hill 2014-present</div>
-        </div>
-        <div class="li"><a href="https://github.com/uBlockOrigin/uBOL-home/wiki/Privacy-policy" data-i18n="aboutPrivacyPolicy"></a></div>
-        <div class="li"><a href="https://github.com/uBlockOrigin/uBOL-home/wiki" data-i18n="aboutDocumentation"></a></div>
-        <div class="li"><a href="https://github.com/uBlockOrigin/uBOL-home/releases" data-i18n="aboutChangelog"></a></div>
-        <div class="li"><a href="https://github.com/gorhill/uBlock" data-i18n="aboutCode"></a></div>
-        <div class="li"><span data-i18n="aboutContributors"></span></div>
+<section data-pane="about" class="p-page">
+    <header class="pageHead"><h1 data-i18n="aboutPageName"></h1></header>
+    <div class="settingGroup"><div class="settingCard prose">
+        <div id="aboutNameVer" class="aboutVersion"></div>
+        <div>Copyright &copy; Raymond Hill 2014-present</div>
+    </div></div>
+    <div class="settingGroup"><div class="settingCard">
+        <div class="linkRow"><a href="https://github.com/uBlockOrigin/uBOL-home/wiki/Privacy-policy" data-i18n="aboutPrivacyPolicy"></a></div>
+        <div class="linkRow"><a href="https://github.com/uBlockOrigin/uBOL-home/wiki" data-i18n="aboutDocumentation"></a></div>
+        <div class="linkRow"><a href="https://github.com/uBlockOrigin/uBOL-home/releases" data-i18n="aboutChangelog"></a></div>
+        <div class="linkRow"><a href="https://github.com/gorhill/uBlock" data-i18n="aboutCode"></a></div>
+    </div></div>
+    <div class="settingGroup"><div class="settingCard">
+        <details><summary data-i18n="aboutContributors"></summary>
         <div class="liul">
             <div class="li"><a href="https://github.com/gorhill/uBlock/graphs/contributors" data-i18n="aboutSourceCode"></a></div>
             <div class="li"><a href="https://crowdin.com/project/ublock" data-i18n="aboutTranslations"></a></div>
             <div class="li"><a href="https://github.com/uBlockOrigin/uAssets/graphs/contributors" data-i18n="aboutFilterLists"></a></div>
         </div>
-        <div class="li"><span data-i18n="aboutDependencies"></span></div>
+        </details>
+        <details><summary data-i18n="aboutDependencies"></summary>
         <div class="liul">
             <div class="li"><span><a href="https://github.com/rsms/inter" target="_blank">Inter font family</a> by <a href="https://github.com/rsms">Rasmus Andersson</a></span></div>
             <div class="li"><span><a href="https://fontawesome.com/" target="_blank">FontAwesome font family</a> by <a href="https://github.com/davegandy">Dave Gandy</a></span></div>
@@ -191,11 +172,11 @@
             <div class="li"><span><a href="https://codemirror.net/" target="_blank">CodeMirror 6</a> by <a href="https://github.com/marijnh">Marijn Haverbeke</a></span></div>
             <div class="li"><span><a href="https://github.com/AdguardTeam/Scriptlets/blob/master/src/redirects/google-ima3-dai.ts" target="_blank">google-ima3-dai</a> by <a href="https://github.com/AdamWr">Adam Wróblewski</a></span></div>
         </div>
-        <hr>
+        </details>
         <details><summary data-i18n="supportS5H"></summary>
         <pre style="user-select:all; -webkit-user-select:all; direction:ltr;"></pre>
         </details>
-    </div>
+    </div></div>
 </section>
 
 <!-- -------- -->
@@ -224,16 +205,16 @@
         <span class="detailbar">
             <label><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="listname forinput"></span></label>
             <span class="count"></span>
-            <span class="fa-icon listExpander">angle-up</span>
+            <button type="button" class="fa-icon listExpander">angle-up</button>
         </span>
     </div>
 </template>
 <template id="listEntryRoot">
     <div class="listEntry expandable" data-role="rootnode">
         <div class="detailbar">
-            <h3 class="listname"></h3>
+            <h2 class="listname"></h2>
             <span class="count"></span>
-            <span class="fa-icon listExpander">angle-up</span>
+            <button type="button" class="fa-icon listExpander">angle-up</button>
         </div>
     </div>
 </template>

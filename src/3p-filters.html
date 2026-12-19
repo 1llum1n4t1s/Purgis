@@ -10,48 +10,55 @@
 <link rel="stylesheet" type="text/css" href="css/fa-icons.css">
 <link rel="stylesheet" type="text/css" href="css/dashboard-base.css">
 <link rel="stylesheet" type="text/css" href="css/dashboard-common.css">
+<link rel="stylesheet" href="css/purgis-dashboard.css">
 <link rel="stylesheet" type="text/css" href="css/cloud-ui.css">
 <link rel="stylesheet" type="text/css" href="css/3p-filters.css">
 </head>
 
 <body>
 
-<div class="body">
+<div class="p-page">
+
+<header id="actions" class="pageHead sticky">
+    <h1 data-i18n="3pPageName"></h1>
+    <div class="pageActions">
+        <button id="buttonApply" class="preferred disabled iconified dontshrink" type="button" data-i18n-title="3pApplyChanges"><span class="fa-icon">check</span><span data-i18n="3pApplyChanges">_</span><span class="hover"></span></button>
+        <button id="buttonUpdate" class="preferred disabled iconified" type="button" data-i18n-title="3pUpdateNow"><span class="fa-icon">refresh</span><span data-i18n="3pUpdateNow">_</span><span class="hover"></span></button>
+    </div>
+</header>
 
 <div id="cloudWidget" class="hide" data-cloud-entry="tpFiltersPane"></div>
-<p id="actions">
-    <button id="buttonApply" class="preferred disabled iconified dontshrink" type="button" data-i18n-title="3pApplyChanges"><span class="fa-icon">check</span><span data-i18n="3pApplyChanges">_</span><span class="hover"></span></button>
-    <button id="buttonUpdate" class="preferred disabled iconified" type="button" data-i18n-title="3pUpdateNow"><span class="fa-icon">refresh</span><span data-i18n="3pUpdateNow">_</span><span class="hover"></span></button>
-</p>
 
-<div>
-    <div class="li">
+<section class="settingGroup">
+<div class="settingCard">
+    <div class="li settingRow">
         <label><span class="input checkbox"><input type="checkbox" id="autoUpdate"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="3pAutoUpdatePrompt1"></span></label>
     </div>
-    <div class="li">
+    <div class="li settingRow">
         <label><span class="input checkbox"><input type="checkbox" id="suspendUntilListsAreLoaded"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="3pSuspendUntilListsAreLoaded"></span></label>
     </div>
-    <div class="li">
+    <div class="li settingRow">
         <label><span class="input checkbox"><input type="checkbox" id="parseCosmeticFilters"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span data-i18n="3pParseAllABPHideFiltersPrompt1"></span>&nbsp;<span class="fa-icon info" data-i18n-title="3pParseAllABPHideFiltersInfo">question-circle</span></span></label>
     </div>
-    <div class="li">
+    <div class="li settingRow">
         <label><span class="input checkbox"><input type="checkbox" id="ignoreGenericCosmeticFilters"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span data-i18n="3pIgnoreGenericCosmeticFilters"></span>&nbsp;<span class="fa-icon info" data-i18n-title="3pIgnoreGenericCosmeticFiltersInfo">question-circle</span></span></label>
     </div>
 </div>
-
-<div>
-</div>
+</section>
 
 <div id="lists">
-    <div class="rootstats expandable" data-key="*">
-        <span class="fa-icon listExpander">angle-up</span><span id="listsOfBlockedHostsPrompt"></span>
+    <div class="listTools">
+        <div class="rootstats expandable" data-key="*">
+            <span class="stats" id="listsOfBlockedHostsPrompt"></span><button type="button" aria-labelledby="listsOfBlockedHostsPrompt" class="fa-icon listExpander">angle-up</button>
+        </div>
+        <div class="searchfield"><input type="search" spellcheck="false" placeholder="" /><span class="fa-icon">search</span></div>
     </div>
-    <div class="searchfield"><input type="search" spellcheck="false" placeholder="" /><span class="fa-icon">search</span></div>
     <div class="listEntries"></div>
     <div class="li listEntry expandable" data-role="import">
         <span class="detailbar">
-            <label><span class="fa-icon listExpander">angle-up</span><span class="listname" data-i18n="3pImport"></span></label>
+            <span class="listname" data-i18n="3pImport"></span>
             <a class="fa-icon info towiki" href="https://github.com/gorhill/uBlock/wiki/Filter-lists-from-around-the-web" target="_blank">info-circle</a>
+            <button type="button" class="fa-icon listExpander">angle-up</button>
         </span>
         <textarea dir="ltr" spellcheck="false" placeholder="3pExternalListsHint"></textarea>
     </div>
@@ -83,7 +90,7 @@
         <span class="detailbar">
             <label><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="listname forinput"></span></label>
             <span class="nodestats"></span>
-            <span class="fa-icon listExpander">angle-up</span>
+            <button type="button" class="fa-icon listExpander">angle-up</button>
             <span class="iconbar"><!--
              --><a class="fa-icon support" href="#" target="_blank">home</a><!--
              --><a class="fa-icon mustread" href="#" target="_blank">info-circle</a><!--
@@ -97,8 +104,9 @@
     </div>
     <div class="li listEntry expandable" data-parent="root" data-role="node">
         <span class="detailbar">
-            <label><span class="fa-icon listExpander">angle-up</span><span class="listname"></span></label>
+            <span class="listname"></span>
             <span class="nodestats"></span>
+            <button type="button" class="fa-icon listExpander">angle-up</button>
         </span>
     </div>
 </div>

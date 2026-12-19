@@ -71,9 +71,11 @@ function loadDashboardPanel(pane, first) {
     if ( tabButton === null || dom.cl.has(tabButton, 'selected') ) { return; }
     const loadPane = ( ) => {
         self.location.replace(`#${pane}`);
+        dom.attr('.tabButton.selected', 'aria-current', null);
         dom.cl.remove('.tabButton.selected', 'selected');
         dom.cl.add(tabButton, 'selected');
-        tabButton.scrollIntoView();
+        dom.attr(tabButton, 'aria-current', 'page');
+        tabButton.scrollIntoView({ block: 'nearest', inline: 'nearest' });
         const iframe = qs$('#iframe');
         iframe.contentWindow.location.replace(pane);
         if ( pane !== 'no-dashboard.html' ) {
@@ -96,7 +98,7 @@ function loadDashboardPanel(pane, first) {
 }
 
 function onTabClickHandler(ev) {
-    loadDashboardPanel(dom.attr(ev.target, 'data-pane'));
+    loadDashboardPanel(dom.attr(ev.target.closest('.tabButton'), 'data-pane'));
 }
 
 if ( self.location.hash.slice(1) === 'no-dashboard.html' ) {
