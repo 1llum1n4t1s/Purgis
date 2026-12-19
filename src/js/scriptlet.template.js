@@ -46,56 +46,35 @@ const $hasRegexes$ = self.$hasRegexes$;
 const todo = new Set();
 
 if ( $hasHostnames$ ) {
-    const scriptletHostnames = self.$scriptletHostnames$;
-    const collectArglistRefIndices = (out, hn, r) => {
-        let l = 0, i = 0, d = 0;
-        let candidate = '';
-        while ( l < r ) {
-            i = l + r >>> 1;
-            candidate = scriptletHostnames[i];
-            d = hn.length - candidate.length;
-            if ( d === 0 ) {
-                if ( hn === candidate ) {
-                    out.add(i); break;
-                }
-                d = hn < candidate ? -1 : 1;
-            }
-            if ( d < 0 ) {
-                r = i;
-            } else {
-                l = i + 1;
-            }
+    // One string instead of arrays: this code is injected in all frames, and
+    // creating thousands of array entries each time is costly.
+    // Format: ` hostname|refs hostname|refs `
+    const hostnameRefs = self.$scriptletHostnameRefs$;
+    const collectRefs = hn => {
+        const needle = ` ${hn}|`;
+        const pos = hostnameRefs.indexOf(needle);
+        if ( pos === -1 ) { return; }
+        const beg = pos + needle.length;
+        const end = hostnameRefs.indexOf(' ', beg);
+        for ( const ref of JSON.parse(`[${hostnameRefs.slice(beg, end)}]`) ) {
+            todo.add(ref);
         }
-        return i + 1;
     };
-    const indicesFromHostname = (out, hnDetails, suffix = '') => {
-        if ( hnDetails.hns.length === 0 ) { return; }
-        let r = scriptletHostnames.length;
+    const collectRefsFromOrigin = (hnDetails, suffix = '') => {
         for ( const hn of hnDetails.hns ) {
-            r = collectArglistRefIndices(out, `${hn}${suffix}`, r);
+            collectRefs(`${hn}${suffix}`);
         }
         if ( $hasEntities$ ) {
-            let r = scriptletHostnames.length;
             for ( const en of hnDetails.ens ) {
-                r = collectArglistRefIndices(out, `${en}${suffix}`, r);
+                collectRefs(`${en}${suffix}`);
             }
         }
     };
-    const todoIndices = new Set();
-    indicesFromHostname(todoIndices, scriptletGlobals.origins[0]);
+    collectRefsFromOrigin(scriptletGlobals.origins[0]);
     if ( $hasAncestors$ ) {
         for ( const entry of scriptletGlobals.origins ) {
             if ( entry.i === 0 ) { continue; }
-            indicesFromHostname(todoIndices, entry, '>>');
-        }
-    }
-    // Collect arglist references
-    if ( todoIndices.size ) {
-        const arglistRefs = self.$scriptletArglistRefs$;
-        for ( const i of todoIndices ) {
-            for ( const ref of JSON.parse(`[${arglistRefs[i]}]`) ) {
-                todo.add(ref);
-            }
+            collectRefsFromOrigin(entry, '>>');
         }
     }
 }

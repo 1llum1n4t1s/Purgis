@@ -87,6 +87,29 @@ function compileRegexOrPathTarget(target) {
 
 /******************************************************************************/
 
+// Space and `|` can't occur in the hostname of a URL: entries with these can
+// never match, and would break the format expected by the template.
+
+function packHostnameRefs(hostnames) {
+    const entries = hostnames
+        .filter(a => /[\s|]/.test(a[0]) === false)
+        .map(a => `${a[0]}|${a[1]}`);
+    return JSON.stringify(` ${entries.join(' ')} `);
+}
+
+// Splitting one string at runtime is cheaper than evaluating a large array
+// literal.
+
+function packStrings(strings) {
+    const separator = '\x7F';
+    if ( strings.length === 0 || strings.some(a => a.includes(separator)) ) {
+        return JSON.stringify(strings);
+    }
+    return `${JSON.stringify(strings.join(separator))}.split('\\x7F')`;
+}
+
+/******************************************************************************/
+
 function createScriptletCoreCode(allFunctions, resourceEntry) {
     allFunctions.set(resourceEntry.name, resourceEntry.code);
     if ( Boolean(resourceEntry.dependencies?.length) === false ) { return; }
@@ -260,20 +283,16 @@ export function commit(rulesetId, template, secret) {
             `/* ${worldDetails.regexesOrPaths.size} */ ${JSON.stringify(scriptletFromRegexes)}`
         );
         content = safeReplace(content,
-            'self.$scriptletHostnames$',
-            `/* ${hostnames.length} */ ${JSON.stringify(hostnames.map(a => a[0]))}`
-        );
-        content = safeReplace(content,
-            'self.$scriptletArglistRefs$',
-            `/* ${hostnames.length} */ ${JSON.stringify(hostnames.map(a => a[1]))}`
+            'self.$scriptletHostnameRefs$',
+            `/* ${hostnames.length} */ ${packHostnameRefs(hostnames)}`
         );
         content = safeReplace(content,
             'self.$scriptletArglists$',
-            `/* ${arglists.size} */ ${JSON.stringify(Array.from(arglists.keys()))}`
+            `/* ${arglists.size} */ ${packStrings(Array.from(arglists.keys()))}`
         );
         content = safeReplace(content,
             'self.$scriptletArgs$',
-            `/* ${args.size} */ ${JSON.stringify(Array.from(args.keys()))}`
+            `/* ${args.size} */ ${packStrings(Array.from(args.keys()))}`
         );
         content = safeReplace(content, /\$rulesetId\$/, rulesetId, 0);
         stats[world] = {
