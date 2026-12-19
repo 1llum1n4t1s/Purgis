@@ -1,0 +1,144 @@
+name: Chrome Web Store 申請（Submit for review）
+
+# publish.yml がアップロードした Purgis Lite の下書きを、審査へ申請する手動 workflow。
+# 新しいロケールのスクショ欄は、パッケージのアップロード後でないと Dashboard に出ない。
+# そのためアップロードと申請を分けている。
+#
+# 手順:
+#   1. main のコミットに軽量タグ vx.y.z を付けて push する（publish.yml が検証済みの zip を下書きとしてアップロードする）
+#   2. Dashboard でロケール別の掲載画像などを整えて下書き保存する
+#   3. gh workflow run cws-submit.yml -f version=x.y.z --ref vx.y.z
+#      まだ公開・審査中の版が 1 つもない初回の掲載だけは、-f allow_unpublished_item=true を付ける。
+#
+# Chrome Web Store API v2 は未申請の下書き版を返さないため、下書きの版そのものは確認できない。
+# 代わりに次を満たす場合だけ申請する。
+#   - 実行 ref が軽量タグ v<version>（厳密な形・main の祖先）で、package.json の版が入力と一致する
+#   - publish.yml の直近のアップロード成功 run が、この ref と同じ commit で、同じタグ（head_branch）から起動している
+#   - fetchStatus で item identity・直近アップロード状態・公開/審査中の版を確認できる
+# 同版が申請済み・公開済みなら再送しない。確認できない状態は申請せず停止する。
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 申請する版（x.y.z。タグ vx.y.z と package.json の版に一致させる）
+        type: string
+        required: true
+      allow_unpublished_item:
+        description: 初回の掲載（公開・審査中の版がまだ無い項目）として申請を許す
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  # publish.yml のアップロード成功履歴を読む。
+  actions: read
+
+# publish.yml と同じ group で直列化し、アップロードと申請を並行させない。
+concurrency:
+  group: publish-${{ github.repository }}
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  submit:
+    name: Chrome Web Store 申請
+    if: ${{ github.ref_type == 'tag' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 入力の版・タグ・package.json の整合を確認
+        # タグ（厳密な v<x.y.z>・軽量タグがこの commit を指す・既定ブランチの祖先）・入力の版・package.json の版の一致を、Secrets を使う step より前に無条件に確認する。
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$INPUT_VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::version は x.y.z 形式で指定してください"
+            exit 1
+          fi
+          if [ "$REF_NAME" != "v$INPUT_VERSION" ]; then
+            echo "::error::実行 ref ($REF_NAME) が v$INPUT_VERSION ではありません。--ref v$INPUT_VERSION を指定してください"
+            exit 1
+          fi
+          package_version=$(jq -r .version package.json)
+          if [ "$package_version" != "$INPUT_VERSION" ]; then
+            echo "::error::package.json の版 ($package_version) が入力 ($INPUT_VERSION) と一致しません"
+            exit 1
+          fi
+          [[ "$GITHUB_REF_TYPE" == tag ]] || { echo "::error::タグ以外では申請しません: $GITHUB_REF"; exit 1; }
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::commit id が不正です"; exit 1; }
+          # 軽量タグで、いまもこの commit を指すこと（注釈付きタグ・付け替え済みのタグを拒否する）。
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$REF_NAME" --jq '.object.type + " " + .object.sha')" == "commit $GITHUB_SHA" ]] \
+            || { echo "::error::タグ $REF_NAME が $GITHUB_SHA を指す軽量タグではありません"; exit 1; }
+          # 既定ブランチの祖先であること（compare API を使う）。
+          default="$(gh api "repos/$GITHUB_REPOSITORY" --jq .default_branch)"
+          [[ "$default" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "::error::既定ブランチ名が不正です"; exit 1; }
+          cmp="$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...$default?per_page=1" --jq '.status + " " + (.behind_by | tostring)')"
+          [[ "$cmp" == "ahead 0" || "$cmp" == "identical 0" ]] || { echo "::error::$default の祖先ではありません ($cmp)"; exit 1; }
+          echo "✅ 申請対象: $INPUT_VERSION ($REF_NAME)"
+
+      - name: アップロード段の成功履歴を確認
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # publish.yml の job 名と step 名。どちらも publish.yml と完全に一致させる。
+          UPLOAD_JOB: 'Chrome Web Store アップロード（申請は cws-submit.yml）'
+          UPLOAD_STEP: 'Chrome Web Store にアップロード（下書き）'
+        run: |
+          set -euo pipefail
+          # publish.yml の直近のアップロード成功 run を探し、同じ commit であることを確認する。
+          # 別 commit のアップロードが後にあれば、Dashboard の下書きはそちらなので停止する。
+          export UPLOAD_JOB UPLOAD_STEP
+          latest_run=''
+          latest_sha=''
+          latest_ref=''
+          while IFS=$'\t' read -r run_id head_sha head_branch; do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run_id/jobs?per_page=100" \
+              --jq '[.jobs[] | select(.name == env.UPLOAD_JOB) | .steps[]? | select(.name == env.UPLOAD_STEP and .conclusion == "success")] | length')
+            if [ "$count" -gt 0 ]; then
+              latest_run="$run_id"
+              latest_sha="$head_sha"
+              latest_ref="$head_branch"
+              break
+            fi
+          done < <(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/publish.yml/runs?per_page=30" --jq '.workflow_runs[] | [.id, .head_sha, .head_branch] | @tsv')
+          if [ -z "$latest_run" ]; then
+            echo "::error::publish.yml のアップロード成功 run が見つかりません。先にタグ v<版> を push してアップロードしてください"
+            exit 1
+          fi
+          if [ "$latest_sha" != "$GITHUB_SHA" ]; then
+            echo "::error::直近のアップロード成功 run ($latest_run) の commit ($latest_sha) が、この実行の commit ($GITHUB_SHA) と一致しません"
+            exit 1
+          fi
+          if [ "$latest_ref" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::直近のアップロード成功 run ($latest_run) の起動元 ($latest_ref) が、この実行のタグ ($GITHUB_REF_NAME) と一致しません"
+            exit 1
+          fi
+          echo "✅ アップロード成功 run: $latest_run ($latest_sha, $latest_ref)"
+
+      - name: CWS 公開スクリプトの単体試験（HTTP はモック）
+        run: pwsh -NoProfile -File scripts/Test-PublishCws.ps1 -WorkDirectory "$RUNNER_TEMP/cws-publisher-tests"
+
+      - name: Chrome Web Store へ申請
+        env:
+          CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+          EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+          PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          ALLOW_UNPUBLISHED_ITEM: ${{ inputs.allow_unpublished_item }}
+        run: |
+          set -euo pipefail
+          args=(-Stage Publish -Version "$RELEASE_VERSION")
+          if [ "$ALLOW_UNPUBLISHED_ITEM" = true ]; then
+            args+=(-AllowUnpublishedItem)
+          fi
+          pwsh -NoProfile -File scripts/Publish-Cws.ps1 "${args[@]}"

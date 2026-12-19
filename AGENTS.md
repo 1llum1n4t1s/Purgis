@@ -28,4 +28,5 @@ Purgis は uBlock Origin のフォークで、MV2 版（Purgis: `src/` と `plat
 - `src/js/resources/*.js`・`src/js/urlskip.js`・`src/js/arglist-parser.js`・`src/js/jsonpath.js` の先頭の `// @bun` は消さない。MV3 のビルドがこれらの関数の元のソース（`fn.toString()`）を scriptlet に埋め込むため、Bun に書き換えさせないための指定。この指定のあるファイルを Bun は Latin-1 として読むので、コードの中の ASCII 以外の文字は `\u00d7` のようにエスケープする。
 - 名前を変えるのは利用者に見える表示（manifest の名前、`_locales` の文言、アイコン）に限る。
 - `CHANGELOG.md` の既存の版の節は上流 uBlock Origin の記録として残し、書き換えない。
-- 配信は `.github/workflows/publish.yml` が MV3（chromium・firefox・edge）と Firefox 向け MV2 を作り、manifest の版と `short_name` を検査する。版や名前の扱いを変えるときはこの検査と合わせる。
+- 配信は `.github/workflows/publish.yml` が MV3（chromium・firefox・edge）と Firefox 向け MV2 を作り、`scripts/verify-release-artifact.mjs` で版・`short_name`・拡張機能 ID・必須ファイル・禁止物を検査してから、Chrome ウェブストア（Purgis Lite の chromium、下書きのアップロード。申請は `cws-submit.yml` の手動実行）と Firefox AMO（Purgis Lite と Purgis の 2 アドオン）へ送る。Edge は作るだけで送らない。版や名前の扱いを変えるときはこの検査と合わせる。
+- `scripts/Publish-*.ps1`・`*.cs` は他の拡張機能（CleanReload）と同じ配信処理の移植で、PowerShell 7 が `Add-Type` で C# を読み込んで動かす。ストア API の処理を共通にそろえるための例外で、そのほかの補助スクリプトは Bun で書く。

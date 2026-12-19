@@ -1,9 +1,19 @@
 name: Publish packages
-# 版タグ v<x.y.z> を main の commit へ付けて push すると、MV3 パッケージ（Chromium / Firefox / Edge）と
-# Firefox 向け MV2 パッケージ（Purgis）を検証して workflow の成果物として保存する。GitHub Release は作らない。
+# 版タグ v<x.y.z> を main の commit へ付けて push すると、次を行う。GitHub Release は作らない。
+#   1. package: MV3（Chromium / Firefox / Edge）と Firefox 向け MV2（Purgis）のパッケージを作って検証し、成果物として保存する。
+#   2. publish-cws: Purgis Lite の Chromium zip を Chrome Web Store へ下書きとしてアップロードする（申請はしない）。
+#   3. publish-amo: Purgis Lite（MV3）と Purgis（MV2）の xpi を Firefox AMO へ別々に提出する。
+# CWS の申請は、掲載画像などを Dashboard で整えた後に cws-submit.yml を手動で実行して行う。
+# Edge Add-ons へは送らない（zip を作って成果物に残すだけ）。
 # MV2 版の版番号は dist/version が正本だが、配信ではタグの版（package.json）で上書きしてビルドする。
-# TODO: Chrome Web Store・Firefox AMO・Edge Add-ons の登録と Secrets が揃ったら、
-#       他の拡張機能（CleanReload など）の publish.yml / cws-submit.yml と同じ形でアップロード工程を足す。
+#
+# ビルドは package job で 1 回だけ行う。publish-cws・publish-amo はその成果物を取り直して再検証し、
+# package が出力したチェックサムと一致したものだけを送る。CWS と AMO（とその 2 つの xpi）は互いに独立していて、
+# どれかが失敗しても残りは進む。失敗した job だけは `gh run rerun <id> --failed` で再実行する。
+#
+# 必要な Secrets（Settings > Secrets and variables > Actions）:
+#   CWS_CLIENT_ID・CWS_CLIENT_SECRET・CWS_REFRESH_TOKEN・CWS_EXTENSION_ID・CWS_PUBLISHER_ID（Chrome Web Store）
+#   AMO_JWT_ISSUER・AMO_JWT_SECRET（Firefox AMO）
 
 on:
   push:
@@ -15,15 +25,26 @@ on:
 permissions:
   contents: read
 
+env:
+  RELEASE_SOURCE_SHA: ${{ github.sha }}
+  RELEASE_REF_NAME: ${{ github.ref_name }}
+
 concurrency:
   group: publish-${{ github.repository }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   package:
-    name: MV3 パッケージを作成
+    name: パッケージを作成して検証
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      artifact: purgis-lite-${{ steps.version.outputs.version }}
+      sha256-chromium-lite: ${{ steps.verify.outputs.sha256-chromium-lite }}
+      sha256-firefox-lite: ${{ steps.verify.outputs.sha256-firefox-lite }}
+      sha256-firefox-mv2: ${{ steps.verify.outputs.sha256-firefox-mv2 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -66,6 +87,9 @@ jobs:
       - name: 依存インストール
         run: bun install --frozen-lockfile
 
+      - name: release の入力（タグ・commit・版・ソースの識別子）を固定・照合
+        run: bun scripts/verify-release-artifact.mjs source
+
       - name: MV3 パッケージを作成
         env:
           RELEASE_VERSION: ${{ steps.version.outputs.version }}
@@ -85,6 +109,15 @@ jobs:
           printf '%s' "$RELEASE_VERSION" > dist/version
           tools/pull-assets.sh
           tools/make-firefox.sh "$RELEASE_VERSION"
+
+      - name: 全 variant の配布物を検証
+        # manifest の版・name・short_name・拡張機能 ID・必須ファイル・_locales・禁止ファイルを検査し、sha256 を出力する。
+        # これが通らなければ、後続の job（アップロード・提出）は動かない。
+        id: verify
+        run: |
+          set -euo pipefail
+          bun scripts/verify-release-artifact.mjs all dist/build > "$RUNNER_TEMP/verified.json"
+          jq -r 'to_entries[] | "sha256-\(.key)=\(.value.sha256)"' "$RUNNER_TEMP/verified.json" | tee -a "$GITHUB_OUTPUT"
 
       - name: パッケージを一覧してチェックサムを作成
         env:
@@ -116,3 +149,166 @@ jobs:
             dist/build/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 30
+
+  publish-cws:
+    name: Chrome Web Store アップロード（申請は cws-submit.yml）
+    # package が成功したときだけ動く。AMO の job とは互いに独立で、片方の失敗は他方を止めない。
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      # 同じ run の成果物を gh run download で取得する。
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: タグと package.json バージョンの整合性を確認
+        # Secrets を使う step より前に、タグ（厳密な v<x.y.z>・軽量タグがこの commit を指す・既定ブランチの祖先）と版の一致を無条件に確認する。
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ needs.package.outputs.version }}
+        run: |
+          set -euo pipefail
+          version="$RELEASE_VERSION"
+          [[ "$(jq -r .version package.json)" == "$version" ]] || { echo "::error::package.json の版が package job と一致しません"; exit 1; }
+          [[ "$GITHUB_REF_TYPE" == tag ]] || { echo "::error::タグ以外では配信しません: $GITHUB_REF"; exit 1; }
+          [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || { echo "::error::版タグ v<x.y.z> の形ではありません: $GITHUB_REF_NAME"; exit 1; }
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::commit id が不正です"; exit 1; }
+          [[ "$GITHUB_REF_NAME" == "v$version" ]] || { echo "::error::タグ ($GITHUB_REF_NAME) と package.json の版 ($version) が一致しません。期待値: v$version"; exit 1; }
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$GITHUB_REF_NAME" --jq '.object.type + " " + .object.sha')" == "commit $GITHUB_SHA" ]] \
+            || { echo "::error::タグ $GITHUB_REF_NAME が $GITHUB_SHA を指す軽量タグではありません"; exit 1; }
+          default="$(gh api "repos/$GITHUB_REPOSITORY" --jq .default_branch)"
+          [[ "$default" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "::error::既定ブランチ名が不正です"; exit 1; }
+          cmp="$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...$default?per_page=1" --jq '.status + " " + (.behind_by | tostring)')"
+          [[ "$cmp" == "ahead 0" || "$cmp" == "identical 0" ]] || { echo "::error::$default の祖先ではありません ($cmp)"; exit 1; }
+          echo "✅ 配信対象: $GITHUB_REF_NAME ($GITHUB_SHA)"
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+
+      - name: package job の成果物を取得して再検証
+        id: archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ needs.package.outputs.artifact }}
+          RELEASE_VERSION: ${{ needs.package.outputs.version }}
+          EXPECTED_SHA256: ${{ needs.package.outputs.sha256-chromium-lite }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/release"
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$ARTIFACT" --dir "$dir"
+          (cd "$dir" && sha256sum --check --strict SHA256SUMS.txt)
+          archive="$dir/PurgisLite_${RELEASE_VERSION}.chromium.zip"
+          bun scripts/verify-release-artifact.mjs chromium-lite "$archive" > "$RUNNER_TEMP/verified-chromium-lite.json"
+          actual=$(jq -r .sha256 "$RUNNER_TEMP/verified-chromium-lite.json")
+          [[ "$actual" =~ ^[0-9a-f]{64}$ && "$actual" == "$EXPECTED_SHA256" ]] || { echo "::error::取得した zip の sha256 が package job の出力と一致しません"; exit 1; }
+          echo "archive=$archive" >> "$GITHUB_OUTPUT"
+          echo "sha256=$actual" >> "$GITHUB_OUTPUT"
+
+      - name: CWS 公開スクリプトの単体試験（HTTP はモック）
+        run: pwsh -NoProfile -File scripts/Test-PublishCws.ps1 -WorkDirectory "$RUNNER_TEMP/cws-publisher-tests"
+
+      - name: Chrome Web Store にアップロード（下書き）
+        # cws-submit.yml が、この step 名の成功を「同じ commit のアップロード済み」の根拠にする。名前を変えるときは cws-submit.yml も合わせる。
+        env:
+          CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+          EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+          PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          ARCHIVE: ${{ steps.archive.outputs.archive }}
+          ARCHIVE_SHA256: ${{ steps.archive.outputs.sha256 }}
+        run: pwsh -NoProfile -File scripts/Publish-Cws.ps1 -Archive "$ARCHIVE" -ExpectedSha256 "$ARCHIVE_SHA256" -Stage Upload
+
+  publish-amo:
+    name: Firefox AMO に submission（${{ matrix.label }}）
+    # package が成功したときだけ動く。CWS の job とも、matrix のもう一方とも独立している（fail-fast: false）。
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - variant: firefox-lite
+            label: Purgis Lite（MV3）
+            metadata: .amo-metadata.lite.json
+          - variant: firefox-mv2
+            label: Purgis（MV2）
+            metadata: .amo-metadata.mv2.json
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: タグと package.json バージョンの整合性を確認
+        # Secrets を使う step より前に、タグ（厳密な v<x.y.z>・軽量タグがこの commit を指す・既定ブランチの祖先）と版の一致を無条件に確認する。
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ needs.package.outputs.version }}
+        run: |
+          set -euo pipefail
+          version="$RELEASE_VERSION"
+          [[ "$(jq -r .version package.json)" == "$version" ]] || { echo "::error::package.json の版が package job と一致しません"; exit 1; }
+          [[ "$GITHUB_REF_TYPE" == tag ]] || { echo "::error::タグ以外では配信しません: $GITHUB_REF"; exit 1; }
+          [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || { echo "::error::版タグ v<x.y.z> の形ではありません: $GITHUB_REF_NAME"; exit 1; }
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::commit id が不正です"; exit 1; }
+          [[ "$GITHUB_REF_NAME" == "v$version" ]] || { echo "::error::タグ ($GITHUB_REF_NAME) と package.json の版 ($version) が一致しません。期待値: v$version"; exit 1; }
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$GITHUB_REF_NAME" --jq '.object.type + " " + .object.sha')" == "commit $GITHUB_SHA" ]] \
+            || { echo "::error::タグ $GITHUB_REF_NAME が $GITHUB_SHA を指す軽量タグではありません"; exit 1; }
+          default="$(gh api "repos/$GITHUB_REPOSITORY" --jq .default_branch)"
+          [[ "$default" =~ ^[A-Za-z0-9._/-]+$ ]] || { echo "::error::既定ブランチ名が不正です"; exit 1; }
+          cmp="$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...$default?per_page=1" --jq '.status + " " + (.behind_by | tostring)')"
+          [[ "$cmp" == "ahead 0" || "$cmp" == "identical 0" ]] || { echo "::error::$default の祖先ではありません ($cmp)"; exit 1; }
+          echo "✅ 配信対象: $GITHUB_REF_NAME ($GITHUB_SHA)"
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+
+      - name: package job の成果物を取得して再検証
+        id: archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: ${{ needs.package.outputs.artifact }}
+          RELEASE_VERSION: ${{ needs.package.outputs.version }}
+          VARIANT: ${{ matrix.variant }}
+          EXPECTED_SHA256: ${{ matrix.variant == 'firefox-lite' && needs.package.outputs.sha256-firefox-lite || needs.package.outputs.sha256-firefox-mv2 }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/release"
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$ARTIFACT" --dir "$dir"
+          (cd "$dir" && sha256sum --check --strict SHA256SUMS.txt)
+          case "$VARIANT" in
+            firefox-lite) archive="$dir/PurgisLite_${RELEASE_VERSION}.firefox.xpi" ;;
+            firefox-mv2) archive="$dir/Purgis_${RELEASE_VERSION}.firefox.xpi" ;;
+            *) echo "::error::不明な variant: $VARIANT"; exit 1 ;;
+          esac
+          bun scripts/verify-release-artifact.mjs "$VARIANT" "$archive" > "$RUNNER_TEMP/verified.json"
+          actual=$(jq -r .sha256 "$RUNNER_TEMP/verified.json")
+          [[ "$actual" =~ ^[0-9a-f]{64}$ && "$actual" == "$EXPECTED_SHA256" ]] || { echo "::error::取得した xpi の sha256 が package job の出力と一致しません"; exit 1; }
+          echo "archive=$archive" >> "$GITHUB_OUTPUT"
+          echo "sha256=$actual" >> "$GITHUB_OUTPUT"
+          echo "addon-id=$(jq -r .addonId "$RUNNER_TEMP/verified.json")" >> "$GITHUB_OUTPUT"
+          echo "version=$(jq -r .version "$RUNNER_TEMP/verified.json")" >> "$GITHUB_OUTPUT"
+
+      - name: AMO 公開スクリプトの単体試験（HTTP はモック）
+        run: pwsh -NoProfile -File scripts/Test-PublishAmo.ps1 -WorkDirectory "$RUNNER_TEMP/amo-publisher-tests"
+
+      - name: Firefox AMO に HTTP submission
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+          ARCHIVE: ${{ steps.archive.outputs.archive }}
+          ARCHIVE_SHA256: ${{ steps.archive.outputs.sha256 }}
+          ADDON_ID: ${{ steps.archive.outputs.addon-id }}
+          ADDON_VERSION: ${{ steps.archive.outputs.version }}
+          METADATA: ${{ matrix.metadata }}
+        run: pwsh -NoProfile -File scripts/Publish-Amo.ps1 -Archive "$ARCHIVE" -Metadata "$METADATA" -AddonId "$ADDON_ID" -ExpectedVersion "$ADDON_VERSION" -ExpectedSha256 "$ARCHIVE_SHA256"

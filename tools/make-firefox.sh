@@ -22,8 +22,6 @@ cp platform/firefox/*.js   $DES/js/
 # Firefox store-specific
 cp -R $DES/_locales/nb     $DES/_locales/no
 
-# Firefox/webext-specific
-rm $DES/img/icon_128.png
 
 echo "*** Purgis.firefox: Generating meta..."
 bun tools/make-meta.mjs firefox $DES/

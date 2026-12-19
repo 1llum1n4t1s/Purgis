@@ -1,0 +1,33 @@
+{
+  "categories": {
+    "firefox": ["privacy-security"]
+  },
+  "default_locale": "en-US",
+  "name": {
+    "en-US": "Purgis Lite",
+    "ja": "Purgis Lite"
+  },
+  "summary": {
+    "en-US": "A content blocker that blocks ads, trackers, coin miners and popups. Based on uBlock Origin, with well-known filter lists built in and simple per-site controls.",
+    "ja": "広告・トラッカー・コインマイナー・ポップアップをブロックするコンテンツブロッカー。uBlock Origin をもとに、定番のフィルターを内蔵し、サイトごとにかんたんに切り替えられます。"
+  },
+  "description": {
+    "en-US": "Purgis Lite is a content blocker that blocks ads, trackers, coin miners, popups and malicious sites. It is based on uBlock Origin (GPL-3.0) and built on Manifest V3 declarativeNetRequest.\n\n**Key features**\n\n- Blocks right after install: EasyList, EasyPrivacy, uBlock filters and other well-known filter lists are bundled, so it works without any setup.\n- Per-site control from the popup: choose how strongly the current site is filtered, from No filtering, Basic, Optimal to Complete.\n- Hide what annoys you: pick elements on the page with the element picker and hide them.\n- Custom filters: write your own filters, or import other filter lists by URL.\n- 70+ languages, with light and dark themes that follow your system.\n\n**Purgis Lite and Purgis**\n\nPurgis Lite is the Manifest V3 edition. It has no dynamic filtering or logger. Those advanced tools are in the separate \"Purgis\" add-on (the Manifest V2 edition).\n\n**Privacy**\n\nPurgis Lite does not collect or transmit your browsing history or personal information. The standard filters are bundled with the extension, so it normally makes no network requests. It downloads a list only when you add a URL under \"Imported lists\", and only from that URL. See the privacy policy for details.\n\n**Permissions**\n\n- Access to all sites: apply blocking and element hiding on every site. Page content is never read out and sent anywhere.\n- declarativeNetRequest: register blocking rules with the browser and count blocked requests.\n- scripting / userScripts: inject element-hiding rules and anti-circumvention scripts, only on sites where you have granted access.\n- activeTab: switch the filtering mode and pick elements on the page where you press the toolbar button.\n- storage / unlimitedStorage, alarms, offscreen: save settings and filters, run internal housekeeping, and parse filters and fetch imported lists in an internal page.\n\n**License**\n\nGPL-3.0. A fork of uBlock Origin. Source code: https://github.com/1llum1n4t1s/Purgis",
+    "ja": "Purgis Lite は、広告・トラッカー・コインマイナー・ポップアップ・悪意のあるサイトをブロックするコンテンツブロッカーです。uBlock Origin（GPL-3.0）をもとに、Manifest V3 の declarativeNetRequest で動くように作られています。\n\n**主な機能**\n\n- インストールするだけでブロック開始: EasyList、EasyPrivacy、uBlock filters など、定番のフィルターリストを標準で内蔵しています。設定を触らなくても、すぐに効きます。\n- ポップアップでサイトごとにかんたん切り替え: ツールバーのボタンから、今のサイトのブロックの強さを「フィルタリングなし」「基本」「最適」「完全」の4段階で選べます。\n- 見た目を整える: 広告の跡に残る空白や、邪魔なページ上の要素を、要素ピッカーで選んで隠せます。\n- カスタムフィルター: 自分のフィルターを書いて追加できます。ほかのフィルターリストも URL を指定して取り込めます。\n- 日本語と、70 以上の言語: 日本語の画面とフィルターリストを標準で用意し、ライト・ダーク表示にも追従します。\n\n**Purgis Lite と Purgis**\n\nPurgis Lite は Manifest V3 版です。動的フィルタリングとロガーはありません。これらの上級機能は、別の拡張機能「Purgis」（Manifest V2 版）にあります。\n\n**プライバシー**\n\n利用者の閲覧履歴や個人情報を収集・送信しません。標準のフィルターは拡張機能に同梱されており、通常は外部と通信しません。「インポートしたリスト」に URL を追加したときに限り、その URL からリストを取得します。詳しくはプライバシーポリシーをご覧ください。\n\n**権限について**\n\n- すべてのサイトへのアクセス: ブロックと要素の非表示をすべてのサイトに適用するために使います。ページの内容を読み取って外部へ送ることはありません。\n- declarativeNetRequest: ブロックのルールをブラウザーに登録し、ブロック数を数えるために使います。\n- scripting / userScripts: 要素を隠すルールと、広告対策の回避用スクリプトをページに挿入するために使います。利用者の許可があるサイトだけで動きます。\n- activeTab: ツールバーのボタンを押したページで、モード切り替えと要素の選択を行うために使います。\n- storage / unlimitedStorage、alarms、offscreen: 設定とフィルターの保存、定期的な内部処理、フィルターの解析とインポートしたリストの取得（内部ページ）に使います。\n\n**ライセンス**\n\nGPL-3.0。uBlock Origin のフォークです。ソースコード: https://github.com/1llum1n4t1s/Purgis"
+  },
+  "homepage": {
+    "en-US": "https://github.com/1llum1n4t1s/Purgis",
+    "ja": "https://github.com/1llum1n4t1s/Purgis"
+  },
+  "support_url": {
+    "en-US": "https://github.com/1llum1n4t1s/Purgis/issues",
+    "ja": "https://github.com/1llum1n4t1s/Purgis/issues"
+  },
+  "privacy_policy": {
+    "en-US": "https://github.com/1llum1n4t1s/Purgis/blob/main/docs/privacy-policy.en.md",
+    "ja": "https://github.com/1llum1n4t1s/Purgis/blob/main/docs/privacy-policy.md"
+  },
+  "version": {
+    "license": "GPL-3.0-only"
+  }
+}
