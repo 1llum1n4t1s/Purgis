@@ -34,12 +34,12 @@ colors:
   focus-dark: "#4cc9be"
 typography:
   page-title:
-    fontFamily: "\"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif"
+    fontFamily: &ui "\"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif"
     fontSize: "24px"
     fontWeight: 700
     lineHeight: 1.3
   headline:
-    fontFamily: &ui "\"Yu Gothic UI\", \"Hiragino Sans\", \"Hiragino Kaku Gothic ProN\", \"Meiryo\", system-ui, sans-serif"
+    fontFamily: *ui
     fontSize: "17px"
     fontWeight: 700
     lineHeight: 1.5
@@ -100,9 +100,7 @@ Shared tokens (`src/css/purgis-tokens.css`) and shared CSS/JS parts under `src/`
 
 Purgis looks like the familiar ad-blocker, done carefully. Every surface answers one question first, whether Purgis is protecting this site and how hard, and answers it with one large control rather than a panel of numbers. The popup leads with the site name, then a big round power button in teal (grey when off), then the strength control, then one quiet row of tools. Everything else sits one deliberate step away in the dashboard.
 
-The world is deliberately the category standard: a near-white, faintly teal-tinted ground in light mode and a dark slate ground in dark mode, both following the OS. Surfaces are calm and flat, one card level deep, with 12px corners and hairline borders. A single brand teal carries meaning, and the type is the system's Japanese UI sans with no display face. It must hold its own next to Ghostery, AdGuard and Bitwarden on craft, without borrowing their looks.
-
-The system rejects the uBlock Origin dashboard-in-a-popup, with its rows of counts and buttons that leave the user unsure where to look. It also rejects per-category pie and donut charts, decoration that competes with the on/off state, and orange as a brand colour.
+The look is deliberately the category standard: calm, flat surfaces in light and dark, one brand teal that carries meaning, and the system's own UI font. What the system rejects, and why, is in [Do's and don'ts](docs/design/dos-and-donts.md).
 
 ## Details
 

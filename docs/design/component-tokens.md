@@ -1,6 +1,6 @@
 # Component Tokens
 
-Default `components` values of the Purgis design system, referencing the groups in [design-tokens.md](design-tokens.md). Keep in sync with [components.md](components.md) and the CSS.
+Default `components` values of the Purgis design system, referencing the groups in [design-tokens.md](design-tokens.md). Keep in sync with [components.md](components.md), [dashboard-components.md](../agents/dashboard-components.md) and the CSS.
 
 ```yaml
 components:

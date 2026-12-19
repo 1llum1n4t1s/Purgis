@@ -13,7 +13,7 @@ The dashboard is a 232px sidebar beside the page. Settings, filter lists, suppor
 Popups and dashboards are flat. Panels are separated by a surface tone and a hairline border, not by shadows. Depth is limited to the two tokens below, plus two small cues: the knob of an MV2 switch has a small drop shadow, and the checked mode card has a 1px teal ring.
 
 **Shadow Vocabulary**
-- **Lift** (`0 1px 2px rgba(20, 35, 34, 0.06), 0 4px 12px rgba(20, 35, 34, 0.06)`; dark `0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.25)`): the block-page card and the selected segment thumb.
+- **Lift** (`0 1px 2px rgba(20, 35, 34, 0.06), 0 4px 12px rgba(20, 35, 34, 0.06)`; dark `0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.25)`): the block-page card, the selected segment thumb and the unsaved-changes notice that floats over the MV2 dashboard.
 - **Halo** (`0 0 0 8px` Teal Halo): the ring around the power button when it is on. It fades to transparent when off.
 
 ### Named Rules

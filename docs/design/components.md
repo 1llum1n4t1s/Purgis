@@ -30,23 +30,8 @@ One centred Lift card holding:
 
 **"Back" is the primary button** (Deep Teal, 40px, 8px corners, 600 weight) and leads the row. **"Proceed" is subdued** (the neutral Hover-coloured button) and sits at the far end. Both stack full-width on mobile. MV2 (`document-blocked.html`) and MV3 (`strictblock.html`) share this one stylesheet.
 
-### Dashboard Sidebar
-A 232px Surface column with a hairline inline-end border, fixed while the page scrolls. It holds the icon and edition name, then one 40px item per page: an icon and a 14px/600 Muted Ink label with 8px corners. Hover adds a Well fill and ink. The current page has a Teal Halo fill and Teal Text and carries `aria-current="page"`. At 760px and below it becomes a top bar that scrolls sideways and shows only the icon from the brand. The help link in MV2 sits at the bottom of the column.
-
-### Page Head
-Every dashboard page starts with its name at 24px/700 on the Ground. Page actions, or the list search in MV3, sit at the other end of the same row. On filter-list pages the row stays at the top while the list scrolls.
-
-### Setting Card and Row
-A group is a 14px/700 heading, an optional 12px muted note and one Surface card with a hairline border. Each row is at least 52px tall with the label on the left and the control at the far end, and hairlines separate rows. A muted 12px note may sit under a label. An on/off setting is a 42 by 24px switch: Resting Grey when off, Deep Teal when on. The whole row is the click target.
-
-### Filter List Card
-One card per list group. Its 44px header holds the group name, the enabled count and the expander button, which reports its state with `aria-expanded`. Filter lists keep square checkboxes, not switches, because a group can be partly selected.
-
-### Editor Frame
-Filter, rule and developer editors fill the height left under the page head, inside a Surface frame with 12px corners and a hairline border. Maximizing an MV2 editor drops the frame.
-
-### Mode Card (MV3 settings)
-A Surface card with 12px corners and a hairline border, holding a radio, the mode name, a three-bar strength meter and a muted description. The bars are Resting Grey, and Purgis Teal on the checked card. Hover darkens the border to Muted Ink. The checked card takes a Purgis Teal border with a matching 1px ring.
+### Dashboard Parts
+The sidebar, page head, setting cards and rows, filter list cards, editor frame and MV3 mode cards are in [Dashboard components](../agents/dashboard-components.md). On/off settings are switches; filter lists keep checkboxes.
 
 ### Inputs
 Selects and text, number, search and URL inputs on Surface with a hairline border, 30px minimum height, 8px side padding and the page font.

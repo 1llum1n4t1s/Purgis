@@ -21,6 +21,7 @@ Purgis は uBlock Origin のフォークで、MV2 版（Purgis: `src/` と `plat
 ## 規則
 
 - 両版の画面は同じ見た目・文言にそろえる。両版で使う UI を変えるときは `src/` の共有部品を直し、新しい共有ファイルを足したら `tools/copy-common-files.sh`（MV2）と `tools/make-mv3.sh`（MV3）のコピー対象にも加える。
+- ダッシュボードの画面（サイドバー・設定カード・フィルター一覧・エディター枠など）を変える前に [docs/agents/dashboard-components.md](docs/agents/dashboard-components.md) を読む。
 - 色・文字・角丸は `src/css/purgis-tokens.css` のトークン（`--p-*`）を使い、ライト・ダークの両方の値を必ず用意する。上流の画面へは `purgis-theme.css` の対応付けで反映する。
 - 上流（uBlock Origin）との互換のため、内部識別子（`µBlock`・`uBO`、フィルター構文名、バックアップ形式）とソースの著作権表記は変えない。上流の変更を取り込みやすくするため。
 - 文言は両版で1か所に書く。両版で使う文言は `src/_locales`（`"dummy"` の直前）だけに置き、MV3 版も使うキーを `platform/mv3/shared-locale-keys.json` に足す。`platform/mv3/extension/_locales` には MV3 版だけの文言と、版名など MV3 版で言い回しが違う文言だけを置く。ビルド時に `tools/mv3-locales.mjs` が合成し、共有キーが MV3 側にも残っているとビルドを止める。

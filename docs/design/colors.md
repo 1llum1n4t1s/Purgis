@@ -4,10 +4,13 @@ A cool, faintly green-tinted neutral range with one teal accent; every colour ha
 
 ### Primary
 - **Purgis Teal** (#0f8f86 / dark #2bb3a8): the fill of anything that is on. It colours the power button when protection is active, the on track of a site switch, the strength meter and the border of the selected filtering-mode card.
-- **Teal Text** (#0a756e / dark #4cc9be): teal for words and small glyphs. It is used for the power status line ("Purgis is on for this site"), the selected segment label, the icon of an active site switch, the selected tab label and the warning glyph on block pages.
-- **Teal Ink** (#ffffff / dark #062320): the glyph colour on a Purgis Teal fill (the power icon).
-- **Teal Halo** (#d8efec / dark rgba(43, 179, 168, 0.16)): the soft 8px ring around the power button when on, the disc behind the block-page warning glyph and the text selection colour.
+- **Teal Text** (#0a756e / dark #4cc9be): teal for words and small glyphs. It is used for the power status line ("Purgis is on for this site"), the selected segment label, the icon of an active site switch, the current sidebar item and the warning glyph on block pages.
+- **Teal Ink** (#ffffff / dark #062320): the glyph colour on a Purgis Teal fill (the power icon), and in dark mode the knob of a dashboard switch that is on.
+- **Teal Halo** (#d8efec / dark rgba(43, 179, 168, 0.16)): the soft 8px ring around the power button when on, the disc behind the block-page warning glyph, the fill of the current sidebar item and the text selection colour.
 - **Deep Teal** (#0d6e67 / dark #4cc9be): the filled-control teal that upstream screens receive through the bridge ramp (`--primary-40` in light, `--primary-70` in dark). It fills the block page's "Back" button and the dashboard's checkboxes and switches, and carries `surface` ink (white in light, #212429 in dark). Links on upstream screens use the same ramp step. A custom accent the user picks in settings replaces this ramp, but not the `--p-*` teals.
+
+### Danger
+- **Danger Red** (`--p-danger`, #c23a30 / dark #ef6a5f): the label and icon of the dashboard's reset buttons, which stay on Surface with a hairline border, and the ruleset error text in Purgis Lite. It warns about destructive actions and errors and is not a second accent.
 
 ### Neutral
 - **Mist Ground** (#f4f7f7 / dark Slate Ground #16181c): the page and popup background.
@@ -16,7 +19,7 @@ A cool, faintly green-tinted neutral range with one teal accent; every colour ha
 - **Hover** (#dfe7e6 / dark #343941): the hover fill of tools, icon buttons and switches, and the surface of neutral (non-preferred) buttons.
 - **Segment Thumb** (#ffffff / dark #3d434c): the raised thumb of the selected segment.
 - **Pine Ink** (#142322 / dark #f1f3f4): primary text.
-- **Muted Ink** (#4f6260 / dark #a5adb3): panel titles, hints, captions of numbers, idle tabs and idle icon buttons.
+- **Muted Ink** (#4f6260 / dark #a5adb3): panel titles, hints, captions of numbers, idle sidebar items and idle icon buttons.
 - **Hairline** (rgba(20, 35, 34, 0.12) / dark rgba(255, 255, 255, 0.10)): every 1px border and divider.
 - **Resting Grey** (#7c8987 / dark #6c747b): the off state, used for the power glyph when protection is off and for the track of an off switch.
 - **Focus** (#0f8f86 / dark #4cc9be): the keyboard focus outline.
