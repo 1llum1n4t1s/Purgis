@@ -20,7 +20,7 @@ A cool, faintly green-tinted neutral range with one teal accent; every colour ha
 - **Segment Thumb** (#ffffff / dark #3d434c): the raised thumb of the selected segment.
 - **Pine Ink** (#142322 / dark #f1f3f4): primary text.
 - **Muted Ink** (#4f6260 / dark #a5adb3): panel titles, hints, captions of numbers, idle sidebar items and idle icon buttons.
-- **Hairline** (rgba(20, 35, 34, 0.12) / dark rgba(255, 255, 255, 0.10)): every 1px border and divider.
+- **Hairline** (rgba(20, 35, 34, 0.12) / dark rgba(255, 255, 255, 0.10)): the 1px borders of cards and panels, and dividers.
 - **Resting Grey** (#7c8987 / dark #6c747b): the off state, used for the power glyph when protection is off and for the track of an off switch.
 - **Strong Hairline** (`--p-line-strong`, rgba(20, 35, 34, 0.5) / dark rgba(255, 255, 255, 0.42)): the border of text inputs and the ring of a power button that is off, so the edge reaches 3:1 against its ground. Cards and dividers keep the plain Hairline.
 - **Focus** (#0f8f86 / dark #4cc9be): the keyboard focus outline.
