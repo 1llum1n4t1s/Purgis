@@ -8,6 +8,7 @@ Purgis は uBlock Origin のフォークで、MV2 版（Purgis: `src/` と `plat
 - `platform/mv3/extension/`: MV3 版の画面とスクリプト。共有部品はここに複製せず、ビルド時に `tools/make-mv3.sh` が `src/` からコピーする。
 - `tools/`: ビルドスクリプト（`make-*.sh`）と、ビルド成果物の参照切れを調べる `check-build-imports.mjs`。
 - `dist/build/`: ビルド出力（MV2 は `Purgis.<platform>`、MV3 は `PurgisLite.<platform>`）。
+- `webstore/`: Chrome ウェブストアの Purgis Lite の掲載文（日英）と画像。配信の CI は送らないので、手でストアに入力する。MV3 版の権限やデータの扱いを変えたら、審査の申告が実装とずれないよう、`store-listing.txt` の権限の説明と `docs/privacy-policy.md`（英語版は `.en.md`）も合わせる。
 
 ## コマンド
 
