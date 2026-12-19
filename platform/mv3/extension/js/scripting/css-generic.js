@@ -60,6 +60,7 @@ const pendingNodes = {
     },
     next(out) {
         for ( const added of this.addedNodes ) {
+            if ( added.isConnected === false ) { continue; }
             if ( this.nodeSet.has(added) ) { continue; }
             this.nodeSet.add(added);
             if ( added.firstElementChild === null ) { continue; }
@@ -162,7 +163,7 @@ const exceptPendingSelectors = ( ) => {
 /******************************************************************************/
 
 const uBOL_processNodes = ( ) => {
-    const t0 = Date.now();
+    const t0 = performance.now();
     const nodes = [];
     const deadline = t0 + maxSurveyTimeSlice;
     for (;;) {
@@ -176,6 +177,14 @@ const uBOL_processNodes = ( ) => {
         if ( performance.now() >= deadline ) { break; }
     }
     surveyCount += 1;
+    // Nodes left over because of the time slice must not wait for the next
+    // DOM mutation: resume surveying them in a later task.
+    if ( pendingNodes.hasNodes() && processTimer === undefined ) {
+        processTimer = self.setTimeout(( ) => {
+            processTimer = undefined;
+            uBOL_processNodes();
+        }, 16);
+    }
     processPendingHashes();
     const styleSheetSelectors = exceptPendingSelectors();
     pendingHashes.clear();
