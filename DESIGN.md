@@ -109,3 +109,4 @@ The system rejects the uBlock Origin dashboard-in-a-popup, with its rows of coun
 - [Components](docs/design/components.md): power button, site pill, strength control, block page, dashboard tabs and inputs.
 - [Do's and don'ts](docs/design/dos-and-donts.md): key characteristics and guard rails for new screens.
 - [Scriptlet injection data](docs/design/scriptlet-injection.md): the packed string format shared by the scriptlet generator and the injected template.
+- [Cosmetic filter data](docs/design/cosmetic-filter-data.md): how Purgis Lite stores and looks up element-hiding filters.
