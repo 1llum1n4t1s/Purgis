@@ -1,0 +1,17 @@
+Purgis Lite is a content blocker that blocks ads, trackers, coin miners, popups and malicious sites. It is based on uBlock Origin (GPL-3.0) and built on Manifest V3 declarativeNetRequest.
+
+Key features
+
+- Blocks right after install: EasyList, EasyPrivacy, uBlock filters and other well-known filter lists are bundled, so it works without any setup.
+- Per-site control from the popup: choose how strongly the current site is filtered, from No filtering, Basic, Optimal to Complete.
+- Hide what annoys you: pick elements on the page with the element picker and hide them.
+- Custom filters: write your own filters, or import other filter lists by URL.
+- 70+ languages with light and dark themes that follow your system.
+
+Privacy
+
+Purgis Lite does not collect or transmit your browsing history or personal information. The standard filters are bundled with the extension, so it normally makes no network requests.
+
+License
+
+GPL-3.0. A fork of uBlock Origin. Source: https://github.com/1llum1n4t1s/Purgis
