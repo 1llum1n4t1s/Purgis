@@ -25,7 +25,7 @@
 // Isolate from global scope
 (function uBOL_cssGenericImport() {
 
-const lowlyGeneric = new Map(self.$lowlyGeneric$);
+const lowlyGeneric = self.$lowlyGeneric$;
 const highlyGeneric = self.$highlyGeneric$;
 const exceptions = self.$exceptions$;
 const hostnames = self.$hostnames$;

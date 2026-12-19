@@ -23,8 +23,8 @@ import * as ut from './utils.js';
 
 import {
     browser,
-    localKeys, localRemove, localWrite,
-    sessionKeys, sessionRead, sessionRemove,
+    localKeys, localRemove,
+    sessionKeys, sessionRead, sessionRemove, sessionWrite,
     webextFlavor,
 } from './ext.js';
 import { ubolErr, ubolLog } from './debug.js';
@@ -166,15 +166,111 @@ function registerGeneric(context, genericDetails) {
 
 /******************************************************************************/
 
+// Specific cosmetic filters of all enabled rulesets are merged, then split in
+// buckets according to hostname, such that a content script needs to read only
+// the few buckets relevant to its document, regardless of the number of
+// enabled rulesets.
+
+const SPECIFIC_BUCKET_COUNT = 512;
+const SPECIFIC_BUCKET_PREFIX = 'css.specific.bucket.';
+const SPECIFIC_REGEXES_KEY = 'css.specific.regexes';
+const SPECIFIC_STORED_KEY = 'css.specific.stored';
+
+// Must mirror css-specific.js's version
+
+const specificBucketFromHostname = hn => {
+    let hash = 5381;
+    for ( let i = 0; i < hn.length; i++ ) {
+        hash = (hash << 5) + hash ^ hn.charCodeAt(i);
+    }
+    return (hash >>> 0) % SPECIFIC_BUCKET_COUNT;
+};
+
+function specificBucketsFromRulesets(datasets) {
+    const buckets = Array.from({ length: SPECIFIC_BUCKET_COUNT }, ( ) => new Map());
+    const allRegexes = [];
+    for ( const data of datasets ) {
+        const { selectors, selectorLists, selectorListRefs, hostnames, regexes } = data;
+        // Excepted selectors are stored apart from the selectors to enforce
+        const appendList = (entry, ilist) => {
+            for ( const i of JSON.parse(`[${selectorLists[ilist]}]`) ) {
+                if ( i >= 0 ) {
+                    entry[0].push(selectors[i]);
+                } else {
+                    entry[1].push(selectors[~i]);
+                }
+            }
+            return entry;
+        };
+        for ( let i = 0; i < hostnames.length; i++ ) {
+            const hn = hostnames[i];
+            const bucket = buckets[specificBucketFromHostname(hn)];
+            let entry = bucket.get(hn);
+            if ( entry === undefined ) {
+                bucket.set(hn, entry = [ [], [] ]);
+            }
+            appendList(entry, selectorListRefs[i]);
+        }
+        for ( let i = 0; i < regexes.length; i += 3 ) {
+            allRegexes.push(
+                regexes[i+0],
+                regexes[i+1],
+                appendList([ [], [] ], regexes[i+2])
+            );
+        }
+    }
+    const out = { [SPECIFIC_REGEXES_KEY]: allRegexes };
+    for ( let i = 0; i < SPECIFIC_BUCKET_COUNT; i++ ) {
+        out[`${SPECIFIC_BUCKET_PREFIX}${i}`] = Array.from(buckets[i]).flat();
+    }
+    return out;
+}
+
+async function storeSpecificCosmetic(rulesetIds) {
+    // A storage failure must not prevent the registration of content scripts.
+    // Without the token, the data will be stored again next time.
+    try {
+        await updateSpecificCosmetic(rulesetIds);
+    } catch(reason) {
+        ubolErr(`storeSpecificCosmetic/${reason}`);
+    }
+}
+
+async function updateSpecificCosmetic(rulesetIds) {
+    // Session storage does not survive a browser restart, or an update of the
+    // extension, so the stored data can't be older than the rulesets.
+    const token = rulesetIds.join(' ');
+    if ( token !== '' && await sessionRead(SPECIFIC_STORED_KEY) === token ) { return; }
+    await sessionRemove(SPECIFIC_STORED_KEY);
+
+    let toStore = {};
+    let datasets = [];
+    if ( rulesetIds.length !== 0 ) {
+        datasets = await Promise.all(
+            rulesetIds.map(id => fetchJSON(`/rulesets/scripting/specific/${id}`))
+        );
+        datasets = datasets.filter(a => a);
+        toStore = specificBucketsFromRulesets(datasets);
+        // All at once, so that content scripts never see a partial update
+        await browser.storage.local.set(toStore);
+    }
+
+    const keys = await localKeys() || [];
+    await localRemove(keys.filter(a => {
+        // TODO: remove after a few versions after 2026.516.1652
+        if ( a.startsWith('css.procedural.') ) { return true; }
+        return a.startsWith('css.specific.') && Object.hasOwn(toStore, a) === false;
+    }));
+
+    // Try again next time if a ruleset could not be fetched
+    if ( token === '' || datasets.length !== rulesetIds.length ) { return; }
+    return sessionWrite(SPECIFIC_STORED_KEY, token);
+}
+
+/******************************************************************************/
+
 async function registerCosmetic(context) {
     const { filteringModeDetails, rulesetsDetails } = context;
-
-    {
-        const keys = await localKeys();
-        localRemove(keys.filter(a => a.startsWith('css.specific.')));
-        // TODO: remove after a few versions after 2026.516.1652
-        localRemove(keys.filter(a => a.startsWith('css.procedural.')));
-    }
 
     const rulesetIds = [];
     for ( const rulesetDetails of rulesetsDetails ) {
@@ -182,31 +278,21 @@ async function registerCosmetic(context) {
         if ( count === 0 ) { continue; }
         rulesetIds.push(rulesetDetails.id);
     }
-    if ( rulesetIds.length === 0 ) { return; }
 
     const { none, basic, optimal, complete } = filteringModeDetails;
     const matches = [
         ...ut.matchesFromHostnames(optimal),
         ...ut.matchesFromHostnames(complete),
     ];
-    if ( matches.length === 0 ) { return; }
-
-    {
-        const promises = [];
-        for ( const id of rulesetIds ) {
-            promises.push(
-                fetchJSON(`/rulesets/scripting/specific/${id}`).then(data => {
-                    return localWrite(`css.specific.${id}`, data);
-                })
-            );
-        }
-        await Promise.all(promises);
+    if ( rulesetIds.length === 0 || matches.length === 0 ) {
+        return storeSpecificCosmetic([]);
     }
+
+    await storeSpecificCosmetic(rulesetIds);
 
     normalizeMatches(matches);
 
-    const js = rulesetIds.map(id => `/rulesets/scripting/specific/${id}.js`);
-    js.unshift('/js/scripting/css-api.js', '/js/scripting/isolated-api.js');
+    const js = [ '/js/scripting/css-api.js', '/js/scripting/isolated-api.js' ];
     if ( webextFlavor === 'safari' ) {
         js.push('/js/scripting/css-procedural-api.js');
     }

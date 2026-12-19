@@ -25,7 +25,7 @@
 // Isolate from global scope
 (function uBOL_cssGeneric() {
 
-const genericSelectorMaps = self.genericSelectorMaps ?? [];
+const genericSelectorMaps = (self.genericSelectorMaps ?? []).filter(a => a.length);
 self.genericSelectorMaps = undefined;
 
 const genericDetails = self.genericDetails ?? [];
@@ -135,13 +135,18 @@ const uBOL_classesFromNode = node => {
 
 /******************************************************************************/
 
+// A selector map is an array of strings, the array size is a power of 2. Must
+// mirror packLowlyGeneric() in make-rulesets.js.
+
 const processPendingHashes = ( ) => {
     for ( const hash of pendingHashes ) {
+        const needle = `\x7F${hash} `;
         for ( const selectorMap of genericSelectorMaps ) {
-            const selectors = selectorMap.get(hash);
-            if ( selectors === undefined ) { continue; }
-            selectorMap.delete(hash);
-            pendingSelectors.push(selectors);
+            const bucket = selectorMap[hash & selectorMap.length - 1];
+            const pos = bucket.indexOf(needle);
+            if ( pos === -1 ) { continue; }
+            const beg = pos + needle.length;
+            pendingSelectors.push(bucket.slice(beg, bucket.indexOf('\x7F', beg)));
         }
     }
 };

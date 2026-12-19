@@ -777,7 +777,7 @@ async function processGenericCosmeticFilters(
     );
     patchedScriptlet = safeReplace(patchedScriptlet,
         /\bself\.\$lowlyGeneric\$/,
-        `/* ${lowlyGenericMap.size} */${JSON.stringify(lowlyGenericMap, scriptletJsonReplacer)}`
+        `/* ${lowlyGenericMap.size} */${JSON.stringify(packLowlyGeneric(lowlyGenericMap))}`
     );
     patchedScriptlet = safeReplace(patchedScriptlet,
         /\bself\.\$highlyGeneric\$/,
@@ -822,6 +822,27 @@ const hashFromStr = (type, s) => {
 
 /******************************************************************************/
 
+// Evaluating a few strings is much cheaper than creating a map of thousands of
+// entries in all frames. Each bucket is: `\x7Fhash selectors\x7Fhash selectors\x7F`
+//   Must mirror css-generic.js's processPendingHashes()
+
+function packLowlyGeneric(map) {
+    if ( map.size === 0 ) { return []; }
+    let count = 1;
+    while ( count < 256 && count * 8 < map.size ) { count *= 2; }
+    const buckets = Array(count).fill('\x7F');
+    for ( const [ hash, selectors ] of map ) {
+        if ( selectors.includes('\x7F') ) {
+            log(`CSS-generic-low: discarded ${selectors}`);
+            continue;
+        }
+        buckets[hash & count - 1] += `${hash} ${selectors}\x7F`;
+    }
+    return buckets;
+}
+
+/******************************************************************************/
+
 const scriptletJsonReplacer = (k, v) => {
     if ( k === 'n' ) {
         if ( v === undefined || v.size === 0 ) { return; }
@@ -837,15 +858,9 @@ const scriptletJsonReplacer = (k, v) => {
 /******************************************************************************/
 
 async function processCosmeticFilters(assetDetails, mapin) {
-    const template = await fs.readFile(`./scriptlets/css-specific.template.js`, {
-        encoding: 'utf8',
-    });
     const result = await makeCosmeticScripts(assetDetails.id, mapin);
     if ( result === undefined ) { return 0; }
     writeFile(`${scriptletDir}/specific/${assetDetails.id}.json`, JSON.stringify(result.data));
-    writeFile(`${scriptletDir}/specific/${assetDetails.id}.js`,
-        template.replace('self.$rulesetId$', JSON.stringify(assetDetails.id))
-    );
     log(`CSS-specific: ${result.selectorCount} distinct filters for ${result.hostnameCount} distinct hostnames`);
     return result.hostnameCount + result.regexCount;
 }

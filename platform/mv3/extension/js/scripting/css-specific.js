@@ -27,11 +27,6 @@
 
 /******************************************************************************/
 
-const specificImports = self.specificImports || [];
-self.specificImports = undefined;
-
-/******************************************************************************/
-
 const { isolatedAPI } = self;
 
 const sessionRead = async function(key) {
@@ -49,68 +44,63 @@ const sessionWrite = function(key, data) {
     }
 };
 
-const localRead = async function(key) {
+const localReadMany = async function(keys) {
     try {
-        const bin = await chrome.storage.local.get(key);
-        return bin?.[key] ?? undefined;
+        return await chrome.storage.local.get(keys) ?? {};
     } catch {
     }
+    return {};
 };
 
-const selectorsFromListIndex = (data, ilist) => {
-    const list = JSON.parse(`[${data.selectorLists[ilist]}]`);
-    const { result } = data;
-    for ( const iselector of list ) {
-        if ( iselector >= 0 ) {
-            result.selectors.add(data.selectors[iselector]);
-        } else {
-            result.exceptions.add(data.selectors[~iselector]);
-        }
+// Must mirror scripting-manager.js's version
+
+const SPECIFIC_BUCKET_COUNT = 512;
+const SPECIFIC_BUCKET_PREFIX = 'css.specific.bucket.';
+const SPECIFIC_REGEXES_KEY = 'css.specific.regexes';
+
+const specificBucketFromHostname = hn => {
+    let hash = 5381;
+    for ( let i = 0; i < hn.length; i++ ) {
+        hash = (hash << 5) + hash ^ hn.charCodeAt(i);
     }
+    return (hash >>> 0) % SPECIFIC_BUCKET_COUNT;
 };
 
-const selectorsFromHostnames = (haystack, needles, data) => {
-    let listref = -1;
+const fillCache = async function() {
+    const needles = new Set([
+        ...isolatedAPI.contexts.hostnames,
+        ...isolatedAPI.contexts.entities,
+    ]);
+    const bucketKeys = new Set();
     for ( const needle of needles ) {
-        listref = isolatedAPI.binarySearch(haystack, needle, listref);
-        if ( listref >= 0 ) {
-            selectorsFromListIndex(data, data.selectorListRefs[listref]);
-        } else {
-            listref = ~listref + 1;
-        }
+        bucketKeys.add(`${SPECIFIC_BUCKET_PREFIX}${specificBucketFromHostname(needle)}`);
     }
-};
+    const bin = await localReadMany([
+        'filteringModeDetails',
+        SPECIFIC_REGEXES_KEY,
+        ...bucketKeys,
+    ]);
 
-const selectorsFromRuleset = async (rulesetId, result) => {
-    const data = await localRead(`css.specific.${rulesetId}`);
-    if ( typeof data !== 'object' || data === null ) { return; }
-    data.result = result;
-    const { hostnames, regexes } = data;
-    if ( hostnames.length ) {
-        selectorsFromHostnames(hostnames, isolatedAPI.contexts.hostnames, data);
-        if ( data.hasEntities ) {
-            selectorsFromHostnames(hostnames, isolatedAPI.contexts.entities, data);
-        }
-    }
-    for ( let i = 0, n = regexes.length; i < n; i += 3 ) {
-        if ( thisHostname.includes(regexes[i+0]) === false ) { continue; }
-        if ( typeof regexes[i+1] === 'string' ) {
-            regexes[i+1] = new RegExp(regexes[i+1]);
-        }
-        if ( regexes[i+1].test(thisHostname) === false ) { continue; }
-        selectorsFromListIndex(data, regexes[i+2]);
-    }
-};
-
-const fillCache = async function(rulesetIds) {
     const selectors = new Set();
     const exceptions = new Set();
-    const result = { selectors, exceptions };
-    const [ filteringModeDetails ] = await Promise.all([
-        localRead('filteringModeDetails'),
-        ...rulesetIds.map(a => selectorsFromRuleset(a, result)),
-    ]);
-    const skip = filteringModeDetails?.none.some(a => {
+    const addEntry = entry => {
+        for ( const selector of entry[0] ) { selectors.add(selector); }
+        for ( const selector of entry[1] ) { exceptions.add(selector); }
+    };
+    for ( const key of bucketKeys ) {
+        const bucket = bin[key] ?? [];
+        for ( let i = 0; i < bucket.length; i += 2 ) {
+            if ( needles.has(bucket[i+0]) ) { addEntry(bucket[i+1]); }
+        }
+    }
+    const regexes = bin[SPECIFIC_REGEXES_KEY] ?? [];
+    for ( let i = 0; i < regexes.length; i += 3 ) {
+        if ( thisHostname.includes(regexes[i+0]) === false ) { continue; }
+        if ( new RegExp(regexes[i+1]).test(thisHostname) === false ) { continue; }
+        addEntry(regexes[i+2]);
+    }
+
+    const skip = bin.filteringModeDetails?.none.some(a => {
         if ( topHostname.endsWith(a) === false ) { return false; }
         const n = a.length;
         return topHostname.length === n || topHostname.at(-n-1) === '.';
@@ -140,7 +130,7 @@ const cacheKey = `cache.css.${cachePath}${thisHostname}`;
 
 let cacheEntry = await sessionRead(cacheKey) ?? { t: 0 };
 if ( cacheEntry.t === 0 ) {
-    cacheEntry = await fillCache(specificImports);
+    cacheEntry = await fillCache();
 }
 const now = Math.round(Date.now() / (5 * 60000));
 const since = now - cacheEntry.t;
