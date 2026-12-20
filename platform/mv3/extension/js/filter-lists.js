@@ -23,6 +23,7 @@ import { dom, qs$, qsa$ } from './dom.js';
 import { hashFromIterable, nodeFromTemplate } from './dashboard.js';
 import { i18n, i18n$ } from './i18n.js';
 import { sendMessage } from './ext.js';
+import { sortRegionEntries } from './shared/list-order.js';
 
 /******************************************************************************/
 
@@ -214,21 +215,7 @@ export async function renderFilterLists(incremental = false) {
             qs$('#lists > .listEntries') ||
             nodeFromTemplate('listEntries', '.listEntries');
         if ( parentkey === 'regions' ) {
-            // By language key ('jpn' of 'jpn-1'), the lists which are not
-            // stock ones after the stock ones
-            const reEmojis = /\p{Emoji}+/gu;
-            const langKeyOf = ([ key, details ]) => details.langKey || key.split('-')[0];
-            treeEntries.sort((a, b) => {
-                const c = langKeyOf(a).localeCompare(langKeyOf(b));
-                if ( c !== 0 ) { return c; }
-                const ad = a[1].downloadable === true;
-                const bd = b[1].downloadable === true;
-                if ( ad !== bd ) { return ad ? 1 : -1; }
-                if ( ad ) {
-                    return (a[1].name || '').replace(reEmojis, '').localeCompare((b[1].name || '').replace(reEmojis, ''));
-                }
-                return a[0].localeCompare(b[0]);
-            });
+            sortRegionEntries(treeEntries);
         } else if ( depth !== 0 ) {
             const reEmojis = /\p{Emoji}+/gu;
             treeEntries.sort((a ,b) => {

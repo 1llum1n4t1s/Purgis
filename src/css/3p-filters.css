@@ -29,9 +29,6 @@ body.working #actions button {
     transform: scale(1.25);
     }
 
-#lists .rootstats.expanded .listExpander svg {
-    transform: rotate(180deg);
-    }
 
 #lists.searchMode > .listEntries .listEntries,
 #lists.searchMode > .listEntries .listEntry.searchMatch {
@@ -44,9 +41,6 @@ body.working #actions button {
     visibility: hidden;
     }
 
-#listsOfBlockedHostsPrompt {
-    cursor: pointer;
-    }
 #lists .rootstats {
     align-items: center;
     display: inline-flex;
@@ -65,15 +59,6 @@ body.working #actions button {
     margin-top: 0;
     }
 #lists .listEntry[data-key="user"] > .detailbar {
-    display: none;
-    }
-#lists .listEntry[data-role="node"].expanded > .detailbar .listExpander svg {
-    transform: rotate(180deg);
-    }
-#lists .listEntry[data-parent="root"]:not(.expanded) > .listEntries > .listEntry:not(.checked):not(.isDefault):not(.stickied) {
-    display: none;
-    }
-#lists .listEntry:not([data-parent="root"]):not(.expanded) > .listEntries > .listEntry {
     display: none;
     }
 #lists .iconbar {

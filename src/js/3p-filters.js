@@ -22,6 +22,7 @@
 import { dom, qs$, qsa$ } from './dom.js';
 import { i18n, i18n$ } from './i18n.js';
 import { onBroadcast } from './broadcast.js';
+import { sortRegionEntries } from './shared/list-order.js';
 import { watchListExpanders } from './shared/list-expander.js';
 
 /******************************************************************************/
@@ -178,7 +179,9 @@ const renderFilterLists = ( ) => {
     const createListEntries = (parentkey, listTree, depth = 0) => {
         const listEntries = dom.clone('#templates .listEntries');
         const treeEntries = Object.entries(listTree);
-        if ( depth !== 0 ) {
+        if ( parentkey === 'regions' ) {
+            sortRegionEntries(treeEntries);
+        } else if ( depth !== 0 ) {
             const reEmojis = /\p{Emoji}+/gu;
             treeEntries.sort((a ,b) => {
                 const ap = a[1].preferred === true;
@@ -204,7 +207,6 @@ const renderFilterLists = ( ) => {
             );
             if ( listDetails.lists !== undefined ) {
                 listEntry.append(createListEntries(listEntry.dataset.key, listDetails.lists, depth+1));
-                dom.cl.toggle(listEntry, 'expanded', listIsExpanded(listkey));
                 updateListNode(listEntry);
             } else {
                 initializeListEntry(listDetails, listEntry);
@@ -725,87 +727,13 @@ dom.on('.searchfield input', 'input', searchFilterLists);
 
 /******************************************************************************/
 
-const expandedListSet = new Set([
-    'cookies',
-    'social',
-]);
+// The lists are all shown, only the box to import lists opens and closes.
 
-const listIsExpanded = which => {
-    return expandedListSet.has(which);
-};
-
-const applyListExpansion = listkeys => {
-    if ( listkeys === undefined ) {
-        listkeys = Array.from(expandedListSet);
-    }
-    expandedListSet.clear();
-    dom.cl.remove('#lists [data-role="node"]', 'expanded');
-    listkeys.forEach(which => {
-        expandedListSet.add(which);
-        dom.cl.add(`#lists [data-key="${which}"]`, 'expanded');
-    });
-};
-
-const toggleListExpansion = which => {
-    const isExpanded = expandedListSet.has(which);
-    if ( which === '*' ) {
-        if ( isExpanded ) {
-            expandedListSet.clear();
-            dom.cl.remove('#lists .expandable', 'expanded');
-            dom.cl.remove('#lists .stickied', 'stickied');
-        } else {
-            expandedListSet.clear();
-            expandedListSet.add('*');
-            dom.cl.add('#lists .rootstats', 'expanded');
-            for ( const expandable of qsa$('#lists > .listEntries .expandable') ) {
-                const listkey = expandable.dataset.key || '';
-                if ( listkey === '' ) { continue; }
-                expandedListSet.add(listkey);
-                dom.cl.add(expandable, 'expanded');
-            }
-        }
-    } else {
-        if ( isExpanded ) {
-            expandedListSet.delete(which);
-            const listNode = qs$(`#lists > .listEntries [data-key="${which}"]`);
-            dom.cl.remove(listNode, 'expanded');
-            if ( listNode.dataset.parent === 'root' ) {
-                dom.cl.remove(qsa$(listNode, '.stickied'), 'stickied');
-            }
-        } else {
-            expandedListSet.add(which);
-            dom.cl.add(`#lists > .listEntries [data-key="${which}"]`, 'expanded');
-        }
-    }
-    vAPI.localStorage.setItem('expandedListSet', Array.from(expandedListSet));
-    vAPI.localStorage.removeItem('hideUnusedFilterLists');
-};
-
-dom.on('#listsOfBlockedHostsPrompt', 'click', ( ) => {
-    toggleListExpansion('*');
-});
-
-dom.on('#lists', 'click', '.listExpander', ev => {
+dom.on('#lists', 'click', '[data-role="import"] .listExpander', ev => {
     const expandable = ev.target.closest('.expandable');
     if ( expandable === null ) { return; }
-    const which = expandable.dataset.key;
-    if ( which !== undefined ) {
-        toggleListExpansion(which);
-    } else {
-        dom.cl.toggle(expandable, 'expanded');
-        if ( expandable.dataset.role === 'import' ) {
-            onFilteringSettingsChanged();
-        }
-    }
-    ev.preventDefault();
-});
-
-dom.on('#lists', 'click', '[data-parent="root"] > .detailbar, [data-parent="root"] > .detailbar .listname', ev => {
-    const listEntry = ev.target.closest('.listEntry');
-    if ( listEntry === null ) { return; }
-    const listkey = listEntry.dataset.key;
-    if ( listkey === undefined ) { return; }
-    toggleListExpansion(listkey);
+    dom.cl.toggle(expandable, 'expanded');
+    onFilteringSettingsChanged();
     ev.preventDefault();
 });
 
@@ -814,21 +742,6 @@ dom.on('#lists', 'click', '[data-role="import"] > .detailbar, [data-role="import
     if ( expandable === null ) { return; }
     dom.cl.toggle(expandable, 'expanded');
     ev.preventDefault();
-});
-
-dom.on('#lists', 'click', '.listEntry > .detailbar .nodestats', ev => {
-    const listEntry = ev.target.closest('.listEntry');
-    if ( listEntry === null ) { return; }
-    const listkey = listEntry.dataset.key;
-    if ( listkey === undefined ) { return; }
-    toggleListExpansion(listkey);
-    ev.preventDefault();
-});
-
-// Initialize from saved state.
-vAPI.localStorage.getItemAsync('expandedListSet').then(listkeys => {
-    if ( Array.isArray(listkeys) === false ) { return; }
-    applyListExpansion(listkeys);
 });
 
 /******************************************************************************/
