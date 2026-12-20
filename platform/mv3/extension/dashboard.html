@@ -60,7 +60,7 @@
     <div class="settingGroup">
         <h2 data-i18n="protectionSectionLabel"></h2>
         <div class="settingCard">
-        <div class="settingRow" data-platform-exclude="safari"><label id="strictBlockMode"><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span data-i18n="enableStrictBlockLabel"></span><span class="rowNote" data-i18n="enableStrictBlockLegend"></span></span></label></div>
+        <div class="settingRow" data-platform-exclude="safari"><label id="strictBlockMode"><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span data-i18n="enableStrictBlockLabel"></span><span class="rowNote" data-i18n="enableStrictBlockLegend"></span><span class="rowNote" id="strictBlockNeeds" data-i18n="enableStrictBlockNeedsOptimal" hidden></span></span></label></div>
         <div class="settingRow"><label id="popupBlockMode"><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span data-i18n="enablePopupBlockLabel"></span><span class="rowNote" data-i18n="enablePopupBlockLegend"></span></span></label></div>
         </div>
     </div>
@@ -82,37 +82,46 @@
         <div class="settingCard backupCard">
             <p data-i18n="settingsBackupRestoreSummary">_</p>
             <div class="pageActions">
-                <button class="iconified dontshrink" type="button" data-backup-action="backup"><span class="fa-icon">download-alt</span><span data-i18n="backupButton">_</span><span class="hover"></span></button>
-                <button class="iconified dontshrink" type="button" data-backup-action="restore"><span class="fa-icon">upload-alt</span><span data-i18n="restoreButton">_</span><span class="hover"></span></button><input type="file" accept="application/json">
+                <button class="iconified dontshrink" type="button" data-backup-action="backup"><span class="fa-icon">upload-alt</span><span data-i18n="backupButton">_</span><span class="hover"></span></button>
+                <button class="iconified dontshrink" type="button" data-backup-action="restore"><span class="fa-icon">download-alt</span><span data-i18n="restoreButton">_</span><span class="hover"></span></button><input type="file" accept="application/json">
                 <button class="iconified dontshrink danger" type="button" data-backup-action="reset"><span class="fa-icon">undo</span><span data-i18n="resetToDefaultButton">_</span><span class="hover"></span></button>
             </div>
         </div>
+        <p id="backupNote" class="groupNote warn" role="alert" hidden></p>
     </div>
 </section>
 
 <!-- -------- -->
 <section data-pane="rulesets" class="p-page">
     <header class="pageHead sticky">
-        <h1 data-i18n="aboutFilterLists"></h1>
-        <div class="searchfield"><input id="findInLists" type="search" spellcheck="false" placeholder="findListsPlaceholder" aria-label="findListsPlaceholder"></div>
+        <div class="headTitle">
+            <h1 data-i18n="aboutFilterLists"></h1>
+            <span id="commit-spinner" class="fa-icon">spinner</span>
+        </div>
+        <div class="pageActions">
+            <div class="searchfield"><input id="findInLists" type="search" spellcheck="false" placeholder="findListsPlaceholder" aria-label="findListsPlaceholder"></div>
+            <button id="addListButton" class="iconified dontshrink" type="button" aria-controls="importRulesetURL" aria-expanded="false"><span class="fa-icon">plus</span><span data-i18n="customListImportLabel">_</span><span class="hover"></span></button>
+        </div>
     </header>
-    <div class="listTools">
-        <span class="stats"><span id="listsOfBlockedHostsPrompt"></span> <span id="commit-spinner" class="fa-icon">spinner</span></span>
-    </div>
-    <p id="rulesetLimitNote" class="groupNote warn" role="status" hidden></p>
-    <p id="dnrError" role="alert"></p>
-    <div id="lists"></div>
-    <aside>
+    <aside id="importRulesetURL" class="importRulesetURL" hidden>
         <div class="settingCard">
-            <details class="importRulesetURL"><summary data-i18n="customListImportLabel">_</summary>
             <p class="userScriptsInfo"><span data-i18n="customListImportUserScriptsInfo"></span> <span data-i18n="userScriptsInfo"></span></p>
             <p>
-                <input type="url" spellcheck="false" placeholder="customListImportPlaceholder">
+                <input type="url" spellcheck="false" placeholder="customListImportPlaceholder" aria-label="customListImportPlaceholder">
                 <button class="iconified dontshrink" type="button"><span class="fa-icon">check</span><span data-i18n="addButton">_</span><span class="hover"></span></button>
             </p>
-            </details>
         </div>
     </aside>
+    <div class="listTools">
+        <span class="stats"><span id="listsOfBlockedHostsPrompt"></span></span>
+    </div>
+    <p id="rulesetLimitNote" class="groupNote info" role="status" hidden></p>
+    <p id="dnrError" role="alert"></p>
+    <div id="lists"></div>
+    <div id="listsNoMatch" class="settingCard noMatch" role="status" hidden>
+        <p id="listsNoMatchText"></p>
+        <button id="listsNoMatchClear" class="iconified dontshrink" type="button"><span class="fa-icon">times</span><span data-i18n="listsNoMatchClear">_</span><span class="hover"></span></button>
+    </div>
 </section>
 
 <!-- -------- -->
@@ -130,6 +139,7 @@
                     <button class="iconified dontshrink" type="button"><span class="fa-icon">upload-alt</span><span data-i18n="exportButton">_</span><span class="hover"></span></button><input type="file" accept="text/plain">
                 </p>
             </details>
+            <p id="customFiltersImportNote" class="importNote" role="status" hidden></p>
         </div>
     </aside>
     <aside id="sandboxEditor" class="settingGroup">
@@ -167,8 +177,9 @@
         <div>Copyright &copy; Raymond Hill 2014-present</div>
     </div></div>
     <div class="settingGroup"><div class="settingCard">
-        <div class="linkRow"><a href="https://github.com/uBlockOrigin/uBOL-home/wiki/Privacy-policy" data-i18n="aboutPrivacyPolicy"></a></div>
-        <div class="linkRow"><a href="https://github.com/uBlockOrigin/uBOL-home/wiki" data-i18n="aboutDocumentation"></a></div>
+        <div class="linkRow"><a id="aboutPrivacyPolicyLink" href="https://github.com/1llum1n4t1s/Purgis/blob/main/docs/privacy-policy.en.md" data-i18n="aboutPrivacyPolicy"></a></div>
+        <div class="linkRow"><a href="https://github.com/1llum1n4t1s/Purgis#readme" data-i18n="aboutDocumentation"></a></div>
+        <div class="linkRow"><a href="https://github.com/1llum1n4t1s/Purgis/issues" data-i18n="aboutReportIssue"></a></div>
         <div class="linkRow"><a href="https://github.com/1llum1n4t1s/Purgis/releases" data-i18n="aboutChangelog"></a></div>
         <div class="linkRow"><a href="https://github.com/1llum1n4t1s/Purgis" data-i18n="aboutCode"></a></div>
     </div></div>
@@ -207,7 +218,7 @@
 <template id="listEntryLeaf">
     <div class="listEntry" data-role="leaf">
         <span class="detailbar">
-            <label><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="listname forinput"></span>
+            <label><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="listtext"><span class="listname forinput"></span><span class="listdesc"></span></span>
             </label>
             <span class="iconbar"><!--
              --><button type="button" class="fa-icon support doRemove" data-i18n-title="customFilterRemoveLabel" aria-label="customFilterRemoveLabel">trash-o</button><!--

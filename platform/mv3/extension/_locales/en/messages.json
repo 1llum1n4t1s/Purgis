@@ -27,10 +27,6 @@
     "message": "About",
     "description": "appears as tab name in dashboard"
   },
-  "aboutDocumentation": {
-    "message": "Documentation",
-    "description": "Link to documentation in About pane"
-  },
   "popupFilteringModeLabel": {
     "message": "filtering mode",
     "description": "Label in the popup panel for the current filtering mode"
@@ -46,10 +42,6 @@
   "popupLessButton": {
     "message": "Less",
     "description": "Label to be used to hide popup panel sections"
-  },
-  "popupNoWebsite": {
-    "message": "not a website",
-    "description": "Used when popup panel is opened for a local web page"
   },
   "3pGroupDefault": {
     "message": "Default",
@@ -160,11 +152,11 @@
     "description": "Short description for a checkbox in the options page"
   },
   "enablePopupBlockLabel": {
-    "message": "Enable pop-up blocking",
+    "message": "Close unwanted new tabs",
     "description": "Label for a checkbox in the options page"
   },
   "enablePopupBlockLegend": {
-    "message": "When active, matching filters will automatically close unwanted browser tabs created by websites.",
+    "message": "Automatically closes new tabs that websites open on their own, when a filter matches them.",
     "description": "Short description for a checkbox in the options page"
   },
   "sandboxEditorLabel": {
@@ -304,7 +296,7 @@
     "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
-    "message": "All your custom settings will be removed. Do you really want to reset to default settings?",
+    "message": "Resetting to default settings removes all of the following:\n\n- Filtering modes (the default one and the per-site ones)\n- The filter lists you turned on, and the lists you imported\n- Your custom filters and the contents of the filter-creation sandbox\n- Your custom DNR rules\n- The settings of the switches on this page\n\nThis cannot be undone. If you want to keep them, use “Back up…” first. Continue?",
     "description": "Message asking user to confirm reset to default settings"
   },
   "dnrRulesWarning": {
@@ -335,14 +327,6 @@
     "message": "Select a filter below to highlight matching elements in the web page. Click the trash can to remove a filter.",
     "description": "Summary description on how to use the tool to remove custom filters"
   },
-  "popupBlockedCount": {
-    "message": "{{count}} blocked on this page",
-    "description": "Number of requests blocked on the current page, shown under the power button"
-  },
-  "popupPowerToggle": {
-    "message": "Turn Purgis on or off for this site",
-    "description": "Accessible label of the power button"
-  },
   "popupToolUnpicker": {
     "message": "Undo pick",
     "description": "Short caption of the button that removes custom filters"
@@ -357,10 +341,6 @@
   },
   "displaySectionLabel": {
     "message": "Display",
-    "description": "Purgis dashboard"
-  },
-  "advancedSectionLabel": {
-    "message": "Advanced",
     "description": "Purgis dashboard"
   },
   "siteModesSectionLabel": {
@@ -396,12 +376,152 @@
     "description": "Purgis dashboard"
   },
   "popupModePermissionDenied": {
-    "message": "This mode needs permission to read website data. The mode was not changed.",
-    "description": "Purgis dashboard"
+    "message": "Optimal needs permission to read this site's data. It was not granted, so the mode did not change. Press Optimal again to retry.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Pressing Optimal asks for permission to read this site's data.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Blocks ads and trackers. No permission needed.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Also hides ads you can see. Uses the permission to read this site.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "This site runs in Complete mode. Press Optimal to switch.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "This site runs in Complete mode.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
   },
   "rulesetLimitReached": {
-    "message": "The browser allows up to {{count}} filter lists at once. Turn off another list to enable this one.",
+    "message": "The browser allows up to {{count}} filter lists at once, and you have reached that limit. Turn off another list to choose a different one.",
     "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "This replaces all your current settings (filtering modes, filter lists, custom filters and more) with the contents of the file. It cannot be undone. Continue?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Could not restore. Choose a backup file (JSON) made by Purgis Lite.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Needs permission to read and change data on websites. Choose Optimal mode and grant the permission to use it.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Add a selector (e.g. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "That is not a valid host name, so the change was undone (e.g. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "That could not be read as a CSS selector, so the change was undone.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "No usable filters were found. Lines like “example.com##.ad-banner” are accepted.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "Added {{count}} filters.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "No filter lists match “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Clear search",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "no filtering (nothing is blocked)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "complete (also hides generic ad slots)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "The standard uBlock Origin list for ads, trackers and more.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "A widely used list for blocking ads.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "A list for trackers, from the makers of EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "A list of ad and tracker host names published by Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin filters for dangerous sites such as malware and phishing.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhaus blocklist of URLs used to distribute malware.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard and uBlock Origin filters for ads on mobile devices.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Targets connections from websites to devices on your local network (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard and uBlock Origin filters for tracking parameters in URLs.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "The part of EasyList that targets AI widgets.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Targets notices asking for consent to cookies.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Targets notices that cover the page (overlays).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Targets widgets such as social media share buttons.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Targets widgets such as chat boxes.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Targets other annoying elements that fit no other category.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Targets pop-ups that ask for permission to send notifications.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "A blocklist related to AI, maintained by Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "A list of filters still being tested.",
+    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Toggle comment",
@@ -409,10 +529,6 @@
   },
   "customFilterCopyLabel": {
     "message": "Copy",
-    "description": "Purgis dashboard"
-  },
-  "customFilterUndoLabel": {
-    "message": "Undo",
     "description": "Purgis dashboard"
   }
 }

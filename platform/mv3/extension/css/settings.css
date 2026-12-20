@@ -157,6 +157,22 @@ body.committing #commit-spinner {
         fill: var(--info0-ink);
     font-size: 120%;
     }
+.listEntry .listtext {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    }
+.listEntry .listdesc {
+    color: var(--p-ink-2);
+    font-size: var(--p-text-sm);
+    line-height: 1.5;
+    }
+.listEntry .listdesc:empty {
+    display: none;
+    }
+.listEntry[data-role="leaf"] > .detailbar > label:has(.listdesc:not(:empty)) {
+    align-items: flex-start;
+    }
 .listEntry[data-role="leaf"] .iconbar {
     display: inline-flex;
     gap: 0.25em;
@@ -181,6 +197,7 @@ body.noMoreRuleset .listEntry[data-role="leaf"]:has(> .detailbar input:not(:chec
 }
 
 body:not([data-supports~="compiled-filters"]) section[data-pane="rulesets"] aside,
+body:not([data-supports~="compiled-filters"]) section[data-pane="rulesets"] #addListButton,
 body:not([data-supports~="compiled-filters"]) section[data-pane="rulesets"] #lists [data-role="rootnode"][data-nodeid="imported"] {
     display: none;
     }
@@ -191,16 +208,63 @@ body .userScriptsInfo {
 body[data-supports~="user-scripts"] .userScriptsInfo {
     display: none;
     }
-body section[data-pane="rulesets"] .importRulesetURL > p:last-child {
+/* フィルターリストの見出し: 左に名前と保存中の表示、右に検索と追加の入口 */
+section[data-pane="rulesets"] .headTitle {
+    align-items: center;
+    display: flex;
+    gap: var(--p-space-3);
+    }
+section[data-pane="rulesets"] .pageHead .pageActions {
+    align-items: center;
+    }
+body section[data-pane="rulesets"] .importRulesetURL > .settingCard {
+    padding: var(--p-space-4);
+    }
+body section[data-pane="rulesets"] .importRulesetURL > .settingCard > p {
+    margin-block: 0;
+    }
+body section[data-pane="rulesets"] .importRulesetURL > .settingCard > p:last-child {
     display: flex;
     gap: var(--p-space-2);
-    margin-bottom: 0;
+    }
+body section[data-pane="rulesets"] .importRulesetURL > .settingCard > .userScriptsInfo:not(:last-child) {
+    margin-block-end: var(--p-space-3);
     }
 body section[data-pane="rulesets"] .importRulesetURL input {
     flex-grow: 1;
     }
 body section[data-pane="rulesets"] .importRulesetURL input:is(:placeholder-shown,:invalid) ~ button {
     display: none;
+    }
+/* 件数の行は開発者モードのときだけ */
+body:not([data-develop="true"]) section[data-pane="rulesets"] .listTools {
+    display: none;
+    }
+/* 上限の注記: 警告ではなく、状況の説明 */
+.groupNote.info {
+    background-color: var(--p-surface-2);
+    border-radius: var(--p-radius-sm);
+    color: var(--p-ink-2);
+    font-size: var(--p-text-sm);
+    margin: 0 0 var(--p-space-3);
+    padding: var(--p-space-2) var(--p-space-3);
+    }
+/* 検索に一致するリストが無いとき */
+#listsNoMatch {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--p-space-2) var(--p-space-4);
+    justify-content: space-between;
+    padding: var(--p-space-4);
+    }
+#listsNoMatch[hidden] {
+    display: none;
+    }
+#listsNoMatch > p {
+    color: var(--p-ink-2);
+    margin: 0;
+    overflow-wrap: anywhere;
     }
 
 body section[data-pane="filters"] .hostnames {
@@ -309,6 +373,32 @@ section[data-pane="filters"] aside .importFromText p {
     }
 section[data-pane="filters"] li.error[data-pretty] > div span[contenteditable] {
     color: var(--info3-ink);
+    }
+/* 追加用の空の行は、入力欄に見える枠で囲む */
+section[data-pane="filters"] li[data-pretty] > div:has(> span[contenteditable]:empty) {
+    background-color: var(--p-bg);
+    border: 1px solid var(--p-line);
+    border-radius: var(--p-radius-sm);
+    margin: var(--p-space-2) var(--p-space-3);
+    padding-inline: var(--p-space-3);
+    }
+section[data-pane="filters"] li[data-pretty] > div:has(> span[contenteditable]:focus) {
+    border-color: var(--p-accent);
+    }
+/* 受け付けなかった編集の理由と、取り込みの結果 */
+section[data-pane="filters"] li > .rowError {
+    color: var(--p-danger);
+    font-size: var(--p-text-sm);
+    padding: 0 var(--p-space-4) var(--p-space-2);
+    }
+section[data-pane="filters"] .importNote {
+    color: var(--p-ink-2);
+    font-size: var(--p-text-sm);
+    margin: 0;
+    padding: 0 var(--p-space-4) var(--p-space-3);
+    }
+section[data-pane="filters"] .importNote.warn {
+    color: var(--p-danger);
     }
 body:not([data-supports~="compiled-filters"]) section[data-pane="filters"] aside#sandboxEditor {
     display: none;

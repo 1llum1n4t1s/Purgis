@@ -25,11 +25,49 @@
     flex-direction: row;
     }
 
-[href="advanced-settings.html"] {
+.settingRow .fa-icon[href="advanced-settings.html"] {
     display: none;
     }
-body.advancedUser [href="advanced-settings.html"] {
+body.advancedUser .settingRow .fa-icon[href="advanced-settings.html"] {
     display: inline-flex;
+    }
+
+/* 設定の先頭: 保護の状態 */
+#protectionStatus[hidden] {
+    display: none;
+    }
+.statusCard {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--p-space-3) var(--p-space-4);
+    justify-content: space-between;
+    padding: var(--p-space-4);
+    }
+.statusFacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--p-space-3) var(--p-space-5);
+    margin: 0;
+    }
+.statusFacts > div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    }
+.statusFacts > div[hidden] {
+    display: none;
+    }
+.statusFacts dt {
+    color: var(--p-ink-2);
+    font-size: var(--p-text-sm);
+    }
+.statusFacts dd {
+    color: var(--p-ink);
+    font-size: var(--p-text-lg);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    margin: 0;
     }
 
 /* The card itself is the shared .backupCard (purgis-dashboard.css) */
@@ -38,4 +76,7 @@ body.advancedUser [href="advanced-settings.html"] {
     }
 #localData .localInfo > div:not(:first-child) {
     color: var(--p-ink-2);
+    }
+#backupNote[hidden] {
+    display: none;
     }

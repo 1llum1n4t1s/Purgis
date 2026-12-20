@@ -1311,6 +1311,14 @@
     "message": "查找列表",
     "description": "Placeholder for the input field used to find lists"
   },
+  "aboutDocumentation": {
+    "message": "文档",
+    "description": "Link to the documentation in the About pane"
+  },
+  "popupNoWebsite": {
+    "message": "不是一个网站",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
   "dummy": {
     "message": "此条目必须是最后一个",
     "description": "so we dont need to deal with comma for last entry"

@@ -1311,6 +1311,10 @@
     "message": "ലിസ്റ്റുകൾ കണ്ടെത്തുക",
     "description": "Placeholder for the input field used to find lists"
   },
+  "aboutDocumentation": {
+    "message": "ഡോക്യുമെന്റേഷൻ",
+    "description": "Link to the documentation in the About pane"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

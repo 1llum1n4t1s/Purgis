@@ -1311,6 +1311,14 @@
     "message": "Najít seznamy",
     "description": "Placeholder for the input field used to find lists"
   },
+  "aboutDocumentation": {
+    "message": "Dokumentace",
+    "description": "Link to the documentation in the About pane"
+  },
+  "popupNoWebsite": {
+    "message": "není to webová stránka",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
   "dummy": {
     "message": "Tento záznam musí být poslední",
     "description": "so we dont need to deal with comma for last entry"

@@ -56,6 +56,43 @@ body {
     cursor: default;
     }
 
+/* 一覧の上の追加欄 */
+.whitelistAdd {
+    margin-block-start: var(--p-space-3);
+    }
+.whitelistAdd[hidden] {
+    display: none;
+    }
+#whitelistAddForm {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--p-space-2) var(--p-space-3);
+    }
+#whitelistAddForm label {
+    color: var(--p-ink);
+    font-weight: 600;
+    }
+#whitelistAddInput {
+    box-sizing: border-box;
+    flex: 1 1 220px;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    max-width: 360px;
+    min-height: 36px;
+    }
+#whitelistAddInput[aria-invalid="true"] {
+    border-color: var(--p-danger);
+    }
+#whitelistStatus {
+    color: var(--p-ink-2);
+    font-size: var(--p-text-sm);
+    margin: var(--p-space-2) 0 0;
+    min-height: 1.5em;
+    }
+#whitelistStatus.warn {
+    color: var(--p-danger);
+    }
+
 /* 行ごとの一覧。保存の仕組みは編集欄のテキストのまま、行を外すとテキストからその行が消える */
 .whitelistList {
     flex-basis: 0;

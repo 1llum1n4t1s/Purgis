@@ -42,6 +42,13 @@ const recentlyUpdated = 1 * 60 * 60 * 1000; // 1 hour
 
 let listsetDetails = {};
 
+// The clock button forces an update of the list: its name is the sentence that
+// says when the list was last updated.
+const setCacheLabel = (button, label) => {
+    dom.attr(button, 'title', label);
+    dom.attr(button, 'aria-label', label);
+};
+
 /******************************************************************************/
 
 onBroadcast(msg => {
@@ -153,7 +160,7 @@ const renderFilterLists = ( ) => {
         }
         if ( asset.cached === true ) {
             dom.cl.add(listEntry, 'cached');
-            dom.attr(qs$(listEntry, ':scope > .detailbar .status.cache'), 'title', lastUpdateString);
+            setCacheLabel(qs$(listEntry, ':scope > .detailbar .status.cache'), lastUpdateString);
             const timeSinceLastUpdate = Date.now() - asset.writeTime;
             dom.cl.toggle(listEntry, 'recent', timeSinceLastUpdate < recentlyUpdated);
         } else {
@@ -249,6 +256,33 @@ const renderFilterLists = ( ) => {
         }
 
         const listEntries = createListEntries('root', listTree);
+
+        // Groups with lists in use are open, and so is the first group. The
+        // groups left (the regional lists, for one) are closed, to keep the
+        // page short. A group stays as the user left it when the lists are
+        // rendered again.
+        const previousGroups = new Map();
+        for ( const group of qsa$('#lists > .listEntries > .listEntry[data-key]') ) {
+            previousGroups.set(group.dataset.key, dom.cl.has(group, 'expanded'));
+        }
+        let isFirstGroup = true;
+        for ( const group of listEntries.children ) {
+            const groupkey = group.dataset.key;
+            let expanded;
+            if ( groupkey === 'user' ) {
+                // The group has no heading to open it with
+                expanded = true;
+            } else if ( previousGroups.has(groupkey) ) {
+                expanded = previousGroups.get(groupkey);
+                isFirstGroup = false;
+            } else {
+                expanded = isFirstGroup ||
+                    qs$(group, '.listEntry[data-role="leaf"].checked') !== null;
+                isFirstGroup = false;
+            }
+            dom.cl.toggle(group, 'expanded', expanded);
+        }
+
         qs$('#lists .listEntries').replaceWith(listEntries);
 
         qs$('#autoUpdate').checked = listsetDetails.autoUpdate === true;
@@ -283,13 +317,13 @@ const renderFilterLists = ( ) => {
 const renderWidgets = ( ) => {
     const updating = dom.cl.has(dom.body, 'updating');
     const hasObsolete = qs$('#lists .listEntry.checked.obsolete:not(.toRemove)') !== null;
-    dom.cl.toggle('#buttonApply', 'disabled',
-        filteringSettingsHash === hashFromCurrentFromSettings()
-    );
+    const applyDisabled = filteringSettingsHash === hashFromCurrentFromSettings();
+    const updateDisabled = updating === false && hasObsolete === false;
+    dom.cl.toggle('#buttonApply', 'disabled', applyDisabled);
+    dom.attr('#buttonApply', 'aria-disabled', `${applyDisabled}`);
     dom.cl.toggle('#buttonUpdate', 'active', updating);
-    dom.cl.toggle('#buttonUpdate', 'disabled',
-        updating === false && hasObsolete === false
-    );
+    dom.cl.toggle('#buttonUpdate', 'disabled', updateDisabled);
+    dom.attr('#buttonUpdate', 'aria-disabled', `${updateDisabled}`);
 };
 
 /******************************************************************************/
@@ -305,7 +339,7 @@ const updateAssetStatus = details => {
         const writeTime = typeof details.writeTime === 'number'
             ? details.writeTime
             : Date.now();
-        dom.attr(qs$(listEntry, '.status.cache'), 'title',
+        setCacheLabel(qs$(listEntry, '.status.cache'),
             lastUpdateTemplateString.replace('{{ago}}', i18n.renderElapsedTimeToString(writeTime))
         );
         dom.cl.toggle(listEntry, 'recent', (Date.now() - writeTime) < recentlyUpdated);
@@ -453,7 +487,7 @@ const updateListNode = listNode => {
     dom.cl.toggle(listNode, 'cached', isCached);
     dom.cl.toggle(listNode, 'obsolete', isObsolete);
     if ( isCached ) {
-        dom.attr(qs$(listNode, ':scope > .detailbar .cache'), 'title',
+        setCacheLabel(qs$(listNode, ':scope > .detailbar .cache'),
             lastUpdateTemplateString.replace('{{ago}}', i18n.renderElapsedTimeToString(latestWriteTime))
         );
         dom.cl.toggle(listNode, 'recent', (Date.now() - oldestWriteTime) < recentlyUpdated);
@@ -530,7 +564,7 @@ const onPurgeClicked = ev => {
     }
 };
 
-dom.on('#lists', 'click', 'span.cache', onPurgeClicked);
+dom.on('#lists', 'click', 'button.cache', onPurgeClicked);
 
 /******************************************************************************/
 
@@ -703,7 +737,16 @@ dom.on('.searchfield input', 'input', searchFilterLists);
 
 /******************************************************************************/
 
-// The lists are all shown, only the box to import lists opens and closes.
+// The groups of lists and the box to import lists open and close. A click on
+// the heading of a group does the same as a click on its button.
+
+dom.on('#lists', 'click', '.listEntry[data-parent="root"] > .detailbar, .listEntry[data-parent="root"] > .detailbar :is(.listname, .nodestats, .listExpander)', ev => {
+    const group = ev.target.closest('.listEntry');
+    if ( group === null ) { return; }
+    if ( dom.cl.has('#lists', 'searchMode') ) { return; }
+    dom.cl.toggle(group, 'expanded');
+    ev.preventDefault();
+});
 
 dom.on('#lists', 'click', '[data-role="import"] .listExpander', ev => {
     const expandable = ev.target.closest('.expandable');
@@ -799,6 +842,10 @@ renderFilterLists().then(( ) => {
 /******************************************************************************/
 
 // Purgis
-watchListExpanders(qs$('#lists'), entry => dom.cl.has(entry, 'expanded'));
+// While searching, the groups with a match are shown open whatever their state
+watchListExpanders(qs$('#lists'), entry =>
+    dom.cl.has(entry, 'expanded') ||
+    dom.cl.has('#lists', 'searchMode') && dom.cl.has(entry, 'searchMatch')
+);
 
 /******************************************************************************/

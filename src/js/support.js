@@ -128,16 +128,6 @@ function patchEmptiness(data, prop) {
     }
 }
 
-function addDetailsToReportURL(id, collapse = false) {
-    const elem = qs$(`#${id}`);
-    const url = new URL(dom.attr(elem, 'data-url'));
-    url.searchParams.set(
-        'configuration',
-        configToMarkdown(cmEditor.getValue(), collapse)
-    );
-    dom.attr(elem, 'data-url', url);
-}
-
 async function showSupportData() {
     const supportData = await vAPI.messaging.send('dashboard', {
         what: 'getSupportData',
@@ -159,9 +149,6 @@ async function showSupportData() {
     const text = renderData(shownData);
     cmEditor.setValue(text);
     cmEditor.clearHistory();
-
-    addDetailsToReportURL('filterReport', true);
-    addDetailsToReportURL('bugReport', true);
 }
 
 /******************************************************************************/

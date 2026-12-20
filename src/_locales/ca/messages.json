@@ -1311,6 +1311,14 @@
     "message": "Cerca llistes",
     "description": "Placeholder for the input field used to find lists"
   },
+  "aboutDocumentation": {
+    "message": "Documentació",
+    "description": "Link to the documentation in the About pane"
+  },
+  "popupNoWebsite": {
+    "message": "no és un lloc web",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
   "dummy": {
     "message": "Aquesta entrada ha de ser l'última",
     "description": "so we dont need to deal with comma for last entry"

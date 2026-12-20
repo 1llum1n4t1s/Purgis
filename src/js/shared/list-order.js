@@ -43,9 +43,55 @@ const isAdded = ([ key, details ]) =>
 const nameOf = ([ key, details ]) =>
     String(details.title || details.name || key).replace(reEmojis, '');
 
-// `entries` is `Object.entries()` of the lists of the group
-export function sortRegionEntries(entries) {
+// The languages of the user as two-letter codes, the display language first
+const userLanguages = ( ) => {
+    const tags = [
+        globalThis.chrome?.i18n?.getUILanguage?.(),
+        ...(globalThis.navigator?.languages ?? []),
+    ];
+    const codes = [];
+    for ( const tag of tags ) {
+        if ( typeof tag !== 'string' ) { continue; }
+        const code = tag.toLowerCase().split(/[-_]/)[0];
+        if ( code !== '' && codes.includes(code) === false ) { codes.push(code); }
+    }
+    return codes;
+};
+
+// How early the user's languages list one of the entries (0 is the display
+// language), Infinity if none does. The `lang` of a list names the languages it
+// is made for ('ar kab'); a group of lists goes by its lists.
+const languageRankOf = ([ , details ], languages) => {
+    let rank = Infinity;
+    if ( typeof details.lang === 'string' ) {
+        for ( const code of details.lang.split(/\s+/) ) {
+            const i = languages.indexOf(code);
+            if ( i !== -1 && i < rank ) { rank = i; }
+        }
+    }
+    for ( const child of Object.entries(details.lists ?? {}) ) {
+        rank = Math.min(rank, languageRankOf(child, languages));
+    }
+    return rank;
+};
+
+// `entries` is `Object.entries()` of the lists of the group. The lists for the
+// language of the user come first, the ones for the other languages follow by
+// language key. `languages` is for tests and defaults to the user's.
+export function sortRegionEntries(entries, languages = userLanguages()) {
+    // The lists which Purgis adds carry no `lang`: they follow the rank of the
+    // stock lists of the same language key
+    const rankOfKey = new Map();
+    for ( const entry of entries ) {
+        const rank = languageRankOf(entry, languages);
+        if ( rank === Infinity ) { continue; }
+        const key = languageKeyOf(entry);
+        rankOfKey.set(key, Math.min(rank, rankOfKey.get(key) ?? Infinity));
+    }
     return entries.sort((a, b) => {
+        const aRank = rankOfKey.get(languageKeyOf(a)) ?? Infinity;
+        const bRank = rankOfKey.get(languageKeyOf(b)) ?? Infinity;
+        if ( aRank !== bRank ) { return aRank < bRank ? -1 : 1; }
         const c = languageKeyOf(a).localeCompare(languageKeyOf(b));
         if ( c !== 0 ) { return c; }
         const aAdded = isAdded(a);

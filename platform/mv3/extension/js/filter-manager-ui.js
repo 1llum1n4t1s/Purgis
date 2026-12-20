@@ -165,6 +165,12 @@ async function renderCustomFilters() {
         selectorNode.dataset.pretty = pretty;
         const label = qs$(selectorNode, 'span.selector');
         dom.text(label, pretty);
+        if ( selector === '' ) {
+            const text = i18n.getMessage('customFiltersAddSelector');
+            label.dataset.placeholder = text;
+            label.setAttribute('role', 'textbox');
+            label.setAttribute('aria-label', text);
+        }
         return selectorNode;
     };
     const storedData = new Map(data);
@@ -282,6 +288,7 @@ async function onHostnameChanged(target, before, after) {
     const uglyAfter = punycode.toASCII(after);
     if ( isValidHostname(uglyAfter) === false ) {
         target.textContent = before;
+        showRowError(hostnameNode, 'customFiltersInvalidHostname');
         return;
     }
 
@@ -313,6 +320,7 @@ async function onSelectorChanged(target, before, after) {
     const { pretty, ugly } = await validateSelector(target, after);
     if ( Boolean(pretty) === false ) {
         target.textContent = before;
+        showRowError(selectorNode, 'customFiltersInvalidSelector');
         return;
     }
 
@@ -362,8 +370,25 @@ async function onTextChanged(target) {
 
 /******************************************************************************/
 
+// A change which can't be taken is undone; say why, under the row, until the
+// next edit of that row
+function showRowError(itemNode, messageId) {
+    clearRowError(itemNode);
+    const error = document.createElement('div');
+    error.className = 'rowError';
+    error.setAttribute('role', 'alert');
+    error.textContent = i18n.getMessage(messageId);
+    itemNode.querySelector(':scope > div').after(error);
+}
+
+function clearRowError(itemNode) {
+    itemNode.querySelector(':scope > .rowError')?.remove();
+}
+
 function startEdit(ev) {
     focusedEditableContent = ev.target;
+    const itemNode = ev.target.closest('li[data-pretty]');
+    if ( itemNode !== null ) { clearRowError(itemNode); }
 }
 
 function endEdit(ev) {
@@ -510,12 +535,15 @@ async function importFromText(text) {
         }
     }
 
-    if ( hostnameToSelectorsMap.size === 0 ) { return false; }
+    // The number of filters taken (0 if none of the lines was usable)
+    if ( hostnameToSelectorsMap.size === 0 ) { return 0; }
 
     updateContentEditability(false);
 
+    let count = 0;
     const promises = [];
     for ( const [ hostname, selectors ] of hostnameToSelectorsMap ) {
+        count += selectors.size;
         promises.push(
             sendMessage({ what: 'addCustomFilters',
                 hostname,
@@ -528,15 +556,29 @@ async function importFromText(text) {
 
     updateContentEditability(true);
 
-    return true;
+    return count;
 }
 
 /******************************************************************************/
 
-function importFromTextarea() {
-    dom.prop('section[data-pane="filters"] details', 'open', false);
+// Tell how an import went, under the import card (which may be closed by then)
+function showImportResult(count) {
+    const note = qs$('#customFiltersImportNote');
+    const failed = count === 0;
+    note.textContent = failed
+        ? i18n.getMessage('customFiltersImportNone')
+        : i18n.getMessage('customFiltersImportDone').replace('{{count}}', `${count}`);
+    dom.cl.toggle(note, 'warn', failed);
+    note.hidden = false;
+}
+
+async function importFromTextarea() {
     const textarea = qs$('section[data-pane="filters"] .importFromText textarea');
-    importFromText(textarea.value);
+    const count = await importFromText(textarea.value);
+    showImportResult(count);
+    // Nothing usable: keep the text so that it can be fixed
+    if ( count === 0 ) { return; }
+    dom.prop('section[data-pane="filters"] details', 'open', false);
     textarea.value = '';
 }
 
@@ -549,8 +591,11 @@ function importFromFile() {
         const file = ev.target.files[0];
         if ( file === undefined || file.name === '' ) { return; }
         readFileAsText(file).then(text => {
-            if ( text === undefined ) { return; }
-            importFromText(text);
+            if ( text === undefined ) {
+                showImportResult(0);
+                return;
+            }
+            return importFromText(text).then(showImportResult);
         });
     };
     openFilePicker(input);
@@ -610,9 +655,11 @@ async function start() {
     dom.on(dataContainer, 'click', 'section[data-pane="filters"] .copy', onCopyClicked);
     dom.on(dataContainer, 'click', 'section[data-pane="filters"] .remove', onTrashClicked);
     dom.on(dataContainer, 'click', 'section[data-pane="filters"] .undo', onUndoClicked);
-    dom.on('section[data-pane="filters"] [data-i18n="addButton"]', 'click', importFromTextarea);
-    dom.on('section[data-pane="filters"] [data-i18n="importAndAppendButton"]', 'click', importFromFile);
-    dom.on('section[data-pane="filters"] [data-i18n="exportButton"]', 'click', exportToFile);
+    // The handlers are on the buttons themselves, not on the text inside, so
+    // that the padding of a button and the keyboard work as well
+    dom.on('section[data-pane="filters"] button:has([data-i18n="addButton"])', 'click', importFromTextarea);
+    dom.on('section[data-pane="filters"] button:has([data-i18n="importAndAppendButton"])', 'click', importFromFile);
+    dom.on('section[data-pane="filters"] button:has([data-i18n="exportButton"])', 'click', exportToFile);
 
     browser.storage.local.onChanged.addListener((changes, area) => {
         if ( dom.cl.has(dom.body, 'committing') ) { return; }

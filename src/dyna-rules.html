@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark" />
-<title>Purgis — Dynamic filtering rules</title>
+<title data-i18n="rulesPageName"></title>
 <link rel="stylesheet" href="lib/codemirror/lib/codemirror.css">
 <link rel="stylesheet" href="lib/codemirror/addon/merge/merge.css">
 
@@ -29,14 +29,14 @@
         <div class="tools">
             <div class="ruleActions">
                 <h2 data-i18n="rulesPermanentHeader"></h2>
-                <button type="button" class="iconified" id="exportButton"><span class="fa-icon">upload-alt</span><span data-i18n="rulesExport">_</span><span class="hover"></span></button>
-                <button type="button" class="iconified disabled" id="revertButton"><span class="fa-icon">arrow-right</span><span data-i18n="rulesRevert">_</span><span class="hover"></span></button>
+                <button type="button" class="iconified" id="exportButton" aria-disabled="false" data-i18n-title="rulesExport"><span class="fa-icon">upload-alt</span><span data-i18n="rulesExport">_</span><span class="hover"></span></button>
+                <button type="button" class="iconified disabled" id="revertButton" aria-disabled="true" data-i18n-title="rulesRevert"><span class="fa-icon">arrow-right</span><span data-i18n="rulesRevert">_</span><span class="hover"></span></button>
             </div>
             <div class="ruleActions">
                 <h2 data-i18n="rulesTemporaryHeader"></h2>
-                <button type="button" class="iconified disabled" id="commitButton"><span class="fa-icon fa-icon-hflipped">arrow-right</span><span data-i18n="rulesCommit">_</span><span class="hover"></span></button>
-                <button type="button" class="iconified" id="importButton"><span class="fa-icon">download-alt</span><span data-i18n="rulesImport">_</span><span class="hover"></span></button>
-                <button type="button" class="iconified preferred disabled" id="editSaveButton"><span class="fa-icon">save</span><span data-i18n="rulesEditSave">_</span><span class="hover"></span></button>
+                <button type="button" class="iconified disabled" id="commitButton" aria-disabled="true" data-i18n-title="rulesCommit"><span class="fa-icon fa-icon-hflipped">arrow-right</span><span data-i18n="rulesCommit">_</span><span class="hover"></span></button>
+                <button type="button" class="iconified" id="importButton" aria-disabled="false" data-i18n-title="rulesImport"><span class="fa-icon">download-alt</span><span data-i18n="rulesImport">_</span><span class="hover"></span></button>
+                <button type="button" class="iconified dontshrink preferred disabled" id="editSaveButton" aria-disabled="true"><span class="fa-icon">save</span><span data-i18n="rulesEditSave">_</span><span class="hover"></span></button>
             </div>
         </div>
     </div>

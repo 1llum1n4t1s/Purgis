@@ -208,6 +208,25 @@ self.uBlockDashboard.openOrSelectPage = function(url, options = {}) {
 
 /******************************************************************************/
 
+// The language of the page, for speech synthesis and the choice of fonts
+{
+    const lang = self.chrome?.i18n?.getUILanguage?.();
+    if ( lang && document.documentElement.hasAttribute('lang') === false ) {
+        document.documentElement.setAttribute('lang', lang);
+    }
+}
+
+// A button that is unavailable (aria-disabled="true") does nothing, also when
+// it is activated with the keyboard
+document.addEventListener('click', ev => {
+    const button = ev.target instanceof Element
+        ? ev.target.closest('button[aria-disabled="true"]')
+        : null;
+    if ( button === null ) { return; }
+    ev.stopImmediatePropagation();
+    ev.preventDefault();
+}, true);
+
 // Open links in the proper window
 dom.attr('a', 'target', '_blank');
 dom.attr('a[href*="dashboard.html"]', 'target', '_parent');

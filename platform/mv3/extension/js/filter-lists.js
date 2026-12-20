@@ -36,8 +36,17 @@ import { sortTreeEntries } from './shared/list-order.js';
 
 /******************************************************************************/
 
+// The one-line description of a stock list in the language of the display, or
+// ''. The message is named after the id of the list ('ublock-filters' is
+// 'listDesc_ublock_filters').
+const descriptionOf = rulesetId =>
+    i18n$(`listDesc_${rulesetId.replace(/[^A-Za-z0-9]/g, '_')}`);
+
 const rulesetMap = new Map();
 const visuallyEnabledRulesets = new Set();
+
+// Lists which only matter to the developers of the extension
+const developerRulesets = new Set([ 'ubol-tests' ]);
 
 /******************************************************************************/
 
@@ -146,14 +155,23 @@ export async function renderFilterLists(incremental = false) {
 
     const [
         enabledRulesets,
-        rulesetDetails,
+        allRulesetDetails,
     ] = await Promise.all([
         sendMessage({ what: 'getEnabledRulesets' }),
         sendMessage({ what: 'getRulesetDetails' }),
     ]);
 
     self.cachedRulesetData.enabledRulesets = enabledRulesets;
-    self.cachedRulesetData.rulesetDetails = rulesetDetails;
+    self.cachedRulesetData.rulesetDetails = allRulesetDetails;
+
+    // The lists for developers are only shown in developer mode, unless one is
+    // on, so that it can be turned off
+    const developerMode = dom.body.dataset.develop === 'true';
+    const rulesetDetails = allRulesetDetails.filter(ruleset =>
+        developerMode ||
+        developerRulesets.has(ruleset.id) === false ||
+        enabledRulesets.includes(ruleset.id)
+    );
 
     visuallyEnabledRulesets.clear();
     rulesetMap.clear();
@@ -175,6 +193,10 @@ export async function renderFilterLists(incremental = false) {
         if ( ruleset.homeURL ) {
             dom.attr(qs$(listEntry, 'a.support'), 'href', ruleset.homeURL);
         }
+        // A one-line description of the stock lists, when there is one. The
+        // message is named after the id of the list ('ublock-filters' is
+        // 'listDesc_ublock_filters'); an imported list has none.
+        dom.text(qs$(listEntry, '.listdesc'), descriptionOf(ruleset.id));
         const isImported = ruleset.group === 'imported';
         dom.cl.toggle(listEntry, 'isDefault',
             ruleset.enabled === true && isImported === false &&
@@ -345,7 +367,11 @@ export async function renderFilterLists(incremental = false) {
 const searchFilterLists = ( ) => {
     const pattern = dom.prop('#findInLists', 'value') || '';
     dom.cl.toggle('#lists', 'searchMode', pattern !== '');
-    if ( pattern === '' ) { return; }
+    const noMatch = qs$('#listsNoMatch');
+    if ( pattern === '' ) {
+        noMatch.hidden = true;
+        return;
+    }
     const re = searchRegExpOf(pattern);
     for ( const listEntry of qsa$('#lists [data-role="leaf"]') ) {
         if ( dom.cl.has(listEntry, 'fromAdmin') ) { continue; }
@@ -359,6 +385,7 @@ const searchFilterLists = ( ) => {
                 listEntry.dataset.nodeid,
                 rulesetDetails.group || '',
                 rulesetDetails.tags || '',
+                descriptionOf(rulesetid),
             ].join(' ').trim();
             perListHaystack.set(rulesetDetails, haystack);
         }
@@ -369,6 +396,20 @@ const searchFilterLists = ( ) => {
             qs$(listEntry, '.listEntries .listEntry.searchMatch') !== null
         );
     }
+    // Nothing found: say so, and offer to clear the search
+    const found = qs$('#lists [data-role="leaf"].searchMatch') !== null;
+    noMatch.hidden = found;
+    if ( found === false ) {
+        dom.text('#listsNoMatchText',
+            i18n$('listsNoMatch').replace('{{query}}', ( ) => pattern)
+        );
+    }
+};
+
+const clearSearch = ( ) => {
+    dom.prop('#findInLists', 'value', '');
+    searchFilterLists();
+    qs$('#findInLists').focus();
 };
 
 const perListHaystack = new WeakMap();
@@ -416,8 +457,10 @@ const applyEnabledRulesets = (( ) => {
 
     let timer;
 
+    // A change still waiting for its timer must be sent now, or it is lost.
+    // The final call also sends the removals of imported lists. It sends
+    // nothing when nothing changed.
     self.addEventListener('beforeunload', ( ) => {
-        if ( timer !== undefined ) { return; }
         self.clearTimeout(timer);
         timer = undefined;
         apply(true);
@@ -440,13 +483,26 @@ const applyEnabledRulesets = (( ) => {
 
 /******************************************************************************/
 
+// The form to add a list is opened by the button in the page head
+function toggleImportForm(show) {
+    const form = qs$('#importRulesetURL');
+    form.hidden = show === false;
+    dom.attr('#addListButton', 'aria-expanded', `${show}`);
+    if ( show ) {
+        qs$(form, 'input[type="url"]').focus();
+    } else {
+        // The focus was inside the form: bring it back to the button
+        qs$('#addListButton').focus();
+    }
+}
+
 async function importFromInput() {
     const input = qs$('.importRulesetURL input[type="url"]');
     const url = input.value;
     if ( isListURL(url) === false ) { return; }
     dom.cl.add(dom.body, 'committing');
     await sendMessage({ what: 'importFilterList', url });
-    qs$('.importRulesetURL').open = false;
+    toggleImportForm(false);
     input.value = '';
     dom.cl.remove(dom.body, 'committing');
 }
@@ -504,6 +560,15 @@ async function start() {
     dom.on('section[data-pane="rulesets"] button:has([data-i18n="addButton"])', 'click',
         ( ) => { importFromInput(); }
     );
+    dom.on('#addListButton', 'click',
+        ( ) => { toggleImportForm(qs$('#importRulesetURL').hidden); }
+    );
+    dom.on('#listsNoMatchClear', 'click', clearSearch);
+    dom.on('#importRulesetURL', 'keydown', ev => {
+        if ( ev.key !== 'Escape' ) { return; }
+        ev.preventDefault();
+        toggleImportForm(false);
+    });
     dom.on('#lists', 'click', '[data-role="leaf"][data-imported] .doRemove',
         removeImportedList
     );

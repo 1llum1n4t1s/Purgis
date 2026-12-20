@@ -90,6 +90,8 @@ function renderWidgets() {
         const canStrictBlock = data.hasOmnipotence;
         input.checked = canStrictBlock && data.strictBlockMode;
         dom.attr(input, 'disabled', canStrictBlock ? null : '');
+        // Say why it can't be turned on
+        qs$('#strictBlockNeeds').hidden = canStrictBlock;
     }
 
     {
@@ -123,13 +125,20 @@ async function renderSiteModes() {
     sites.sort((a, b) => a.hostname < b.hostname ? -1 : 1);
     const resetLabel = i18n.getMessage('siteModeResetButton');
     const resetAriaLabel = i18n.getMessage('siteModeResetLabel');
+    // 'No filtering' and 'complete' are not offered as a default, so say what
+    // they mean
+    const noteOfLevel = level => i18n.getMessage(
+        level === 0 || level === 3
+            ? `siteModeNote${level}`
+            : `filteringMode${level}Name`
+    );
     const count = renderEntryRows(qs$('#siteModes .siteModeList'), sites.map(
         ({ hostname, level }) => ({
             name: hostname,
-            note: i18n.getMessage(`filteringMode${level}Name`),
+            note: noteOfLevel(level),
             data: { hostname },
             actionLabel: resetLabel,
-            actionAriaLabel: resetAriaLabel.replace('{{hostname}}', hostname),
+            actionAriaLabel: resetAriaLabel.replace('{{hostname}}', ( ) => hostname),
         })
     ));
     dom.cl.toggle('#siteModes', 'isEmpty', count === 0);
@@ -221,17 +230,42 @@ async function backupSettings() {
     });
 }
 
+function showBackupNote(text = '') {
+    const note = qs$('#backupNote');
+    note.textContent = text;
+    note.hidden = text === '';
+}
+
+// A backup made by backupToObject() always has the version of the extension
+const isBackupData = data =>
+    data instanceof Object && Array.isArray(data) === false &&
+    typeof data.version === 'string';
+
 async function restoreSettings(file) {
+    showBackupNote();
     const text = await readFileAsText(file);
-    if ( text === undefined ) { return; }
     let data;
     try {
         data = JSON.parse(text);
     } catch {
     }
-    if ( data instanceof Object === false ) { return; }
-    const api = await import('./backup-restore.js');
-    await api.restoreFromObject(data);
+    if ( isBackupData(data) === false ) {
+        showBackupNote(i18n.getMessage('restoreInvalidFile'));
+        return;
+    }
+    // Restoring overwrites the current settings: ask first. The busy state is
+    // lifted while the question is shown.
+    dom.cl.remove(dom.body, 'busy');
+    const agreed = window.confirm(i18n.getMessage('restoreConfirm'));
+    dom.cl.add(dom.body, 'busy');
+    if ( agreed === false ) { return; }
+    try {
+        const api = await import('./backup-restore.js');
+        await api.restoreFromObject(data);
+    } catch(reason) {
+        console.error(reason);
+        showBackupNote(i18n.getMessage('restoreFailed'));
+    }
 }
 
 async function resetSettings() {
@@ -265,7 +299,10 @@ for ( const [ selector, what ] of Object.entries(switchMessages) ) {
 dom.on('#developerMode input[type="checkbox"]', 'change', ev => {
     const state = ev.target.checked;
     sendMessage({ what: 'setDeveloperMode', state });
+    self.cachedRulesetData.developerMode = state;
     dom.body.dataset.develop = `${state}`;
+    // Some lists are only shown in developer mode
+    renderFilterLists(true);
 });
 
 /******************************************************************************/
@@ -299,6 +336,10 @@ listen.onmessage = ev => {
         if ( message[key] === local[key] ) { continue; }
         local[key] = message[key];
         render = true;
+        // Some lists are only shown in developer mode
+        if ( key === 'developerMode' ) {
+            renderLists = true;
+        }
     }
 
     if ( message.adminRulesets !== undefined ) {
@@ -347,6 +388,9 @@ sendMessage({
         dom.cl.remove(dom.body, 'loading');
     }
     listen();
+    // The lists may have been drawn before this data arrived, without knowing
+    // the developer mode: draw them again (does nothing if not drawn yet)
+    renderFilterLists(true);
 }).catch(reason => {
     console.error(reason);
 });

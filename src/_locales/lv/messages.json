@@ -1311,6 +1311,10 @@
     "message": "Atrast sarakstus",
     "description": "Placeholder for the input field used to find lists"
   },
+  "aboutDocumentation": {
+    "message": "Dokumentācija",
+    "description": "Link to the documentation in the About pane"
+  },
   "dummy": {
     "message": "Šim ierakstam ir jābūt pēdējam",
     "description": "so we dont need to deal with comma for last entry"

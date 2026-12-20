@@ -531,9 +531,14 @@ const onTextChanged = (( ) => {
         const isDirty = mergeView.leftChunks().length !== 0;
         dom.cl.toggle(dom.body, 'editing', isClean === false);
         dom.cl.toggle(diff, 'dirty', isDirty);
-        dom.cl.toggle('#editSaveButton', 'disabled', isClean);
-        dom.cl.toggle('#exportButton,#importButton', 'disabled', isClean === false);
-        dom.cl.toggle('#revertButton,#commitButton', 'disabled', isClean === false || isDirty === false);
+        // The look of an unavailable button, and the same for assistive technology
+        const setUnavailable = (selector, unavailable) => {
+            dom.cl.toggle(selector, 'disabled', unavailable);
+            dom.attr(selector, 'aria-disabled', `${unavailable}`);
+        };
+        setUnavailable('#editSaveButton', isClean);
+        setUnavailable('#exportButton,#importButton', isClean === false);
+        setUnavailable('#revertButton,#commitButton', isClean === false || isDirty === false);
         const input = qs$('#ruleFilter input');
         if ( isClean ) {
             dom.attr(input, 'disabled', null);

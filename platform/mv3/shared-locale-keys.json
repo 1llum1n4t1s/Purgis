@@ -35,6 +35,9 @@
   "pickerCreate",
   "popupPowerOn",
   "popupPowerOff",
+  "popupPowerToggle",
+  "popupPowerNoPage",
+  "popupBlockedOnThisPage_v2",
   "popupToolPicker",
   "popupToolZapper",
   "popupToolReport",
@@ -45,5 +48,11 @@
   "blockedDetailsLabel",
   "findListsPlaceholder",
   "listHomeLinkLabel",
-  "customFilterRemoveLabel"
+  "customFilterRemoveLabel",
+  "customFilterUndoLabel",
+  "aboutReportIssue",
+  "restoreFailed",
+  "advancedSectionLabel",
+  "aboutDocumentation",
+  "popupNoWebsite"
 ]

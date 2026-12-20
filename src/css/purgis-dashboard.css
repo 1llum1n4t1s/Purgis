@@ -92,6 +92,10 @@ body.p-shell {
     color: var(--p-accent-text);
     cursor: default;
     }
+/* MV2: 「マイルール」は上級者向けの機能をオンにしたときだけ出す。開いている間は消さない */
+body:not(.advancedUser) #dashboard-nav .tabButton[data-pane="dyna-rules.html"]:not([aria-current]) {
+    display: none;
+    }
 #dashboard-nav .wikilink {
     margin-top: auto;
     }
@@ -208,6 +212,10 @@ body.p-shell {
     color: var(--p-ink-2);
     font-size: var(--p-text-sm);
     line-height: 1.5;
+    white-space: pre-line;
+    }
+.settingRow .rowNote.warn {
+    color: var(--p-danger);
     }
 .settingRow .checkbox {
     border-radius: 999px;
@@ -257,9 +265,16 @@ body.p-shell {
     outline: 2px solid var(--p-focus);
     outline-offset: 2px;
     }
-.settingRow .fa-icon.info {
+/* 詳しい説明へのリンク。アイコンは小さくても、押せる範囲は 24px 以上にする */
+.settingRow .fa-icon.info,
+.groupNote .fa-icon.info {
+    align-items: center;
+    display: inline-flex;
     font-size: 100%;
-    vertical-align: -1px;
+    justify-content: center;
+    min-height: 24px;
+    min-width: 24px;
+    vertical-align: middle;
     }
 .settingRow select {
     max-width: 60%;
@@ -459,7 +474,15 @@ body > .editorFrame.cm-maximized {
     align-items: center;
     display: flex;
     min-height: 44px;
-    padding: 0 var(--p-space-4);
+    }
+/* 行全体を押せるようにする（外部へ移るのでリンクのまま） */
+.linkRow > a {
+    align-items: center;
+    align-self: stretch;
+    display: flex;
+    flex: 1;
+    min-height: 44px;
+    padding-inline: var(--p-space-4);
     }
 .linkRow ~ .linkRow {
     border-top: 1px solid var(--p-line);
@@ -484,6 +507,9 @@ body > .editorFrame.cm-maximized {
     color: var(--p-danger);
     margin-block: var(--p-space-2) 0;
     }
+.settingGroup > .groupNote.warn:not(:last-child) {
+    margin-block-end: var(--p-space-3);
+    }
 .pageLead {
     color: var(--p-ink-2);
     font-size: var(--p-text-sm);
@@ -500,7 +526,19 @@ body > .editorFrame.cm-maximized {
     font: inherit;
     padding: 0;
     }
-.p-shell button.fa-icon > * {
+/* 各ペインの body には p-shell が無く、共通の button の文字サイズと色が勝つので、元の span と同じ見た目に戻す */
+button.fa-icon.status.cache {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    fill: inherit;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 0;
+    }
+.p-shell button.fa-icon > *,
+button.fa-icon.status.cache > * {
     pointer-events: none;
     }
 
@@ -513,11 +551,15 @@ body > .editorFrame.cm-maximized {
     justify-content: space-between;
     padding: var(--p-space-4);
     }
-.backupCard > p {
+.backupCard > p,
+.backupCard > .backupInfo {
     color: var(--p-ink-2);
     flex: 1 1 260px;
     font-size: var(--p-text-sm);
     margin: 0;
+    }
+.backupCard > .backupInfo > p {
+    margin: 0 0 var(--p-space-2);
     }
 
 /* 名前・補足・ボタンの行リスト（両版。行は shared/entry-list.js が作る） */
@@ -550,6 +592,11 @@ body > .editorFrame.cm-maximized {
 .entryList > li.invalid :is(.entryName, .entryNote) {
     color: var(--p-danger);
     }
+/* 外す予定の行: 取り消すまで、線を引いて見せる */
+.entryList > li.pending .entryName {
+    color: var(--p-ink-2);
+    text-decoration: line-through;
+    }
 
 /* サイトごとの設定（MV3） */
 .siteModeList .entryName {
@@ -580,10 +627,16 @@ body > .editorFrame.cm-maximized {
         border-block-end: 1px solid var(--p-line);
         border-inline-end: 0;
         flex-direction: row;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         gap: var(--p-space-1);
         height: auto;
+        /* 1段のバー。入りきらない分は横にスクロールする（選んだタブは dashboard-nav.js が見える位置へ寄せる） */
+        overflow-x: auto;
+        overflow-y: hidden;
         padding: var(--p-space-2) var(--p-space-3);
+        /* 選んだタブを寄せるとき、フォーカスの枠（2px + 間隔 2px）が端で欠けない余白 */
+        scroll-padding-inline: var(--p-space-4);
+        scrollbar-width: thin;
         z-index: 20;
         }
     #dashboard-nav .brand {
@@ -608,6 +661,24 @@ body > .editorFrame.cm-maximized {
         }
     .p-page {
         padding-bottom: 40px;
+        }
+    }
+/* 狭い画面では行を縦に積み、ホスト名を割らずに全部見せる */
+@media (max-width: 520px) {
+    .entryList > li {
+        flex-wrap: wrap;
+        gap: var(--p-space-1) var(--p-space-3);
+        }
+    .entryList .entryName {
+        flex: 1 0 100%;
+        }
+    .entryList .entryNote {
+        flex: 1 1 0;
+        min-width: 0;
+        white-space: normal;
+        }
+    .entryList .entryAction {
+        margin-inline-start: auto;
         }
     }
 @media (prefers-reduced-motion: reduce) {

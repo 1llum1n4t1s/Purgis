@@ -1311,6 +1311,10 @@
     "message": "তালিকা খুঁজো",
     "description": "Placeholder for the input field used to find lists"
   },
+  "aboutDocumentation": {
+    "message": "ডকুমেন্টেশন",
+    "description": "Link to the documentation in the About pane"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

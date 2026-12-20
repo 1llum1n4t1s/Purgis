@@ -1311,6 +1311,14 @@
     "message": "Liste bul",
     "description": "Placeholder for the input field used to find lists"
   },
+  "aboutDocumentation": {
+    "message": "Belgeler",
+    "description": "Link to the documentation in the About pane"
+  },
+  "popupNoWebsite": {
+    "message": "web sitesi değil",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
   "dummy": {
     "message": "Bu girdi en sonda olmalıdır",
     "description": "so we dont need to deal with comma for last entry"

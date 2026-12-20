@@ -55,6 +55,24 @@ export function safePunycodeToUnicode(hn, toUnicode) {
         : hn;
 }
 
+// 登録ドメイン（example.com など）の見積もり。MV3 版には公開サフィックスのリストが
+// 無いので、末尾の2ラベルを取り、国別 TLD の下の co.jp・com.au などの形だけ3ラベルにする。
+// 表示（太字と、長いときの省略の順）にだけ使う。判断には使わないこと。
+const reIPv4 = /^\d+\.\d+\.\d+\.\d+$/;
+const secondLevelLabels = new Set([
+    'ac', 'co', 'com', 'ed', 'edu', 'go', 'gov', 'gr', 'lg', 'ne', 'net', 'or', 'org',
+]);
+
+export function guessRegistrableDomain(hostname) {
+    if ( reIPv4.test(hostname) || hostname.startsWith('[') ) { return hostname; }
+    const labels = hostname.split('.');
+    if ( labels.length <= 2 ) { return hostname; }
+    const tld = labels[labels.length - 1];
+    const sld = labels[labels.length - 2];
+    const n = tld.length === 2 && secondLevelLabels.has(sld) ? 3 : 2;
+    return labels.slice(-n).join('.');
+}
+
 // #hostname（子に span を2つ持つ）へホスト名を描画する。
 //   domain を渡したとき: 1つ目の span にサブドメイン部分（末尾に "."）、
 //     2つ目の span に登録ドメインを入れる。domain が空ならどちらも空にする。

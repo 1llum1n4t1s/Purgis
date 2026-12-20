@@ -140,8 +140,45 @@ body.working #lists .listEntry.checked.obsolete:not(.cached) > .detailbar .iconb
     text-decoration: line-through;
     }
 
-#lists .listEntry[data-role="import"].expanded .listExpander svg {
+/* グループは開閉できる。検索中は一致したものを自動で開く（purgis-dashboard.css の !important の規則） */
+#lists > .listEntries > .listEntry.expandable:not(.expanded) > .listEntries {
+    display: none;
+    }
+#lists .listEntry[data-parent="root"] > .detailbar h2.listname {
+    font-size: var(--p-text);
+    font-weight: 700;
+    line-height: 1.4;
+    }
+#lists .listEntry[data-parent="root"] > .detailbar .listExpander {
+    margin-inline-start: calc(var(--p-space-1) * -1);
+    }
+#lists .listEntry[data-parent="root"] > .detailbar .nodestats {
+    margin-inline-start: auto;
+    }
+#lists .listEntry[data-role="import"].expanded .listExpander svg,
+#lists .listEntry[data-parent="root"].expanded > .detailbar .listExpander svg {
     transform: rotate(180deg);
+    }
+
+/* アイコンだけのリンク・ボタンも、押せる範囲は 24px 以上にする */
+#lists .iconbar :is(a, button).fa-icon,
+#lists a.towiki {
+    align-items: center;
+    justify-content: center;
+    min-height: 24px;
+    min-width: 24px;
+    }
+
+/* リストの後ろの「詳細」: エンジンの設定 */
+#engineSettings > summary {
+    color: var(--p-ink);
+    cursor: pointer;
+    font-weight: 700;
+    margin-block-end: var(--p-space-2);
+    padding-block: var(--p-space-1);
+    }
+#engineSettings {
+    margin-block-start: var(--p-space-5);
     }
 #lists .listEntry[data-role="import"]:not(.expanded) textarea {
     display: none;

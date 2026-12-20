@@ -44,6 +44,9 @@ export function watchListExpanders(root, isExpanded) {
         for ( const { type, target, addedNodes } of mutations ) {
             if ( type === 'childList' ) {
                 for ( const node of addedNodes ) { syncAll(node); }
+            } else if ( target === root ) {
+                // The page changed how the groups are shown (a search)
+                syncAll(root);
             } else if ( target.matches('.expandable') ) {
                 sync(target);
             }

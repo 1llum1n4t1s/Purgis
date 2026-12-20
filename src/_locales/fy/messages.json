@@ -1311,6 +1311,14 @@
     "message": "Listen sykje",
     "description": "Placeholder for the input field used to find lists"
   },
+  "aboutDocumentation": {
+    "message": "Dokumintaasje",
+    "description": "Link to the documentation in the About pane"
+  },
+  "popupNoWebsite": {
+    "message": "gjin website",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

@@ -1311,6 +1311,10 @@
     "message": "Temukan daftar",
     "description": "Placeholder for the input field used to find lists"
   },
+  "aboutDocumentation": {
+    "message": "Documentation",
+    "description": "Link to the documentation in the About pane"
+  },
   "dummy": {
     "message": "Entri ini harus menjadi yang terakhir",
     "description": "so we dont need to deal with comma for last entry"

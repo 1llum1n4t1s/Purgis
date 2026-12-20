@@ -1311,6 +1311,10 @@
     "message": "Find lists",
     "description": "Placeholder for the input field used to find lists"
   },
+  "aboutDocumentation": {
+    "message": "Документаци",
+    "description": "Link to the documentation in the About pane"
+  },
   "dummy": {
     "message": "Ку ҫыру юлашки пулмалла",
     "description": "so we dont need to deal with comma for last entry"

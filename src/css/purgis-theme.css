@@ -21,6 +21,12 @@
     --primary-95: 224 246 243;
     --font-family: var(--p-font);
     --button-border-radius: var(--p-radius-sm);
+    /* 情報アイコンなどの色（通常・補足・注意・エラー）。ライト・ダークとも
+       トークンの値に従い、背景に対して 3:1 以上を保つ */
+    --info0-ink: var(--p-ink-2);
+    --info1-ink: var(--p-accent-text);
+    --info2-ink: var(--p-warn);
+    --info3-ink: var(--p-danger);
     }
 :root,
 :root.light {

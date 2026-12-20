@@ -27,10 +27,6 @@
     "message": "O rozšíření",
     "description": "appears as tab name in dashboard"
   },
-  "aboutDocumentation": {
-    "message": "Dokumentace",
-    "description": "Link to documentation in About pane"
-  },
   "popupFilteringModeLabel": {
     "message": "režim filtrování",
     "description": "Label in the popup panel for the current filtering mode"
@@ -46,10 +42,6 @@
   "popupLessButton": {
     "message": "Méně",
     "description": "Label to be used to hide popup panel sections"
-  },
-  "popupNoWebsite": {
-    "message": "není to webová stránka",
-    "description": "Used when popup panel is opened for a local web page"
   },
   "3pGroupDefault": {
     "message": "Výchozí",

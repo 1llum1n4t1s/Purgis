@@ -32,6 +32,7 @@
 //   name:            the text of the row
 //   note:            optional text after the name (a mode, a warning)
 //   invalid:         mark the row as invalid (the note and name turn red)
+//   pending:         mark the row as one that is going away (struck through)
 //   data:            optional `data-*` values of the <li>
 //   actionLabel:     the text of the button
 //   actionAriaLabel: the accessible name of the button
@@ -57,6 +58,9 @@ export function renderEntryRows(list, rows, { fallbackFocus } = {}) {
         li.append(name);
         if ( row.invalid ) {
             li.classList.add('invalid');
+        }
+        if ( row.pending ) {
+            li.classList.add('pending');
         }
         if ( row.note !== undefined ) {
             const note = document.createElement('span');

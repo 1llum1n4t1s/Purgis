@@ -131,24 +131,119 @@ cmEditor.on('changes', whitelistChanged);
 
 let listViewShown = true;
 
+// Says what just happened, for people who don't see the list change (a polite
+// live region), and for the others as a short line under the list's controls
+function announce(text, isError = false) {
+    const status = qs$('#whitelistStatus');
+    status.textContent = text;
+    status.classList.toggle('warn', isError);
+}
+
+// The entries of the text that are for the user to see: not the comments, and
+// not the built-in ones (the pages of the browser), which the user can't take
+// out of the list
+function entriesOfText(lines) {
+    const entries = [];
+    for ( const [ i, rawLine ] of lines.entries() ) {
+        const line = rawLine.trim();
+        if ( line === '' ) { continue; }
+        const state = lineState(line);
+        if ( state === 'comment' || state === 'keyword' ) { continue; }
+        entries.push({ directive: line, line: i, state });
+    }
+    return entries;
+}
+
+function editorLines() {
+    const lines = [];
+    for ( let i = 0, n = cmEditor.lineCount(); i < n; i++ ) {
+        lines.push(cmEditor.getLine(i));
+    }
+    return lines;
+}
+
+// Add a line at the end of the text
+function appendLine(directive) {
+    const lastLine = cmEditor.lastLine();
+    const lastText = cmEditor.getLine(lastLine);
+    if ( lastText.trim() === '' ) {
+        cmEditor.replaceRange(`${directive}\n`,
+            { line: lastLine, ch: 0 },
+            { line: lastLine, ch: lastText.length }
+        );
+    } else {
+        cmEditor.replaceRange(`\n${directive}\n`, { line: lastLine, ch: lastText.length });
+    }
+}
+
+// The list shows what is in the text now. What the user took out since the
+// last save stays in its place, struck through and with a button to take it
+// back, until the changes are applied: nothing is lost from sight.
 function renderList() {
     const removeStr = i18n$('whitelistEntryRemove');
     const removeLabelStr = i18n$('whitelistEntryRemoveLabel');
     const invalidStr = i18n$('whitelistEntryInvalid');
+    const pendingStr = i18n$('whitelistEntryPending');
+    const newStr = i18n$('whitelistEntryNew');
+    const undoStr = i18n$('customFilterUndoLabel');
+    const undoLabelStr = i18n$('whitelistEntryUndoLabel');
+
+    const present = new Map();
+    for ( const entry of entriesOfText(editorLines()) ) {
+        const entries = present.get(entry.directive);
+        if ( entries === undefined ) {
+            present.set(entry.directive, [ entry ]);
+        } else {
+            entries.push(entry);
+        }
+    }
+    const saved = entriesOfText(cachedWhitelist.split('\n'));
+
     const rows = [];
-    for ( let i = 0, n = cmEditor.lineCount(); i < n; i++ ) {
-        const line = cmEditor.getLine(i).trim();
-        if ( line === '' ) { continue; }
-        const state = lineState(line);
-        if ( state === 'comment' ) { continue; }
+    for ( const { directive } of saved ) {
+        const entry = present.get(directive)?.shift();
+        if ( entry === undefined ) {
+            rows.push({
+                name: directive,
+                note: pendingStr,
+                pending: true,
+                data: { ghost: '1', directive, before: '-1' },
+                actionLabel: undoStr,
+                actionAriaLabel: undoLabelStr.replace('{{name}}', ( ) => directive),
+            });
+            continue;
+        }
         rows.push({
-            name: line,
-            note: state === 'error' ? invalidStr : undefined,
-            invalid: state === 'error',
-            data: { line: `${i}`, directive: line },
+            name: directive,
+            note: entry.state === 'error' ? invalidStr : undefined,
+            invalid: entry.state === 'error',
+            data: { line: `${entry.line}`, directive },
             actionLabel: removeStr,
-            actionAriaLabel: removeLabelStr.replace('{{name}}', line),
+            actionAriaLabel: removeLabelStr.replace('{{name}}', ( ) => directive),
         });
+    }
+    // What was added since the last save comes last
+    for ( const entries of present.values() ) {
+        for ( const entry of entries ) {
+            rows.push({
+                name: entry.directive,
+                note: entry.state === 'error' ? invalidStr : newStr,
+                invalid: entry.state === 'error',
+                data: { line: `${entry.line}`, directive: entry.directive },
+                actionLabel: removeStr,
+                actionAriaLabel: removeLabelStr.replace('{{name}}', ( ) => entry.directive),
+            });
+        }
+    }
+    // A row that is back goes before the next row that is in the text
+    let before = '-1';
+    for ( let i = rows.length - 1; i >= 0; i-- ) {
+        const row = rows[i];
+        if ( row.data.ghost === undefined ) {
+            before = row.data.line;
+        } else {
+            row.data.before = before;
+        }
     }
     // The keyboard position is kept after a row was removed
     const count = renderEntryRows(qs$('#whitelistEntries'), rows, {
@@ -161,12 +256,24 @@ function removeListEntry(ev) {
     const button = ev.target.closest('.entryAction');
     if ( button === null ) { return; }
     const li = button.closest('li');
+    if ( li.dataset.ghost !== undefined ) {
+        // Take back what was to be removed
+        const before = parseInt(li.dataset.before, 10);
+        if ( before >= 0 && before <= cmEditor.lastLine() ) {
+            cmEditor.replaceRange(`${li.dataset.directive}\n`, { line: before, ch: 0 });
+        } else {
+            appendLine(li.dataset.directive);
+        }
+        announce(i18n$('whitelistAnnounceUndone').replace('{{name}}', ( ) => li.dataset.directive));
+        return;
+    }
     const lineNo = parseInt(li.dataset.line, 10);
     // The text may have changed since the list was drawn
     if ( cmEditor.getLine(lineNo)?.trim() !== li.dataset.directive ) {
         renderList();
         return;
     }
+    announce(i18n$('whitelistAnnounceRemoved').replace('{{name}}', ( ) => li.dataset.directive));
     const lastLine = cmEditor.lastLine();
     if ( lineNo < lastLine ) {
         cmEditor.replaceRange('', { line: lineNo, ch: 0 }, { line: lineNo + 1, ch: 0 });
@@ -180,8 +287,37 @@ function removeListEntry(ev) {
     }
 }
 
+function addListEntry(ev) {
+    ev.preventDefault();
+    const input = qs$('#whitelistAddInput');
+    const directive = input.value.trim();
+    if ( directive === '' ) {
+        input.focus();
+        return;
+    }
+    const state = lineState(directive);
+    if ( state === 'error' || state === 'comment' || state === 'keyword' ) {
+        input.setAttribute('aria-invalid', 'true');
+        announce(i18n$('whitelistAddInvalid'), true);
+        input.focus();
+        return;
+    }
+    if ( entriesOfText(editorLines()).some(a => a.directive === directive) ) {
+        input.setAttribute('aria-invalid', 'true');
+        announce(i18n$('whitelistAddDuplicate').replace('{{name}}', ( ) => directive), true);
+        input.focus();
+        return;
+    }
+    appendLine(directive);
+    input.removeAttribute('aria-invalid');
+    input.value = '';
+    announce(i18n$('whitelistAnnounceAdded').replace('{{name}}', ( ) => directive));
+    input.focus();
+}
+
 function showView(list) {
     listViewShown = list;
+    qs$('#whitelistAdd').hidden = list === false;
     qs$('#whitelistList').hidden = list === false;
     qs$('#whitelist').hidden = list;
     qs$('#whitelistViewList').setAttribute('aria-pressed', `${list}`);
@@ -276,10 +412,13 @@ async function applyChanges() {
         what: 'setWhitelist',
         whitelist: cachedWhitelist,
     });
+    // What was announced ("will be added/removed...") is no longer pending
+    announce('');
     renderWhitelist();
 }
 
 function revertChanges() {
+    announce('');
     setEditorText(cachedWhitelist);
 }
 
@@ -318,6 +457,10 @@ dom.on('#whitelistRevert', 'click', revertChanges);
 dom.on('#whitelistViewList', 'click', ( ) => { showView(true); });
 dom.on('#whitelistViewText', 'click', ( ) => { showView(false); });
 dom.on('#whitelistEntries', 'click', removeListEntry);
+dom.on('#whitelistAddForm', 'submit', addListEntry);
+dom.on('#whitelistAddInput', 'input', ( ) => {
+    qs$('#whitelistAddInput').removeAttribute('aria-invalid');
+});
 
 renderWhitelist(true);
 

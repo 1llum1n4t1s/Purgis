@@ -29,6 +29,24 @@
 :root:not(.mobile) .supportEntry > div:first-of-type {
     margin-inline-end: 2em;
     }
+/* ボタンの文言は語の途中で折らない。幅が足りないときは、ボタンを説明の下に並べる */
+.supportEntry > button {
+    flex-shrink: 0;
+    overflow-wrap: normal;
+    word-break: keep-all;
+    word-break: auto-phrase;
+    }
+@media (max-width: 600px) {
+    .supportEntry {
+        flex-direction: column;
+        }
+    :root:not(.mobile) .supportEntry > div:first-of-type {
+        margin-inline-end: 0;
+        }
+    .supportEntry > button {
+        align-self: flex-start;
+        }
+    }
 .supportEntry h3 {
     margin: 1em 0;
     }

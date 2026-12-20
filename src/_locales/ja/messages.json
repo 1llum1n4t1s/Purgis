@@ -12,15 +12,19 @@
     "description": "English: Purgis — Dashboard"
   },
   "dashboardUnsavedWarning": {
-    "message": "警告！ 保存していない変更があります",
+    "message": "保存していない変更があります",
     "description": "A warning in the dashboard when navigating away from unsaved changes"
   },
+  "dashboardUnsavedWarningHint": {
+    "message": "このまま移動すると、変更は失われます。",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
   "dashboardUnsavedWarningStay": {
-    "message": "留まる",
+    "message": "編集に戻る",
     "description": "Label for button to prevent navigating away from unsaved changes"
   },
   "dashboardUnsavedWarningIgnore": {
-    "message": "無視",
+    "message": "変更を破棄して移動",
     "description": "Label for button to ignore unsaved changes"
   },
   "settingsPageName": {
@@ -108,7 +112,7 @@
     "description": "For the new mobile-friendly popup design"
   },
   "popupDomainsConnected_v2": {
-    "message": "接続したドメイン数",
+    "message": "呼び出し先のドメイン",
     "description": "For the new mobile-friendly popup design"
   },
   "popupTipDashboard": {
@@ -160,11 +164,11 @@
     "description": "Tooltip for the no-cosmetic-filtering per-site switch"
   },
   "popupTipNoCosmeticFiltering1": {
-    "message": "クリックするとこのサイトでの整形フィルタリングを無効にします",
+    "message": "クリックするとこのサイトで広告の枠を隠さなくします",
     "description": "Tooltip for the no-cosmetic-filtering per-site switch"
   },
   "popupTipNoCosmeticFiltering2": {
-    "message": "クリックするとこのサイトでの整形フィルタリングを有効にします",
+    "message": "クリックするとこのサイトで広告の枠を隠します",
     "description": "Tooltip for the no-cosmetic-filtering per-site switch"
   },
   "popupTipNoRemoteFonts": {
@@ -172,11 +176,11 @@
     "description": "Tooltip for the no-remote-fonts per-site switch"
   },
   "popupTipNoRemoteFonts1": {
-    "message": "クリックするとこのサイトのリモートフォントをブロックします",
+    "message": "クリックするとこのサイトの Web フォントをブロックします",
     "description": "Tooltip for the no-remote-fonts per-site switch"
   },
   "popupTipNoRemoteFonts2": {
-    "message": "クリックするとこのサイトのリモートフォントをブロックしなくなります",
+    "message": "クリックするとこのサイトの Web フォントをブロックしなくなります",
     "description": "Tooltip for the no-remote-fonts per-site switch"
   },
   "popupTipNoScripting1": {
@@ -196,11 +200,11 @@
     "description": "Caption for the no-large-media per-site switch"
   },
   "popupNoCosmeticFiltering_v2": {
-    "message": "要素を隠す",
+    "message": "広告の枠を隠す",
     "description": "Caption for the no-cosmetic-filtering per-site switch"
   },
   "popupNoRemoteFonts_v2": {
-    "message": "リモートフォントを止める",
+    "message": "Web フォントを止める",
     "description": "Caption for the no-remote-fonts per-site switch"
   },
   "popupNoScripting_v2": {
@@ -268,7 +272,7 @@
     "description": "appears in popup"
   },
   "popupHitDomainCount": {
-    "message": "{{count}} 件 ({{total}} 件中)",
+    "message": "{{total}} 件中 {{count}} 件に接続",
     "description": "appears in popup"
   },
   "popupVersion": {
@@ -364,7 +368,7 @@
     "description": ""
   },
   "settingsAdvancedUserPrompt": {
-    "message": "私は上級者です",
+    "message": "上級者向けの機能を表示する",
     "description": "Checkbox to let user access advanced, technical features"
   },
   "settingsPrefetchingDisabledPrompt": {
@@ -380,7 +384,7 @@
     "description": "English: "
   },
   "settingPerSiteSwitchGroup": {
-    "message": "既定の動作",
+    "message": "サイトごとのスイッチの既定値",
     "description": ""
   },
   "settingPerSiteSwitchGroupSynopsis": {
@@ -432,7 +436,7 @@
     "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
-    "message": "{{netFilterCount}} 件のネットワークフィルター ＋ {{cosmeticFilterCount}} 件の整形フィルター:",
+    "message": "{{netFilterCount}} 件のネットワークフィルター ＋ {{cosmeticFilterCount}} 件の整形フィルター",
     "description": "Appears at the top of the _3rd-party filters_ pane"
   },
   "3pListsOfBlockedHostsPerListStats": {
@@ -480,7 +484,7 @@
     "description": "English: Apply changes"
   },
   "3pGroupDefault": {
-    "message": "内製",
+    "message": "uBlock Origin 標準",
     "description": "Filter lists section name"
   },
   "3pGroupAds": {
@@ -520,7 +524,7 @@
     "description": "Filter lists section name"
   },
   "3pImport": {
-    "message": "インポート...",
+    "message": "フィルターリストを追加…",
     "description": "The label for the checkbox used to import external filter lists"
   },
   "3pExternalListsHint": {
@@ -560,11 +564,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "インポートと追加",
+    "message": "インポートと追加…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "エクスポート",
+    "message": "エクスポート…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -604,11 +608,11 @@
     "description": "Will discard manually-edited content and exit manual-edit mode"
   },
   "rulesImport": {
-    "message": "ファイルからインポート...",
+    "message": "インポート…",
     "description": ""
   },
   "rulesExport": {
-    "message": "ファイルへエクスポート",
+    "message": "エクスポート…",
     "description": "Button in the 'My rules' pane"
   },
   "rulesDefaultFileName": {
@@ -644,11 +648,11 @@
     "description": "A concise description of the 'Trusted sites' pane."
   },
   "whitelistImport": {
-    "message": "インポートと追加",
+    "message": "インポートと追加…",
     "description": "Button in the 'Trusted sites' pane"
   },
   "whitelistExport": {
-    "message": "エクスポート",
+    "message": "エクスポート…",
     "description": "Button in the 'Trusted sites' pane"
   },
   "whitelistExportFilename": {
@@ -948,7 +952,7 @@
     "description": "Header of 'Documentation' section in Support pane"
   },
   "supportS1P1": {
-    "message": "Purgis のすべての機能については <code>uBlock/wiki</code> のドキュメントをお読みください。",
+    "message": "Purgis の使い方と各機能の説明は、GitHub のドキュメントにあります。",
     "description": "First paragraph of 'Documentation' section in Support pane"
   },
   "supportS2H": {
@@ -956,7 +960,7 @@
     "description": "Header of 'Questions and support' section in Support pane"
   },
   "supportS2P1": {
-    "message": "質問への回答などのヘルプやサポートは <code>/r/uBlockOrigin</code> の subreddit で提供しています。",
+    "message": "使い方の質問や相談は、GitHub の Issues に書き込んでください。<u>GitHub のアカウントが必要です。</u>",
     "description": "First paragraph of 'Questions and support' section in Support pane"
   },
   "supportS3H": {
@@ -980,7 +984,7 @@
     "description": "Header of 'Bug report' section in Support pane"
   },
   "supportS4P1": {
-    "message": "Purgis 自体の問題は <span data-url=\"https://github.com/uBlockOrigin/uBlock-issues/issues?q=is%3Aissue\"><code>uBlockOrigin/uBlock-issue</code> の Issue トラッカー</span>に報告してください。<u>GitHub のアカウントが必要です。</u>",
+    "message": "Purgis 自体の不具合は、GitHub の Issues に報告してください。下の「トラブルシューティング情報」を貼り付けると、原因を調べやすくなります。<u>GitHub のアカウントが必要です。</u>",
     "description": "First paragraph of 'Bug report' section in Support pane"
   },
   "supportS5H": {
@@ -1092,7 +1096,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "ファイルにバックアップ...",
+    "message": "バックアップ…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1100,11 +1104,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "ファイルから復元...",
+    "message": "復元…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "初期設定にリセット...",
+    "message": "初期設定に戻す…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1352,7 +1356,7 @@
     "description": "Status line under the power button when filtering is off"
   },
   "popupSiteSwitchesTitle": {
-    "message": "このサイトの設定",
+    "message": "このサイトの細かい設定",
     "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
   },
   "popupTipRefresh": {
@@ -1418,6 +1422,250 @@
   "customFilterRemoveLabel": {
     "message": "削除",
     "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "このサイトでのオン／オフを切り替える",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "このページは対象外です",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "変更を反映するには、ページの再読み込みが必要です",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "保存していない変更があります。ブラウザーを再起動すると元に戻ります。",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "標準でオン",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "必要なときだけ止める",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "JavaScript を止めると、動かなくなるページがあります。",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "統計",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "接続先ごとのルール",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "ルールなし",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "何もしない",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "すべてのサイト",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "このサイト",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "popupNoWebsite": {
+    "message": "ウェブサイトではありません",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "settingsStatusHeading": {
+    "message": "保護の状態",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "有効なフィルターリスト",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}} 件",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "リストの最終更新",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "信頼するサイト",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "フィルターリストを開く",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "ブロックした広告や画像の跡に、空白の枠を残さないようにします。",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "右クリックのメニューから、要素のブロックなどをすばやく行えます。",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "設定やフィルターを、ブラウザーのクラウド同期ストレージに預けられるようにします。",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "ブロックしたアドレスへ、ブラウザーが先回りして接続するのを防ぎます。",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "リンクをクリックしたときに、サイトへ送られる追跡用の通知を止めます。",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "ビデオ通話などの機能を通じて、手元の IP アドレスが知られるのを防ぎます。",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "サイトへ送られる CSP 違反の報告を止め、何をブロックしたかをサイトに知られにくくします。",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "別名（CNAME）で隠された広告・追跡のドメインを見つけて、ブロックします。",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "「マイルール」など、上級者向けの画面と機能を表示します。",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "ここを変えると、すべてのサイトの既定の動作が変わります。表示が崩れたり、使えなくなったりするサイトが出ることがあります。1 つのサイトだけを変えたいときは、ポップアップのスイッチを使ってください。",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "オンにすると、広告の枠を隠すフィルターがすべてのサイトで働かなくなります。",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "指定した大きさを超える画像や動画の読み込みを止めます。",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "Web フォントを読み込まず、端末にある文字で表示します。",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "注意: オンにすると、すべてのサイトで JavaScript が動かなくなり、多くのサイトが使えなくなります。",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "カスタムした設定をファイルとしてバックアップしたり、ファイルから復元したりできます。",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "復元できませんでした。バックアップのファイル（テキストまたは JSON）を選んでください。",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "復元できませんでした。ファイルを読み込めませんでした。",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "復元できませんでした。Purgis のバックアップファイルを選んでください。",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "復元の途中でエラーが起きました。バックアップファイルの内容を確かめて、もう一度お試しください。",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "詳細",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "取り消し",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutDocumentation": {
+    "message": "ドキュメント",
+    "description": "Link to the documentation in the About pane"
+  },
+  "aboutReportIssue": {
+    "message": "不具合の報告",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "ドキュメントを開く",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "GitHub で質問する",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "特定のウェブサイトで起きるフィルターの問題（広告が残る、ページが崩れるなど）は、GitHub の Issues に報告してください。<u>GitHub のアカウントが必要です。</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "GitHub で問題を報告する",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "GitHub で不具合を報告する",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "世界中のフィルターリストの紹介ページを開く",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "このリストの使い方と注意事項を開く",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "サイトを追加",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "追加",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "ホスト名の書式が正しくありません。例: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}} はすでにあります。",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "外す予定",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "追加予定",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "{{name}} を外す予定を取り消す",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}} を外す予定にしました。「変更を適用」を押すと反映されます。",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}} を一覧に戻しました。",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}} を追加する予定にしました。「変更を適用」を押すと反映されます。",
+    "description": "Announced after a trusted site was added to the list"
   },
   "dummy": {
     "message": "This entry must be the last one",

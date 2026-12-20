@@ -1311,6 +1311,14 @@
     "message": "Pronađi liste",
     "description": "Placeholder for the input field used to find lists"
   },
+  "aboutDocumentation": {
+    "message": "Dokumentacija",
+    "description": "Link to the documentation in the About pane"
+  },
+  "popupNoWebsite": {
+    "message": "nije web stranica",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
   "dummy": {
     "message": "Ova stavka mora biti posljednja",
     "description": "so we dont need to deal with comma for last entry"

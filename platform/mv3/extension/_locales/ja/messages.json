@@ -27,10 +27,6 @@
     "message": "Purgis Lite について",
     "description": "appears as tab name in dashboard"
   },
-  "aboutDocumentation": {
-    "message": "ドキュメント",
-    "description": "Link to documentation in About pane"
-  },
   "popupFilteringModeLabel": {
     "message": "フィルタリングモード",
     "description": "Label in the popup panel for the current filtering mode"
@@ -46,10 +42,6 @@
   "popupLessButton": {
     "message": "折りたたむ",
     "description": "Label to be used to hide popup panel sections"
-  },
-  "popupNoWebsite": {
-    "message": "ウェブサイトではありません",
-    "description": "Used when popup panel is opened for a local web page"
   },
   "3pGroupDefault": {
     "message": "既定",
@@ -152,19 +144,19 @@
     "description": "Label for a checkbox in the options page"
   },
   "enableStrictBlockLabel": {
-    "message": "厳格なブロックを有効化",
+    "message": "厳格なブロック",
     "description": "Label for a checkbox in the options page"
   },
   "enableStrictBlockLegend": {
-    "message": "望ましくない可能性のあるサイトへのナビゲーションはブロックされ、次に進むためのオプションが表示されます。",
+    "message": "フィルターに一致するページを開こうとすると、読み込む前に止めて警告ページを表示します。警告ページから、そのまま開くこともできます。",
     "description": "Short description for a checkbox in the options page"
   },
   "enablePopupBlockLabel": {
-    "message": "ポップアップブロックを有効化",
+    "message": "勝手に開く新しいタブを閉じる",
     "description": "Label for a checkbox in the options page"
   },
   "enablePopupBlockLegend": {
-    "message": "有効にすると、一致するフィルターはウェブサイトによって作成された不要なブラウザータブを自動的に閉じます。",
+    "message": "サイトが勝手に開いた新しいタブのうち、フィルターに一致するものを自動で閉じます。",
     "description": "Short description for a checkbox in the options page"
   },
   "sandboxEditorLabel": {
@@ -180,7 +172,7 @@
     "description": "Label for a checkbox in the options page"
   },
   "developerModeLegend": {
-    "message": "技術ユーザーに適した機能へのアクセスを有効にします。",
+    "message": "「開発」タブなど、技術者向けの項目を表示します。",
     "description": "Short description for a checkbox in the options page"
   },
   "settingsBackupRestoreLabel": {
@@ -188,7 +180,7 @@
     "description": "The header text for the back up/restore section"
   },
   "settingsBackupRestoreSummary": {
-    "message": "カスタムした設定をファイルとしてバックアップしたり、ファイルからリストアしたりできます。",
+    "message": "カスタムした設定をファイルとしてバックアップしたり、ファイルから復元したりできます。",
     "description": "A summary description of the back up/restore section."
   },
   "settingsBackupRestoreLegend": {
@@ -304,7 +296,7 @@
     "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
-    "message": "All your custom settings will be removed. Do you really want to reset to default settings?",
+    "message": "初期設定に戻すと、次の内容がすべて失われます。\n\n・フィルタリングモード（既定のモードと、サイトごとの設定）\n・オンにしたフィルターリストと、インポートしたリスト\n・カスタムフィルターと、フィルター作成サンドボックスの内容\n・独自の DNR ルール\n・このページの各スイッチの設定\n\nこの操作は元に戻せません。必要なら、先に「バックアップ…」で保存できます。続けますか？",
     "description": "Message asking user to confirm reset to default settings"
   },
   "dnrRulesWarning": {
@@ -335,14 +327,6 @@
     "message": "下のフィルターを選択すると、ウェブページ内の一致する要素がハイライトされます。フィルタを削除するには、ゴミ箱をクリックしてください。",
     "description": "Summary description on how to use the tool to remove custom filters"
   },
-  "popupBlockedCount": {
-    "message": "このページで {{count}} 件ブロック",
-    "description": "Number of requests blocked on the current page, shown under the power button"
-  },
-  "popupPowerToggle": {
-    "message": "このサイトでのオン／オフを切り替える",
-    "description": "Accessible label of the power button"
-  },
   "popupToolUnpicker": {
     "message": "選択を戻す",
     "description": "Short caption of the button that removes custom filters"
@@ -357,10 +341,6 @@
   },
   "displaySectionLabel": {
     "message": "表示",
-    "description": "Purgis dashboard"
-  },
-  "advancedSectionLabel": {
-    "message": "詳細",
     "description": "Purgis dashboard"
   },
   "siteModesSectionLabel": {
@@ -396,12 +376,152 @@
     "description": "Purgis dashboard"
   },
   "popupModePermissionDenied": {
-    "message": "このモードには、ウェブサイトのデータを読む権限が必要です。モードは変わっていません。",
-    "description": "Purgis dashboard"
+    "message": "「最適」には、このサイトのデータを読む許可が必要です。許可されなかったので、モードは変わっていません。もう一度「最適」を押すと、やり直せます。",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "「最適」を押すと、このサイトのデータを読む許可を求めます。",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "広告と追跡を止めます。権限は不要です。",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "見た目の広告も消します。このサイトの読み取り許可を使います。",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "このサイトは「完全」で動いています。「最適」を押すと切り替わります。",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "このサイトは「完全」で動いています。",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
   },
   "rulesetLimitReached": {
-    "message": "ブラウザーが同時に有効にできるフィルターリストは {{count}} 個までです。ほかのリストをオフにすると、このリストを有効にできます。",
+    "message": "ブラウザーの制限で、同時に有効にできるフィルターリストは {{count}} 個までです。上限に達しているため、ほかのリストをオフにすると、別のリストを選べます。",
     "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "ファイルの内容で、現在の設定（フィルタリングモード、フィルターリスト、カスタムフィルターなど）をすべて置き換えます。元に戻せません。続けますか？",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "復元できませんでした。Purgis Lite のバックアップファイル（JSON）を選んでください。",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "ウェブサイトのデータを読み書きする権限が必要です。「最適」モードを選んで権限を許可すると使えます。",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "セレクターを追加（例: .ad-banner）",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "ホスト名として使えないため、元に戻しました（例: example.com）。",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "CSS セレクターとして読み取れないため、元に戻しました。",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "取り込めるフィルターが見つかりませんでした。「example.com##.ad-banner」の形の行が対象です。",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "{{count}} 件のフィルターを追加しました。",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "「{{query}}」に一致するフィルターリストはありません。",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "検索を解除",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "フィルタリングなし（ブロックしません）",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "完全（一般的な広告枠も消します）",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "広告やトラッカーなどに対応する、uBlock Origin 標準のフィルターリストです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "広告のブロック向けに広く使われているフィルターリストです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList と同じ開発元の、トラッカー向けフィルターリストです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe さんが公開している、広告やトラッカーのホスト名のリストです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "マルウェアやフィッシングなど、危険なサイトを対象にした uBlock Origin のフィルターです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "マルウェアの配布に使われた URL をまとめた、URLhaus のブロックリストです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "モバイル向けの広告を対象にした、AdGuard と uBlock Origin のフィルターです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "ウェブサイトからローカルネットワーク（LAN）内の機器へ接続しようとする通信を対象にします。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL に付いた追跡用のパラメーターを対象にした、AdGuard と uBlock Origin のフィルターです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList のうち、AI 関連のウィジェットを対象にした部分です。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Cookie の利用に同意を求めるバナーなどの通知を対象にします。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "ページの上に重なって表示される通知（オーバーレイ）を対象にします。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "SNS の共有ボタンなどのウィジェットを対象にします。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "チャットなどのウィジェットを対象にします。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "ほかの分類に入らない、ページ上の邪魔な要素を対象にします。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "通知の許可を求めるポップアップなどを対象にします。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo さんが管理する、AI 関連のブロックリストです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "試験中のフィルターを集めたリストです。",
+    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "コメントの切り替え",
@@ -409,10 +529,6 @@
   },
   "customFilterCopyLabel": {
     "message": "コピー",
-    "description": "Purgis dashboard"
-  },
-  "customFilterUndoLabel": {
-    "message": "取り消し",
     "description": "Purgis dashboard"
   }
 }

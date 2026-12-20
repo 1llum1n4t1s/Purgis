@@ -291,7 +291,271 @@ const updateAllFirewallCells = function(doRules = true, doCounts = true) {
     }
 
     dom.cl.toggle(dom.body, 'needSave', popupData.matrixIsDirty === true);
+    syncFirewallAccess();
 };
+
+/******************************************************************************/
+
+// Keyboard and screen reader access to the dynamic filtering pane.
+//
+// The cells of the pane form a grid with a single tab stop (roving tabindex):
+// the arrow keys, Home and End move between the cells which are shown. Enter
+// or Space on a rule cell cycles through the rules of the cell: none, block,
+// noop and, in god mode, allow. As with a click, Ctrl or Meta makes the
+// change permanent. On a row label, Enter or Space opens or closes the row.
+
+const firewallRuleNames = [
+    [ 'blockRule', 'loggerStaticFilteringSentencePartBlock' ],
+    [ 'allowRule', 'loggerStaticFilteringSentencePartAllow' ],
+    [ 'noopRule', 'popupRuleNoop' ],
+];
+
+const isFirewallCellShown = cell =>
+    cell.offsetParent !== null && cell.parentElement.offsetHeight > 5;
+
+const firewallRowCells = row =>
+    Array.from(qsa$(row, ':scope > span[role="button"]'))
+        .filter(isFirewallCellShown);
+
+const syncFirewallAccess = function() {
+    const firewall = qs$('#firewall');
+    const advanced = popupData.advancedUserEnabled === true;
+    const isExpanded = dom.cl.has(firewall, 'expanded');
+    for ( const row of qsa$(firewall, ':scope > div[data-des]') ) {
+        const label = row.firstElementChild;
+        const des = dom.attr(row, 'data-des');
+        const isRoot = des === '*' && dom.attr(row, 'data-type') === '*';
+        const isOpenable = isRoot || (
+            dom.attr(row, 'data-type') === '*' &&
+            dom.cl.has(row, 'isDomain') &&
+            dom.cl.has(row, 'hasSubdomains')
+        );
+        if ( isOpenable ) {
+            dom.attr(label, 'role', 'button');
+            dom.attr(label, 'aria-expanded', String(
+                isRoot
+                    ? isExpanded
+                    : isExpanded !== dom.cl.has(row, 'expandException')
+            ));
+        } else {
+            dom.attr(label, 'role', null);
+            dom.attr(label, 'aria-expanded', null);
+            dom.attr(label, 'tabindex', null);
+        }
+        const rowName = (label.firstElementChild || label).textContent.trim();
+        for ( const cell of qsa$(row, ':scope > span[data-src]') ) {
+            if ( advanced === false ) {
+                // The cells only show counts: nothing to operate
+                dom.attr(cell, 'role', null);
+                dom.attr(cell, 'aria-label', null);
+                dom.attr(cell, 'tabindex', null);
+                continue;
+            }
+            dom.attr(cell, 'role', 'button');
+            let ruleName = 'popupRuleNone';
+            for ( const [ cls, name ] of firewallRuleNames ) {
+                if ( dom.cl.has(cell, cls) ) { ruleName = name; }
+            }
+            dom.attr(cell, 'aria-label', [
+                rowName,
+                i18n$(dom.attr(cell, 'data-src') === '/'
+                    ? 'popupScopeGlobal'
+                    : 'popupScopeLocal'
+                ),
+                i18n$(ruleName),
+            ].join(', '));
+        }
+    }
+    // A single tab stop: keep the current one if it is still shown
+    const shown = Array.from(
+        qsa$(firewall, ':scope > div[data-des] > span[role="button"]')
+    ).filter(isFirewallCellShown);
+    const stop = shown.find(cell => dom.attr(cell, 'tabindex') === '0') ||
+        shown[0];
+    for ( const cell of qsa$(firewall, ':scope > div[data-des] > span[role="button"]') ) {
+        dom.attr(cell, 'tabindex', cell === stop ? '0' : '-1');
+    }
+};
+
+// Rows are reused when the pane is built again, so the element which had the
+// focus may now stand for another host. Remember the cell by what it stands
+// for (host, type, scope), and find the same one again afterward.
+const firewallCellKey = function() {
+    const active = document.activeElement;
+    const hasFocus = active instanceof Element &&
+        active.matches('#firewall > div[data-des] > span[role="button"]');
+    const cell = hasFocus
+        ? active
+        : qs$('#firewall > div[data-des] > span[role="button"][tabindex="0"]');
+    if ( cell === null ) { return null; }
+    const row = cell.parentElement;
+    return {
+        des: dom.attr(row, 'data-des'),
+        type: dom.attr(row, 'data-type'),
+        src: dom.attr(cell, 'data-src'),
+        hasFocus,
+    };
+};
+
+const restoreFirewallCell = function(key) {
+    if ( key === null ) { return; }
+    for ( const row of qsa$('#firewall > div[data-des]') ) {
+        if ( dom.attr(row, 'data-des') !== key.des ) { continue; }
+        if ( dom.attr(row, 'data-type') !== key.type ) { continue; }
+        for ( const cell of firewallRowCells(row) ) {
+            if ( dom.attr(cell, 'data-src') !== key.src ) { continue; }
+            setFirewallTabStop(cell, key.hasFocus);
+            return;
+        }
+    }
+    // Not there any more: the first cell shown gets the tab stop and the focus
+    const first = Array.from(
+        qsa$('#firewall > div[data-des] > span[role="button"]')
+    ).find(isFirewallCellShown);
+    if ( first !== undefined ) { setFirewallTabStop(first, key.hasFocus); }
+};
+
+const setFirewallTabStop = function(cell, focus) {
+    // Only the cells of the grid: the filter button and its choices are not
+    for ( const other of qsa$('#firewall > div[data-des] > span[role="button"][tabindex="0"]') ) {
+        dom.attr(other, 'tabindex', '-1');
+    }
+    dom.attr(cell, 'tabindex', '0');
+    if ( focus ) { cell.focus(); }
+};
+
+const focusFirewallCell = cell => { setFirewallTabStop(cell, true); };
+
+const adjacentFirewallCell = function(cell, step) {
+    const row = cell.parentElement;
+    const rows = Array.from(qsa$('#firewall > div[data-des]'))
+        .filter(r => firewallRowCells(r).length !== 0);
+    const dest = rows[rows.indexOf(row) + step];
+    if ( dest === undefined ) { return null; }
+    const cells = firewallRowCells(dest);
+    const scope = dom.attr(cell, 'data-src');
+    return cells.find(c => dom.attr(c, 'data-src') === scope) ||
+        (scope === null ? cells[0] : cells[cells.length - 1]);
+};
+
+const activateFirewallCell = function(cell, ev) {
+    const row = cell.parentElement;
+    if ( row.matches('div[data-des]') === false ) {
+        // The filter button opens the filter: go to its first choice
+        if ( cell.parentElement.localName === 'section' ) {
+            qs$('#firewall .filterExpressions span[data-expr]').focus();
+        } else {
+            cell.click();
+        }
+        return;
+    }
+    if ( cell.hasAttribute('data-src') === false ) {
+        cell.click();
+        return;
+    }
+    const own = dom.cl.has(cell, 'ownRule');
+    let action = 1;
+    if ( own && dom.cl.has(cell, 'blockRule') ) {
+        action = 3;
+    } else if ( own && dom.cl.has(cell, 'noopRule') ) {
+        action = dom.cl.has(dom.body, 'godMode') ? 2 : 0;
+    } else if ( own && dom.cl.has(cell, 'allowRule') ) {
+        action = 0;
+    }
+    setFirewallRule(
+        dom.attr(cell, 'data-src') === '/' ? '*' : popupData.pageHostname,
+        dom.attr(row, 'data-des'),
+        dom.attr(row, 'data-type'),
+        action,
+        ev.ctrlKey || ev.metaKey
+    );
+};
+
+dom.on('#firewall', 'keydown', 'span[role="button"]', ev => {
+    if ( ev.isComposing || ev.altKey ) { return; }
+    const cell = ev.target;
+    if ( ev.key === 'Enter' || ev.key === ' ' ) {
+        ev.preventDefault();
+        activateFirewallCell(cell, ev);
+        return;
+    }
+    // The choices of the filter are one tab stop: arrow keys move among them
+    if ( dom.attr(cell, 'data-expr') !== null ) {
+        const chips = Array.from(qsa$('#firewall .filterExpressions span[data-expr]'));
+        const i = chips.indexOf(cell);
+        let chip;
+        switch ( ev.key ) {
+        case 'ArrowLeft':
+        case 'ArrowUp':
+            chip = chips[(i - 1 + chips.length) % chips.length];
+            break;
+        case 'ArrowRight':
+        case 'ArrowDown':
+            chip = chips[(i + 1) % chips.length];
+            break;
+        case 'Home':
+            chip = chips[0];
+            break;
+        case 'End':
+            chip = chips[chips.length - 1];
+            break;
+        default:
+            return;
+        }
+        ev.preventDefault();
+        for ( const other of chips ) {
+            dom.attr(other, 'tabindex', other === chip ? '0' : '-1');
+        }
+        chip.focus();
+        return;
+    }
+    const row = cell.parentElement;
+    if ( row.matches('div[data-des]') === false ) { return; }
+    const cells = firewallRowCells(row);
+    const i = cells.indexOf(cell);
+    let dest = null;
+    switch ( ev.key ) {
+    case 'ArrowLeft':
+        dest = cells[i - 1];
+        break;
+    case 'ArrowRight':
+        dest = cells[i + 1];
+        break;
+    case 'Home':
+        dest = cells[0];
+        break;
+    case 'End':
+        dest = cells[cells.length - 1];
+        break;
+    case 'ArrowUp':
+        dest = adjacentFirewallCell(cell, -1);
+        break;
+    case 'ArrowDown':
+        dest = adjacentFirewallCell(cell, 1);
+        break;
+    default:
+        return;
+    }
+    ev.preventDefault();
+    if ( dest ) { focusFirewallCell(dest); }
+});
+
+// The filter of rows: a button which opens the choices, which are toggles
+{
+    const funnel = qs$('#firewall > section > .fa-icon');
+    dom.attr(funnel, 'role', 'button');
+    dom.attr(funnel, 'tabindex', '0');
+    dom.attr(funnel, 'aria-haspopup', 'true');
+    dom.attr(funnel, 'aria-label', i18n$('logRequestsHeaderFilter'));
+    // The choices are one tab stop (roving), whatever the number of choices
+    let first = true;
+    for ( const chip of qsa$('#firewall .filterExpressions span[data-expr]') ) {
+        dom.attr(chip, 'role', 'button');
+        dom.attr(chip, 'tabindex', first ? '0' : '-1');
+        dom.attr(chip, 'aria-pressed', 'false');
+        first = false;
+    }
+}
 
 /******************************************************************************/
 
@@ -323,6 +587,8 @@ const expandHostnameStats = ( ) => {
 /******************************************************************************/
 
 const buildAllFirewallRows = function() {
+    const focusedCell = firewallCellKey();
+
     // Do this before removing the rows
     if ( dfHotspots === null ) {
         dfHotspots = qs$('#actionSelector');
@@ -416,6 +682,7 @@ const buildAllFirewallRows = function() {
     }
 
     updateAllFirewallCells();
+    restoreFirewallCell(focusedCell);
 };
 
 /******************************************************************************/
@@ -444,6 +711,7 @@ function filterFirewallRows() {
     let not = false;
     for ( const elem of elems ) {
         const on = dom.cl.has(elem, 'on');
+        dom.attr(elem, 'aria-pressed', String(on));
         switch ( elem.dataset.expr ) {
         case 'not':
             not = on;
@@ -468,6 +736,7 @@ function filterFirewallRows() {
             break;
         }
     }
+    syncFirewallAccess();
 }
 
 dom.on('#firewall .filterExpressions', 'click', 'span[data-expr]', ev => {
@@ -576,6 +845,9 @@ const hnSwitches = new Map([
     [ 'no-scripting', { prop: 'noScripting', caption: 'popupNoScripting_v2' } ],
 ]);
 
+const switchCountText = count =>
+    count ? Math.min(count, 99).toLocaleString() : '';
+
 const updateHnSwitches = function() {
     for ( const [ id, details ] of hnSwitches ) {
         const isSet = popupData[details.prop] === true;
@@ -599,7 +871,15 @@ const renderPopup = function() {
 
     dom.cl.toggle(dom.body, 'advancedUser', popupData.advancedUserEnabled === true);
     dom.cl.toggle(dom.body, 'needSave', popupData.matrixIsDirty === true);
-    renderPowerState(popupData.pageURL !== '' && isTrustedSite !== true);
+
+    // Pages Purgis does not work on (a new tab, the browser's own pages) have
+    // an internal or extension address: the power button and everything about
+    // the site is left out instead of claiming that protection is off. Local
+    // files are pages Purgis works on.
+    const isWebPage = typeof popupData.rawURL === 'string' &&
+        /^(?:https?|wss?|ftps?|file):/.test(popupData.rawURL);
+    dom.cl.toggle(dom.body, 'nodata', isWebPage === false);
+    renderPowerState(isTrustedSite !== true, isWebPage);
 
     // The hostname information below the power switch
     renderHostname(qs$('#hostname'), {
@@ -607,6 +887,24 @@ const renderPopup = function() {
         domain: popupData.pageDomain,
         toUnicode: punycode.toUnicode,
     });
+    // An empty pill would collapse: say what the page is, as Purgis Lite does
+    // (the internal pseudo hostname, e.g. `newtab.chrome-scheme`, is not shown)
+    {
+        const hostnameElem = qs$('#hostname');
+        const first = hostnameElem.firstElementChild;
+        const last = hostnameElem.lastElementChild;
+        if ( isWebPage === false ) {
+            dom.text(first, i18n$('popupNoWebsite'));
+            if ( last && last !== first ) { dom.text(last, ''); }
+        } else if ( first && first.textContent === '' && (!last || last.textContent === '') ) {
+            // No registrable domain: a local file shows its scheme, a host
+            // such as `localhost` shows its whole name
+            dom.text(first, /^file:/.test(popupData.rawURL)
+                ? 'file://'
+                : punycode.toUnicode(popupData.pageHostname || '')
+            );
+        }
+    }
 
     const canPick = popupData.canElementPicker && isTrustedSite !== true;
 
@@ -630,7 +928,12 @@ const renderPopup = function() {
         text = statsStr.replace('{{count}}', formatNumber(blocked))
                        .replace('{{percent}}', formatNumber(Math.floor(blocked * 100 / total)));
     }
-    dom.text('[data-i18n^="popupBlockedOnThisPage"] + span', text);
+    // The same line as in Purgis Lite, shown whether or not the statistics
+    // section is open. It is left out while protection is off.
+    dom.text('#blockedCount .p-power-count-value', text);
+    dom.attr('#blockedCount', 'hidden',
+        isWebPage && isTrustedSite !== true ? null : ''
+    );
 
     blocked = popupData.globalBlockedRequestCount;
     total = popupData.globalAllowedRequestCount + blocked;
@@ -648,26 +951,15 @@ const renderPopup = function() {
     // Extra tools
     updateHnSwitches();
 
-    // Report popup count on badge
+    // Report the counts as text at the end of each switch
     total = popupData.popupBlockedCount;
-    dom.text(
-        '#no-popups .fa-icon-badge',
-        total ? Math.min(total, 99).toLocaleString() : ''
-    );
+    dom.text('#no-popups .p-switch-count', switchCountText(total));
 
-    // Report large media count on badge
     total = popupData.largeMediaCount;
-    dom.text(
-        '#no-large-media .fa-icon-badge',
-        total ? Math.min(total, 99).toLocaleString() : ''
-    );
+    dom.text('#no-large-media .p-switch-count', switchCountText(total));
 
-    // Report remote font count on badge
     total = popupData.remoteFontCount;
-    dom.text(
-        '#no-remote-fonts .fa-icon-badge',
-        total ? Math.min(total, 99).toLocaleString() : ''
-    );
+    dom.text('#no-remote-fonts .p-switch-count', switchCountText(total));
 
     // Unprocessed request(s) warning
     dom.cl.toggle(dom.root, 'warn', popupData.hasUnprocessedRequest === true);
@@ -682,17 +974,24 @@ const renderPopup = function() {
     }
 
     renderTooltips();
+
+    // The tooltip of the power button says what a click does: there is none
+    // to do on a page Purgis does not work on, and the status line says why
+    if ( isWebPage === false ) {
+        dom.attr('#switch', 'title', null);
+    }
 };
 
 /******************************************************************************/
 
 dom.on('.dismiss', 'click', ( ) => {
+    // Clear the state at once: the notice to reload follows the same state
+    popupData.hasUnprocessedRequest = false;
+    dom.cl.remove(dom.root, 'warn');
+    hashFromPopupData();
     messaging.send('popupPanel', {
         what: 'dismissUnprocessedRequest',
         tabId: popupData.tabId,
-    }).then(( ) => {
-        popupData.hasUnprocessedRequest = false;
-        dom.cl.remove(dom.root, 'warn');
     });
 });
 
@@ -713,9 +1012,14 @@ const renderTooltips = function(selector) {
             details.i18n +
             (isOn === (details.inverted === true) ? '1' : '2')
         );
-        // A switch is named by its caption, not by the action of the tooltip:
-        // assistive technology reads the state from aria-checked.
-        if ( dom.cl.has(elem, 'hnSwitch') === false ) {
+        // A switch is named by its caption, and the power button by its fixed
+        // label: assistive technology reads the state from aria-checked and
+        // aria-pressed, so the tooltip, which says what a click does, must not
+        // replace the name.
+        if (
+            dom.cl.has(elem, 'hnSwitch') === false &&
+            elem.id !== 'switch'
+        ) {
             dom.attr(elem, 'aria-label', text);
         }
         dom.attr(elem, 'title', text);
@@ -831,7 +1135,7 @@ const renderPopupLazy = (( ) => {
     //   demand only.
     {
         const sw = qs$('#no-cosmetic-filtering');
-        const badge = qs$(sw, ':scope .fa-icon-badge');
+        const badge = qs$(sw, ':scope .p-switch-count');
         dom.text(badge, '\u22EF');
 
         const render = ( ) => {
@@ -856,7 +1160,9 @@ const renderPopupLazy = (( ) => {
             });
         };
 
+        // The count is also read for keyboard users, who never hover
         dom.on(sw, 'mouseenter', render, { passive: true });
+        dom.on(sw, 'focus', render, { passive: true });
     }
 
     return async function() {
@@ -864,10 +1170,7 @@ const renderPopupLazy = (( ) => {
             what: 'getScriptCount',
             tabId: popupData.tabId,
         });
-        dom.text(
-            '#no-scripting .fa-icon-badge',
-            (count || 0) !== 0 ? Math.min(count, 99).toLocaleString() : ''
-        );
+        dom.text('#no-scripting .p-switch-count', switchCountText(count || 0));
         mustRenderCosmeticFilteringBadge = true;
     };
 })();
@@ -879,6 +1182,7 @@ const toggleTrustSwitch = function(ev) {
     // Flip the state: a page which was off is now on
     const isOn = dom.cl.has(dom.body, 'off');
     renderPowerState(isOn);
+    dom.attr('#blockedCount', 'hidden', isOn ? null : '');
     messaging.send('popupPanel', {
         what: 'toggleTrustedStatus',
         url: popupData.pageURL,
@@ -1022,7 +1326,7 @@ const sectionBitsToAttribute = function(bits) {
 };
 
 // Sections which have no element in the panel are always on: toggling them
-// would make the more/less buttons appear to do nothing.
+// would make the toggle buttons appear to do nothing.
 const unusedSectionBits = (( ) => {
     let bits = 0;
     for ( let i = 0; i < maxNumberOfSections; i++ ) {
@@ -1033,34 +1337,35 @@ const unusedSectionBits = (( ) => {
     return bits;
 })();
 
+// Each of the two buttons below the panel opens or closes one section: the
+// statistics (`d`) and the dynamic filtering pane (`e`). A button is hidden
+// when the section is disabled or locked by the administrator.
+const sectionStatsBit = 0b01000;
+
 const setSections = function(bits) {
-    const value = sectionBitsToAttribute(bits | unusedSectionBits);
-    const min = sectionBitsToAttribute(
-        popupData.popupPanelLockedSections | unusedSectionBits
-    );
-    const max = sectionBitsToAttribute(
-        (1 << maxNumberOfSections) - 1 & ~popupData.popupPanelDisabledSections
-    );
-    document.body.dataset.more = value;
-    dom.cl.toggle('#lessButton', 'disabled', value === min);
-    dom.cl.toggle('#moreButton', 'disabled', value === max);
+    const disabled = popupData.popupPanelDisabledSections || 0;
+    const locked = popupData.popupPanelLockedSections || 0;
+    const shown = bits | unusedSectionBits;
+    document.body.dataset.more = sectionBitsToAttribute(shown);
+    for ( const [ selector, bit ] of [
+        [ '#statsToggle', sectionStatsBit ],
+        [ '#firewallToggle', sectionFirewallBit ],
+    ] ) {
+        const canToggle = (disabled & bit) === 0 && (locked & bit) === 0;
+        dom.attr(selector, 'hidden', canToggle ? null : '');
+        dom.attr(selector, 'aria-expanded', (shown & bit) !== 0 ? 'true' : 'false');
+    }
+    // Which cells of the dynamic filtering pane are shown has changed
+    if ( popupData.hostnameDict !== undefined ) {
+        syncFirewallAccess();
+    }
 };
 
-const toggleSections = function(more) {
-    const offbits = ~popupData.popupPanelDisabledSections;
-    const onbits = popupData.popupPanelLockedSections | unusedSectionBits;
-    let currentBits = sectionBitsFromAttribute();
-    let newBits = currentBits;
-    for ( let i = 0; i < maxNumberOfSections; i++ ) {
-        const bit = 1 << (more ? i : maxNumberOfSections - i - 1);
-        if ( more ) {
-            newBits |= bit;
-        } else {
-            newBits &= ~bit;
-        }
-        newBits = newBits & offbits | onbits;
-        if ( newBits !== currentBits ) { break; }
-    }
+const toggleSection = function(bit) {
+    const offbits = ~(popupData.popupPanelDisabledSections || 0);
+    const onbits = (popupData.popupPanelLockedSections || 0) | unusedSectionBits;
+    const currentBits = sectionBitsFromAttribute();
+    const newBits = (currentBits ^ bit) & offbits | onbits;
     if ( newBits === currentBits ) { return; }
 
     setSections(newBits);
@@ -1084,8 +1389,8 @@ const toggleSections = function(more) {
     }
 };
 
-dom.on('#moreButton', 'click', ( ) => { toggleSections(true); });
-dom.on('#lessButton', 'click', ( ) => { toggleSections(false); });
+dom.on('#statsToggle', 'click', ( ) => { toggleSection(sectionStatsBit); });
+dom.on('#firewallToggle', 'click', ( ) => { toggleSection(sectionFirewallBit); });
 
 /******************************************************************************/
 
@@ -1177,13 +1482,14 @@ const setFirewallRuleHandler = function(ev) {
 const reloadTab = function(bypassCache = false) {
     // Preemptively clear the unprocessed-requests status since we know for sure
     // the page is being reloaded in this code path.
+    // Clear the state at once, so that neither the warning nor the notice to
+    // reload shows for a moment after the button was pressed.
     if ( popupData.hasUnprocessedRequest === true )  {
+        popupData.hasUnprocessedRequest = false;
+        dom.cl.remove(dom.root, 'warn');
         messaging.send('popupPanel', {
             what: 'dismissUnprocessedRequest',
             tabId: popupData.tabId,
-        }).then(( ) => {
-            popupData.hasUnprocessedRequest = false;
-            dom.cl.remove(dom.root, 'warn');
         });
     }
 
@@ -1205,7 +1511,8 @@ const reloadTab = function(bypassCache = false) {
     hashFromPopupData(true);
 };
 
-dom.on('#refresh', 'click', ev => {
+// Both the reload notice and the unprocessed-request warning have a button
+dom.on('[data-reload]', 'click', ev => {
     reloadTab(ev.ctrlKey || ev.metaKey || ev.shiftKey);
 });
 
@@ -1261,6 +1568,7 @@ const setGlobalExpand = function(state, internal = false) {
     } else {
         dom.cl.remove('#firewall', 'expanded');
     }
+    syncFirewallAccess();
     if ( internal ) { return; }
     popupData.firewallPaneMinimized = !state;
     expandExceptions.clear();
@@ -1279,6 +1587,7 @@ const setSpecificExpand = function(domain, state, internal = false) {
     } else {
         dom.cl.remove(elems, 'expandException');
     }
+    syncFirewallAccess();
     if ( internal ) { return; }
     if ( state ) {
         expandExceptions.add(domain);
@@ -1370,7 +1679,9 @@ const toggleHostnameSwitch = async function(ev) {
             ? dom.cl.has(target, 'on') === false
             : dom.cl.has(target, 'on'),
         tabId: popupData.tabId,
-        persist: ev.ctrlKey || ev.metaKey,
+        // A change to a per-site switch is kept: what the switch shows is
+        // what is stored, with no hidden "session only" state.
+        persist: true,
     });
 
     if ( switchName === 'no-scripting' ) {

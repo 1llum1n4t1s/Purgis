@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
 <meta name="color-scheme" content="light dark" />
-<title>Purgis — Settings</title>
+<title data-i18n="settingsPageName"></title>
 <link rel="stylesheet" type="text/css" href="css/themes/default.css">
 <link rel="stylesheet" type="text/css" href="css/common.css">
 <link rel="stylesheet" type="text/css" href="css/fa-icons.css">
@@ -19,23 +19,34 @@
 
 <header class="pageHead"><h1 data-i18n="settingsPageName"></h1></header>
 
+<section id="protectionStatus" class="settingGroup" hidden>
+    <h2 data-i18n="settingsStatusHeading"></h2>
+    <div class="settingCard statusCard">
+        <dl class="statusFacts">
+            <div id="statusLists" hidden><dt data-i18n="settingsStatusLists"></dt><dd></dd></div>
+            <div id="statusUpdated" hidden><dt data-i18n="settingsStatusUpdated"></dt><dd></dd></div>
+            <div id="statusTrusted" hidden><dt data-i18n="settingsStatusTrusted"></dt><dd></dd></div>
+        </dl>
+        <button type="button" id="statusOpenLists" class="iconified dontshrink"><span class="fa-icon">list-alt</span><span data-i18n="settingsStatusOpenLists">_</span><span class="hover"></span></button>
+    </div>
+</section>
 <section class="settingGroup">
     <h2 data-i18n="settingsBehavior"></h2>
     <div class="settingCard">
-        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="collapseBlocked" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="settingsCollapseBlockedPrompt">_</span></label></div>
-        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="showIconBadge" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="settingsIconBadgePrompt">_</span></label></div>
-        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="contextMenuEnabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="settingsContextMenuPrompt">_</span></label></div>
-        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="cloudStorageEnabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span id="prompt-cloud" data-i18n="settingsCloudStorageEnabledPrompt">_</span>&nbsp;<a class="fa-icon info" id="info-cloud" aria-label="settingsInfoLinkLabel" aria-labelledby="info-cloud prompt-cloud" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Cloud-storage" target="_blank">info-circle</a></span></label></div>
+        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="collapseBlocked" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span data-i18n="settingsCollapseBlockedPrompt">_</span><span class="rowNote" data-i18n="settingsCollapseBlockedNote"></span></span></label></div>
+        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="showIconBadge" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span data-i18n="settingsIconBadgePrompt">_</span></span></label></div>
+        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="contextMenuEnabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span data-i18n="settingsContextMenuPrompt">_</span><span class="rowNote" data-i18n="settingsContextMenuNote"></span></span></label></div>
+        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="cloudStorageEnabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span><span id="prompt-cloud" data-i18n="settingsCloudStorageEnabledPrompt">_</span>&nbsp;<a class="fa-icon info" id="info-cloud" aria-label="settingsInfoLinkLabel" aria-labelledby="info-cloud prompt-cloud" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Cloud-storage" target="_blank">info-circle</a></span><span class="rowNote" data-i18n="settingsCloudStorageNote"></span></span></label></div>
     </div>
 </section>
 <section class="settingGroup">
     <h2 data-i18n="3pGroupPrivacy"></h2>
     <div class="settingCard">
-        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="prefetchingDisabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span id="prompt-prefetch" data-i18n="settingsPrefetchingDisabledPrompt"></span>&nbsp;<a class="fa-icon info" id="info-prefetch" aria-label="settingsInfoLinkLabel" aria-labelledby="info-prefetch prompt-prefetch" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Dashboard:-Settings#disable-prefetching" target="_blank">info-circle</a></span></label></div>
-        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="hyperlinkAuditingDisabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span id="prompt-auditing" data-i18n="settingsHyperlinkAuditingDisabledPrompt"></span>&nbsp;<a class="fa-icon info" id="info-auditing" aria-label="settingsInfoLinkLabel" aria-labelledby="info-auditing prompt-auditing" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Dashboard:-Settings#disable-hyperlink-auditing" target="_blank">info-circle</a></span></label></div>
-        <div class="li settingRow" style="display:none"><label><span class="input checkbox"><input type="checkbox" data-setting-name="webrtcIPAddressHidden" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span id="prompt-webrtc" data-i18n="settingsWebRTCIPAddressHiddenPrompt"></span>&nbsp;<a class="fa-icon info important" id="info-webrtc" aria-label="settingsInfoLinkLabel" aria-labelledby="info-webrtc prompt-webrtc" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Prevent-WebRTC-from-leaking-local-IP-address" target="_blank">info-circle</a></span></label></div>
-        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="noCSPReports" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span id="prompt-csp" data-i18n="settingsNoCSPReportsPrompt"></span>&nbsp;<a class="fa-icon info" id="info-csp" aria-label="settingsInfoLinkLabel" aria-labelledby="info-csp prompt-csp" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Dashboard:-Settings#block-csp-reports" target="_blank">info-circle</a></span></label></div>
-        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="cnameUncloakEnabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span id="prompt-cname" data-i18n="settingsUncloakCnamePrompt"></span>&nbsp;<a class="fa-icon info" id="info-cname" aria-label="settingsInfoLinkLabel" aria-labelledby="info-cname prompt-cname" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Dashboard:-Settings#uncloak-canonical-names" target="_blank">info-circle</a></span></label></div>
+        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="prefetchingDisabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span><span id="prompt-prefetch" data-i18n="settingsPrefetchingDisabledPrompt"></span>&nbsp;<a class="fa-icon info" id="info-prefetch" aria-label="settingsInfoLinkLabel" aria-labelledby="info-prefetch prompt-prefetch" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Dashboard:-Settings#disable-prefetching" target="_blank">info-circle</a></span><span class="rowNote" data-i18n="settingsPrefetchingDisabledNote"></span></span></label></div>
+        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="hyperlinkAuditingDisabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span><span id="prompt-auditing" data-i18n="settingsHyperlinkAuditingDisabledPrompt"></span>&nbsp;<a class="fa-icon info" id="info-auditing" aria-label="settingsInfoLinkLabel" aria-labelledby="info-auditing prompt-auditing" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Dashboard:-Settings#disable-hyperlink-auditing" target="_blank">info-circle</a></span><span class="rowNote" data-i18n="settingsHyperlinkAuditingDisabledNote"></span></span></label></div>
+        <div class="li settingRow" style="display:none"><label><span class="input checkbox"><input type="checkbox" data-setting-name="webrtcIPAddressHidden" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span><span id="prompt-webrtc" data-i18n="settingsWebRTCIPAddressHiddenPrompt"></span>&nbsp;<a class="fa-icon info important" id="info-webrtc" aria-label="settingsInfoLinkLabel" aria-labelledby="info-webrtc prompt-webrtc" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Prevent-WebRTC-from-leaking-local-IP-address" target="_blank">info-circle</a></span><span class="rowNote" data-i18n="settingsWebRTCIPAddressHiddenNote"></span></span></label></div>
+        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="noCSPReports" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span><span id="prompt-csp" data-i18n="settingsNoCSPReportsPrompt"></span>&nbsp;<a class="fa-icon info" id="info-csp" aria-label="settingsInfoLinkLabel" aria-labelledby="info-csp prompt-csp" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Dashboard:-Settings#block-csp-reports" target="_blank">info-circle</a></span><span class="rowNote" data-i18n="settingsNoCSPReportsNote"></span></span></label></div>
+        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="cnameUncloakEnabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span><span id="prompt-cname" data-i18n="settingsUncloakCnamePrompt"></span>&nbsp;<a class="fa-icon info" id="info-cname" aria-label="settingsInfoLinkLabel" aria-labelledby="info-cname prompt-cname" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Dashboard:-Settings#uncloak-canonical-names" target="_blank">info-circle</a></span><span class="rowNote" data-i18n="settingsUncloakCnameNote"></span></span></label></div>
     </div>
 </section>
 <section class="settingGroup">
@@ -58,41 +69,46 @@
                 <option value="#919191"><!-- h:0 S:0 Luv:60 -->
             </datalist>
         </div>
-        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="colorBlindFriendly" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="settingsColorBlindPrompt">_</span></label></div>
-        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="tooltipsDisabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="settingsTooltipsPrompt">_</span></label></div>
-    </div>
-</section>
-<section class="settingGroup">
-    <h2 data-i18n="settingPerSiteSwitchGroup"></h2>
-    <p class="groupNote"><span id="prompt-persite" data-i18n="settingPerSiteSwitchGroupSynopsis"></span>&nbsp;<a class="fa-icon info" id="info-persite" aria-label="settingsInfoLinkLabel" aria-labelledby="info-persite prompt-persite" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Per-site-switches" target="_blank">info-circle</a></p>
-    <div class="settingCard">
-        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="noCosmeticFiltering" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span id="prompt-cosmetic" data-i18n="settingsNoCosmeticFilteringPrompt"></span>&nbsp;<a class="fa-icon info" id="info-cosmetic" aria-label="settingsInfoLinkLabel" aria-labelledby="info-cosmetic prompt-cosmetic" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Per-site-switches#no-cosmetic-filtering" target="_blank">info-circle</a></span></label></div>
-        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="noLargeMedia" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span id="prompt-largemedia" data-i18n="settingsNoLargeMediaPrompt"><input type="number" min="0" data-setting-name="largeMediaSize" data-setting-type="value"></span>&nbsp;<a class="fa-icon info" id="info-largemedia" aria-label="settingsInfoLinkLabel" aria-labelledby="info-largemedia prompt-largemedia" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Per-site-switches#no-large-media-elements" target="_blank">info-circle</a></span></label></div>
-        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="noRemoteFonts" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span id="prompt-remotefonts" data-i18n="settingsNoRemoteFontsPrompt"></span>&nbsp;<a class="fa-icon info" id="info-remotefonts" aria-label="settingsInfoLinkLabel" aria-labelledby="info-remotefonts prompt-remotefonts" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Per-site-switches#no-remote-fonts" target="_blank">info-circle</a></span></label></div>
-        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="noScripting" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span id="prompt-scripting" data-i18n="settingsNoScriptingPrompt"></span>&nbsp;<a class="fa-icon info" id="info-scripting" aria-label="settingsInfoLinkLabel" aria-labelledby="info-scripting prompt-scripting" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Per-site-switches#no-scripting" target="_blank">info-circle</a></span></label></div>
+        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="colorBlindFriendly" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span data-i18n="settingsColorBlindPrompt">_</span></span></label></div>
+        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="tooltipsDisabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span data-i18n="settingsTooltipsPrompt">_</span></span></label></div>
     </div>
 </section>
 <section class="settingGroup">
     <h2 data-i18n="settingsAdvanced"></h2>
     <p class="groupNote"><span id="prompt-advanced" data-i18n="settingsAdvancedSynopsis"></span>&nbsp;<a class="fa-icon info very-important" id="info-advanced" aria-label="settingsInfoLinkLabel" aria-labelledby="info-advanced prompt-advanced" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Advanced-user-features" target="_blank">info-circle</a></p>
     <div class="settingCard">
-        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="advancedUserEnabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span data-i18n="settingsAdvancedUserPrompt"></span>&nbsp;<a class="fa-icon info" href="advanced-settings.html" aria-label="settingsAdvancedUserSettings" data-i18n-title="settingsAdvancedUserSettings">cogs</a></span></label></div>
+        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="advancedUserEnabled" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span><span data-i18n="settingsAdvancedUserPrompt"></span>&nbsp;<a class="fa-icon info" href="advanced-settings.html" aria-label="settingsAdvancedUserSettings" data-i18n-title="settingsAdvancedUserSettings">cogs</a></span><span class="rowNote" data-i18n="settingsAdvancedUserNote"></span></span></label></div>
+    </div>
+</section>
+<section id="perSiteDefaults" class="settingGroup">
+    <h2 data-i18n="settingPerSiteSwitchGroup"></h2>
+    <p class="groupNote"><span id="prompt-persite" data-i18n="settingPerSiteSwitchGroupSynopsis"></span>&nbsp;<a class="fa-icon info" id="info-persite" aria-label="settingsInfoLinkLabel" aria-labelledby="info-persite prompt-persite" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Per-site-switches" target="_blank">info-circle</a></p>
+    <p class="groupNote warn" data-i18n="settingPerSiteSwitchWarning"></p>
+    <div class="settingCard">
+        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="noCosmeticFiltering" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span><span id="prompt-cosmetic" data-i18n="settingsNoCosmeticFilteringPrompt"></span>&nbsp;<a class="fa-icon info" id="info-cosmetic" aria-label="settingsInfoLinkLabel" aria-labelledby="info-cosmetic prompt-cosmetic" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Per-site-switches#no-cosmetic-filtering" target="_blank">info-circle</a></span><span class="rowNote" data-i18n="settingsNoCosmeticFilteringNote"></span></span></label></div>
+        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="noLargeMedia" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span><span id="prompt-largemedia" data-i18n="settingsNoLargeMediaPrompt"><input type="number" min="0" data-setting-name="largeMediaSize" data-setting-type="value"></span>&nbsp;<a class="fa-icon info" id="info-largemedia" aria-label="settingsInfoLinkLabel" aria-labelledby="info-largemedia prompt-largemedia" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Per-site-switches#no-large-media-elements" target="_blank">info-circle</a></span><span class="rowNote" data-i18n="settingsNoLargeMediaNote"></span></span></label></div>
+        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="noRemoteFonts" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span><span id="prompt-remotefonts" data-i18n="settingsNoRemoteFontsPrompt"></span>&nbsp;<a class="fa-icon info" id="info-remotefonts" aria-label="settingsInfoLinkLabel" aria-labelledby="info-remotefonts prompt-remotefonts" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Per-site-switches#no-remote-fonts" target="_blank">info-circle</a></span><span class="rowNote" data-i18n="settingsNoRemoteFontsNote"></span></span></label></div>
+        <div class="li settingRow"><label><span class="input checkbox"><input type="checkbox" data-setting-name="noScripting" data-setting-type="bool"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span><span id="prompt-scripting" data-i18n="settingsNoScriptingPrompt"></span>&nbsp;<a class="fa-icon info" id="info-scripting" aria-label="settingsInfoLinkLabel" aria-labelledby="info-scripting prompt-scripting" data-i18n-title="settingsInfoLinkLabel" href="https://github.com/gorhill/uBlock/wiki/Per-site-switches#no-scripting" target="_blank">info-circle</a></span><span class="rowNote warn" data-i18n="settingsNoScriptingNote"></span></span></label></div>
     </div>
 </section>
 <section id="localData" class="settingGroup">
     <h2 data-i18n="settingsBackup"></h2>
     <div class="settingCard backupCard">
-        <div class="localInfo">
-            <div id="storageUsed"></div>
-            <div id="settingsLastBackupPrompt" style="display:none;"></div>
-            <div id="settingsLastRestorePrompt" style="display:none;"></div>
+        <div class="backupInfo">
+            <p data-i18n="settingsBackupSummary"></p>
+            <div class="localInfo">
+                <div id="storageUsed"></div>
+                <div id="settingsLastBackupPrompt" style="display:none;"></div>
+                <div id="settingsLastRestorePrompt" style="display:none;"></div>
+            </div>
         </div>
         <div class="pageActions">
-            <button type="button" id="export" data-backup-action="backup" data-i18n="aboutBackupDataButton">_<span class="hover"></span></button>
-            <button type="button" id="import" data-backup-action="restore" data-i18n="aboutRestoreDataButton">_<span class="hover"></span></button>
-            <button type="button" id="reset" data-backup-action="reset" class="danger" data-i18n="aboutResetDataButton">_<span class="hover"></span></button>
+            <button type="button" id="export" class="iconified dontshrink" data-backup-action="backup"><span class="fa-icon">upload-alt</span><span data-i18n="aboutBackupDataButton">_</span><span class="hover"></span></button>
+            <button type="button" id="import" class="iconified dontshrink" data-backup-action="restore"><span class="fa-icon">download-alt</span><span data-i18n="aboutRestoreDataButton">_</span><span class="hover"></span></button>
+            <button type="button" id="reset" class="iconified dontshrink danger" data-backup-action="reset"><span class="fa-icon">undo</span><span data-i18n="aboutResetDataButton">_</span><span class="hover"></span></button>
         </div>
     </div>
+    <p id="backupNote" class="groupNote warn" role="alert" hidden></p>
 </section>
 
 </div>

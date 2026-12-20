@@ -22,14 +22,23 @@
 import { bindBackupCard, confirmThen } from './shared/backup-card.js';
 import { dom, qs$, qsa$ } from './dom.js';
 import { downloadText, readFileAsText } from './shared/file-io.js';
+import { i18n, i18n$ } from './i18n.js';
 import { setAccentColor, setTheme } from './theme.js';
-import { i18n$ } from './i18n.js';
 
 /******************************************************************************/
 
+// What went wrong with a restore is told under the card, in a sentence for each
+// cause, instead of in a dialog
+function showBackupNote(text = '') {
+    const note = qs$('#backupNote');
+    note.textContent = text;
+    note.hidden = text === '';
+}
+
 async function restoreFromFile(file) {
-    const reportError = ( ) => {
-        window.alert(i18n$('aboutRestoreDataError'));
+    showBackupNote();
+    const reportError = key => {
+        showBackupNote(i18n$(key));
     };
 
     const expectedFileTypes = [
@@ -37,14 +46,14 @@ async function restoreFromFile(file) {
         'application/json',
     ];
     if ( expectedFileTypes.includes(file.type) === false ) {
-        return reportError();
+        return reportError('restoreWrongType');
     }
 
     const filename = file.name;
 
     const text = await readFileAsText(file);
     if ( text === undefined ) {
-        return reportError();
+        return reportError('restoreUnreadable');
     }
     let userData;
     try {
@@ -72,7 +81,7 @@ async function restoreFromFile(file) {
         userData = undefined;
     }
     if ( userData === undefined ) {
-        return reportError();
+        return reportError('restoreInvalidFile');
     }
     const time = new Date(userData.timeStamp);
     const msg = i18n$('aboutRestoreDataConfirm')
@@ -82,6 +91,12 @@ async function restoreFromFile(file) {
             what: 'restoreUserData',
             userData,
             file: filename,
+        }).then(response => {
+            if ( typeof response?.error !== 'string' ) { return; }
+            console.error(response.error);
+            reportError('restoreFailed');
+        }).catch(reason => {
+            console.error(reason);
         });
     });
 }
@@ -201,6 +216,15 @@ function changeUserSettings(name, value) {
 
     // Maybe reflect some changes immediately
     switch ( name ) {
+    case 'advancedUserEnabled':
+        // The sidebar of the dashboard shows 'My rules' only to advanced users
+        if ( self.parent !== self ) {
+            self.parent.postMessage(
+                { what: 'advancedUserEnabled', value },
+                self.location.origin
+            );
+        }
+        break;
     case 'uiTheme':
         setTheme(value, true);
         break;
@@ -282,6 +306,69 @@ function onUserSettingsReceived(details) {
 
     synchronizeDOM();
 }
+
+/******************************************************************************/
+
+// What the extension is doing for the user, on top of the page. A value that
+// can't be read is left out, and so is the whole card if none can be read.
+async function renderProtectionStatus() {
+    const send = what => vAPI.messaging.send('dashboard', { what })
+        .catch(( ) => null);
+    const [ lists, trusted ] = await Promise.all([
+        send('getLists'),
+        send('getWhitelist'),
+    ]);
+    const countTemplate = i18n$('settingsStatusCount');
+    let shown = false;
+    const show = (selector, text) => {
+        dom.text(`${selector} dd`, text);
+        qs$(selector).hidden = false;
+        shown = true;
+    };
+
+    if ( lists instanceof Object && lists.available instanceof Object ) {
+        let count = 0;
+        let latest = 0;
+        for ( const [ listkey, details ] of Object.entries(lists.available) ) {
+            if ( listkey === 'user-filters' || details.off === true ) { continue; }
+            count += 1;
+            const writeTime = lists.cache?.[listkey]?.writeTime;
+            if ( typeof writeTime === 'number' && writeTime > latest ) {
+                latest = writeTime;
+            }
+        }
+        show('#statusLists', countTemplate.replace('{{count}}', count.toLocaleString()));
+        if ( latest !== 0 ) {
+            show('#statusUpdated', i18n.renderElapsedTimeToString(latest));
+        }
+    }
+
+    if ( trusted instanceof Object && Array.isArray(trusted.whitelist) ) {
+        // The built-in entries (the pages of the browser) are not the user's
+        const builtin = new Set(trusted.whitelistDefault);
+        let count = 0;
+        for ( const rawLine of trusted.whitelist ) {
+            const line = rawLine.trim();
+            if ( line === '' || line.startsWith('#') ) { continue; }
+            if ( builtin.has(line) ) { continue; }
+            count += 1;
+        }
+        show('#statusTrusted', countTemplate.replace('{{count}}', count.toLocaleString()));
+    }
+
+    qs$('#protectionStatus').hidden = shown === false;
+}
+
+dom.on('#statusOpenLists', 'click', ( ) => {
+    const pane = '3p-filters.html';
+    if ( self.parent !== self ) {
+        self.parent.location.hash = `#${pane}`;
+    } else {
+        self.location.href = `dashboard.html#${pane}`;
+    }
+});
+
+renderProtectionStatus();
 
 /******************************************************************************/
 

@@ -38,32 +38,30 @@ function discardUnsavedData(synchronous = false) {
         return false;
     }
 
+    const dialog = qs$('#unsavedWarning');
+    // Already asking: the answer of the first question stands
+    if ( dialog.open ) { return false; }
+
+    // A modal dialog: the focus starts on 'Back to editing', Esc and a click
+    // outside answer the same, and the focus goes back to where it was
     return new Promise(resolve => {
-        const modal = qs$('#unsavedWarning');
-        dom.cl.add(modal, 'on');
-        modal.focus();
-
-        const onDone = status => {
-            dom.cl.remove(modal, 'on');
-            dom.off(document, 'click', onClick, true);
-            resolve(status);
-        };
-
-        const onClick = ev => {
-            const target = ev.target;
-            if ( target.matches('[data-i18n="dashboardUnsavedWarningStay"]') ) {
-                return onDone(false);
-            }
-            if ( target.matches('[data-i18n="dashboardUnsavedWarningIgnore"]') ) {
-                return onDone(true);
-            }
-            if ( qs$(modal, '[data-i18n="dashboardUnsavedWarning"]').contains(target) ) {
-                return;
-            }
-            onDone(false);
-        };
-
-        dom.on(document, 'click', onClick, true);
+        const opener = document.activeElement;
+        const abort = new AbortController();
+        const { signal } = abort;
+        dialog.returnValue = '';
+        dialog.addEventListener('click', ev => {
+            if ( ev.target === dialog ) { dialog.close('stay'); }
+            const button = ev.target.closest('button[data-answer]');
+            if ( button === null ) { return; }
+            dialog.close(button.dataset.answer);
+        }, { signal });
+        dialog.addEventListener('close', ( ) => {
+            abort.abort();
+            if ( opener instanceof HTMLElement ) { opener.focus(); }
+            resolve(dialog.returnValue === 'leave');
+        }, { once: true });
+        dialog.showModal();
+        qs$(dialog, '[data-answer="stay"]').focus();
     });
 }
 
@@ -76,6 +74,9 @@ function loadDashboardPanel(pane, first) {
         dom.cl.add(tabButton, 'selected');
         markCurrentTab(qs$('#dashboard-nav'), tabButton);
         const iframe = qs$('#iframe');
+        // The name of the frame for assistive technology: the name of the page
+        const label = qs$(tabButton, '[data-i18n]');
+        if ( label !== null ) { iframe.title = label.textContent.trim(); }
         iframe.contentWindow.location.replace(pane);
         if ( pane !== 'no-dashboard.html' ) {
             iframe.addEventListener('load', ( ) => {
@@ -123,6 +124,25 @@ if ( self.location.hash.slice(1) === 'no-dashboard.html' ) {
         };
         check();
     });
+
+    // 'My rules' is in the sidebar of advanced users only
+    {
+        const userSettings = await vAPI.messaging.send('dashboard', {
+            what: 'userSettings',
+        }).catch(( ) => null);
+        dom.cl.toggle(dom.body, 'advancedUser',
+            userSettings instanceof Object &&
+            userSettings.advancedUserEnabled === true
+        );
+        // The settings page tells when the user turns advanced features on or off
+        self.addEventListener('message', ev => {
+            if ( ev.origin !== self.location.origin ) { return; }
+            const msg = ev.data;
+            if ( msg instanceof Object === false ) { return; }
+            if ( msg.what !== 'advancedUserEnabled' ) { return; }
+            dom.cl.toggle(dom.body, 'advancedUser', msg.value === true);
+        });
+    }
 
     dom.cl.remove(dom.body, 'notReady');
 

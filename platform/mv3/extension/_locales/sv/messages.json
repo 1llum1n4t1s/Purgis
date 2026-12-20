@@ -27,10 +27,6 @@
     "message": "Om",
     "description": "appears as tab name in dashboard"
   },
-  "aboutDocumentation": {
-    "message": "Dokumentation",
-    "description": "Link to documentation in About pane"
-  },
   "popupFilteringModeLabel": {
     "message": "filtreringsläge",
     "description": "Label in the popup panel for the current filtering mode"
@@ -46,10 +42,6 @@
   "popupLessButton": {
     "message": "Mindre",
     "description": "Label to be used to hide popup panel sections"
-  },
-  "popupNoWebsite": {
-    "message": "inte en webbplats",
-    "description": "Used when popup panel is opened for a local web page"
   },
   "3pGroupDefault": {
     "message": "Standard",

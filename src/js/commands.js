@@ -165,12 +165,14 @@ vAPI.commands.onCommand.addListener(async command => {
         µb.toggleHostnameSwitch({
             name: 'no-cosmetic-filtering',
             hostname: hostnameFromURI(µb.normalizeTabURL(tab.url, tab.id)),
+            persist: true,
         });
         break;
     case 'toggle-javascript':
         µb.toggleHostnameSwitch({
             name: 'no-scripting',
             hostname: hostnameFromURI(µb.normalizeTabURL(tab.url, tab.id)),
+            persist: true,
         });
         vAPI.tabs.reload(tab.id);
         break;

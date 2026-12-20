@@ -1311,6 +1311,14 @@
     "message": "Procurar listas",
     "description": "Placeholder for the input field used to find lists"
   },
+  "aboutDocumentation": {
+    "message": "Documentação",
+    "description": "Link to the documentation in the About pane"
+  },
+  "popupNoWebsite": {
+    "message": "não é um site",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
   "dummy": {
     "message": "Esta entrada deve ser a última",
     "description": "so we dont need to deal with comma for last entry"

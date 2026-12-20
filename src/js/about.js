@@ -19,7 +19,17 @@
     Home: https://github.com/gorhill/uBlock
 */
 
-import { dom } from './dom.js';
+import { dom, qs$ } from './dom.js';
+import { i18n } from './i18n.js';
+
+/******************************************************************************/
+
+// The privacy policy has a Japanese and an English edition; the page links to
+// the English one, so show the Japanese one to the users of Japanese
+if ( i18n.getUILanguage().toLowerCase().startsWith('ja') ) {
+    const link = qs$('#aboutPrivacyPolicyLink');
+    link.href = link.href.replace('privacy-policy.en.md', 'privacy-policy.md');
+}
 
 /******************************************************************************/
 

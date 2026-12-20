@@ -19,13 +19,25 @@
 */
 
 // The power state of the popup, shared by both editions: the `off` class of
-// the body and the status line below the power button. What makes the state
-// on or off is up to each edition.
+// the body, the pressed state of the power button and the status line below
+// it. What makes the state on or off is up to each edition.
+//
+// `isApplicable` is false on pages Purgis does not work on (a new tab, the
+// browser's own pages): the button is disabled and the status line says so,
+// rather than claiming that protection is off.
 
 import { dom } from '../dom.js';
 import { i18n$ } from '../i18n.js';
 
-export function renderPowerState(isOn) {
-    dom.cl.toggle(dom.body, 'off', isOn === false);
-    dom.text('#powerStatus', i18n$(isOn ? 'popupPowerOn' : 'popupPowerOff'));
+export function renderPowerState(isOn, isApplicable = true) {
+    dom.cl.toggle(dom.body, 'off', isOn === false || isApplicable === false);
+    dom.attr('.p-power-btn', 'aria-pressed',
+        isApplicable ? (isOn ? 'true' : 'false') : null
+    );
+    dom.attr('.p-power-btn', 'disabled', isApplicable ? null : '');
+    dom.text('#powerStatus', i18n$(
+        isApplicable === false
+            ? 'popupPowerNoPage'
+            : isOn ? 'popupPowerOn' : 'popupPowerOff'
+    ));
 }

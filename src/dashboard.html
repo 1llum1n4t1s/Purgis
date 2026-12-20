@@ -28,16 +28,18 @@
     <button class="tabButton" type="button" data-pane="no-dashboard.html"></button>
     <a class="wikilink" href=""><span class="fa-icon">book</span><span data-i18n="supportS1H"></span></a>
 </nav>
-<section id="unsavedWarning" class="notice">
+<dialog id="unsavedWarning" aria-labelledby="unsavedWarningTitle" aria-describedby="unsavedWarningHint">
     <div>
-        <span data-i18n="dashboardUnsavedWarning"></span>
-        <button type="button" data-i18n="dashboardUnsavedWarningStay">_<span class="hover"></span></button>
-        <button type="button" data-i18n="dashboardUnsavedWarningIgnore">_<span class="hover"></span></button>
+        <h2 id="unsavedWarningTitle" data-i18n="dashboardUnsavedWarning"></h2>
+        <p id="unsavedWarningHint" data-i18n="dashboardUnsavedWarningHint"></p>
+        <div class="dialogActions">
+            <button type="button" class="preferred" autofocus data-answer="stay" data-i18n="dashboardUnsavedWarningStay">_<span class="hover"></span></button>
+            <button type="button" class="danger" data-answer="leave" data-i18n="dashboardUnsavedWarningIgnore">_<span class="hover"></span></button>
+        </div>
     </div>
-    <div></div>
-</section>
+</dialog>
 
-<iframe id="iframe" src="blank.html"></iframe>
+<iframe id="iframe" src="blank.html" data-i18n-title="dashboardName"></iframe>
 
 <script src="lib/hsluv/hsluv-0.1.0.min.js"></script>
 

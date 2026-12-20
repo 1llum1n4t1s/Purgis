@@ -1420,8 +1420,10 @@ async function onMessage(request) {
         };
 
     case 'restoreUserData':
-        restoreUserData(request);
-        break;
+        return restoreUserData(request).then(
+            ( ) => ({}),
+            reason => ({ error: String(reason) })
+        );
 
     case 'resetUserData':
         resetUserData();

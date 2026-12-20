@@ -1311,6 +1311,14 @@
     "message": "Otsi nimekirju",
     "description": "Placeholder for the input field used to find lists"
   },
+  "aboutDocumentation": {
+    "message": "Dokumendid",
+    "description": "Link to the documentation in the About pane"
+  },
+  "popupNoWebsite": {
+    "message": "pole veebileht",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
   "dummy": {
     "message": "See sisestus peab olema viimane",
     "description": "so we dont need to deal with comma for last entry"

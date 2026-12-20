@@ -40,6 +40,13 @@ dom.body.dataset.platform = webextFlavor;
 
 dom.attr('a', 'target', '_blank');
 
+// The privacy policy has a Japanese and an English edition; the page links to
+// the English one, so show the Japanese one to the users of Japanese
+if ( i18n.getUILanguage().toLowerCase().startsWith('ja') ) {
+    const link = qs$('#aboutPrivacyPolicyLink');
+    link.href = link.href.replace('privacy-policy.en.md', 'privacy-policy.md');
+}
+
 // Purgis: 選択中のページを読み上げソフトにも伝える
 const renderCurrentTab = ( ) => {
     const { pane } = dom.body.dataset;

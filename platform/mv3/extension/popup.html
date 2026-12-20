@@ -18,7 +18,7 @@
 
 <header class="p-header">
     <img class="p-logo" src="img/icon_32.png" alt="" width="24" height="24">
-    <div id="hostname" class="p-site"><span></span>&shy;<span></span></div>
+    <div id="hostname" class="p-site"><span></span><span>&nbsp;</span></div>
     <button id="gotoDashboard" class="p-iconbtn globalTools" type="button" data-i18n-title="popupTipDashboard" aria-label="popupTipDashboard"><span class="fa-icon">cogs</span></button>
 </header>
 
@@ -26,16 +26,17 @@
     <section class="p-power needData">
         <button id="powerSwitch" class="p-power-btn" type="button" aria-pressed="true" aria-label="popupPowerToggle"><span class="fa-icon">power-off</span></button>
         <p id="powerStatus" class="p-power-status" aria-live="polite"></p>
-        <p id="blockedCount" class="p-power-count" hidden></p>
+        <p id="blockedCount" class="p-power-count" hidden><span data-i18n="popupBlockedOnThisPage_v2">_</span><span class="p-power-count-value"></span></p>
     </section>
 
     <section class="p-panel p-strength needData">
         <h2 class="p-panel-title" data-i18n="popupFilteringModeLabel">_</h2>
         <div class="p-segmented" role="radiogroup" aria-label="popupFilteringModeLabel">
             <button type="button" role="radio" data-level="1" aria-checked="false"><span data-i18n="filteringMode1Name">_</span></button>
-            <button type="button" role="radio" data-level="2" aria-checked="false"><span data-i18n="filteringMode2Name">_</span></button>
+            <button type="button" role="radio" data-level="2" aria-checked="false"><span data-i18n="filteringMode2Name">_</span><span class="fa-icon" aria-hidden="true">lock</span></button>
         </div>
-        <p class="p-hint" role="status"></p>
+        <p id="modeHint" class="p-hint" aria-live="polite"></p>
+        <p id="modeNote" class="p-hint p-hint-warn" role="status" hidden><span class="fa-icon" aria-hidden="true">lock</span><span id="modeNoteText"></span></p>
     </section>
 
     <nav class="p-tools localTools needHTTP">
