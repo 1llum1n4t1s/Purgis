@@ -115,3 +115,4 @@ The look is deliberately the category standard: calm, flat surfaces in light and
 - [Do's and don'ts](docs/design/dos-and-donts.md): key characteristics and guard rails for new screens.
 - [Scriptlet injection data](docs/design/scriptlet-injection.md): the packed string format shared by the scriptlet generator and the injected template.
 - [Cosmetic filter data](docs/design/cosmetic-filter-data.md): how Purgis Lite stores and looks up element-hiding filters.
+- [List syntax detection](docs/design/list-syntax-detection.md): telling AdGuard lists from uBlock Origin lists to evaluate `!#if`.
