@@ -151,7 +151,9 @@ function showModePermissionNote(show) {
 function renderDefaultMode() {
     const defaultLevel = self.cachedRulesetData.defaultFilteringMode;
     if ( defaultLevel !== 0 ) {
-        qs$(`.filteringModeCard input[type="radio"][value="${defaultLevel}"]`).checked = true;
+        // 'Complete' is chosen per site in the popup: it shows as 'optimal' here
+        const shownLevel = Math.min(defaultLevel, 2);
+        qs$(`.filteringModeCard input[type="radio"][value="${shownLevel}"]`).checked = true;
     } else {
         dom.prop('.filteringModeCard input[type="radio"]', 'checked', false);
     }
@@ -174,8 +176,7 @@ async function onFilteringModeChange(ev) {
         data.defaultFilteringMode = actualLevel;
         break;
     }
-    case 2:
-    case 3: {
+    case 2: {
         const granted = await browser.permissions.request({
             origins: [ '<all_urls>' ],
         });

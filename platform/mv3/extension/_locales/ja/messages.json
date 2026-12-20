@@ -100,7 +100,7 @@
     "description": "The header text for the default filtering mode section"
   },
   "defaultFilteringModeDescription": {
-    "message": "サイトごとにモードを変えない限り、このモードが使われます。迷ったら「最適」がおすすめです。サイトごとのモードは、ツールバーのポップアップでいつでも変えられます。",
+    "message": "サイトごとにモードを変えない限り、このモードが使われます。迷ったら「最適」のままで大丈夫です。サイトごとのモードは、ツールバーのポップアップでいつでも変えられ、そこでは「完全」も選べます。",
     "description": "This describes the default filtering mode setting"
   },
   "filteringMode0Name": {
