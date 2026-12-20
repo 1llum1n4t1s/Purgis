@@ -94,15 +94,11 @@ spacing:
 
 Purgis is a fork of uBlock Origin with two editions that share one look: Purgis (Manifest V2, `src/` + `platform/`, Firefox and others) and Purgis Lite (Manifest V3, `platform/mv3/`). The filtering engine follows upstream's, apart from targeted fixes and speed-ups; Purgis mainly changes the screens, names and icons. Product goals and audiences are in [PRODUCT.md](PRODUCT.md).
 
-Shared tokens (`src/css/purgis-tokens.css`) and shared CSS/JS parts under `src/` are copied into both builds at build time, so both editions render the same parts; see [Shared UI architecture](docs/design/shared-ui-architecture.md).
+Tokens and shared CSS/JS live once under `src/` and are copied into both builds; see [Shared UI architecture](docs/design/shared-ui-architecture.md).
 
 ## Overview
 
-**Creative North Star: "The Quiet Switch"**
-
-Purgis looks like the familiar ad-blocker, done carefully. Every surface answers one question first, whether Purgis is protecting this site and how hard, and answers it with one large control rather than a panel of numbers. The popup leads with the site name, then a big round power button in teal (grey when off), then the strength control, then one quiet row of tools. Everything else sits one deliberate step away in the dashboard.
-
-The look is deliberately the category standard: calm, flat surfaces in light and dark, one brand teal that carries meaning, and the system's own UI font. What the system rejects, and why, is in [Do's and don'ts](docs/design/dos-and-donts.md).
+**Creative North Star: "The Quiet Switch"**. Every surface first answers whether Purgis is protecting this site and how hard, with one large control rather than a panel of numbers; everything else sits one step away in the dashboard. The reasoning is in [Visual direction](docs/design/visual-direction.md).
 
 ## Details
 
@@ -111,7 +107,7 @@ The look is deliberately the category standard: calm, flat surfaces in light and
 - [Colors](docs/design/colors.md): the teal accent, neutrals and the Teal Means On / Both Modes rules.
 - [Typography](docs/design/typography.md): the system Japanese UI sans and the size hierarchy.
 - [Layout, elevation and shapes](docs/design/layout-and-surfaces.md): spacing, flat one-level cards and corners.
-- [Components](docs/design/components.md): power button, site pill, strength control, block page, dashboard sidebar, setting cards and inputs.
+- [Components](docs/design/components.md): popup parts, buttons, inputs and focus.
 - [Strength control](docs/design/strength-control.md): states, keyboard use and stored values in both editions.
 - [MV2 popup parts](docs/design/mv2-popup-parts.md): stats line, section buttons, notices and dynamic-filtering cells.
 - [Block page](docs/design/block-page.md): contents and button rules of the page shown instead of a blocked document.

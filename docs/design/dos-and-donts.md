@@ -18,7 +18,7 @@
 - **Do** make the safe action primary on block pages: "Back" in Deep Teal leads, and "Proceed" stays on the neutral button surface at the far end.
 - **Do** use the same concepts, words and layout in Purgis and Purgis Lite, and differ only where the engines differ (MV3 segmented strength against MV2 per-site switches and stats).
 - **Do** add new Purgis strings to `src/_locales/*/messages.json` before the `"dummy"` entry. A string Purgis Lite also shows is written only there and listed in `platform/mv3/shared-locale-keys.json`; `platform/mv3/extension/_locales` keeps only Lite-only strings and Lite-specific wording of a shared key name (the edition name).
-- **Do** keep layouts loose enough for longer translations: equal-width tools wrap below 72px (`minmax(72px, 1fr)`), and the site pill ellipsizes the subdomain only.
+- **Do** keep layouts loose enough for longer translations: equal-width tools wrap below 64px (`minmax(64px, 1fr)`), and the site pill ellipsizes the subdomain only.
 
 ### Don't:
 - **Don't** put a dashboard in the popup: no rows of numbers and buttons like uBlock Origin's popup, which leaves the user unsure where to look.
