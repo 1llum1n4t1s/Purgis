@@ -20,16 +20,24 @@
 */
 
 import { dom, qs$, qsa$ } from './dom.js';
+import {
+    groupNameOf,
+    isListURL,
+    placeInTree,
+    renderNodeStats,
+    renderNumber,
+    searchRegExpOf,
+    selectionOfNode,
+} from './shared/list-tree.js';
 import { i18n, i18n$ } from './i18n.js';
 import { onBroadcast } from './broadcast.js';
-import { sortRegionEntries } from './shared/list-order.js';
+import { sortTreeEntries } from './shared/list-order.js';
 import { watchListExpanders } from './shared/list-expander.js';
 
 /******************************************************************************/
 
 const lastUpdateTemplateString = i18n$('3pLastUpdate');
 const obsoleteTemplateString = i18n$('3pExternalListObsolete');
-const reValidExternalList = /^[a-z-]+:\/\/(?:\S+\/\S*|\/\S+)/m;
 const recentlyUpdated = 1 * 60 * 60 * 1000; // 1 hour
 
 let listsetDetails = {};
@@ -55,10 +63,6 @@ onBroadcast(msg => {
 
 /******************************************************************************/
 
-const renderNumber = value => {
-    return value.toLocaleString();
-};
-
 const listStatsTemplate = i18n$('3pListsOfBlockedHostsPerListStats');
 
 const renderLeafStats = (used, total) => {
@@ -68,16 +72,7 @@ const renderLeafStats = (used, total) => {
         .replace('{{total}}', renderNumber(total));
 };
 
-const renderNodeStats = (used, total) => {
-    if ( isNaN(used) || isNaN(total) ) { return ''; }
-    return `${used.toLocaleString()}/${total.toLocaleString()}`;
-};
-
-const i18nGroupName = name => {
-    const groupname = i18n$('3pGroup' + name.charAt(0).toUpperCase() + name.slice(1));
-    if ( groupname !== '' ) { return groupname; }
-    return `${name.charAt(0).toLocaleUpperCase}${name.slice(1)}`;
-};
+const i18nGroupName = name => groupNameOf(name, i18n$);
 
 /******************************************************************************/
 
@@ -179,19 +174,7 @@ const renderFilterLists = ( ) => {
     const createListEntries = (parentkey, listTree, depth = 0) => {
         const listEntries = dom.clone('#templates .listEntries');
         const treeEntries = Object.entries(listTree);
-        if ( parentkey === 'regions' ) {
-            sortRegionEntries(treeEntries);
-        } else if ( depth !== 0 ) {
-            const reEmojis = /\p{Emoji}+/gu;
-            treeEntries.sort((a ,b) => {
-                const ap = a[1].preferred === true;
-                const bp = b[1].preferred === true;
-                if ( ap !== bp ) { return ap ? -1 : 1; }
-                const as = (a[1].title || a[0]).replace(reEmojis, '');
-                const bs = (b[1].title || b[0]).replace(reEmojis, '');
-                return as.localeCompare(bs);
-            });
-        }
+        sortTreeEntries(treeEntries, parentkey, depth);
         for ( const [ listkey, listDetails ] of treeEntries ) {
             const listEntry = createListEntry(listDetails, depth);
             if ( dom.cl.has(dom.root, 'mobile') ) {
@@ -249,22 +232,12 @@ const renderFilterLists = ( ) => {
                 groupkey = 'unknown';
             }
             const groupDetails = listTree[groupkey];
-            if ( listDetails.parent !== undefined ) {
-                let lists = groupDetails.lists;
-                for ( const parent of listDetails.parent.split('|') ) {
-                    if ( lists[parent] === undefined ) {
-                        lists[parent] = { title: parent, lists: {} };
-                    }
-                    if ( listDetails.preferred === true ) {
-                        lists[parent].preferred = true;
-                    }
-                    lists = lists[parent].lists;
-                }
-                lists[listkey] = listDetails;
-            } else {
+            if ( listDetails.parent === undefined ) {
                 listDetails.title = listNameFromListKey(listkey);
-                groupDetails.lists[listkey] = listDetails;
             }
+            placeInTree(groupDetails.lists, listDetails.parent, listkey, listDetails,
+                parent => ({ title: parent, lists: {} })
+            );
         }
         // https://github.com/uBlockOrigin/uBlock-issues/issues/3154#issuecomment-1975413427
         //   Remove empty sections
@@ -427,8 +400,11 @@ const toggleFilterList = (elem, on, ui = false) => {
 const updateListNode = listNode => {
     if ( listNode === null ) { return; }
     if ( listNode.dataset.role !== 'node' ) { return; }
-    const checkedListLeaves = qsa$(listNode, '.listEntry[data-role="leaf"].checked');
-    const allListLeaves = qsa$(listNode, '.listEntry[data-role="leaf"]');
+    const { selected: checkedListLeaves, all: allListLeaves } = selectionOfNode(
+        listNode,
+        '.listEntry[data-role="leaf"]',
+        '.listEntry[data-role="leaf"].checked'
+    );
     dom.text(qs$(listNode, '.nodestats'),
         renderNodeStats(checkedListLeaves.length, allListLeaves.length)
     );
@@ -699,7 +675,7 @@ const searchFilterLists = ( ) => {
             return `${a} ${s}`.trim();
         }, '');
     };
-    const re = new RegExp(pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+    const re = searchRegExpOf(pattern);
     for ( const listEntry of qsa$('#lists [data-role="leaf"]') ) {
         const listkey = listEntry.dataset.key;
         const listDetails = listsetDetails.available[listkey];
@@ -785,7 +761,7 @@ self.cloud.onPull = function fromCloudData(data, append) {
 
     // If there are URL-like list keys left in the selected set, import them.
     for ( const listkey of selectedSet ) {
-        if ( reValidExternalList.test(listkey) ) { continue; }
+        if ( isListURL(listkey) ) { continue; }
         selectedSet.delete(listkey);
     }
     if ( selectedSet.size !== 0 ) {

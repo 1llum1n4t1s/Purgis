@@ -20,6 +20,7 @@
 */
 
 import { dom, qs$ } from './dom.js';
+import { markCurrentTab } from './shared/dashboard-nav.js';
 
 /******************************************************************************/
 
@@ -71,11 +72,9 @@ function loadDashboardPanel(pane, first) {
     if ( tabButton === null || dom.cl.has(tabButton, 'selected') ) { return; }
     const loadPane = ( ) => {
         self.location.replace(`#${pane}`);
-        dom.attr('.tabButton.selected', 'aria-current', null);
         dom.cl.remove('.tabButton.selected', 'selected');
         dom.cl.add(tabButton, 'selected');
-        dom.attr(tabButton, 'aria-current', 'page');
-        tabButton.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        markCurrentTab(qs$('#dashboard-nav'), tabButton);
         const iframe = qs$('#iframe');
         iframe.contentWindow.location.replace(pane);
         if ( pane !== 'no-dashboard.html' ) {

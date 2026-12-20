@@ -280,7 +280,30 @@ button.danger:not([disabled]) {
     fill: currentColor;
     }
 
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+    }
+
 /* フィルターリスト: グループごとに1枚のカード */
+#lists .listEntries {
+    display: flex;
+    flex-direction: column;
+    }
+/* 検索中は一致したものだけを、畳まれていても出す */
+#lists.searchMode > .listEntries .listEntries,
+#lists.searchMode > .listEntries .listEntry.searchMatch {
+    display: flex !important;
+    }
+#lists.searchMode > .listEntries .listEntry {
+    display: none;
+    }
+#lists .fa-icon:not(.listExpander):hover {
+    transform: scale(1.25);
+    }
+#lists .listEntry > .detailbar .iconbar a.support[href="#"] {
+    display: none;
+    }
 #lists > .listEntries {
     display: flex;
     flex-direction: column;
@@ -481,32 +504,56 @@ body > .editorFrame.cm-maximized {
     pointer-events: none;
     }
 
-/* サイトごとの設定（MV3） */
-.siteModeList {
+/* バックアップ・復元・初期化のカード（両版）。操作の並びは各版の HTML、挙動は shared/backup-card.js */
+.backupCard {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--p-space-3) var(--p-space-4);
+    justify-content: space-between;
+    padding: var(--p-space-4);
+    }
+.backupCard > p {
+    color: var(--p-ink-2);
+    flex: 1 1 260px;
+    font-size: var(--p-text-sm);
+    margin: 0;
+    }
+
+/* 名前・補足・ボタンの行リスト（両版。行は shared/entry-list.js が作る） */
+.entryList {
     list-style: none;
     margin: 0;
     padding: 0;
     }
-.siteModeList > li {
+.entryList > li {
     align-items: center;
     display: flex;
     gap: var(--p-space-3);
     min-height: 44px;
-    padding: var(--p-space-2) var(--p-space-4);
+    padding: var(--entry-pad-y, var(--p-space-2)) var(--p-space-4);
     }
-.siteModeList > li ~ li {
+.entryList > li ~ li {
     border-top: 1px solid var(--p-line);
     }
-.siteModeList .siteName {
+.entryList .entryName {
+    color: var(--p-ink);
     flex: 1 1 auto;
-    font-weight: 600;
     min-width: 0;
     overflow-wrap: anywhere;
     }
-.siteModeList .siteMode {
+.entryList .entryNote {
     color: var(--p-ink-2);
     font-size: var(--p-text-sm);
     white-space: nowrap;
+    }
+.entryList > li.invalid :is(.entryName, .entryNote) {
+    color: var(--p-danger);
+    }
+
+/* サイトごとの設定（MV3） */
+.siteModeList .entryName {
+    font-weight: 600;
     }
 .siteModeList:empty {
     display: none;

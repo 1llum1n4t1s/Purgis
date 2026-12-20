@@ -23,7 +23,7 @@
 
 import './codemirror/ubo-dynamic-filtering.js';
 import { dom, qs$, qsa$ } from './dom.js';
-import { openFilePicker, readFileAsText } from './shared/file-io.js';
+import { downloadText, openFilePicker, readFileAsText } from './shared/file-io.js';
 import { denseBase64 } from './base64-custom.js';
 import { hostnameFromURI } from './uri-utils.js';
 import { i18n$ } from './i18n.js';
@@ -351,13 +351,7 @@ function exportUserRulesToFile() {
     const filename = i18n$('rulesDefaultFileName')
         .replace('{{datetime}}', uBlockDashboard.dateNowToSensibleString())
         .replace(/ +/g, '_');
-    vAPI.download({
-        url: 'data:text/plain,' + encodeURIComponent(
-            mergeView.leftOriginal().getValue().trim() + '\n'
-        ),
-        filename: filename,
-        saveAs: true
-    });
+    downloadText(mergeView.leftOriginal().getValue().trim() + '\n', { filename });
 }
 
 /******************************************************************************/

@@ -23,7 +23,7 @@
 
 import './codemirror/ubo-static-filtering.js';
 import { dom, qs$ } from './dom.js';
-import { openFilePicker, readFileAsText } from './shared/file-io.js';
+import { downloadText, openFilePicker, readFileAsText } from './shared/file-io.js';
 import { i18n$ } from './i18n.js';
 import { onBroadcast } from './broadcast.js';
 
@@ -249,10 +249,7 @@ function exportUserFiltersToFile() {
     const filename = i18n$('1pExportFilename')
         .replace('{{datetime}}', uBlockDashboard.dateNowToSensibleString())
         .replace(/ +/g, '_');
-    vAPI.download({
-        'url': `data:text/plain;charset=utf-8,${encodeURIComponent(val)}`,
-        'filename': filename
-    });
+    downloadText(val, { filename });
 }
 
 /******************************************************************************/

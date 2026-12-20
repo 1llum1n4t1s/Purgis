@@ -1,7 +1,3 @@
-@keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-    }
 @keyframes copied {
     from { opacity: 0; }
     to { opacity: 1; }
@@ -121,21 +117,6 @@ body[data-platform="safari"] [data-platform-exclude="safari"] {
     display: none;
     }
 
-.backupCard {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--p-space-3) var(--p-space-4);
-    justify-content: space-between;
-    padding: var(--p-space-4);
-    }
-.backupCard > p {
-    color: var(--p-ink-2);
-    flex: 1 1 260px;
-    font-size: var(--p-text-sm);
-    margin: 0;
-    }
-
 body:not(.committing) #commit-spinner {
     display: none;
     }
@@ -160,10 +141,6 @@ body.committing #commit-spinner {
 .listEntry .detailbar .count {
     pointer-events: none;
     }
-.listEntries {
-    display: flex;
-    flex-direction: column;
-    }
 .listEntry.fromAdmin:has(> .detailbar input[disabled]:not(:checked)) {
     display: none;
     }
@@ -180,15 +157,9 @@ body.committing #commit-spinner {
         fill: var(--info0-ink);
     font-size: 120%;
     }
-.listEntry .fa-icon:hover {
-    transform: scale(1.25);
-    }
 .listEntry[data-role="leaf"] .iconbar {
     display: inline-flex;
     gap: 0.25em;
-    }
-.listEntry[data-role="leaf"] .iconbar a.support[href="#"] {
-    display: none;
     }
 .listEntry[data-role="leaf"]:not([data-imported]) .doRemove,
 .listEntry[data-role="leaf"]:not([data-imported]) .undoRemove,
@@ -208,14 +179,6 @@ body[data-forbid~="filteringMode"] #siteModes {
 body.noMoreRuleset .listEntry[data-role="leaf"]:has(> .detailbar input:not(:checked)) {
     opacity: 0.6;
 }
-
-#lists.searchMode > .listEntries .listEntries,
-#lists.searchMode > .listEntries .listEntry.searchMatch {
-    display: flex !important;
-    }
-#lists.searchMode > .listEntries .listEntry {
-    display: none;
-    }
 
 body:not([data-supports~="compiled-filters"]) section[data-pane="rulesets"] aside,
 body:not([data-supports~="compiled-filters"]) section[data-pane="rulesets"] #lists [data-role="rootnode"][data-nodeid="imported"] {

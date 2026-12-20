@@ -82,9 +82,9 @@
         <div class="settingCard backupCard">
             <p data-i18n="settingsBackupRestoreSummary">_</p>
             <div class="pageActions">
-                <button class="iconified dontshrink" type="button"><span class="fa-icon">download-alt</span><span data-i18n="backupButton">_</span><span class="hover"></span></button>
-                <button class="iconified dontshrink" type="button"><span class="fa-icon">upload-alt</span><span data-i18n="restoreButton">_</span><span class="hover"></span></button><input type="file" accept="application/json">
-                <button class="iconified dontshrink danger" type="button"><span class="fa-icon">undo</span><span data-i18n="resetToDefaultButton">_</span><span class="hover"></span></button>
+                <button class="iconified dontshrink" type="button" data-backup-action="backup"><span class="fa-icon">download-alt</span><span data-i18n="backupButton">_</span><span class="hover"></span></button>
+                <button class="iconified dontshrink" type="button" data-backup-action="restore"><span class="fa-icon">upload-alt</span><span data-i18n="restoreButton">_</span><span class="hover"></span></button><input type="file" accept="application/json">
+                <button class="iconified dontshrink danger" type="button" data-backup-action="reset"><span class="fa-icon">undo</span><span data-i18n="resetToDefaultButton">_</span><span class="hover"></span></button>
             </div>
         </div>
     </div>

@@ -1,6 +1,7 @@
 /*******************************************************************************
 
     Purgis - a comprehensive, efficient content blocker
+    Copyright (C) 2014-present Raymond Hill
     Copyright (C) 2026-present Purgis contributors
 
     This program is free software: you can redistribute it and/or modify
@@ -18,9 +19,10 @@
 
 */
 
-// Order of the lists of the "regions" group, shared by both editions: by
-// language key (the 'jpn' of 'jpn-1'), the lists which Purgis adds after the
-// stock ones of the same key, in the order of their names.
+// Order of the lists, shared by both editions. The lists of the "regions"
+// group go by language key (the 'jpn' of 'jpn-1'), the lists which Purgis adds
+// after the stock ones of the same key, in the order of their names. The other
+// nested groups put the preferred entries first, then go by name.
 
 import { purgisAssets } from './purgis-assets.js';
 
@@ -52,4 +54,23 @@ export function sortRegionEntries(entries) {
         if ( aAdded ) { return nameOf(a).localeCompare(nameOf(b)); }
         return a[0].localeCompare(b[0]);
     });
+}
+
+// Siblings below the top level of a group: the preferred ones first, then by
+// name with the emojis left out
+export function sortListEntries(entries) {
+    return entries.sort((a, b) => {
+        const aPreferred = a[1].preferred === true;
+        const bPreferred = b[1].preferred === true;
+        if ( aPreferred !== bPreferred ) { return aPreferred ? -1 : 1; }
+        return nameOf(a).localeCompare(nameOf(b));
+    });
+}
+
+// `parentkey` is the key of the group the entries belong to, `depth` is 0 for
+// the groups themselves, which keep the order they are declared in
+export function sortTreeEntries(entries, parentkey, depth) {
+    if ( parentkey === 'regions' ) { return sortRegionEntries(entries); }
+    if ( depth !== 0 ) { return sortListEntries(entries); }
+    return entries;
 }

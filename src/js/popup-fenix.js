@@ -23,6 +23,7 @@ import { dom, qs$, qsa$ } from './dom.js';
 import { isConfusableHostname, renderHostname } from './shared/hostname.js';
 import { i18n$ } from './i18n.js';
 import punycode from '../lib/punycode.js';
+import { renderPowerState } from './shared/popup-power.js';
 
 /******************************************************************************/
 
@@ -585,12 +586,6 @@ const updateHnSwitches = function() {
     }
 };
 
-// The status line below the power button.
-const renderPowerStatus = function() {
-    const isOff = dom.cl.has(dom.body, 'off');
-    dom.text('#powerStatus', i18n$(isOff ? 'popupPowerOff' : 'popupPowerOn'));
-};
-
 /******************************************************************************/
 
 // Assume everything has to be done incrementally.
@@ -603,9 +598,8 @@ const renderPopup = function() {
     const { isTrustedSite } = popupData;
 
     dom.cl.toggle(dom.body, 'advancedUser', popupData.advancedUserEnabled === true);
-    dom.cl.toggle(dom.body, 'off', popupData.pageURL === '' || isTrustedSite);
     dom.cl.toggle(dom.body, 'needSave', popupData.matrixIsDirty === true);
-    renderPowerStatus();
+    renderPowerState(popupData.pageURL !== '' && isTrustedSite !== true);
 
     // The hostname information below the power switch
     renderHostname(qs$('#hostname'), {
@@ -882,15 +876,17 @@ const renderPopupLazy = (( ) => {
 
 const toggleTrustSwitch = function(ev) {
     if ( !popupData || !popupData.pageURL ) { return; }
+    // Flip the state: a page which was off is now on
+    const isOn = dom.cl.has(dom.body, 'off');
+    renderPowerState(isOn);
     messaging.send('popupPanel', {
         what: 'toggleTrustedStatus',
         url: popupData.pageURL,
         scope: ev.ctrlKey || ev.metaKey ? 'page' : '',
-        state: dom.cl.toggle(dom.body, 'off'),
+        state: isOn === false,
         tabId: popupData.tabId,
     });
     renderTooltips('#switch');
-    renderPowerStatus();
     hashFromPopupData();
 };
 

@@ -32,14 +32,7 @@ body.advancedUser [href="advanced-settings.html"] {
     display: inline-flex;
     }
 
-#localData > .settingCard {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--p-space-3) var(--p-space-4);
-    justify-content: space-between;
-    padding: var(--p-space-4);
-    }
+/* The card itself is the shared .backupCard (purgis-dashboard.css) */
 #localData .localInfo {
     font-size: var(--p-text-sm);
     }

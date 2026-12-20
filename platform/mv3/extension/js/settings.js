@@ -21,8 +21,10 @@
 
 import { browser, i18n, sendMessage } from './ext.js';
 import { dom, qs$, qsa$ } from './dom.js';
-import { downloadText, openFilePicker, readFileAsText } from './shared/file-io.js';
+import { downloadText, readFileAsText } from './shared/file-io.js';
+import { bindBackupCard } from './shared/backup-card.js';
 import { hashFromIterable } from './dashboard.js';
+import { renderEntryRows } from './shared/entry-list.js';
 import { renderFilterLists } from './filter-lists.js';
 
 /******************************************************************************/
@@ -119,27 +121,18 @@ async function renderSiteModes() {
         }
     });
     sites.sort((a, b) => a.hostname < b.hostname ? -1 : 1);
-    const list = qs$('#siteModes .siteModeList');
-    list.textContent = '';
-    for ( const { hostname, level } of sites ) {
-        const item = document.createElement('li');
-        const name = document.createElement('span');
-        name.className = 'siteName';
-        name.textContent = hostname;
-        const mode = document.createElement('span');
-        mode.className = 'siteMode';
-        mode.textContent = i18n.getMessage(`filteringMode${level}Name`);
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.dataset.hostname = hostname;
-        button.textContent = i18n.getMessage('siteModeResetButton');
-        button.setAttribute('aria-label',
-            i18n.getMessage('siteModeResetLabel').replace('{{hostname}}', hostname)
-        );
-        item.append(name, mode, button);
-        list.append(item);
-    }
-    dom.cl.toggle('#siteModes', 'isEmpty', sites.length === 0);
+    const resetLabel = i18n.getMessage('siteModeResetButton');
+    const resetAriaLabel = i18n.getMessage('siteModeResetLabel');
+    const count = renderEntryRows(qs$('#siteModes .siteModeList'), sites.map(
+        ({ hostname, level }) => ({
+            name: hostname,
+            note: i18n.getMessage(`filteringMode${level}Name`),
+            data: { hostname },
+            actionLabel: resetLabel,
+            actionAriaLabel: resetAriaLabel.replace('{{hostname}}', hostname),
+        })
+    ));
+    dom.cl.toggle('#siteModes', 'isEmpty', count === 0);
 }
 
 function showModePermissionNote(show) {
@@ -199,7 +192,7 @@ async function onFilteringModeChange(ev) {
 }
 
 dom.on('#siteModes .siteModeList', 'click', 'button', async ev => {
-    const hostname = ev.target.dataset.hostname;
+    const hostname = ev.target.closest('li')?.dataset.hostname;
     if ( hostname === undefined ) { return; }
     await sendMessage({
         what: 'setFilteringMode',
@@ -228,74 +221,46 @@ async function backupSettings() {
     });
 }
 
-async function restoreSettings() {
-    const promise = new Promise(resolve => {
-        const input = qs$('section[data-pane="settings"] input[type="file"]');
-        input.onchange = ev => {
-            dom.cl.add(dom.body, 'busy');
-            input.onchange = null;
-            const file = ev.target.files[0];
-            if ( file === undefined || file.name === '' ) { return resolve(); }
-            readFileAsText(file).then(text => {
-                if ( text === undefined ) { return resolve(); }
-                let data;
-                try {
-                    data = JSON.parse(text);
-                } catch {
-                }
-                if ( data instanceof Object === false ) { return resolve(); }
-                import('./backup-restore.js').then(api => {
-                    resolve(api.restoreFromObject(data));
-                });
-            });
-        };
-        input.oncancel = ( ) => {
-            resolve();
-        };
-        openFilePicker(input);
-    });
-    await promise;
-    dom.cl.remove(dom.body, 'busy');
+async function restoreSettings(file) {
+    const text = await readFileAsText(file);
+    if ( text === undefined ) { return; }
+    let data;
+    try {
+        data = JSON.parse(text);
+    } catch {
+    }
+    if ( data instanceof Object === false ) { return; }
+    const api = await import('./backup-restore.js');
+    await api.restoreFromObject(data);
 }
 
 async function resetSettings() {
-    const response = self.confirm(i18n.getMessage('resetToDefaultConfirm'));
-    if ( response !== true ) { return; }
-    dom.cl.add(dom.body, 'busy');
     const api = await import('./backup-restore.js');
     await api.restoreFromObject({});
-    dom.cl.remove(dom.body, 'busy');
 }
+
+bindBackupCard(qs$('section[data-pane="settings"] .backupCard'), {
+    busy: true,
+    resetConfirm: i18n.getMessage('resetToDefaultConfirm'),
+    onBackup: backupSettings,
+    onRestore: restoreSettings,
+    onReset: resetSettings,
+});
 
 /******************************************************************************/
 
-dom.on('#autoReload input[type="checkbox"]', 'change', ev => {
-    sendMessage({
-        what: 'setAutoReload',
-        state: ev.target.checked,
+// Each switch sends its state to the background as one message
+const switchMessages = {
+    '#autoReload': 'setAutoReload',
+    '#showBlockedCount': 'setShowBlockedCount',
+    '#strictBlockMode': 'setStrictBlockMode',
+    '#popupBlockMode': 'setPopupBlockMode',
+};
+for ( const [ selector, what ] of Object.entries(switchMessages) ) {
+    dom.on(`${selector} input[type="checkbox"]`, 'change', ev => {
+        sendMessage({ what, state: ev.target.checked });
     });
-});
-
-dom.on('#showBlockedCount input[type="checkbox"]', 'change', ev => {
-    sendMessage({
-        what: 'setShowBlockedCount',
-        state: ev.target.checked,
-    });
-});
-
-dom.on('#strictBlockMode input[type="checkbox"]', 'change', ev => {
-    sendMessage({
-        what: 'setStrictBlockMode',
-        state: ev.target.checked,
-    });
-});
-
-dom.on('#popupBlockMode input[type="checkbox"]', 'change', ev => {
-    sendMessage({
-        what: 'setPopupBlockMode',
-        state: ev.target.checked,
-    });
-});
+}
 
 dom.on('#developerMode input[type="checkbox"]', 'change', ev => {
     const state = ev.target.checked;
@@ -303,19 +268,19 @@ dom.on('#developerMode input[type="checkbox"]', 'change', ev => {
     dom.body.dataset.develop = `${state}`;
 });
 
-dom.on('section[data-pane="settings"] button:has([data-i18n="backupButton"])', 'click', ( ) => {
-    backupSettings();
-});
-
-dom.on('section[data-pane="settings"] button:has([data-i18n="restoreButton"])', 'click', ( ) => {
-    restoreSettings();
-});
-
-dom.on('section[data-pane="settings"] button:has([data-i18n="resetToDefaultButton"])', 'click', ( ) => {
-    resetSettings();
-});
-
 /******************************************************************************/
+
+// The values of the widgets above: a change made elsewhere is taken over and
+// the widgets are drawn again
+const widgetKeys = [
+    'hasOmnipotence',
+    'defaultFilteringMode',
+    'autoReload',
+    'showBlockedCount',
+    'strictBlockMode',
+    'popupBlockMode',
+    'developerMode',
+];
 
 function listen() {
     const bc = new self.BroadcastChannel('uBOL');
@@ -329,53 +294,11 @@ listen.onmessage = ev => {
     let render = false;
     let renderLists = false;
 
-    if ( message.hasOmnipotence !== undefined ) {
-        if ( message.hasOmnipotence !== local.hasOmnipotence ) {
-            local.hasOmnipotence = message.hasOmnipotence;
-            render = true;
-        }
-    }
-
-    if ( message.defaultFilteringMode !== undefined ) {
-        if ( message.defaultFilteringMode !== local.defaultFilteringMode ) {
-            local.defaultFilteringMode = message.defaultFilteringMode;
-            render = true;
-        }
-    }
-
-    if ( message.autoReload !== undefined ) {
-        if ( message.autoReload !== local.autoReload ) {
-            local.autoReload = message.autoReload;
-            render = true;
-        }
-    }
-
-    if ( message.showBlockedCount !== undefined ) {
-        if ( message.showBlockedCount !== local.showBlockedCount ) {
-            local.showBlockedCount = message.showBlockedCount;
-            render = true;
-        }
-    }
-
-    if ( message.strictBlockMode !== undefined ) {
-        if ( message.strictBlockMode !== local.strictBlockMode ) {
-            local.strictBlockMode = message.strictBlockMode;
-            render = true;
-        }
-    }
-
-    if ( message.popupBlockMode !== undefined ) {
-        if ( message.popupBlockMode !== local.popupBlockMode ) {
-            local.popupBlockMode = message.popupBlockMode;
-            render = true;
-        }
-    }
-
-    if ( message.developerMode !== undefined ) {
-        if ( message.developerMode !== local.developerMode ) {
-            local.developerMode = message.developerMode;
-            render = true;
-        }
+    for ( const key of widgetKeys ) {
+        if ( message[key] === undefined ) { continue; }
+        if ( message[key] === local[key] ) { continue; }
+        local[key] = message[key];
+        render = true;
     }
 
     if ( message.adminRulesets !== undefined ) {

@@ -24,6 +24,7 @@ import { dom, qs$, qsa$ } from './dom.js';
 import { i18n$ } from './i18n.js';
 import punycode from './punycode.js';
 import { renderHostname } from './shared/hostname.js';
+import { renderPowerState } from './shared/popup-power.js';
 
 /******************************************************************************/
 
@@ -49,9 +50,8 @@ let lastOnLevel = 0;
 // レベル 0（フィルタリングなし）をオフとして扱う。
 function renderFilteringMode(level) {
     const isOn = level > 0;
-    dom.cl.toggle(dom.body, 'off', isOn === false);
+    renderPowerState(isOn);
     dom.attr('#powerSwitch', 'aria-pressed', isOn ? 'true' : 'false');
-    dom.text('#powerStatus', i18n$(isOn ? 'popupPowerOn' : 'popupPowerOff'));
     // ラジオグループの作法に合わせ、Tab で止まるのは選択中のボタンだけにする。
     // オフ（どれも選ばれていない）のときは先頭のボタンで止まる。
     const buttons = qsa$('.p-segmented > button[data-level]');

@@ -19,7 +19,7 @@
     Home: https://github.com/gorhill/uBlock
 */
 
-import { dom, qs$, qsa$ } from './dom.js';
+import { dom, qs$ } from './dom.js';
 import {
     localRead, localRemove, localWrite,
     runtime,
@@ -27,6 +27,7 @@ import {
 } from './ext.js';
 import { faIconsInit } from './fa-icons.js';
 import { i18n } from './i18n.js';
+import { markCurrentTab } from './shared/dashboard-nav.js';
 
 /******************************************************************************/
 
@@ -42,11 +43,7 @@ dom.attr('a', 'target', '_blank');
 // Purgis: 選択中のページを読み上げソフトにも伝える
 const renderCurrentTab = ( ) => {
     const { pane } = dom.body.dataset;
-    for ( const tab of qsa$('#dashboard-nav .tabButton') ) {
-        const current = tab.dataset.pane === pane;
-        dom.attr(tab, 'aria-current', current ? 'page' : null);
-        if ( current ) { tab.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
-    }
+    markCurrentTab(qs$('#dashboard-nav'), qs$(`#dashboard-nav .tabButton[data-pane="${pane}"]`));
 };
 new MutationObserver(renderCurrentTab).observe(dom.body, {
     attributes: true,

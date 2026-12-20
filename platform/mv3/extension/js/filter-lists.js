@@ -20,21 +20,24 @@
 */
 
 import { dom, qs$, qsa$ } from './dom.js';
+import {
+    groupNameOf,
+    isListURL,
+    placeInTree,
+    renderNodeStats,
+    renderNumber,
+    searchRegExpOf,
+    selectionOfNode,
+} from './shared/list-tree.js';
 import { hashFromIterable, nodeFromTemplate } from './dashboard.js';
 import { i18n, i18n$ } from './i18n.js';
 import { sendMessage } from './ext.js';
-import { sortRegionEntries } from './shared/list-order.js';
+import { sortTreeEntries } from './shared/list-order.js';
 
 /******************************************************************************/
 
 const rulesetMap = new Map();
 const visuallyEnabledRulesets = new Set();
-
-/******************************************************************************/
-
-function renderNumber(value) {
-    return value.toLocaleString();
-}
 
 /******************************************************************************/
 
@@ -88,9 +91,14 @@ function updateNodes(listEntries) {
     for ( const listEntry of qsa$(listEntries, '.listEntry[data-nodeid]') ) {
         const countElem = qs$(listEntry, ':scope > .detailbar .count');
         if ( countElem === null ) { continue; }
-        const totalCount = qsa$(listEntry, sublistSelector).length;
-        const checkedCount = qsa$(listEntry, checkedSublistSelector).length;
-        dom.text(countElem, `${checkedCount}/${totalCount}`);
+        const { selected, all } = selectionOfNode(
+            listEntry,
+            sublistSelector,
+            checkedSublistSelector
+        );
+        const totalCount = all.length;
+        const checkedCount = selected.length;
+        dom.text(countElem, renderNodeStats(checkedCount, totalCount));
         const checkboxElem = qs$(listEntry, ':scope > .detailbar .checkbox');
         if ( checkboxElem === null ) { continue; }
         const checkboxInput = qs$(checkboxElem, 'input');
@@ -214,19 +222,7 @@ export async function renderFilterLists(incremental = false) {
         const listEntries = qs$(`#lists .listEntry[data-nodeid="${parentkey}"] > .listEntries`) ||
             qs$('#lists > .listEntries') ||
             nodeFromTemplate('listEntries', '.listEntries');
-        if ( parentkey === 'regions' ) {
-            sortRegionEntries(treeEntries);
-        } else if ( depth !== 0 ) {
-            const reEmojis = /\p{Emoji}+/gu;
-            treeEntries.sort((a ,b) => {
-                const ap = a[1].preferred === true;
-                const bp = b[1].preferred === true;
-                if ( ap !== bp ) { return ap ? -1 : 1; }
-                const as = (a[1].title || a[0]).replace(reEmojis, '');
-                const bs = (b[1].title || b[0]).replace(reEmojis, '');
-                return as.localeCompare(bs);
-            });
-        }
+        sortTreeEntries(treeEntries, parentkey, depth);
         for ( const [ listid, listDetails ] of treeEntries ) {
             const listEntry = createListEntry(listid, listDetails, depth);
             beforeListEntries.delete(listEntry);
@@ -304,28 +300,13 @@ export async function renderFilterLists(incremental = false) {
 
     // Build list tree
     const listTree = {};
-    const groupNames = new Map();
     for ( const [ nodeid, rulesets ] of groups ) {
-        let name = groupNames.get(nodeid);
-        if ( name === undefined ) {
-            name = i18n$(`3pGroup${nodeid.charAt(0).toUpperCase()}${nodeid.slice(1)}`);
-            groupNames.set(nodeid, name);
-        }
-        const details = { name, lists: {} };
+        const details = { name: groupNameOf(nodeid, i18n$), lists: {} };
         listTree[nodeid] = details;
         for ( const ruleset of rulesets ) {
-            if ( ruleset.parent !== undefined ) {
-                let lists = details.lists;
-                for ( const parent of ruleset.parent.split('|') ) {
-                    if ( lists[parent] === undefined ) {
-                        lists[parent] = { name: parent, lists: {} };
-                    }
-                    lists = lists[parent].lists;
-                }
-                lists[ruleset.id] = ruleset;
-            } else {
-                details.lists[ruleset.id] = ruleset;
-            }
+            placeInTree(details.lists, ruleset.parent, ruleset.id, ruleset,
+                parent => ({ name: parent, lists: {} })
+            );
         }
     }
     // Replace composite list with only one sublist with sublist itself
@@ -365,7 +346,7 @@ const searchFilterLists = ( ) => {
     const pattern = dom.prop('#findInLists', 'value') || '';
     dom.cl.toggle('#lists', 'searchMode', pattern !== '');
     if ( pattern === '' ) { return; }
-    const re = new RegExp(pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+    const re = searchRegExpOf(pattern);
     for ( const listEntry of qsa$('#lists [data-role="leaf"]') ) {
         if ( dom.cl.has(listEntry, 'fromAdmin') ) { continue; }
         const rulesetid = listEntry.dataset.rulesetid;
@@ -462,7 +443,7 @@ const applyEnabledRulesets = (( ) => {
 async function importFromInput() {
     const input = qs$('.importRulesetURL input[type="url"]');
     const url = input.value;
-    if ( /^[a-z-]+:\/\/(?:\S+\/\S*|\/\S+)/m.test(url) === false ) { return; }
+    if ( isListURL(url) === false ) { return; }
     dom.cl.add(dom.body, 'committing');
     await sendMessage({ what: 'importFilterList', url });
     qs$('.importRulesetURL').open = false;

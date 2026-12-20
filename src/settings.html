@@ -81,16 +81,16 @@
 </section>
 <section id="localData" class="settingGroup">
     <h2 data-i18n="settingsBackup"></h2>
-    <div class="settingCard">
+    <div class="settingCard backupCard">
         <div class="localInfo">
             <div id="storageUsed"></div>
             <div id="settingsLastBackupPrompt" style="display:none;"></div>
             <div id="settingsLastRestorePrompt" style="display:none;"></div>
         </div>
         <div class="pageActions">
-            <button type="button" id="export" data-i18n="aboutBackupDataButton">_<span class="hover"></span></button>
-            <button type="button" id="import" data-i18n="aboutRestoreDataButton">_<span class="hover"></span></button>
-            <button type="button" id="reset" class="danger" data-i18n="aboutResetDataButton">_<span class="hover"></span></button>
+            <button type="button" id="export" data-backup-action="backup" data-i18n="aboutBackupDataButton">_<span class="hover"></span></button>
+            <button type="button" id="import" data-backup-action="restore" data-i18n="aboutRestoreDataButton">_<span class="hover"></span></button>
+            <button type="button" id="reset" data-backup-action="reset" class="danger" data-i18n="aboutResetDataButton">_<span class="hover"></span></button>
         </div>
     </div>
 </section>

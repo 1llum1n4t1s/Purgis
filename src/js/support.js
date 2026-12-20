@@ -21,6 +21,13 @@
 
 /* global CodeMirror, uBlockDashboard */
 
+import {
+    configToMarkdown,
+    fillReportedURLs,
+    makeFindReportsURL,
+    makeSpecificReportURL,
+    renderData,
+} from './shared/report-form.js';
 import { dom, qs$ } from './dom.js';
 import { onBroadcast } from './broadcast.js';
 
@@ -121,42 +128,14 @@ function patchEmptiness(data, prop) {
     }
 }
 
-function configToMarkdown(collapse = false) {
-    const text = cmEditor.getValue().trim();
-    return collapse
-        ? '<details>\n\n```yaml\n' + text + '\n```\n</details>'
-        : '```yaml\n' + text + '\n```\n';
-}
-
 function addDetailsToReportURL(id, collapse = false) {
     const elem = qs$(`#${id}`);
     const url = new URL(dom.attr(elem, 'data-url'));
-    url.searchParams.set('configuration', configToMarkdown(collapse));
+    url.searchParams.set(
+        'configuration',
+        configToMarkdown(cmEditor.getValue(), collapse)
+    );
     dom.attr(elem, 'data-url', url);
-}
-
-function renderData(data, depth = 0) {
-    const indent = ' '.repeat(depth);
-    if ( Array.isArray(data) ) {
-        const out = [];
-        for ( const value of data ) {
-            out.push(renderData(value, depth));
-        }
-        return out.join('\n');
-    }
-    if ( typeof data !== 'object' || data === null ) {
-        return `${indent}${data}`;
-    }
-    const out = [];
-    for ( const [ name, value ] of Object.entries(data) ) {
-        if ( typeof value === 'object' && value !== null ) {
-            out.push(`${indent}${name}:`);
-            out.push(renderData(value, depth + 1));
-            continue;
-        }
-        out.push(`${indent}${name}: ${value}`);
-    }
-    return out.join('\n');
 }
 
 async function showSupportData() {
@@ -192,31 +171,14 @@ const reportedPage = (( ) => {
     try {
         const pageURL = url.searchParams.get('pageURL');
         if ( pageURL === null ) { return null; }
-        const parsedURL = new URL(pageURL);
-        parsedURL.username = '';
-        parsedURL.password = '';
-        parsedURL.hash = '';
-        const select = qs$('select[name="url"]');
-        dom.text(select.options[0], parsedURL.href);
-        if ( parsedURL.search !== '' ) {
-            const option = dom.create('option');
-            parsedURL.search = '';
-            dom.text(option, parsedURL.href);
-            select.append(option);
-        }
-        if ( parsedURL.pathname !== '/' ) {
-            const option = dom.create('option');
-            parsedURL.pathname = '';
-            dom.text(option, parsedURL.href);
-            select.append(option);
-        }
+        const hostname = fillReportedURLs(pageURL);
         const shouldUpdateLists = url.searchParams.get('shouldUpdateLists');
         if ( shouldUpdateLists !== null ) {
             dom.body.dataset.shouldUpdateLists = shouldUpdateLists;
         }
         dom.cl.add(dom.body, 'filterIssue');
         return {
-            hostname: parsedURL.hostname.replace(/^(m|mobile|www)\./, ''),
+            hostname,
             popupPanel: JSON.parse(url.searchParams.get('popupPanel')),
         };
     } catch {
@@ -224,26 +186,12 @@ const reportedPage = (( ) => {
     return null;
 })();
 
-function reportSpecificFilterType() {
-    return qs$('select[name="type"]').value;
-}
-
 function reportSpecificFilterIssue() {
-    const githubURL = new URL(
-        'https://github.com/uBlockOrigin/uAssets/issues/new?template=specific_report_from_ubo.yml'
-    );
-    const issueType = reportSpecificFilterType();
-    let title = `${reportedPage.hostname}: ${issueType}`;
-    if ( qs$('#isNSFW').checked ) {
-        title = `[nsfw] ${title}`;
-    }
-    githubURL.searchParams.set('title', title);
-    githubURL.searchParams.set(
-        'url_address_of_the_web_page',
-        '`' + qs$('select[name="url"]').value + '`'
-    );
-    githubURL.searchParams.set('category', issueType);
-    githubURL.searchParams.set('configuration', configToMarkdown(true));
+    const githubURL = makeSpecificReportURL({
+        template: 'specific_report_from_ubo.yml',
+        hostname: reportedPage.hostname,
+        configuration: configToMarkdown(cmEditor.getValue(), true),
+    });
     vAPI.messaging.send('default', {
         what: 'gotoURL',
         details: { url: githubURL.href, select: true, index: -1 },
@@ -297,8 +245,7 @@ uBlockDashboard.patchCodeMirrorEditor(cmEditor);
         });
 
         dom.on('[data-i18n="supportFindSpecificButton"]', 'click', ev => {
-            const url = new URL('https://github.com/uBlockOrigin/uAssets/issues');
-            url.searchParams.set('q', `is:issue sort:updated-desc "${reportedPage.hostname}" in:title`);
+            const url = makeFindReportsURL(reportedPage.hostname);
             vAPI.messaging.send('default', {
                 what: 'gotoURL',
                 details: { url: url.href, select: true, index: -1 },

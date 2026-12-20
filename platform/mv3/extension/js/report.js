@@ -19,6 +19,12 @@
     Home: https://github.com/gorhill/uBlock
 */
 
+import {
+    configToMarkdown,
+    fillReportedURLs,
+    makeFindReportsURL,
+    makeSpecificReportURL,
+} from './shared/report-form.js';
 import { dom, qs$ } from './dom.js';
 import { getTroubleshootingInfo } from './troubleshooting.js';
 import { sendMessage } from './ext.js';
@@ -30,26 +36,8 @@ const reportedPage = (( ) => {
     try {
         const pageURL = url.searchParams.get('url');
         if ( pageURL === null ) { return null; }
-        const parsedURL = new URL(pageURL);
-        parsedURL.username = '';
-        parsedURL.password = '';
-        parsedURL.hash = '';
-        const select = qs$('select[name="url"]');
-        dom.text(select.options[0], parsedURL.href);
-        if ( parsedURL.search !== '' ) {
-            const option = dom.create('option');
-            parsedURL.search = '';
-            dom.text(option, parsedURL.href);
-            select.append(option);
-        }
-        if ( parsedURL.pathname !== '/' ) {
-            const option = dom.create('option');
-            parsedURL.pathname = '';
-            dom.text(option, parsedURL.href);
-            select.append(option);
-        }
         return {
-            hostname: parsedURL.hostname.replace(/^(m|mobile|www)\./, ''),
+            hostname: fillReportedURLs(pageURL),
             siteMode: parseInt(url.searchParams.get('mode'), 10),
             tabId: parseInt(url.searchParams.get('tabid'), 10) || 0,
         };
@@ -60,35 +48,15 @@ const reportedPage = (( ) => {
 
 /******************************************************************************/
 
-function reportSpecificFilterType() {
-    return qs$('select[name="type"]').value;
-}
-
-/******************************************************************************/
-
 async function reportSpecificFilterIssue() {
-    const githubURL = new URL(
-        'https://github.com/uBlockOrigin/uAssets/issues/new?template=specific_report_from_ubol.yml'
-    );
-    const issueType = reportSpecificFilterType();
-    let title = `${reportedPage.hostname}: ${issueType}`;
-    if ( qs$('#isNSFW').checked ) {
-        title = `[nsfw] ${title}`;
-    }
-    githubURL.searchParams.set('title', title);
-    githubURL.searchParams.set(
-        'url_address_of_the_web_page',
-        '`' + qs$('select[name="url"]').value + '`'
-    );
-    githubURL.searchParams.set('category', issueType);
-
-    const configBody = [
-        '<details>\n\n```yaml',
-        qs$('[data-i18n="supportS5H"] + pre').textContent,
-        '```\n</details>',
-        '',
-    ].join('\n');
-    githubURL.searchParams.set('configuration', configBody);
+    const githubURL = makeSpecificReportURL({
+        template: 'specific_report_from_ubol.yml',
+        hostname: reportedPage.hostname,
+        configuration: configToMarkdown(
+            qs$('[data-i18n="supportS5H"] + pre').textContent,
+            true
+        ),
+    });
     sendMessage({ what: 'gotoURL', url: githubURL.href });
 }
 
@@ -112,8 +80,7 @@ getTroubleshootingInfo(reportedPage).then(config => {
         });
 
         dom.on('[data-i18n="supportFindSpecificButton"]', 'click', ev => {
-            const url = new URL('https://github.com/uBlockOrigin/uAssets/issues');
-            url.searchParams.set('q', `is:issue sort:updated-desc "${reportedPage.hostname}" in:title`);
+            const url = makeFindReportsURL(reportedPage.hostname);
             sendMessage({ what: 'gotoURL', url: url.href });
             ev.preventDefault();
         });

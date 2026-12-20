@@ -19,17 +19,15 @@
     Home: https://github.com/gorhill/uBlock
 */
 
+import { bindBackupCard, confirmThen } from './shared/backup-card.js';
 import { dom, qs$, qsa$ } from './dom.js';
-import { openFilePicker, readFileAsText } from './shared/file-io.js';
+import { downloadText, readFileAsText } from './shared/file-io.js';
 import { setAccentColor, setTheme } from './theme.js';
 import { i18n$ } from './i18n.js';
 
 /******************************************************************************/
 
-function handleImportFilePicker() {
-    const file = this.files[0];
-    if ( file === undefined || file.name === '' ) { return; }
-
+async function restoreFromFile(file) {
     const reportError = ( ) => {
         window.alert(i18n$('aboutRestoreDataError'));
     };
@@ -44,55 +42,48 @@ function handleImportFilePicker() {
 
     const filename = file.name;
 
-    readFileAsText(file).then(text => {
-        if ( text === undefined ) {
-            return reportError();
+    const text = await readFileAsText(file);
+    if ( text === undefined ) {
+        return reportError();
+    }
+    let userData;
+    try {
+        userData = JSON.parse(text);
+        if ( typeof userData !== 'object' ) {
+            throw 'Invalid';
         }
-        let userData;
-        try {
-            userData = JSON.parse(text);
-            if ( typeof userData !== 'object' ) {
-                throw 'Invalid';
-            }
-            if ( typeof userData.userSettings !== 'object' ) {
-                throw 'Invalid';
-            }
-            if (
-                Array.isArray(userData.whitelist) === false &&
-                typeof userData.netWhitelist !== 'string'
-            ) {
-                throw 'Invalid';
-            }
-            if (
-                typeof userData.filterLists !== 'object' &&
-                Array.isArray(userData.selectedFilterLists) === false
-            ) {
-                throw 'Invalid';
-            }
+        if ( typeof userData.userSettings !== 'object' ) {
+            throw 'Invalid';
         }
-        catch {
-            userData = undefined;
+        if (
+            Array.isArray(userData.whitelist) === false &&
+            typeof userData.netWhitelist !== 'string'
+        ) {
+            throw 'Invalid';
         }
-        if ( userData === undefined ) {
-            return reportError();
+        if (
+            typeof userData.filterLists !== 'object' &&
+            Array.isArray(userData.selectedFilterLists) === false
+        ) {
+            throw 'Invalid';
         }
-        const time = new Date(userData.timeStamp);
-        const msg = i18n$('aboutRestoreDataConfirm')
-                        .replace('{{time}}', time.toLocaleString());
-        const proceed = window.confirm(msg);
-        if ( proceed !== true ) { return; }
+    }
+    catch {
+        userData = undefined;
+    }
+    if ( userData === undefined ) {
+        return reportError();
+    }
+    const time = new Date(userData.timeStamp);
+    const msg = i18n$('aboutRestoreDataConfirm')
+                    .replace('{{time}}', time.toLocaleString());
+    return confirmThen(msg, ( ) => {
         vAPI.messaging.send('dashboard', {
             what: 'restoreUserData',
             userData,
             file: filename,
         });
     });
-}
-
-/******************************************************************************/
-
-function startImportFilePicker() {
-    openFilePicker(qs$('#restoreFilePicker'));
 }
 
 /******************************************************************************/
@@ -107,10 +98,8 @@ async function exportToFile() {
     ) {
         return;
     }
-    vAPI.download({
-        'url': 'data:text/plain;charset=utf-8,' +
-               encodeURIComponent(JSON.stringify(response.userData, null, '  ')),
-        'filename': response.localData.lastBackupFile
+    downloadText(JSON.stringify(response.userData, null, '  '), {
+        filename: response.localData.lastBackupFile,
     });
     onLocalDataReceived(response.localData);
 }
@@ -186,9 +175,6 @@ function onLocalDataReceived(details) {
 /******************************************************************************/
 
 function resetUserData() {
-    const msg = i18n$('aboutResetDataConfirm');
-    const proceed = window.confirm(msg);
-    if ( proceed !== true ) { return; }
     vAPI.messaging.send('dashboard', {
         what: 'resetUserData',
     });
@@ -286,10 +272,13 @@ function onUserSettingsReceived(details) {
         dom.on(elem, 'change', onValueChanged);
     });
 
-    dom.on('#export', 'click', ( ) => { exportToFile(); });
-    dom.on('#import', 'click', startImportFilePicker);
-    dom.on('#reset', 'click', resetUserData);
-    dom.on('#restoreFilePicker', 'change', handleImportFilePicker);
+    bindBackupCard(qs$('#localData'), {
+        filePicker: qs$('#restoreFilePicker'),
+        resetConfirm: i18n$('aboutResetDataConfirm'),
+        onBackup: exportToFile,
+        onRestore: restoreFromFile,
+        onReset: resetUserData,
+    });
 
     synchronizeDOM();
 }

@@ -22,9 +22,10 @@
 /* global CodeMirror, uBlockDashboard */
 
 import { dom, qs$ } from './dom.js';
-import { openFilePicker, readFileAsText } from './shared/file-io.js';
+import { downloadText, openFilePicker, readFileAsText } from './shared/file-io.js';
 import { TrustedSiteParser } from './trusted-sites.js';
 import { i18n$ } from './i18n.js';
+import { renderEntryRows } from './shared/entry-list.js';
 
 /******************************************************************************/
 
@@ -131,54 +132,33 @@ cmEditor.on('changes', whitelistChanged);
 let listViewShown = true;
 
 function renderList() {
-    const entries = qs$('#whitelistEntries');
-    const focused = entries.contains(document.activeElement)
-        ? Array.from(entries.children).indexOf(document.activeElement.closest('li'))
-        : -1;
     const removeStr = i18n$('whitelistEntryRemove');
     const removeLabelStr = i18n$('whitelistEntryRemoveLabel');
     const invalidStr = i18n$('whitelistEntryInvalid');
-    const fragment = document.createDocumentFragment();
+    const rows = [];
     for ( let i = 0, n = cmEditor.lineCount(); i < n; i++ ) {
         const line = cmEditor.getLine(i).trim();
         if ( line === '' ) { continue; }
         const state = lineState(line);
         if ( state === 'comment' ) { continue; }
-        const li = document.createElement('li');
-        li.dataset.line = `${i}`;
-        li.dataset.directive = line;
-        const name = document.createElement('span');
-        name.className = 'entryName';
-        name.textContent = line;
-        li.append(name);
-        if ( state === 'error' ) {
-            li.classList.add('invalid');
-            const note = document.createElement('span');
-            note.className = 'entryNote';
-            note.textContent = invalidStr;
-            li.append(note);
-        }
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'entryRemove';
-        button.textContent = removeStr;
-        button.setAttribute('aria-label', removeLabelStr.replace('{{name}}', line));
-        li.append(button);
-        fragment.append(li);
+        rows.push({
+            name: line,
+            note: state === 'error' ? invalidStr : undefined,
+            invalid: state === 'error',
+            data: { line: `${i}`, directive: line },
+            actionLabel: removeStr,
+            actionAriaLabel: removeLabelStr.replace('{{name}}', line),
+        });
     }
-    entries.replaceChildren(fragment);
-    qs$('#whitelistEmpty').hidden = entries.childElementCount !== 0;
-    // Keep the keyboard position after a row was removed
-    if ( focused !== -1 ) {
-        const rows = entries.children;
-        const row = rows[Math.min(focused, rows.length - 1)];
-        const target = row ? qs$(row, '.entryRemove') : qs$('#whitelistList');
-        target.focus();
-    }
+    // The keyboard position is kept after a row was removed
+    const count = renderEntryRows(qs$('#whitelistEntries'), rows, {
+        fallbackFocus: qs$('#whitelistList'),
+    });
+    qs$('#whitelistEmpty').hidden = count !== 0;
 }
 
 function removeListEntry(ev) {
-    const button = ev.target.closest('.entryRemove');
+    const button = ev.target.closest('.entryAction');
     if ( button === null ) { return; }
     const li = button.closest('li');
     const lineNo = parseInt(li.dataset.line, 10);
@@ -285,10 +265,7 @@ function exportWhitelistToFile() {
         i18n$('whitelistExportFilename')
             .replace('{{datetime}}', uBlockDashboard.dateNowToSensibleString())
             .replace(/ +/g, '_');
-    vAPI.download({
-        'url': `data:text/plain;charset=utf-8,${encodeURIComponent(val + '\n')}`,
-        'filename': filename
-    });
+    downloadText(val + '\n', { filename });
 }
 
 /******************************************************************************/
