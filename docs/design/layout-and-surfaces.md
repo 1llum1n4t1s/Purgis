@@ -6,7 +6,7 @@ The popup is a single 340px column in both editions. The header holds the icon, 
 
 Spacing follows a 4px base: 4, 8, 12, 16 and 24px (`--p-space-1` to `--p-space-5`). Gaps between siblings are mostly 12px. Card padding is 12 to 16px in the popup and 24px on block pages (16px on mobile).
 
-The dashboard is a 232px sidebar beside the page. Settings, filter lists, support and about pages use a centred content column of 840px with 32px gutters; editor pages use the full width. Groups are 28px apart. At 760px and below the sidebar becomes a top bar and gutters shrink to 16px. These sizes are the `--d-*` properties in `src/css/purgis-dashboard.css`. Block pages centre one card of `min(100%, 640px)` with top padding of `clamp(16px, 8vh, 72px)`. The MV3 settings mode cards sit three across and wrap when a card would be narrower than 200px. Touch devices get the upstream `:root.mobile` adjustments.
+The dashboard is a 232px sidebar beside the page. Settings, filter lists, support and about pages use a centred content column of 840px with 32px gutters; editor pages use the full width. Groups are 28px apart. At 760px and below the sidebar becomes a top bar and gutters shrink to 16px. These sizes are the `--d-*` properties in `src/css/purgis-dashboard.css`. Block pages centre one card of `min(100%, 640px)` with top padding of `clamp(16px, 8vh, 72px)`. The two MV3 settings mode cards sit side by side and wrap when a card would be narrower than 200px. Touch devices get the upstream `:root.mobile` adjustments.
 
 ## Elevation & Depth
 
