@@ -14,8 +14,6 @@ A group is a 14px/700 heading, an optional 12px muted note and one Surface card 
 ## Filter List Card
 One card per list group. Its 44px header holds the group name and the enabled count. Both editions always show every list, so a header has no expander button; only the box to import lists opens and closes. The regions group is ordered by language key (`jpn` of `jpn-1`), with the lists Purgis adds after the stock ones of the same key (`src/js/shared/list-order.js`). Filter lists keep square checkboxes, not switches, because a group can be partly selected. Purgis Lite has a browser limit on enabled lists: once it is reached, the unchecked lists are disabled and a note under the page head says why. Downloaded lists (imported ones and Purgis's own additions) do not count toward the limit and stay selectable.
 
-In Purgis Lite, the regions group is sorted by language key (`jpn` of `jpn-1`), with Purgis's additional lists after the stock lists of the same language.
-
 ## Site Settings List (Purgis Lite)
 Under the default mode cards, a Setting Card lists every site whose filtering mode was changed from the popup: host name, its mode in Muted Ink, and a "Use default" button that removes the override. When there are none, one muted sentence says that every site follows the default mode. The whole group is hidden when an administrator fixes the filtering mode.
 
