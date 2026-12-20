@@ -11,6 +11,8 @@ Purgis is a fork of [uBlock Origin](https://github.com/gorhill/uBlock) by Raymon
 | Purgis (Manifest V2, Firefox / Thunderbird / Opera) | `src/`, `platform/` | `dist/build/Purgis.<platform>` |
 | Purgis Lite (Manifest V3, Chromium / Edge / Firefox / Safari) | `platform/mv3/` | `dist/build/PurgisLite.<platform>` |
 
+Releases go to the Chrome Web Store for Purgis Lite (Chromium build) and to Firefox Add-ons for Purgis. Purgis Lite for Firefox is not distributed; it is available only by building from source.
+
 ## Building
 
 See [dist/README.md](dist/README.md) for the Manifest V2 edition and [platform/mv3/README.md](platform/mv3/README.md) for Purgis Lite.
