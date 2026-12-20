@@ -168,8 +168,28 @@ async function saveRules(id, rules) {
 
 /******************************************************************************/
 
+// Imported lists' specific cosmetic data is not embedded in a script, it is
+// merged with the stock rulesets' data by the scripting manager. The stamp
+// lets the scripting manager know the data has changed.
+
+const IMPORTED_CSS_SPECIFIC_KEY = 'importedFilters.cssSpecific';
+
+async function saveImportedCssSpecific(data) {
+    if ( data ) {
+        // Keep the stamp when nothing changed, so that stored data is not
+        // needlessly stored again.
+        const before = await localRead(IMPORTED_CSS_SPECIFIC_KEY);
+        if ( before?.data && JSON.stringify(before.data) === JSON.stringify(data) ) {
+            return;
+        }
+        return localWrite(IMPORTED_CSS_SPECIFIC_KEY, { stamp: Date.now(), data });
+    }
+    return localRemove(IMPORTED_CSS_SPECIFIC_KEY);
+}
+
 async function saveUserScripts(result = {}) {
     return Promise.all([
+        saveImportedCssSpecific(result.imported?.cssSpecific),
         localWrite('sandboxFilters.userScripts', {
             ISOLATED: result.sandbox?.ISOLATED ?? [],
             MAIN: result.sandbox?.MAIN ?? [],

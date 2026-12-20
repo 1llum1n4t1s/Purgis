@@ -4,9 +4,11 @@
 // 使い方:
 //   bun tools/bench/bench.mjs --ext purgis=dist/build/PurgisLite.chromium \
 //       [--ext ubol=<展開した uBO Lite>] [--runs 3] [--sites tools/bench/sites.txt] \
-//       [--out dist/bench/<日時>] [--settle 3000] [--timeout 45000]
+//       [--import <設定名>=<フィルターリストの URL>] [--out dist/bench/<日時>] [--settle 3000] [--timeout 45000]
 //
 // - 拡張機能なし（none）は常に測る。
+// - --import は、その設定の拡張機能にフィルターリストを取り込んで有効にしてから測る（何回でも書ける）。
+//   取り込みの所要時間とルール数は標準出力に出す。
 // - 1回ごとに、設定ごとの新しいプロファイルでブラウザを起動し、全サイトをキャッシュなしで開く。
 //   設定の順番は回ごとにずらし、時間帯による通信の揺れが一方に偏らないようにする。
 // - 結果は results.json（1ページ1件の生データ）と summary.md（中央値の表）に書く。
@@ -21,6 +23,7 @@ import path from 'node:path';
 function parseArgs(argv) {
     const out = {
         exts: [],
+        imports: [],
         runs: 3,
         sites: 'tools/bench/sites.txt',
         out: '',
@@ -41,6 +44,13 @@ function parseArgs(argv) {
             const pos = value.indexOf('=');
             if ( pos <= 0 ) { throw new Error('--ext must be name=path'); }
             out.exts.push({ name: value.slice(0, pos), dir: path.resolve(value.slice(pos + 1)) });
+            break;
+        }
+        case '--import': {
+            const value = next();
+            const pos = value.indexOf('=');
+            if ( pos <= 0 ) { throw new Error('--import must be name=url'); }
+            out.imports.push({ name: value.slice(0, pos), url: value.slice(pos + 1) });
             break;
         }
         case '--runs': out.runs = parseInt(next(), 10); break;
@@ -100,6 +110,25 @@ async function launch(config) {
         }
     }
     return { context, browserSession, profile, extensionId };
+}
+
+async function importLists(session, config, urls) {
+    const page = await session.context.newPage();
+    await page.goto(`chrome-extension://${session.extensionId}/popup.html`);
+    for ( const url of urls ) {
+        const t0 = Date.now();
+        await page.evaluate(
+            u => chrome.runtime.sendMessage({ what: 'importFilterList', url: u }),
+            url
+        );
+        const lists = await page.evaluate(
+            ( ) => chrome.runtime.sendMessage({ what: 'getImportedLists' })
+        );
+        const list = lists.find(a => a.id === url);
+        console.log(`  [${config.name}] import ${url}: ${Date.now() - t0} ms, ` +
+            `filters=${JSON.stringify(list?.filters)} rules=${JSON.stringify(list?.rules)}`);
+    }
+    await page.close();
 }
 
 async function close(session) {
@@ -287,7 +316,11 @@ for ( let run = 1; run <= opts.runs; run++ ) {
         const session = await launch(config);
         try {
             // 拡張機能がルールセットを有効にし終えるまで待つ。
-            if ( config.dir ) { await sleep(opts.extSettle); }
+            if ( config.dir ) {
+                const urls = opts.imports.filter(a => a.name === config.name).map(a => a.url);
+                if ( urls.length ) { await importLists(session, config, urls); }
+                await sleep(opts.extSettle);
+            }
             for ( const url of sites ) {
                 const record = await measurePage(session, url, opts);
                 record.run = run;

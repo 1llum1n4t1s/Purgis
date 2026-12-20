@@ -23,7 +23,7 @@ import * as ut from './utils.js';
 
 import {
     browser,
-    localKeys, localRemove,
+    localKeys, localRead, localRemove,
     sessionKeys, sessionRead, sessionRemove, sessionWrite,
     webextFlavor,
 } from './ext.js';
@@ -176,6 +176,9 @@ const SPECIFIC_BUCKET_PREFIX = 'css.specific.bucket.';
 const SPECIFIC_REGEXES_KEY = 'css.specific.regexes';
 const SPECIFIC_STORED_KEY = 'css.specific.stored';
 
+// Written by compiled-filters.js
+const IMPORTED_CSS_SPECIFIC_KEY = 'importedFilters.cssSpecific';
+
 // Must mirror css-specific.js's version
 
 const specificBucketFromHostname = hn => {
@@ -226,30 +229,35 @@ function specificBucketsFromRulesets(datasets) {
     return out;
 }
 
-async function storeSpecificCosmetic(rulesetIds) {
+async function storeSpecificCosmetic(rulesetIds, imported) {
     // A storage failure must not prevent the registration of content scripts.
     // Without the token, the data will be stored again next time.
     try {
-        await updateSpecificCosmetic(rulesetIds);
+        await updateSpecificCosmetic(rulesetIds, imported);
     } catch(reason) {
         ubolErr(`storeSpecificCosmetic/${reason}`);
     }
 }
 
-async function updateSpecificCosmetic(rulesetIds) {
+async function updateSpecificCosmetic(rulesetIds, imported) {
     // Session storage does not survive a browser restart, or an update of the
     // extension, so the stored data can't be older than the rulesets.
-    const token = rulesetIds.join(' ');
+    const importedData = imported?.data;
+    const expectedCount = rulesetIds.length + (importedData ? 1 : 0);
+    const token = importedData
+        ? [ ...rulesetIds, `imported@${imported.stamp}` ].join(' ')
+        : rulesetIds.join(' ');
     if ( token !== '' && await sessionRead(SPECIFIC_STORED_KEY) === token ) { return; }
     await sessionRemove(SPECIFIC_STORED_KEY);
 
     let toStore = {};
     let datasets = [];
-    if ( rulesetIds.length !== 0 ) {
+    if ( expectedCount !== 0 ) {
         datasets = await Promise.all(
             rulesetIds.map(id => fetchJSON(`/rulesets/scripting/specific/${id}`))
         );
         datasets = datasets.filter(a => a);
+        if ( importedData ) { datasets.push(importedData); }
         toStore = specificBucketsFromRulesets(datasets);
         // All at once, so that content scripts never see a partial update
         await browser.storage.local.set(toStore);
@@ -263,7 +271,7 @@ async function updateSpecificCosmetic(rulesetIds) {
     }));
 
     // Try again next time if a ruleset could not be fetched
-    if ( token === '' || datasets.length !== rulesetIds.length ) { return; }
+    if ( token === '' || datasets.length !== expectedCount ) { return; }
     return sessionWrite(SPECIFIC_STORED_KEY, token);
 }
 
@@ -279,16 +287,19 @@ async function registerCosmetic(context) {
         rulesetIds.push(rulesetDetails.id);
     }
 
+    const imported = await localRead(IMPORTED_CSS_SPECIFIC_KEY);
+    const hasImported = Boolean(imported?.data);
+
     const { none, basic, optimal, complete } = filteringModeDetails;
     const matches = [
         ...ut.matchesFromHostnames(optimal),
         ...ut.matchesFromHostnames(complete),
     ];
-    if ( rulesetIds.length === 0 || matches.length === 0 ) {
+    if ( (rulesetIds.length === 0 && hasImported === false) || matches.length === 0 ) {
         return storeSpecificCosmetic([]);
     }
 
-    await storeSpecificCosmetic(rulesetIds);
+    await storeSpecificCosmetic(rulesetIds, hasImported ? imported : undefined);
 
     normalizeMatches(matches);
 

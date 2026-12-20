@@ -21,6 +21,8 @@
 
 import * as sfp from '../static-filtering-parser.js';
 
+import { detectListSyntax, envForListSyntax } from '../shared/list-syntax.js';
+
 /******************************************************************************/
 
 async function fetchText(url, progressFn) {
@@ -69,6 +71,8 @@ export async function fetchList(context, asset, progressFn) {
     // Remember fetched URLs
     const fetchedURLs = new Set();
 
+    let env;
+
     // Fetch list and expand `!#include` directives
     let parts = asset.urls.map(url => ({ url: effectiveURL(url) }));
     while (  parts.every(v => typeof v === 'string') === false ) {
@@ -103,7 +107,15 @@ export async function fetchList(context, asset, progressFn) {
         }
         parts = await Promise.all(newParts);
         if ( parts.some(v => typeof v === 'object' && v.error) ) { return; }
-        parts = sfp.utils.preparser.expandIncludes(parts, context.env);
+        // Evaluate `!#if` conditions as the software the list was written for
+        if ( env === undefined ) {
+            const main = parts.find(v => typeof v === 'object' && v.content);
+            env = envForListSyntax(
+                context.env,
+                detectListSyntax(main?.content, main?.url)
+            );
+        }
+        parts = sfp.utils.preparser.expandIncludes(parts, env);
     }
     const text = parts.join('\n');
 

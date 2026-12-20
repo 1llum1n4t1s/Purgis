@@ -233,6 +233,52 @@ export function compileFilters(listid, text, context = {}) {
 
 /******************************************************************************/
 
+// Scriptlets targeting plain hostnames only can be injected in the matching
+// pages only. Others (entities, ancestors, regexes, paths, any page) can't.
+
+function partitionScriptletDetails(scriptletDetails) {
+    const isBroad = hn => hn === '*' || hn.includes('/') ||
+        hn.endsWith('.*') || hn.endsWith('>>');
+    const plain = [];
+    const broad = [];
+    // Broad exceptions can't be honored by a script which can't match
+    // entities, regexes or paths: keep everything together then.
+    const all = Array.from(scriptletDetails.values());
+    if ( all.some(a => a.args.length === 0 && a.excludeMatches?.some(isBroad)) ) {
+        return [ [ '', all ] ];
+    }
+    for ( const details of all ) {
+        // Broad exceptions apply to all scriptlets
+        if ( details.args.length === 0 ) {
+            plain.push(details);
+            broad.push(details);
+            continue;
+        }
+        // Exclusions by entity/regex/path require the matching machinery
+        if ( Array.isArray(details.matches) === false || details.matches.length === 0 ||
+            details.excludeMatches?.some(isBroad)
+        ) {
+            broad.push(details);
+            continue;
+        }
+        const plainMatches = details.matches.filter(a => isBroad(a) === false);
+        if ( plainMatches.length === details.matches.length ) {
+            plain.push(details);
+        } else if ( plainMatches.length === 0 ) {
+            broad.push(details);
+        } else {
+            // Splitting would run the scriptlet twice in pages matching both
+            broad.push(details);
+        }
+    }
+    const out = [];
+    if ( plain.some(a => a.args.length !== 0) ) { out.push([ '', plain ]); }
+    if ( broad.some(a => a.args.length !== 0) ) { out.push([ '-any', broad ]); }
+    return out;
+}
+
+/******************************************************************************/
+
 export async function toMv3Data(rulesetid, compiledData) {
     const isolated = [];
     const main = [];
@@ -240,11 +286,6 @@ export async function toMv3Data(rulesetid, compiledData) {
     if ( Boolean(compiledData) === false ) { return; }
 
     if ( compiledData.scriptletDetails.size !== 0 ) {
-        makeScriptlets.resetFramework();
-        const secret = self.crypto.randomUUID();
-        for ( const details of compiledData.scriptletDetails.values() ) {
-            makeScriptlets.compile(rulesetid, details);
-        }
         const [
             templateBegin,
             templateCore,
@@ -254,45 +295,51 @@ export async function toMv3Data(rulesetid, compiledData) {
             fetchText('./scriptlet.template.js'),
             fetchText('./scriptlet-end.template.js'),
         ]);
-        const resultCore = makeScriptlets.commit(rulesetid, templateCore, secret);
-        const resultFramework = makeScriptlets.commitFramework(templateBegin, templateEnd, secret);
-        if ( resultCore.ISOLATED ) {
-            const { hasRegexes, hasAncestors, hasEntities } = resultCore.ISOLATED;
-            const hostnames = hasRegexes || hasAncestors || hasEntities ||
-                resultCore.ISOLATED.hostnames.includes('*')
-                ? '*'
-                : resultCore.ISOLATED.hostnames;
-            isolated.push({
-                id: `${rulesetid}-isolated-scriptlets`,
-                code: [
-                    resultFramework.ISOLATED.beginCode,
-                    resultCore.ISOLATED.code,
-                    resultFramework.ISOLATED.endCode,
-                ].join('\n'),
-                hostnames,
-            });
-        }
-        if ( resultCore.MAIN ) {
-            const { hasRegexes, hasAncestors, hasEntities } = resultCore.MAIN;
-            const hostnames = hasRegexes || hasAncestors || hasEntities ||
-                resultCore.MAIN.hostnames.includes('*')
-                ? '*'
-                : resultCore.MAIN.hostnames;
-            main.push({
-                id: `${rulesetid}-main-scriptlets`,
-                code: [
-                    resultFramework.MAIN.beginCode,
-                    resultCore.MAIN.code,
-                    resultFramework.MAIN.endCode,
-                ].join('\n'),
-                hostnames,
-            });
+        const secret = self.crypto.randomUUID();
+        // A script which can't be bound to a list of hostnames is injected
+        // in every frame of every page. Keep that script as small as possible
+        // by splitting scriptlets according to whether they target specific
+        // hostnames only.
+        const partitions = partitionScriptletDetails(compiledData.scriptletDetails);
+        for ( const [ suffix, details ] of partitions ) {
+            makeScriptlets.resetFramework();
+            for ( const detail of details ) {
+                makeScriptlets.compile(rulesetid, detail);
+            }
+            const resultCore = makeScriptlets.commit(rulesetid, templateCore, secret);
+            const resultFramework = makeScriptlets.commitFramework(templateBegin, templateEnd, secret);
+            for ( const [ world, list ] of [ [ 'ISOLATED', isolated ], [ 'MAIN', main ] ] ) {
+                const core = resultCore[world];
+                if ( core === undefined ) { continue; }
+                const { hasRegexes, hasAncestors, hasEntities } = core;
+                const hostnames = hasRegexes || hasAncestors || hasEntities ||
+                    core.hostnames.includes('*')
+                    ? '*'
+                    : core.hostnames;
+                if ( hostnames.length === 0 ) { continue; }
+                list.push({
+                    id: `${rulesetid}-${world.toLowerCase()}-scriptlets${suffix}`,
+                    code: [
+                        resultFramework[world].beginCode,
+                        core.code,
+                        resultFramework[world].endCode,
+                    ].join('\n'),
+                    hostnames,
+                });
+            }
         }
     }
 
+    let cssSpecificData;
     if ( compiledData.specificCosmeticDetails.size ) {
         const result = makeCosmeticScripts(rulesetid, compiledData.specificCosmeticDetails);
-        if ( result ) {
+        if ( result && rulesetid === 'imported' ) {
+            // Imported lists can be large, and are potentially many: rather
+            // than a script embedding all the data and injected everywhere,
+            // hand over the data, which will be stored in the same buckets
+            // as the stock rulesets, so that a page reads only what it needs.
+            cssSpecificData = result.data;
+        } else if ( result ) {
             const [
                 cssAPI,
                 isolatedAPI,
@@ -322,6 +369,9 @@ export async function toMv3Data(rulesetid, compiledData) {
     }
 
     const output = {}
+    if ( cssSpecificData ) {
+        output.cssSpecific = cssSpecificData;
+    }
     if ( compiledData.dnrRules.length ) {
         output.dnrRules = minimizeRuleset(compiledData.dnrRules);
         output.dnrRules = minimizeRules(output.dnrRules);
@@ -527,6 +577,9 @@ async function compileSandboxFilters() {
     }
     if ( importedCompiled.dnrRules?.length ) {
         msg.imported.dnrRules = importedCompiled.dnrRules;
+    }
+    if ( importedCompiled.cssSpecific ) {
+        msg.imported.cssSpecific = importedCompiled.cssSpecific;
     }
     browser.runtime.sendMessage(msg);
 })();

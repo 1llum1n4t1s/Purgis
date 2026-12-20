@@ -31,6 +31,7 @@ import {
 } from './static-net-filtering.js';
 import { LineIterator, orphanizeString } from './text-utils.js';
 import { broadcast, filteringBehaviorChanged, onBroadcast } from './broadcast.js';
+import { detectListSyntax, envForListSyntax } from './shared/list-syntax.js';
 import { i18n, i18n$ } from './i18n.js';
 import {
     permanentFirewall,
@@ -1105,8 +1106,13 @@ onBroadcast(msg => {
         trustedTokens: getTrustedTokens(),
     });
     const compiler = new FilterCompiler();
+    // Evaluate `!#if` conditions as the software the list was written for
+    const env = envForListSyntax(
+        vAPI.webextFlavor.env,
+        detectListSyntax(rawText, details.assetKey)
+    );
     const lineIter = new LineIterator(
-        sfp.utils.preparser.prune(rawText, vAPI.webextFlavor.env)
+        sfp.utils.preparser.prune(rawText, env)
     );
 
     compiler.start(writer);

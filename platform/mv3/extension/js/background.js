@@ -50,6 +50,7 @@ import {
 
 import {
     addImportedLists,
+    getEnabledImportedLists,
     getImportedLists,
     removeImportedLists,
     updateImportedLists,
@@ -252,14 +253,20 @@ async function applyRulesets(rulesets) {
         rulesetConfig.enabledRulesets = result.enabledRulesets;
         await saveRulesetConfig();
         const promises = [];
+        // The specific cosmetic filters of imported lists are registered
+        // along with those of the stock rulesets.
         if ( importedUpdated ) {
             promises.push(
-                updateCompiledFilters().then(( ) =>
-                    Promise.all([ registerUserScripts(), updateUserRules() ])
+                // A failure to compile must not prevent the registration
+                updateCompiledFilters().catch(( ) => { }).then(( ) =>
+                    Promise.all([
+                        registerContentScripts(),
+                        registerUserScripts(),
+                        updateUserRules(),
+                    ])
                 )
             );
-        }
-        if ( stockUpdated ) {
+        } else if ( stockUpdated ) {
             promises.push(registerContentScripts());
         }
         await Promise.all(promises);
@@ -719,7 +726,11 @@ async function onMessage(request, sender) {
         const count = await updateImportedLists();
         if ( count === 0 ) { break; }
         await updateCompiledFilters();
-        await Promise.all([ registerUserScripts(), updateUserRules() ]);
+        await Promise.all([
+            registerContentScripts(),
+            registerUserScripts(),
+            updateUserRules(),
+        ]);
         return;
     }
 
@@ -828,10 +839,14 @@ async function startSession() {
     // "User scripts are cleared when an extension updates"
     const shouldInject = isNewVersion || permissionsUpdated ||
         isSideloaded && rulesetConfig.developerMode;
-    if ( shouldInject || stockUpdated ) {
+    if ( shouldInject || stockUpdated || importedUpdated ) {
         deferredTasks.add('registerContentScripts');
     }
-    if ( importedUpdated ) {
+    // Compiled data of imported lists may be from an older version: compile
+    // again from the cached lists, which does not require network access.
+    const hasImportedLists = isNewVersion &&
+        (await getEnabledImportedLists()).length !== 0;
+    if ( importedUpdated || hasImportedLists ) {
         await updateCompiledFilters();
         deferredTasks.add('registerUserScripts');
         deferredTasks.add('updateUserRules');
