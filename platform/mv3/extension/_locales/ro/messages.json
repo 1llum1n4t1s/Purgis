@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Alege un filtru de mai jos pentru a evidenția elementele cu potriviri în pagina web. Clic pe [Coș de gunoi] pentru a îndepărta un filtru.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Mai puțin specific",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Mai specific",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Această setare este gestionată de administratorul tău",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Anulează alegerea",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Reguli",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Protecție",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Afișare",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Setări pe site",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Siteuri pentru care ai schimbat modul de filtrare din fereastra barei de instrumente. Resetează unul pentru a urma din nou modul implicit.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Încă niciunul. Toate siteurile urmează modul implicit.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Folosește implicitul",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Folosește modul implicit pentru {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Reguli de ascundere a elementelor create cu Alege, grupate pe site. Alege un element din fereastra barei de instrumente sau adaugă mai jos un site.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Adaugă un site (de ex. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Acest mod necesită permisiunea de a citi și de a modifica datele de pe site-uri web, deci modul nu a fost schimbat. Selectează-l din nou pentru a reîncerca.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Modul optim necesită permisiunea de a citi datele acestui site. Nu a fost acordată, deci modul nu s-a schimbat. Apasă din nou Optim pentru a reîncerca.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Apăsarea pe Optim cere permisiunea de a citi datele acestui site.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Blochează reclamele și elementele de urmărire. Nu necesită permisiuni.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Ascunde și reclamele vizibile. Folosește permisiunea de a citi acest site.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Acest site rulează în modul complet. Apasă Optim pentru a schimba.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Acest site rulează în modul complet.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Browserul permite cel mult {{count}} liste de filtre simultan, iar limita a fost atinsă. Dezactivează o altă listă pentru a alege una diferită.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Aceasta înlocuiește toate setările curente (moduri de filtrare, liste de filtre, filtre personalizate și altele) cu conținutul fișierului. Nu poate fi anulată. Continui?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Nu s-a putut restabili. Alege un fișier de copie de rezervă (JSON) creat de Purgis Lite.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Necesită permisiunea de a citi și de a modifica datele de pe site-uri web. Alege modul optim și acordă permisiunea pentru a-l folosi.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Adaugă un selector (de ex. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Acesta nu este un nume de gazdă valid, deci modificarea a fost anulată (de ex. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Nu a putut fi citit ca selector CSS, deci modificarea a fost anulată.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Nu s-au găsit filtre utilizabile. Sunt acceptate linii precum „example.com##.ad-banner”.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "Au fost adăugate {{count}} filtre.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Nicio listă de filtre nu se potrivește cu „{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Șterge căutarea",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "fără filtrare (nu se blochează nimic)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "complet (ascunde și spațiile publicitare generice)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "Lista standard uBlock Origin pentru reclame, elemente de urmărire și altele.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "O listă folosită pe scară largă pentru blocarea reclamelor.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "O listă pentru elemente de urmărire, de la creatorii EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "O listă cu nume de gazdă pentru reclame și urmărire, publicată de Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Filtre uBlock Origin pentru site-uri periculoase, precum malware și phishing.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Lista de blocare URLhaus cu adrese URL folosite pentru distribuirea de malware.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Filtre AdGuard și uBlock Origin pentru reclame pe dispozitive mobile.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Vizează conexiunile de la site-uri web către dispozitivele din rețeaua ta locală (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Filtre AdGuard și uBlock Origin pentru parametrii de urmărire din adrese URL.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Partea din EasyList care vizează widgeturile AI.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Vizează notificările care cer consimțământul pentru cookie-uri.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Vizează notificările care acoperă pagina (suprapuneri).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Vizează widgeturi precum butoanele de distribuire pe rețelele sociale.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Vizează widgeturi precum casetele de chat.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Vizează alte elemente deranjante care nu se încadrează în nicio altă categorie.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Vizează ferestrele care cer permisiunea de a trimite notificări.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "O listă de blocare legată de AI, întreținută de Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "O listă de filtre aflate încă în testare.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Comută comentariul",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Copiază",
+    "description": "Purgis dashboard"
   }
 }

@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "ویب صفحے میں مماثل عناصر کو نمایاں کرنے کے لیے نیچے دیے گئے فلٹر کو منتخب کریں۔ فلٹر کو ہٹانے کے لیے کوڑے دان پر کلک کریں۔",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "کم مخصوص",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "زیادہ مخصوص",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "یہ ترتیب آپ کے منتظم کے زیر انتظام ہے",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "انتخاب کالعدم کریں",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "اصول",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "تحفظ",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "ڈسپلے",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "ہر سائٹ کی ترتیبات",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "وہ سائٹس جن کا فلٹرنگ موڈ آپ نے ٹول بار پاپ اپ سے بدلا۔ کسی کو ری سیٹ کریں تاکہ وہ دوبارہ ڈیفالٹ موڈ پر چلے۔",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "ابھی کوئی نہیں۔ ہر سائٹ ڈیفالٹ موڈ پر چلتی ہے۔",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "ڈیفالٹ استعمال کریں",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "{{hostname}} کے لیے ڈیفالٹ موڈ استعمال کریں",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "عناصر چھپانے کے وہ اصول جو آپ نے “چنیں” سے بنائے، سائٹ کے لحاظ سے گروپ کیے گئے۔ ٹول بار پاپ اپ سے کوئی عنصر چنیں، یا نیچے کوئی سائٹ شامل کریں۔",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "سائٹ شامل کریں (مثلاً example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "اس موڈ کو ویب سائٹس پر ڈیٹا پڑھنے اور بدلنے کی اجازت درکار ہے، اس لیے موڈ نہیں بدلا۔ دوبارہ کوشش کے لیے اسے پھر منتخب کریں۔",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "بہترین کو اس سائٹ کا ڈیٹا پڑھنے کی اجازت درکار ہے۔ اجازت نہیں دی گئی، اس لیے موڈ نہیں بدلا۔ دوبارہ کوشش کے لیے بہترین کو پھر دبائیں۔",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "بہترین کو دبانے پر اس سائٹ کا ڈیٹا پڑھنے کی اجازت مانگی جائے گی۔",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "اشتہارات اور ٹریکرز کو بلاک کرتا ہے۔ کسی اجازت کی ضرورت نہیں۔",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "نظر آنے والے اشتہارات کو بھی چھپاتا ہے۔ اس سائٹ کو پڑھنے کی اجازت استعمال کرتا ہے۔",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "یہ سائٹ مکمل موڈ میں چل رہی ہے۔ تبدیل کرنے کے لیے بہترین دبائیں۔",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "یہ سائٹ مکمل موڈ میں چل رہی ہے۔",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "براؤزر بیک وقت زیادہ سے زیادہ {{count}} فلٹر کی فہرستوں کی اجازت دیتا ہے، اور آپ اس حد تک پہنچ چکے ہیں۔ دوسری فہرست منتخب کرنے کے لیے کوئی اور فہرست بند کریں۔",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "یہ آپ کی تمام موجودہ ترتیبات (فلٹرنگ موڈز، فلٹر کی فہرستیں، حسب ضرورت فلٹرز وغیرہ) کو فائل کے مواد سے بدل دیتا ہے۔ اسے کالعدم نہیں کیا جا سکتا۔ جاری رکھیں؟",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "بحال نہیں کیا جا سکا۔ Purgis Lite کی بنائی ہوئی بیک اپ فائل (JSON) منتخب کریں۔",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "ویب سائٹس پر ڈیٹا پڑھنے اور بدلنے کی اجازت درکار ہے۔ استعمال کے لیے بہترین موڈ منتخب کریں اور اجازت دیں۔",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "سلیکٹر شامل کریں (مثلاً .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "یہ درست ہوسٹ نیم نہیں ہے، اس لیے تبدیلی کالعدم کر دی گئی (مثلاً example.com)۔",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "اسے CSS سلیکٹر کے طور پر نہیں پڑھا جا سکا، اس لیے تبدیلی کالعدم کر دی گئی۔",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "کوئی قابل استعمال فلٹر نہیں ملا۔ “example.com##.ad-banner” جیسی لائنیں قبول کی جاتی ہیں۔",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "{{count}} فلٹرز شامل کیے گئے۔",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "“{{query}}” سے مطابقت رکھنے والی کوئی فلٹر فہرست نہیں ملی۔",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "تلاش صاف کریں",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "کوئی فلٹرنگ نہیں (کچھ بلاک نہیں ہوتا)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "مکمل (عمومی اشتہاری جگہیں بھی چھپاتا ہے)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "اشتہارات، ٹریکرز اور مزید کے لیے uBlock Origin کی معیاری فہرست۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "اشتہارات بلاک کرنے کے لیے وسیع پیمانے پر استعمال ہونے والی فہرست۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "ٹریکرز کی فہرست، EasyList بنانے والوں کی طرف سے۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe کی شائع کردہ اشتہاری اور ٹریکر ہوسٹ ناموں کی فہرست۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "مالویئر اور فشنگ جیسی خطرناک سائٹس کے لیے uBlock Origin کے فلٹرز۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "مالویئر پھیلانے کے لیے استعمال ہونے والے URLs کی URLhaus بلاک لسٹ۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "موبائل آلات پر اشتہارات کے لیے AdGuard اور uBlock Origin کے فلٹرز۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "ویب سائٹس سے آپ کے مقامی نیٹ ورک (LAN) کے آلات تک کنکشنز کو ہدف بناتی ہے۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URLs میں ٹریکنگ پیرامیٹرز کے لیے AdGuard اور uBlock Origin کے فلٹرز۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList کا وہ حصہ جو AI ویجٹس کو ہدف بناتا ہے۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "کوکیز کی رضامندی مانگنے والے نوٹسز کو ہدف بناتی ہے۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "صفحے کو ڈھانپنے والے نوٹسز (اوورلیز) کو ہدف بناتی ہے۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "سوشل میڈیا شیئر بٹن جیسے ویجٹس کو ہدف بناتی ہے۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "چیٹ باکس جیسے ویجٹس کو ہدف بناتی ہے۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "کسی اور زمرے میں نہ آنے والے دیگر پریشان کن عناصر کو ہدف بناتی ہے۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "اطلاعات بھیجنے کی اجازت مانگنے والے پاپ اپس کو ہدف بناتی ہے۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "AI سے متعلق بلاک لسٹ، جسے Stevo برقرار رکھتا ہے۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "ایسے فلٹرز کی فہرست جن کی ابھی جانچ جاری ہے۔",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "تبصرہ آن/آف کریں",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "کاپی کریں",
+    "description": "Purgis dashboard"
   }
 }

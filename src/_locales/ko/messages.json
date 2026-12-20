@@ -1319,6 +1319,366 @@
     "message": "웹사이트가 아님",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
   },
+  "dashboardUnsavedWarningHint": {
+    "message": "지금 나가면 변경 사항이 사라집니다.",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "동작",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "백업",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "자세히 알아보기",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "목록",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "텍스트로 편집",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "신뢰하는 사이트가 없습니다. “텍스트로 편집”으로 추가하거나 목록을 가져오세요.",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "삭제",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "{{name}} 삭제",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "올바르지 않음",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "이 사이트에서 Purgis 켜짐",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "이 사이트에서 Purgis 꺼짐",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "이 사이트 세부 설정",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "페이지 새로고침",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "닫기",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "선택",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "제거",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "신고",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "로그",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "자동",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "밝게",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "어둡게",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "URL 상세 정보 표시/숨기기",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "이 사이트는 {{listname}}에 등록되어 있습니다.",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "이 사이트는 차단 필터와 일치합니다.",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "기술 정보",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "이 목록의 홈페이지",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "삭제",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "이 사이트에서 Purgis 켜기 또는 끄기",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "이 페이지에서는 Purgis가 작동하지 않습니다",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "변경 사항을 적용하려면 페이지를 새로고침하세요",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "변경 사항이 저장되지 않았습니다. 브라우저를 다시 시작하면 사라집니다.",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "기본으로 켜짐",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "필요할 때만 차단",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "JavaScript가 없으면 작동하지 않는 페이지가 있습니다.",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "통계",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "연결 규칙",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "규칙 없음",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "아무것도 안 함",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "모든 사이트",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "이 사이트",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "settingsStatusHeading": {
+    "message": "보호 상태",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "사용 중인 필터 목록",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "목록 마지막 업데이트",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "신뢰하는 사이트",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "필터 목록 열기",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "광고나 이미지를 차단한 자리에 빈 상자가 남지 않습니다.",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "오른쪽 클릭 메뉴에서 요소 차단 등을 빠르게 실행합니다.",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "설정과 필터를 브라우저의 클라우드 동기화 저장소에 보관할 수 있습니다.",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "차단한 주소에 브라우저가 미리 연결하지 않도록 합니다.",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "링크를 클릭할 때 사이트로 전송되는 추적 핑을 차단합니다.",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "화상 통화 등의 기능으로 로컬 IP 주소가 알려지는 것을 막습니다.",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "CSP 위반 보고서가 사이트로 전송되지 않게 하여, 사이트가 무엇을 차단하는지 알기 어렵게 합니다.",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "별칭(CNAME) 뒤에 숨은 광고·추적기 도메인을 찾아 차단합니다.",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "내 규칙 등 고급 사용자용 화면과 기능을 표시합니다.",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "이 설정을 바꾸면 모든 사이트의 기본 동작이 달라집니다. 일부 사이트가 깨지거나 작동하지 않을 수 있습니다. 한 사이트만 바꾸려면 팝업의 스위치를 사용하세요.",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "켜면 광고 상자를 숨기는 필터가 모든 사이트에서 작동하지 않습니다.",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "설정한 크기보다 큰 이미지와 동영상을 불러오지 않습니다.",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "웹 폰트를 불러오지 않고 기기의 폰트로 텍스트를 표시합니다.",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "경고: 켜면 모든 사이트에서 JavaScript가 작동하지 않아 많은 사이트가 제대로 작동하지 않습니다.",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "사용자 지정 설정을 파일로 백업하거나, 파일에서 복원합니다.",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "복원할 수 없습니다. 백업 파일(텍스트 또는 JSON)을 선택하세요.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "복원할 수 없습니다. 파일을 읽을 수 없습니다.",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "복원할 수 없습니다. Purgis에서 만든 백업 파일을 선택하세요.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "복원하는 중에 문제가 발생했습니다. 백업 파일을 확인하고 다시 시도하세요.",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "고급",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "실행 취소",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "문제 신고",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "문서 열기",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "GitHub에서 질문하기",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "특정 웹사이트의 필터 문제(남아 있는 광고, 깨진 페이지 등)는 Purgis의 GitHub Issues에 신고해 주세요. <u>GitHub 계정이 필요합니다.</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "GitHub에 필터 문제 신고",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "GitHub에 버그 신고",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "웹의 필터 목록 안내 페이지 열기",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "이 목록의 설명 열기",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "사이트 추가",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "추가",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "호스트 이름이 올바르지 않습니다. 예: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}}은(는) 이미 목록에 있습니다.",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "삭제 예정",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "추가 예정",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "{{name}} 유지",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}}이(가) 삭제됩니다. 확정하려면 변경사항 적용을 누르세요.",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}}이(가) 목록으로 돌아왔습니다.",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}}이(가) 추가됩니다. 확정하려면 변경사항 적용을 누르세요.",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "내 필터",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "분류 없음",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "복원하는 중에 문제가 발생하여 설정이 일부만 바뀌었습니다. 몇 초 후 Purgis가 다시 시작됩니다. 백업 파일을 확인하고 다시 시도하세요.",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

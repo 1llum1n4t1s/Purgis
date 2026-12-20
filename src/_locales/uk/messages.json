@@ -1316,8 +1316,368 @@
     "description": "Link to the documentation in the About pane"
   },
   "popupNoWebsite": {
-    "message": "це не вебсайт",
+    "message": "Не вебсайт",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "dashboardUnsavedWarningHint": {
+    "message": "Якщо ви підете зараз, зміни буде втрачено.",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "Поведінка",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "Резервна копія",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "Докладніше",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "Список",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "Редагувати як текст",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "Білий список порожній. Додайте сайт через «Редагувати як текст» або імпортуйте список.",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "Вилучити",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "Вилучити {{name}}",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "Недійсний",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "Purgis увімкнено для цього сайту",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "Purgis вимкнено для цього сайту",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "Тонке налаштування цього сайту",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "Перезавантажити сторінку",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "Закрити",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "Вибрати",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "Прибрати",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "Звіт",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "Журнал",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "Авто",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "Світла",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "Темна",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "Показати або сховати деталі URL",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "Цей сайт є у списку {{listname}}.",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "Цей сайт відповідає фільтру блокування.",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "Технічні подробиці",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "Домашня сторінка цього списку",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "Вилучити",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "Увімкнути або вимкнути Purgis для цього сайту",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "Purgis не працює на цій сторінці",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "Перезавантажте сторінку, щоб застосувати зміни",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "Ці зміни не збережено. Їх буде втрачено після перезапуску браузера.",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "Увімкнено типово",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "Блокувати лише за потреби",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "Деякі сторінки не працюють без JavaScript.",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "Статистика",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "Правила з’єднань",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "Немає правила",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "Нічого не робити",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "Усі сайти",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "Цей сайт",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "settingsStatusHeading": {
+    "message": "Стан захисту",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "Використовуються списки фільтрів",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "Списки востаннє оновлено",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "Білий список",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "Відкрити списки фільтрів",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "Не залишає порожнього блоку там, де заблоковано рекламу чи зображення.",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "Швидко блокуйте елементи й не тільки через контекстне меню.",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "Дає змогу зберігати налаштування й фільтри у хмарному сховищі синхронізації вашого браузера.",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "Не дає браузеру заздалегідь під’єднуватися до адрес, які ви блокуєте.",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "Зупиняє надсилання на сайт відстежувальних запитів, коли ви натискаєте посилання.",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "Не дає дізнатися вашу локальну IP-адресу через відеодзвінки та подібні функції.",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "Не дозволяє надсилати сайтам звіти про порушення CSP, тож вони менше дізнаються про те, що ви блокуєте.",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "Знаходить і блокує домени реклами та стеження, приховані за псевдонімом (CNAME).",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "Показує «Мої правила» та інші екрани й функції для досвідчених користувачів.",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "Зміна цих параметрів змінює типову поведінку кожного сайту. Деякі сайти можуть виглядати зламаними або перестати працювати. Щоб змінити лише один сайт, скористайтеся перемикачами у спливному вікні.",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "Якщо ввімкнено, фільтри, що ховають рекламні блоки, перестають працювати на всіх сайтах.",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "Не дає завантажуватися зображенням і відео, більшим за заданий вами розмір.",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "Не завантажує вебшрифти й показує текст шрифтами вашого пристрою.",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "Увага: якщо ввімкнено, JavaScript перестає працювати на всіх сайтах, і багато сайтів не працюватимуть.",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "Створіть резервну копію власних налаштувань у файлі або відновіть власні налаштування з файлу.",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "Не вдалося відновити. Виберіть файл резервної копії (текстовий або JSON).",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "Не вдалося відновити. Файл не вдалося прочитати.",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "Не вдалося відновити. Виберіть файл резервної копії, створений Purgis.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "Під час відновлення сталася помилка. Перевірте файл резервної копії та спробуйте ще раз.",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "Додатково",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "Скасувати",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "Повідомити про проблему",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "Відкрити документацію",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "Запитати на GitHub",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "Повідомляйте про проблеми з фільтрами на певному вебсайті (залишилася реклама, зламана сторінка тощо) у GitHub Issues проєкту Purgis. <u>Потрібен обліковий запис GitHub.</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "Повідомити про проблему з фільтром на GitHub",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "Повідомити про помилку на GitHub",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "Відкрити сторінку про списки фільтрів з усього інтернету",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "Відкрити інструкції до цього списку",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "Додати сайт",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "Додати",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "Недійсне ім’я хоста. Приклад: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}} уже є у списку.",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "Буде вилучено",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "Буде додано",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "Залишити {{name}}",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}} буде вилучено. Натисніть «Застосувати зміни», щоб підтвердити.",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}} знову у списку.",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}} буде додано. Натисніть «Застосувати зміни», щоб підтвердити.",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "Мої фільтри",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "Без категорії",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "Під час відновлення сталася помилка, і налаштування було замінено лише частково. Purgis перезапуститься за кілька секунд. Перевірте файл резервної копії та спробуйте ще раз.",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
   "dummy": {
     "message": "Цей запис має бути останнім",

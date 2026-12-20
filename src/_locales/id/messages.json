@@ -1315,6 +1315,370 @@
     "message": "Documentation",
     "description": "Link to the documentation in the About pane"
   },
+  "dashboardUnsavedWarningHint": {
+    "message": "Jika Anda keluar sekarang, perubahan akan hilang.",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "Perilaku",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "Cadangan",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "Pelajari lebih lanjut",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "Daftar",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "Edit sebagai teks",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "Belum ada situs tepercaya. Tambahkan dengan \"Edit sebagai teks\", atau impor daftar.",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "Hapus",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "Hapus {{name}}",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "Tidak valid",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "Purgis aktif untuk situs ini",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "Purgis nonaktif untuk situs ini",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "Atur lebih rinci untuk situs ini",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "Muat ulang laman",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "Tutup",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "Pilih",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "Hapus",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "Lapor",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "Log",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "Otomatis",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "Terang",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "Gelap",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "Tampilkan atau sembunyikan detail URL",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "Situs ini terdaftar di {{listname}}.",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "Situs ini cocok dengan filter pemblokiran.",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "Detail teknis",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "Laman beranda daftar ini",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "Hapus",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "Aktifkan atau nonaktifkan Purgis untuk situs ini",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "Purgis tidak berfungsi di laman ini",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "Muat ulang laman untuk menerapkan perubahan Anda",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "Perubahan ini belum disimpan. Perubahan akan hilang saat browser dimulai ulang.",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "Aktif secara bawaan",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "Blokir hanya jika perlu",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "Beberapa laman tidak berfungsi tanpa JavaScript.",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "Statistik",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "Aturan koneksi",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "Tanpa aturan",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "Tidak melakukan apa-apa",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "Semua situs",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "Situs ini",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "popupNoWebsite": {
+    "message": "Bukan situs web",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "settingsStatusHeading": {
+    "message": "Status perlindungan",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "Daftar filter yang digunakan",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "Daftar terakhir diperbarui",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "Situs tepercaya",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "Buka daftar filter",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "Tidak menyisakan kotak kosong di tempat iklan atau gambar diblokir.",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "Blokir elemen dan lainnya dengan cepat dari menu klik kanan.",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "Memungkinkan Anda menyimpan pengaturan dan filter di penyimpanan sinkronisasi awan browser Anda.",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "Mencegah browser menyambung lebih awal ke alamat yang Anda blokir.",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "Menghentikan ping pelacakan yang dikirim ke situs saat Anda mengeklik pranala.",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "Mencegah alamat IP lokal Anda diketahui melalui panggilan video dan fitur serupa.",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "Menghentikan pengiriman laporan pelanggaran CSP ke situs, sehingga mereka tahu lebih sedikit tentang apa yang Anda blokir.",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "Menemukan domain iklan dan pelacak yang tersembunyi di balik alias (CNAME), lalu memblokirnya.",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "Menampilkan Aturan saya dan layar serta fitur lain untuk pengguna tingkat lanjut.",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "Mengubah ini akan mengubah perilaku bawaan semua situs. Beberapa situs mungkin tampak rusak atau berhenti berfungsi. Untuk mengubah satu situs saja, gunakan sakelar di popup.",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "Jika aktif, filter yang menyembunyikan kotak iklan berhenti bekerja di semua situs.",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "Mencegah gambar dan video yang lebih besar dari ukuran yang Anda tetapkan dimuat.",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "Tidak memuat fon web, dan menampilkan teks dengan fon perangkat Anda.",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "Peringatan: jika aktif, JavaScript berhenti bekerja di semua situs, dan banyak situs tidak akan berfungsi.",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "Cadangkan pengaturan khusus Anda ke berkas, atau pulihkan pengaturan khusus Anda dari berkas.",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "Tidak dapat memulihkan. Pilih berkas cadangan (teks atau JSON).",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "Tidak dapat memulihkan. Berkas tidak dapat dibaca.",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "Tidak dapat memulihkan. Pilih berkas cadangan yang dibuat oleh Purgis.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "Terjadi kesalahan saat memulihkan. Periksa berkas cadangan lalu coba lagi.",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "Tingkat lanjut",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "Urungkan",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "Laporkan masalah",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "Buka dokumentasi",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "Tanya di GitHub",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "Laporkan masalah filter pada situs web tertentu (iklan yang tersisa, laman rusak, dan sebagainya) di GitHub Issues Purgis. <u>Memerlukan akun GitHub.</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "Laporkan masalah filter di GitHub",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "Laporkan bug di GitHub",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "Buka laman tentang daftar filter dari seluruh web",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "Buka petunjuk daftar ini",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "Tambah situs",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "Tambah",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "Nama host tidak valid. Contoh: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}} sudah ada di daftar.",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "Akan dihapus",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "Akan ditambahkan",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "Pertahankan {{name}}",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}} akan dihapus. Tekan Terapkan perubahan untuk memastikannya.",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}} kembali ada di daftar.",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}} akan ditambahkan. Tekan Terapkan perubahan untuk memastikannya.",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "Filter saya",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "Tanpa kategori",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "Terjadi kesalahan saat memulihkan dan pengaturan hanya diganti sebagian. Purgis akan dimulai ulang dalam beberapa detik. Periksa berkas cadangan lalu coba lagi.",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
+  },
   "dummy": {
     "message": "Entri ini harus menjadi yang terakhir",
     "description": "so we dont need to deal with comma for last entry"

@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Pilih penapis di bawah untuk menyerlahkan elemen yang sepadan dalam laman web. Klik tong sampah untuk mengalih keluar penapis.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Kurang spesifik",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Lebih spesifik",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Tetapan ini diurus oleh pentadbir anda",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Buat asal pilihan",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Peraturan",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Perlindungan",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Paparan",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Tetapan setiap laman web",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Laman web yang mod penapisannya anda ubah daripada pop timbul bar alat. Tetapkan semula satu untuk mengikuti mod lalai sekali lagi.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Belum ada. Setiap laman web mengikuti mod lalai.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Guna lalai",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Guna mod lalai untuk {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Peraturan penyembunyian elemen yang anda buat dengan Pilih, dikumpulkan mengikut laman web. Pilih elemen daripada pop timbul bar alat, atau tambah laman web di bawah.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Tambah laman web (cth. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Mod ini memerlukan kebenaran untuk membaca dan mengubah data pada laman web, jadi mod tidak diubah. Pilih semula untuk mencuba lagi.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Optimum memerlukan kebenaran untuk membaca data laman web ini. Kebenaran tidak diberikan, jadi mod tidak berubah. Tekan Optimum sekali lagi untuk mencuba semula.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Menekan Optimum akan meminta kebenaran untuk membaca data laman web ini.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Menyekat iklan dan penjejak. Tiada kebenaran diperlukan.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Turut menyembunyikan iklan yang anda lihat. Menggunakan kebenaran untuk membaca laman web ini.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Laman web ini berjalan dalam mod Lengkap. Tekan Optimum untuk bertukar.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Laman web ini berjalan dalam mod Lengkap.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Pelayar membenarkan sehingga {{count}} senarai penapis pada satu masa, dan anda telah mencapai had itu. Matikan senarai lain untuk memilih yang berbeza.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Ini menggantikan semua tetapan semasa anda (mod penapisan, senarai penapis, penapis tersuai dan banyak lagi) dengan kandungan fail. Ia tidak boleh dibuat asal. Teruskan?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Tidak dapat memulihkan. Pilih fail sandaran (JSON) yang dibuat oleh Purgis Lite.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Memerlukan kebenaran untuk membaca dan mengubah data pada laman web. Pilih mod Optimum dan berikan kebenaran untuk menggunakannya.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Tambah pemilih (cth. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Itu bukan nama hos yang sah, jadi perubahan telah dibuat asal (cth. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Itu tidak dapat dibaca sebagai pemilih CSS, jadi perubahan telah dibuat asal.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Tiada penapis yang boleh digunakan ditemui. Baris seperti “example.com##.ad-banner” diterima.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "{{count}} penapis ditambah.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Tiada senarai penapis sepadan dengan “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Kosongkan carian",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "tiada penapisan (tiada apa disekat)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "lengkap (turut menyembunyikan slot iklan umum)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "Senarai standard uBlock Origin untuk iklan, penjejak dan banyak lagi.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Senarai yang digunakan secara meluas untuk menyekat iklan.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Senarai untuk penjejak, daripada pembuat EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Senarai nama hos iklan dan penjejak yang diterbitkan oleh Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Penapis uBlock Origin untuk laman web berbahaya seperti perisian hasad dan pancingan data.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Senarai sekatan URLhaus bagi URL yang digunakan untuk menyebarkan perisian hasad.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Penapis AdGuard dan uBlock Origin untuk iklan pada peranti mudah alih.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Menyasarkan sambungan daripada laman web ke peranti pada rangkaian setempat (LAN) anda.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Penapis AdGuard dan uBlock Origin untuk parameter penjejakan dalam URL.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Bahagian EasyList yang menyasarkan widget AI.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Menyasarkan notis yang meminta persetujuan untuk kuki.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Menyasarkan notis yang menutup halaman (tindanan).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Menyasarkan widget seperti butang kongsi media sosial.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Menyasarkan widget seperti kotak sembang.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Menyasarkan elemen mengganggu lain yang tidak sesuai dalam kategori lain.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Menyasarkan pop timbul yang meminta kebenaran untuk menghantar pemberitahuan.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Senarai sekatan berkaitan AI, diselenggara oleh Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Senarai penapis yang masih diuji.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Togol ulasan",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Salin",
+    "description": "Purgis dashboard"
   }
 }

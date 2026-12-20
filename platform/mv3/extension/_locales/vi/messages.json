@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Chọn một bộ lọc bên dưới để đánh dấu các phần tử phù hợp trong trang web. Nhấp vào thùng rác để xóa bộ lọc.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Ít cụ thể hơn",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Cụ thể hơn",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Cài đặt này do quản trị viên của bạn quản lý",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Hủy chọn",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Quy tắc",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Bảo vệ",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Hiển thị",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Cài đặt theo trang web",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Các trang web mà bạn đã đổi chế độ lọc từ cửa sổ bật lên trên thanh công cụ. Đặt lại một trang để nó dùng lại chế độ mặc định.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Chưa có. Mọi trang web đều dùng chế độ mặc định.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Dùng mặc định",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Dùng chế độ mặc định cho {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Các quy tắc ẩn phần tử bạn tạo bằng Chọn, nhóm theo trang web. Hãy chọn một phần tử từ cửa sổ bật lên trên thanh công cụ, hoặc thêm một trang web bên dưới.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Thêm trang web (vd. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Chế độ này cần quyền đọc và thay đổi dữ liệu trên các trang web nên chế độ chưa được đổi. Hãy chọn lại để thử lại.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Chế độ Tối ưu cần quyền đọc dữ liệu của trang web này. Quyền chưa được cấp nên chế độ không thay đổi. Hãy nhấn Tối ưu lần nữa để thử lại.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Nhấn Tối ưu sẽ yêu cầu quyền đọc dữ liệu của trang web này.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Chặn quảng cáo và trình theo dõi. Không cần cấp quyền.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Đồng thời ẩn các quảng cáo nhìn thấy được. Dùng quyền đọc trang web này.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Trang web này đang chạy ở chế độ Hoàn toàn. Nhấn Tối ưu để chuyển.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Trang web này đang chạy ở chế độ Hoàn toàn.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Trình duyệt cho phép tối đa {{count}} danh sách bộ lọc cùng lúc và bạn đã đạt giới hạn đó. Hãy tắt một danh sách khác để chọn danh sách mới.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Thao tác này sẽ thay toàn bộ cài đặt hiện tại của bạn (chế độ lọc, danh sách bộ lọc, bộ lọc tùy chỉnh, v.v.) bằng nội dung của tệp và không thể hoàn tác. Tiếp tục?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Không thể khôi phục. Hãy chọn một tệp sao lưu (JSON) do Purgis Lite tạo ra.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Cần quyền đọc và thay đổi dữ liệu trên các trang web. Hãy chọn chế độ Tối ưu và cấp quyền để sử dụng.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Thêm bộ chọn (vd. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Đó không phải là tên máy chủ hợp lệ nên thay đổi đã được hoàn tác (vd. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Không thể đọc đó là bộ chọn CSS nên thay đổi đã được hoàn tác.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Không tìm thấy bộ lọc dùng được. Các dòng như “example.com##.ad-banner” được chấp nhận.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "Đã thêm {{count}} bộ lọc.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Không có danh sách bộ lọc nào khớp với “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Xóa tìm kiếm",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "không lọc (không chặn gì)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "hoàn toàn (cũng ẩn các vị trí quảng cáo chung)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "Danh sách tiêu chuẩn của uBlock Origin cho quảng cáo, trình theo dõi và hơn thế nữa.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Danh sách được dùng rộng rãi để chặn quảng cáo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Danh sách về trình theo dõi, từ những người tạo ra EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Danh sách tên máy chủ quảng cáo và trình theo dõi do Peter Lowe công bố.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Bộ lọc của uBlock Origin cho các trang web nguy hiểm như mã độc và lừa đảo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Danh sách chặn của URLhaus gồm các URL dùng để phát tán mã độc.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Bộ lọc của AdGuard và uBlock Origin cho quảng cáo trên thiết bị di động.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Nhắm vào các kết nối từ trang web tới thiết bị trong mạng cục bộ (LAN) của bạn.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Bộ lọc của AdGuard và uBlock Origin cho các tham số theo dõi trong URL.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Phần của EasyList nhắm vào các widget AI.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Nhắm vào các thông báo yêu cầu đồng ý dùng cookie.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Nhắm vào các thông báo che phủ trang (lớp phủ).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Nhắm vào các widget như nút chia sẻ mạng xã hội.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Nhắm vào các widget như khung trò chuyện.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Nhắm vào các phần tử gây phiền khác không thuộc nhóm nào.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Nhắm vào các cửa sổ bật lên xin quyền gửi thông báo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Danh sách chặn liên quan đến AI, do Stevo duy trì.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Danh sách các bộ lọc vẫn đang được thử nghiệm.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Bật/tắt chú thích",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Sao chép",
+    "description": "Purgis dashboard"
   }
 }

@@ -1316,8 +1316,368 @@
     "description": "Link to the documentation in the About pane"
   },
   "popupNoWebsite": {
-    "message": "gjin website",
+    "message": "Gjin website",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "dashboardUnsavedWarningHint": {
+    "message": "As jo no fuortgean, geane de wizigingen ferlern.",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "Gedrach",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "Reservekopy",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "Mear ynformaasje",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "List",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "As tekst bewurkje",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "Gjin fertroude websites. Foegje der ien ta mei \"As tekst bewurkje\", of ymportearje in list.",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "Fuortsmite",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "{{name}} fuortsmite",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "Ûnjildich",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "Purgis is ynskeakele foar dizze website",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "Purgis is útskeakele foar dizze website",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "Dizze website ôfstelle",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "De side opnij laden",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "Slute",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "Kieze",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "Wiskje",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "Melde",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "Lochboek",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "Automatysk",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "Ljocht",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "Tsjuster",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "URL-details toane of ferstopje",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "Dizze website stiet yn {{listname}}.",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "Dizze website komt oerien mei in blokkearfilter.",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "Technyske details",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "Startside fan dizze list",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "Fuortsmite",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "Purgis foar dizze website yn- of útskeakelje",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "Purgis wurket net op dizze side",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "Laad de side opnij om jo wizigingen ta te passen",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "Dizze wizigingen binne net bewarre. Se gean ferlern as de browser opnij starte.",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "Standert ynskeakele",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "Allinnich blokkearje as it nedich is",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "Guon siden wurkje net sûnder JavaScript.",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "Statistiken",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "Ferbiningsregels",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "Gjin regel",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "Neat dwaan",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "Alle websites",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "Dizze website",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "settingsStatusHeading": {
+    "message": "Beskermingsstatus",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "Filterlisten yn gebrûk",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "Listen lêst bywurke",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "Fertroude websites",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "Filterlisten iepenje",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "Lit gjin lege romte efter wêr't in advertinsje of in ôfbylding blokkearre is.",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "Blokkearje flug eleminten en mear fia it rjochtsklikmenu.",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "Lit jo jo ynstellingen en filters bewarje yn it syngronisaasjeûnthâld fan jo browser yn 'e wolk.",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "Foarkomt dat de browser foarôf ferbining makket mei adressen dy't jo blokkearje.",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "Foarkomt de folchpings dy't nei in website stjoerd wurde as jo op in keppeling klikke.",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "Foarkomt dat jo lokale IP-adres bekend wurdt fia fideobellen en ferlykbere funksjes.",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "Foarkomt dat CSP-oertrêdingsrapporten nei websites stjoerd wurde, sadat sy minder witte oer wat jo blokkearje.",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "Fynt advertinsje- en trackerdomeinen dy't efter in alias (CNAME) ferstoppe sitte, en blokkearret se.",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "Toant Myn regels en oare skermen en funksjes foar betûfte brûkers.",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "As jo dizze ynstellingen wizigje, feroaret it standertgedrach fan elke website. Guon websites sjogge der miskien min út of wurkje net mear. Brûk de skeakelers yn it pop-upfinster om mar ien website te wizigjen.",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "As dit ynskeakele is, hâlde de filters dy't advertinsjefakken ferstopje op mei wurkjen op elke website.",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "Foarkomt dat ôfbyldings en fideo's grutter as de grutte dy't jo ynstelle laden wurde.",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "Laadt gjin weblettertypen en toant tekst mei de lettertypen fan jo apparaat.",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "Warskôging: as dit ynskeakele is, hâldt JavaScript op mei wurkjen op elke website, en wurkje in soad websites net mear.",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "Meitsje in reservekopy fan jo oanpaste ynstellingen nei in bestân, of werstel jo oanpaste ynstellingen út in bestân.",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "Werstellen mislearre. Kies in reservekopybestân (tekst of JSON).",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "Werstellen mislearre. It bestân koe net lêzen wurde.",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "Werstellen mislearre. Kies in reservekopybestân dat makke is troch Purgis.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "Der gie wat mis by it werstellen. Kontrolearje it reservekopybestân en probearje it opnij.",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "Avansearre",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "Ungedien meitsje",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "In probleem melde",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "Dokumintaasje iepenje",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "Freegje op GitHub",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "Meld filterproblemen op in bepaalde website (advertinsjes dy't oerbliuwe, in brekke side ensafuorthinne) yn de GitHub Issues fan Purgis. <u>Fereasket in GitHub-account.</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "In filterprobleem melde op GitHub",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "In bug melde op GitHub",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "De side oer filterlisten fan oeral op it web iepenje",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "De ynstruksjes fan dizze list iepenje",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "In website tafoegje",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "Tafoegje",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "De hostnamme is net jildich. Foarbyld: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}} stiet al yn de list.",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "Wurdt fuortsmiten",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "Wurdt tafoege",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "{{name}} behâlde",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}} wurdt fuortsmiten. Druk op Wizigingen tapasse om it definityf te meitsjen.",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}} stiet wer yn de list.",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}} wurdt tafoege. Druk op Wizigingen tapasse om it definityf te meitsjen.",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "Myn filters",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "Net yndield",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "Der gie wat mis by it werstellen en de ynstellingen binne mar foar in part ferfongen. Purgis start yn in pear sekonden opnij op. Kontrolearje it reservekopybestân en probearje it opnij.",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
   "dummy": {
     "message": "This entry must be the last one",

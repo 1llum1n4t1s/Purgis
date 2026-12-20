@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Vebsəhifədə uyğun gələn elementləri vurğulamaq üçün aşağıdan bir filtr seçin. Filtri silmək üçün çöp qutusuna klikləyin.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Daha az dəqiq",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Daha dəqiq",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Bu tənzimləməni administratorunuz idarə edir",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Seçimi geri al",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Qaydalar",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Qoruma",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Görünüş",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Sayta görə tənzimləmələr",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Alətlər panelindəki pəncərədən filtrləmə rejimini dəyişdirdiyiniz saytlar. Saytın yenidən standart rejimi izləməsi üçün onu sıfırlayın.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Hələ yoxdur. Bütün saytlar standart rejimi izləyir.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Standartı işlət",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "{{hostname}} üçün standart rejimi işlət",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "“Seç” ilə yaratdığınız elementləri gizlətmə qaydaları, saytlara görə qruplaşdırılıb. Alətlər panelindəki pəncərədən element seçin və ya aşağıda sayt əlavə edin.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Sayt əlavə et (məs. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Bu rejim veb-saytlardakı məlumatları oxumaq və dəyişdirmək üçün icazə tələb edir, ona görə rejim dəyişdirilmədi. Yenidən cəhd etmək üçün onu təkrar seçin.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "“Optimal” bu saytın məlumatlarını oxumaq üçün icazə tələb edir. İcazə verilmədi, ona görə rejim dəyişmədi. Yenidən cəhd etmək üçün “Optimal”a yenidən basın.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "“Optimal”a basdıqda bu saytın məlumatlarını oxumaq üçün icazə istənilir.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Reklamları və izləyiciləri əngəlləyir. İcazə tələb olunmur.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Görünən reklamları da gizlədir. Bu saytı oxumaq icazəsindən istifadə edir.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Bu sayt “Tam” rejimində işləyir. Keçmək üçün “Optimal”a basın.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Bu sayt “Tam” rejimində işləyir.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Brauzer eyni anda ən çox {{count}} filtr siyahısına icazə verir və siz həmin həddə çatmısınız. Başqa siyahı seçmək üçün digər siyahını söndürün.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Bu, bütün cari tənzimləmələrinizi (filtrləmə rejimləri, filtr siyahıları, fərdi filtrlər və s.) fayldakı məzmunla əvəz edir. Geri qaytarmaq mümkün deyil. Davam edilsin?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Bərpa etmək mümkün olmadı. Purgis Lite tərəfindən yaradılmış ehtiyat nüsxə faylı (JSON) seçin.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Veb-saytlardakı məlumatları oxumaq və dəyişdirmək üçün icazə tələb edir. Optimal rejimi seçin və istifadə üçün icazə verin.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Selektor əlavə et (məs. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Bu, düzgün host adı deyil, ona görə dəyişiklik geri alındı (məs. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Bu, CSS selektoru kimi oxuna bilmədi, ona görə dəyişiklik geri alındı.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "İstifadəyə yararlı filtr tapılmadı. “example.com##.ad-banner” kimi sətirlər qəbul edilir.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "{{count}} filtr əlavə olundu.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "“{{query}}” ilə uyğun gələn filtr siyahısı yoxdur.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Axtarışı təmizlə",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "filtrləmə yoxdur (heç nə əngəllənmir)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "tam (ümumi reklam yerlərini də gizlədir)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "Reklamlar, izləyicilər və daha çoxu üçün standart uBlock Origin siyahısı.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Reklamları əngəlləmək üçün geniş istifadə olunan siyahı.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList yaradıcılarından izləyicilər üçün siyahı.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe tərəfindən dərc olunan reklam və izləyici host adları siyahısı.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Zərərli proqram və fişinq kimi təhlükəli saytlar üçün uBlock Origin filtrləri.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Zərərli proqram yaymaq üçün istifadə olunan URL-lərin URLhaus əngəl siyahısı.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Mobil cihazlardakı reklamlar üçün AdGuard və uBlock Origin filtrləri.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Veb-saytlardan lokal şəbəkənizdəki (LAN) cihazlara bağlantıları hədəfləyir.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL-lərdəki izləmə parametrləri üçün AdGuard və uBlock Origin filtrləri.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList-in süni intellekt vidjetlərini hədəfləyən hissəsi.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Kuki-lərə razılıq istəyən bildirişləri hədəfləyir.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Səhifəni örtən bildirişləri (üst-üstə düşən pəncərələri) hədəfləyir.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Sosial şəbəkə paylaşma düymələri kimi vidjetləri hədəfləyir.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Çat qutuları kimi vidjetləri hədəfləyir.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Başqa kateqoriyaya aid olmayan digər narahatedici elementləri hədəfləyir.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Bildiriş göndərmək icazəsi istəyən pop-up-ları hədəfləyir.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo tərəfindən saxlanılan süni intellektlə bağlı əngəl siyahısı.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Hələ sınaqdan keçirilən filtrlər siyahısı.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Şərhi dəyişdir",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Kopyala",
+    "description": "Purgis dashboard"
   }
 }

@@ -1316,8 +1316,368 @@
     "description": "Link to the documentation in the About pane"
   },
   "popupNoWebsite": {
-    "message": "یک وب‌سایت نیست",
+    "message": "وب‌سایت نیست",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "dashboardUnsavedWarningHint": {
+    "message": "اگر اکنون خارج شوید، تغییرات از بین می‌رود.",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "رفتار",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "پشتیبان‌گیری",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "اطلاعات بیشتر",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "لیست",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "ویرایش به‌صورت متن",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "هیچ سایتی در لیست سپید نیست. با «ویرایش به‌صورت متن» یکی اضافه کنید یا یک لیست وارد کنید.",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "حذف",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "حذف {{name}}",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "نامعتبر",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "Purgis برای این سایت فعال است",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "Purgis برای این سایت غیرفعال است",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "تنظیم دقیق این سایت",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "بارگذاری مجدد صفحه",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "بستن",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "انتخاب",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "حذف",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "گزارش",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "واقعه‌نگار",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "خودکار",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "روشن",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "تاریک",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "نمایش یا پنهان کردن جزئیات URL",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "این سایت در {{listname}} فهرست شده است.",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "این سایت با یک فیلتر مسدودسازی مطابقت دارد.",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "جزئیات فنی",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "صفحه اصلی این لیست",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "حذف",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "روشن یا خاموش کردن Purgis برای این سایت",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "Purgis در این صفحه کار نمی‌کند",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "برای اعمال تغییرات، صفحه را دوباره بارگذاری کنید",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "این تغییرات ذخیره نشده‌اند. با راه‌اندازی مجدد مرورگر از بین می‌روند.",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "به‌صورت پیش‌فرض فعال",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "فقط در صورت نیاز مسدود شود",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "برخی صفحه‌ها بدون JavaScript کار نمی‌کنند.",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "آمار",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "قوانین اتصال",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "بدون قانون",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "هیچ کاری نکن",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "همه سایت‌ها",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "این سایت",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "settingsStatusHeading": {
+    "message": "وضعیت محافظت",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "لیست‌های فیلتر در حال استفاده",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "آخرین به‌روزرسانی لیست‌ها",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "لیست سپید",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "باز کردن لیست‌های فیلتر",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "جای خالی را در محل تبلیغ یا تصویر مسدودشده باقی نمی‌گذارد.",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "اِلمان‌ها و موارد دیگر را سریع از منوی راست‌کلیک مسدود کنید.",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "به شما امکان می‌دهد تنظیمات و فیلترهایتان را در فضای ذخیره‌سازی همگام‌سازی ابری مرورگر نگه دارید.",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "مرورگر را از اتصال پیشاپیش به نشانی‌هایی که مسدود کرده‌اید بازمی‌دارد.",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "از ارسال پینگ‌های ردیابی به سایت هنگام کلیک روی پیوند جلوگیری می‌کند.",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "از شناسایی نشانی IP محلی شما از طریق تماس‌های تصویری و قابلیت‌های مشابه جلوگیری می‌کند.",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "از ارسال گزارش‌های نقض CSP به سایت‌ها جلوگیری می‌کند تا کمتر بدانند چه چیزی را مسدود می‌کنید.",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "دامنه‌های تبلیغات و ردیاب‌هایی را که پشت یک نام مستعار (CNAME) پنهان شده‌اند پیدا و مسدود می‌کند.",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "قوانین من و دیگر صفحه‌ها و قابلیت‌های ویژه کاربران حرفه‌ای را نمایش می‌دهد.",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "تغییر این موارد رفتار پیش‌فرض همه سایت‌ها را تغییر می‌دهد. ممکن است برخی سایت‌ها خراب به نظر برسند یا کار نکنند. برای تغییر فقط یک سایت، از کلیدهای پنجره بازشو استفاده کنید.",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "در صورت فعال بودن، فیلترهایی که کادرهای تبلیغاتی را پنهان می‌کنند در همه سایت‌ها از کار می‌افتند.",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "از بارگذاری تصاویر و ویدیوهای بزرگ‌تر از اندازه‌ای که تعیین کرده‌اید جلوگیری می‌کند.",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "فونت‌های وب را بارگذاری نمی‌کند و متن را با فونت‌های دستگاه شما نشان می‌دهد.",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "هشدار: در صورت فعال بودن، JavaScript در همه سایت‌ها از کار می‌افتد و بسیاری از سایت‌ها درست کار نمی‌کنند.",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "از تنظیمات سفارشی خود در یک فایل پشتیبان بگیرید یا تنظیمات سفارشی خود را از یک فایل بازیابی کنید.",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "بازیابی انجام نشد. یک فایل پشتیبان (متنی یا JSON) انتخاب کنید.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "بازیابی انجام نشد. فایل خوانده نشد.",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "بازیابی انجام نشد. یک فایل پشتیبان ساخته‌شده توسط Purgis انتخاب کنید.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "هنگام بازیابی مشکلی پیش آمد. فایل پشتیبان را بررسی کنید و دوباره تلاش کنید.",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "پیشرفته",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "واگرد",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "گزارش یک مشکل",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "باز کردن مستندات",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "پرسش در GitHub",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "مشکلات فیلتر در یک وب‌سایت مشخص (تبلیغات باقی‌مانده، صفحه خراب و مانند آن) را در بخش Issues پروژه Purgis در GitHub گزارش دهید. <u>نیاز به حساب GitHub دارد.</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "گزارش مشکل فیلتر در GitHub",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "گزارش اشکال در GitHub",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "باز کردن صفحه درباره لیست‌های فیلتر از سراسر وب",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "باز کردن راهنمای این لیست",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "افزودن یک سایت",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "افزودن",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "نام میزبان معتبر نیست. نمونه: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}} از قبل در لیست است.",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "حذف خواهد شد",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "اضافه خواهد شد",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "نگه داشتن {{name}}",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}} حذف خواهد شد. برای نهایی کردن، «اعمال تغییرات» را فشار دهید.",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}} دوباره در لیست است.",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}} اضافه خواهد شد. برای نهایی کردن، «اعمال تغییرات» را فشار دهید.",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "فیلترهای من",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "دسته‌بندی‌نشده",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "هنگام بازیابی مشکلی پیش آمد و تنظیمات فقط تا حدی جایگزین شدند. Purgis چند ثانیه دیگر دوباره راه‌اندازی می‌شود. فایل پشتیبان را بررسی کنید و دوباره تلاش کنید.",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
   "dummy": {
     "message": "این باید آخرین مطلب باشد",

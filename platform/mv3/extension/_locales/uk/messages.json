@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Виберіть фільтр нижче, щоб підсвітити відповідні елементи на сторінці. Натисніть на кошик для видалення фільтра.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Менш конкретно",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Конкретніше",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Цим налаштуванням керує ваш адміністратор",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Скасувати вибір",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Правила",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Захист",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Вигляд",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Налаштування для сайтів",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Сайти, для яких ви змінили режим фільтрації у спливному вікні на панелі інструментів. Скиньте режим сайту, щоб він знову використовував типовий.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Поки немає. Усі сайти використовують типовий режим.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Типовий режим",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Використовувати типовий режим для {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Правила приховування елементів, створені за допомогою «Вибрати», згруповані за сайтами. Виберіть елемент у спливному вікні на панелі інструментів або додайте сайт нижче.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Додати сайт (напр. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Цей режим потребує дозволу читати й змінювати дані на вебсайтах, тому режим не змінено. Виберіть його ще раз, щоб повторити спробу.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Оптимальний режим потребує дозволу читати дані цього сайту. Дозвіл не надано, тому режим не змінено. Натисніть «Оптимальний» ще раз, щоб повторити спробу.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Після натискання «Оптимальний» буде запитано дозвіл читати дані цього сайту.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Блокує рекламу та стеження. Дозвіл не потрібен.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Також ховає видиму рекламу. Використовує дозвіл читати цей сайт.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Цей сайт працює в повному режимі. Натисніть «Оптимальний», щоб перемкнути.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Цей сайт працює в повному режимі.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Браузер дозволяє одночасно використовувати до {{count}} списків фільтрів, і ви досягли цього ліміту. Вимкніть інший список, щоб вибрати інший.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Це замінить усі ваші поточні налаштування (режими фільтрації, списки фільтрів, власні фільтри тощо) вмістом файлу. Скасувати це неможливо. Продовжити?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Не вдалося відновити. Виберіть файл резервної копії (JSON), створений Purgis Lite.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Потрібен дозвіл читати й змінювати дані на вебсайтах. Виберіть оптимальний режим і надайте дозвіл, щоб використовувати цю функцію.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Додати селектор (напр. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Це недійсне ім’я хоста, тому зміну скасовано (напр. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Не вдалося прочитати це як селектор CSS, тому зміну скасовано.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Придатних фільтрів не знайдено. Приймаються рядки на кшталт «example.com##.ad-banner».",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "Додано фільтрів: {{count}}.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Немає списків фільтрів, що відповідають «{{query}}».",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Очистити пошук",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "без фільтрування (нічого не блокується)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "повний (також ховає загальні рекламні місця)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "Стандартний список uBlock Origin для реклами, стеження й не тільки.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Поширений список для блокування реклами.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Список для блокування стеження від авторів EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Список імен хостів реклами та стеження, який публікує Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Фільтри uBlock Origin для небезпечних сайтів, як-от зі шкідливим ПЗ і фішингом.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Список блокування URLhaus для URL, що використовуються для поширення шкідливого ПЗ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Фільтри AdGuard і uBlock Origin для реклами на мобільних пристроях.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Націлений на з’єднання вебсайтів із пристроями у вашій локальній мережі (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Фільтри AdGuard і uBlock Origin для параметрів стеження в URL.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Частина EasyList, націлена на віджети ШІ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Націлений на сповіщення із запитом згоди на cookie.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Націлений на сповіщення, що перекривають сторінку (накладки).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Націлений на віджети, як-от кнопки поширення в соцмережах.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Націлений на віджети, як-от вікна чату.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Націлений на інші надокучливі елементи, що не підпадають під жодну іншу категорію.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Націлений на спливні вікна із запитом дозволу надсилати сповіщення.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Список блокування, пов’язаний зі ШІ, який веде Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Список фільтрів, які ще тестуються.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Перемкнути коментар",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Копіювати",
+    "description": "Purgis dashboard"
   }
 }

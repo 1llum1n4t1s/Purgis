@@ -1667,6 +1667,18 @@
     "message": "{{name}} を追加する予定にしました。「変更を適用」を押すと反映されます。",
     "description": "Announced after a trusted site was added to the list"
   },
+  "3pGroupUser": {
+    "message": "自分のフィルター",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "未分類",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "復元の途中でエラーが起きて、設定が一部だけ書き換わりました。数秒後に Purgis を再起動します。バックアップファイルの内容を確かめて、もう一度お試しください。",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

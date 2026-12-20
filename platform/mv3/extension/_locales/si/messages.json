@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "වෙබ් පිටුවේ ගැලපෙන මූලද්‍රව්‍ය උද්දීපනය කිරීමට පහත පෙරහනක් තෝරන්න. පෙරහනක් ඉවත් කිරීමට කුණු කූඩය ක්ලික් කරන්න.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "අඩු නිශ්චිත",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "වැඩි නිශ්චිත",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "මෙම සැකසුම ඔබගේ පරිපාලක විසින් කළමනාකරණය කරයි",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "තේරීම අහෝසි කරන්න",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "නීති",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "ආරක්ෂණය",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "සංදර්ශනය",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "අඩවි අනුව සැකසුම්",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "මෙවලම් තීරු උත්පතනයෙන් ඔබ පෙරීම් ප්‍රකාරය වෙනස් කළ අඩවි. පෙරනිමි ප්‍රකාරය නැවත අනුගමනය කිරීමට එකක් යළි සකසන්න.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "තවම නැත. සියලු අඩවි පෙරනිමි ප්‍රකාරය අනුගමනය කරයි.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "පෙරනිමිය භාවිතා කරන්න",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "{{hostname}} සඳහා පෙරනිමි ප්‍රකාරය භාවිතා කරන්න",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "ඔබ තෝරන්න මගින් සාදන ලද මූලද්‍රව්‍ය සැඟවීමේ නීති, අඩවි අනුව කාණ්ඩගත කර ඇත. මෙවලම් තීරු උත්පතනයෙන් මූලද්‍රව්‍යයක් තෝරන්න, නැතහොත් පහතින් අඩවියක් එක් කරන්න.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "අඩවියක් එක් කරන්න (උදා: example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "මෙම ප්‍රකාරයට වෙබ් අඩවි වල දත්ත කියවීමට සහ වෙනස් කිරීමට අවසරය අවශ්‍ය නිසා ප්‍රකාරය වෙනස් නොකෙරිණි. නැවත උත්සාහ කිරීමට එය නැවත තෝරන්න.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "ප්‍රශස්ත සඳහා මෙම අඩවියේ දත්ත කියවීමට අවසරය අවශ්‍යයි. එය ලබා දුන්නේ නැති නිසා ප්‍රකාරය වෙනස් නොවිණි. නැවත උත්සාහ කිරීමට ප්‍රශස්ත නැවත ඔබන්න.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "ප්‍රශස්ත ඔබන විට මෙම අඩවියේ දත්ත කියවීමට අවසරය ඉල්ලයි.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "දැන්වීම් සහ ලුහුබැඳීම් අවහිර කරයි. අවසරයක් අවශ්‍ය නැත.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "ඔබට පෙනෙන දැන්වීම් ද සඟවයි. මෙම අඩවිය කියවීමට ඇති අවසරය භාවිතා කරයි.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "මෙම අඩවිය සම්පූර්ණ ප්‍රකාරයෙන් ක්‍රියා කරයි. මාරු වීමට ප්‍රශස්ත ඔබන්න.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "මෙම අඩවිය සම්පූර්ණ ප්‍රකාරයෙන් ක්‍රියා කරයි.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "බ්‍රවුසරය එකවර පෙරහන් ලැයිස්තු {{count}} ක් දක්වා ඉඩ දෙන අතර ඔබ එම සීමාවට ළඟා වී ඇත. වෙනත් එකක් තේරීමට තවත් ලැයිස්තුවක් අබල කරන්න.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "මෙය ඔබගේ වත්මන් සියලු සැකසුම් (පෙරීම් ප්‍රකාර, පෙරහන් ලැයිස්තු, අභිරුචි පෙරහන් සහ තවත්) ගොනුවේ අන්තර්ගතයෙන් ප්‍රතිස්ථාපනය කරයි. එය අහෝසි කළ නොහැක. ඉදිරියට යන්නද?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "ප්‍රතිසාධනය කළ නොහැකි විය. Purgis Lite විසින් සාදන ලද උපස්ථ ගොනුවක් (JSON) තෝරන්න.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "වෙබ් අඩවි වල දත්ත කියවීමට සහ වෙනස් කිරීමට අවසරය අවශ්‍යයි. ප්‍රශස්ත ප්‍රකාරය තෝරා එය භාවිතා කිරීමට අවසරය ලබා දෙන්න.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "තෝරකයක් එක් කරන්න (උදා: .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "එය වලංගු සත්කාරක නාමයක් නොවන නිසා වෙනස්කම අහෝසි කරන ලදී (උදා: example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "එය CSS තෝරකයක් ලෙස කියවිය නොහැකි නිසා වෙනස්කම අහෝසි කරන ලදී.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "භාවිතා කළ හැකි පෙරහන් හමු නොවිණි. “example.com##.ad-banner” වැනි පේළි පිළිගනී.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "පෙරහන් {{count}} ක් එක් කරන ලදී.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "“{{query}}” ට ගැළපෙන පෙරහන් ලැයිස්තු නැත.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "සෙවුම හිස් කරන්න",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "පෙරීමක් නැත (කිසිවක් අවහිර නොකෙරේ)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "සම්පූර්ණ (සාමාන්‍ය දැන්වීම් ස්ථාන ද සඟවයි)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "දැන්වීම්, ලුහුබැඳීම් සහ තවත් දේ සඳහා සම්මත uBlock Origin ලැයිස්තුව.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "දැන්වීම් අවහිර කිරීම සඳහා බහුලව භාවිතා වන ලැයිස්තුවකි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList නිර්මාණකරුවන්ගෙන් ලුහුබැඳීම් සඳහා වන ලැයිස්තුවකි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe විසින් ප්‍රකාශයට පත් කරන දැන්වීම් සහ ලුහුබැඳීම් සත්කාරක නාම ලැයිස්තුවකි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "අනිෂ්ට මෘදුකාංග සහ ෆිෂින් වැනි භයානක අඩවි සඳහා uBlock Origin පෙරහන්.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "අනිෂ්ට මෘදුකාංග බෙදාහැරීමට භාවිතා කරන URL වල URLhaus අවහිර ලැයිස්තුව.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "ජංගම උපාංගවල දැන්වීම් සඳහා AdGuard සහ uBlock Origin පෙරහන්.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "වෙබ් අඩවි වලින් ඔබගේ දේශීය ජාලයේ (LAN) උපාංග වෙත සම්බන්ධතා ඉලක්ක කරයි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL වල ඇති ලුහුබැඳීමේ පරාමිති සඳහා AdGuard සහ uBlock Origin පෙරහන්.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "AI විජට් ඉලක්ක කරන EasyList හි කොටස.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "කුකී සඳහා කැමැත්ත ඉල්ලන දැනුම්දීම් ඉලක්ක කරයි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "පිටුව වසා ඇති දැනුම්දීම් (උඩුගත) ඉලක්ක කරයි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "සමාජ මාධ්‍ය බෙදාගැනීමේ බොත්තම් වැනි විජට් ඉලක්ක කරයි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "චැට් කොටු වැනි විජට් ඉලක්ක කරයි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "වෙනත් කිසිදු ප්‍රවර්ගයකට නොගැළපෙන අනෙකුත් කරදරකාරී මූලද්‍රව්‍ය ඉලක්ක කරයි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "දැනුම්දීම් යැවීමට අවසරය ඉල්ලන උත්පතන ඉලක්ක කරයි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo විසින් නඩත්තු කරන AI ආශ්‍රිත අවහිර ලැයිස්තුවකි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "තවමත් පරීක්ෂා කරමින් පවතින පෙරහන් ලැයිස්තුවකි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "අදහස ටොගල් කරන්න",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "පිටපත් කරන්න",
+    "description": "Purgis dashboard"
   }
 }

@@ -1315,6 +1315,370 @@
     "message": "డాక్యుమెంటేషన్",
     "description": "Link to the documentation in the About pane"
   },
+  "dashboardUnsavedWarningHint": {
+    "message": "మీరు ఇప్పుడు వెళ్ళిపోతే, మార్పులు పోతాయి.",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "ప్రవర్తన",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "బ్యాకప్",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "మరింత తెలుసుకోండి",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "జాబితా",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "వచనంగా సవరించండి",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "నమ్మే సైట్లు ఏవీ లేవు. “వచనంగా సవరించండి” ద్వారా ఒకదాన్ని జోడించండి, లేదా జాబితాను దిగుమతి చేయండి.",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "తొలగించు",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "{{name}}ను తొలగించు",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "చెల్లనిది",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "ఈ సైట్‌లో Purgis ఆన్‌లో ఉంది",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "ఈ సైట్‌లో Purgis ఆఫ్‌లో ఉంది",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "ఈ సైట్‌ను సర్దుబాటు చేయండి",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "పేజీని మళ్ళీ లోడ్ చేయండి",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "మూసివేయి",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "ఎంచు",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "జాప్",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "నివేదిక",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "చిట్టా",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "ఆటో",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "లేత",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "ముదురు",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "URL వివరాలను చూపించు లేదా దాచు",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "ఈ సైట్ {{listname}}లో ఉంది.",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "ఈ సైట్ ఒక నిరోధక ఫిల్టర్‌కు సరిపోలుతోంది.",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "సాంకేతిక వివరాలు",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "ఈ జాబితా హోమ్ పేజీ",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "తొలగించు",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "ఈ సైట్‌లో Purgisను ఆన్ లేదా ఆఫ్ చేయండి",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "ఈ పేజీలో Purgis పనిచేయదు",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "మీ మార్పులు వర్తించడానికి పేజీని మళ్ళీ లోడ్ చేయండి",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "ఈ మార్పులు భద్రపరచబడలేదు. బ్రౌజర్ మళ్ళీ ప్రారంభమైనప్పుడు అవి పోతాయి.",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "డిఫాల్ట్‌గా ఆన్",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "అవసరమైనప్పుడు మాత్రమే నిరోధించు",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "JavaScript లేకుండా కొన్ని పేజీలు పనిచేయవు.",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "గణాంకాలు",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "అనుసంధాన నియమాలు",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "నియమం లేదు",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "ఏమీ చేయవద్దు",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "అన్ని సైట్లు",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "ఈ సైట్",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "popupNoWebsite": {
+    "message": "వెబ్‌సైట్ కాదు",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "settingsStatusHeading": {
+    "message": "రక్షణ స్థితి",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "వాడుకలో ఉన్న వడపోత జాబితాలు",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "జాబితాలు చివరిగా నవీకరించినది",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "నమ్మే సైట్లు",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "వడపోత జాబితాలను తెరవండి",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "ప్రకటన లేదా చిత్రం నిరోధించబడిన చోట ఖాళీ పెట్టె మిగలదు.",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "రైట్-క్లిక్ మెనూ నుండి అంశాలను, ఇంకా మరిన్నింటిని వేగంగా నిరోధించండి.",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "మీ సెట్టింగ్‌లు మరియు ఫిల్టర్లను మీ బ్రౌజర్ క్లౌడ్ సింక్ నిల్వలో ఉంచుకోవడానికి వీలు కల్పిస్తుంది.",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "మీరు నిరోధించిన చిరునామాలకు బ్రౌజర్ ముందుగానే అనుసంధానం కాకుండా ఆపుతుంది.",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "మీరు లింక్‌ను క్లిక్ చేసినప్పుడు సైట్‌కు వెళ్ళే ట్రాకింగ్ పింగ్‌లను ఆపుతుంది.",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "వీడియో కాల్స్ మరియు ఇలాంటి ఫీచర్ల ద్వారా మీ స్థానిక IP చిరునామా తెలియకుండా ఉంచుతుంది.",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "CSP ఉల్లంఘన నివేదికలు సైట్లకు వెళ్ళకుండా ఆపుతుంది, తద్వారా మీరు ఏమి నిరోధిస్తున్నారో వాటికి తక్కువగా తెలుస్తుంది.",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "మారుపేరు (CNAME) వెనుక దాగి ఉన్న ప్రకటన మరియు ట్రాకర్ డొమైన్లను కనుగొని, వాటిని నిరోధిస్తుంది.",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "నా నియమాలు మరియు నిపుణ వినియోగదారుల కోసం ఇతర స్క్రీన్లు, ఫీచర్లను చూపిస్తుంది.",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "వీటిని మార్చడం వల్ల ప్రతి సైట్ యొక్క డిఫాల్ట్ ప్రవర్తన మారుతుంది. కొన్ని సైట్లు చెడిపోయినట్లు కనిపించవచ్చు లేదా పనిచేయకపోవచ్చు. ఒక్క సైట్‌ను మాత్రమే మార్చడానికి, పాప్-అప్‌లోని స్విచ్‌లను ఉపయోగించండి.",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "ఆన్ చేసినప్పుడు, ప్రకటన పెట్టెలను దాచే ఫిల్టర్లు ప్రతి సైట్‌లో పనిచేయడం ఆగిపోతాయి.",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "మీరు సెట్ చేసిన పరిమాణం కన్నా పెద్ద చిత్రాలు, వీడియోలు లోడ్ కాకుండా ఆపుతుంది.",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "వెబ్ ఫాంట్‌లను లోడ్ చేయదు, మీ పరికరంలోని ఫాంట్‌లతో వచనాన్ని చూపిస్తుంది.",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "హెచ్చరిక: ఆన్ చేసినప్పుడు, ప్రతి సైట్‌లో JavaScript పనిచేయదు, మరియు చాలా సైట్లు పనిచేయవు.",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "మీ అనుకూల సెట్టింగ్‌లను ఫైల్‌కు బ్యాకప్ చేయండి, లేదా ఫైల్ నుండి మీ అనుకూల సెట్టింగ్‌లను పునరుద్ధరించండి.",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "పునరుద్ధరించలేకపోయాము. బ్యాకప్ ఫైల్‌ను (టెక్స్ట్ లేదా JSON) ఎంచుకోండి.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "పునరుద్ధరించలేకపోయాము. ఫైల్‌ను చదవలేకపోయాము.",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "పునరుద్ధరించలేకపోయాము. Purgis తయారుచేసిన బ్యాకప్ ఫైల్‌ను ఎంచుకోండి.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "పునరుద్ధరించేటప్పుడు ఏదో తప్పు జరిగింది. బ్యాకప్ ఫైల్‌ను తనిఖీ చేసి, మళ్ళీ ప్రయత్నించండి.",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "అధునాతన",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "చర్య రద్దు",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "సమస్యను నివేదించండి",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "డాక్యుమెంటేషన్‌ను తెరవండి",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "GitHubలో అడగండి",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "ఒక నిర్దిష్ట వెబ్‌సైట్‌లోని ఫిల్టర్ సమస్యలను (మిగిలిపోయిన ప్రకటనలు, పనిచేయని పేజీ వంటివి) Purgis యొక్క GitHub Issuesలో నివేదించండి. <u>GitHub ఖాతా అవసరం.</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "GitHubలో ఫిల్టర్ సమస్యను నివేదించండి",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "GitHubలో బగ్‌ను నివేదించండి",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "వెబ్ నలుమూలల నుండి వచ్చిన వడపోత జాబితాల గురించిన పేజీని తెరవండి",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "ఈ జాబితా సూచనలను తెరవండి",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "సైట్‌ను జోడించండి",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "జోడించు",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "హోస్ట్ పేరు చెల్లదు. ఉదాహరణ: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}} ఇప్పటికే జాబితాలో ఉంది.",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "తొలగించబడుతుంది",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "జోడించబడుతుంది",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "{{name}}ను ఉంచు",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}} తొలగించబడుతుంది. దీన్ని ఖరారు చేయడానికి “మార్పులను భద్రపరచు” నొక్కండి.",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}} మళ్ళీ జాబితాలో ఉంది.",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}} జోడించబడుతుంది. దీన్ని ఖరారు చేయడానికి “మార్పులను భద్రపరచు” నొక్కండి.",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "నా ఫిల్టర్లు",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "వర్గీకరించనివి",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "పునరుద్ధరించేటప్పుడు ఏదో తప్పు జరిగింది, సెట్టింగ్‌లు పాక్షికంగా మాత్రమే మారాయి. Purgis కొన్ని సెకన్లలో మళ్ళీ ప్రారంభమవుతుంది. బ్యాకప్ ఫైల్‌ను తనిఖీ చేసి, మళ్ళీ ప్రయత్నించండి.",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
+  },
   "dummy": {
     "message": "ఇది అంతిమంగా వుండాల్సిన నమోదు",
     "description": "so we dont need to deal with comma for last entry"

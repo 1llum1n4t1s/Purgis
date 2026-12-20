@@ -1315,6 +1315,370 @@
     "message": "ஆவணமாக்கல்",
     "description": "Link to the documentation in the About pane"
   },
+  "dashboardUnsavedWarningHint": {
+    "message": "இப்போது வெளியேறினால், மாற்றங்கள் இழக்கப்படும்.",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "நடத்தை",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "காப்புப் பிரதி",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "மேலும் அறிக",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "பட்டியல்",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "உரையாகத் திருத்து",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "நம்பகமான தளங்கள் எதுவும் இல்லை. “உரையாகத் திருத்து” மூலம் ஒன்றைச் சேர்க்கவும், அல்லது பட்டியலை இறக்குமதி செய்யவும்.",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "அகற்று",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "{{name}} ஐ அகற்று",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "தவறானது",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "இந்தத் தளத்திற்கு Purgis இயக்கத்தில் உள்ளது",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "இந்தத் தளத்திற்கு Purgis முடக்கத்தில் உள்ளது",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "இந்தத் தளத்தைத் துல்லியமாக அமைக்கவும்",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "பக்கத்தை மீண்டும் ஏற்று",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "மூடு",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "தேர்வு",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "நீக்கு",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "புகார்",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "பதிகை",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "தானியங்கி",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "ஒளி",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "இருள்",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "URL விவரங்களைக் காட்டு அல்லது மறை",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "இந்தத் தளம் {{listname}} இல் உள்ளது.",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "இந்தத் தளம் ஒரு தடுப்பு வடிகட்டியுடன் பொருந்துகிறது.",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "தொழில்நுட்ப விவரங்கள்",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "இந்தப் பட்டியலின் முகப்புப் பக்கம்",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "அகற்று",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "இந்தத் தளத்திற்கு Purgis ஐ இயக்கு அல்லது முடக்கு",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "இந்தப் பக்கத்தில் Purgis செயல்படாது",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "மாற்றங்களைப் பயன்படுத்த பக்கத்தை மீண்டும் ஏற்றவும்",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "இந்த மாற்றங்கள் சேமிக்கப்படவில்லை. உலாவி மறுதொடக்கம் செய்யப்படும்போது அவை இழக்கப்படும்.",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "இயல்பாக இயக்கத்தில்",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "தேவைப்படும்போது மட்டும் தடு",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "JavaScript இல்லாமல் சில பக்கங்கள் செயல்படாது.",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "புள்ளிவிவரங்கள்",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "இணைப்பு விதிகள்",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "விதி இல்லை",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "எதுவும் செய்யாதே",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "அனைத்துத் தளங்கள்",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "இந்தத் தளம்",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "popupNoWebsite": {
+    "message": "இணையதளம் அல்ல",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "settingsStatusHeading": {
+    "message": "பாதுகாப்பு நிலை",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "பயன்பாட்டில் உள்ள வடிகட்டி பட்டியல்கள்",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "பட்டியல்கள் கடைசியாகப் புதுப்பிக்கப்பட்டது",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "நம்பகமான தளங்கள்",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "வடிகட்டி பட்டியல்களைத் திற",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "விளம்பரம் அல்லது படம் தடுக்கப்பட்ட இடத்தில் வெற்றுப் பெட்டியை விடாது.",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "வலது-கிளிக் பட்டியலிலிருந்து உறுப்புகளையும் பலவற்றையும் விரைவாகத் தடுக்கவும்.",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "உங்கள் அமைப்புகளையும் வடிகட்டிகளையும் உங்கள் உலாவியின் மேகக்கணி ஒத்திசைவுச் சேமிப்பகத்தில் வைத்திருக்க உதவுகிறது.",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "நீங்கள் தடுக்கும் முகவரிகளுடன் உலாவி முன்கூட்டியே இணைவதைத் தடுக்கிறது.",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "நீங்கள் ஒரு இணைப்பைக் கிளிக் செய்யும்போது தளத்திற்கு அனுப்பப்படும் கண்காணிப்பு பிங்குகளை நிறுத்துகிறது.",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "வீடியோ அழைப்புகள் மற்றும் அது போன்ற அம்சங்கள் மூலம் உங்கள் உள்ளூர் IP முகவரி அறியப்படுவதைத் தடுக்கிறது.",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "CSP மீறல் அறிக்கைகள் தளங்களுக்கு அனுப்பப்படுவதை நிறுத்துகிறது, இதனால் நீங்கள் எதைத் தடுக்கிறீர்கள் என்பதை அவை குறைவாகவே அறியும்.",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "மாற்றுப்பெயருக்குப் (CNAME) பின்னால் மறைந்துள்ள விளம்பர மற்றும் கண்காணிப்பு ஆள்களங்களைக் கண்டறிந்து தடுக்கிறது.",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "என் விதிமுறைகள் மற்றும் மேம்பட்ட பயனர்களுக்கான பிற திரைகள், அம்சங்களைக் காட்டுகிறது.",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "இவற்றை மாற்றினால் எல்லாத் தளங்களின் இயல்பு நடத்தையும் மாறும். சில தளங்கள் சரியாகத் தெரியாமல் போகலாம் அல்லது செயல்படாமல் போகலாம். ஒரு தளத்தை மட்டும் மாற்ற, பாப்-அப் சாளரத்தில் உள்ள சுவிட்சுகளைப் பயன்படுத்தவும்.",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "இயக்கத்தில் இருக்கும்போது, விளம்பரப் பெட்டிகளை மறைக்கும் வடிகட்டிகள் எல்லாத் தளங்களிலும் செயல்படாது.",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "நீங்கள் அமைத்த அளவை விடப் பெரிய படங்களும் காணொளிகளும் ஏற்றப்படுவதைத் தடுக்கிறது.",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "இணைய எழுத்துருக்களை ஏற்றாது, உங்கள் சாதனத்தின் எழுத்துருக்களில் உரையைக் காட்டும்.",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "எச்சரிக்கை: இயக்கத்தில் இருக்கும்போது, எல்லாத் தளங்களிலும் JavaScript செயல்படாது, பல தளங்களும் செயல்படாமல் போகும்.",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "உங்கள் தனிப்பயன் அமைப்புகளை ஒரு கோப்பில் காப்புப் பிரதி எடுக்கவும், அல்லது ஒரு கோப்பிலிருந்து மீட்டெடுக்கவும்.",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "மீட்டெடுக்க முடியவில்லை. காப்புப் பிரதிக் கோப்பைத் (உரை அல்லது JSON) தேர்ந்தெடுக்கவும்.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "மீட்டெடுக்க முடியவில்லை. கோப்பைப் படிக்க இயலவில்லை.",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "மீட்டெடுக்க முடியவில்லை. Purgis உருவாக்கிய காப்புப் பிரதிக் கோப்பைத் தேர்ந்தெடுக்கவும்.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "மீட்டெடுக்கும்போது ஏதோ தவறு நடந்தது. காப்புப் பிரதிக் கோப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "மேம்பட்டவை",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "செயல்தவிர்",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "சிக்கலைப் புகாரளி",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "ஆவணங்களைத் திற",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "GitHub இல் கேளுங்கள்",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "ஒரு குறிப்பிட்ட வலைத்தளத்தில் உள்ள வடிகட்டிச் சிக்கல்களை (எஞ்சிய விளம்பரங்கள், சிதைந்த பக்கம் போன்றவை) Purgis இன் GitHub Issues இல் புகாரளிக்கவும். <u>GitHub கணக்கு தேவை.</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "GitHub இல் வடிகட்டிச் சிக்கலைப் புகாரளி",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "GitHub இல் பிழையைப் புகாரளி",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "இணையம் முழுவதிலுமிருந்து வரும் வடிகட்டி பட்டியல்கள் பற்றிய பக்கத்தைத் திற",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "இந்தப் பட்டியலின் வழிமுறைகளைத் திற",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "ஒரு தளத்தைச் சேர்",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "சேர்",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "ஹோஸ்ட் பெயர் செல்லாதது. எடுத்துக்காட்டு: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}} ஏற்கனவே பட்டியலில் உள்ளது.",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "அகற்றப்படும்",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "சேர்க்கப்படும்",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "{{name}} ஐ வைத்திரு",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}} அகற்றப்படும். உறுதிப்படுத்த “மாற்றங்களைச் செயல்படுத்து” என்பதை அழுத்தவும்.",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}} மீண்டும் பட்டியலில் உள்ளது.",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}} சேர்க்கப்படும். உறுதிப்படுத்த “மாற்றங்களைச் செயல்படுத்து” என்பதை அழுத்தவும்.",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "என் வடிகட்டிகள்",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "வகைப்படுத்தப்படாதவை",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "மீட்டெடுக்கும்போது ஏதோ தவறு நடந்தது, அமைப்புகள் பகுதியளவு மட்டுமே மாற்றப்பட்டன. Purgis சில விநாடிகளில் மீண்டும் தொடங்கும். காப்புப் பிரதிக் கோப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

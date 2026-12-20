@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "選取下方的過濾器，以突顯網頁中符合條件的元素。按一下回收桶可移除過濾器。",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "更廣泛",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "更精確",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "此設定由您的管理員管理",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "復原選取",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "規則",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "防護",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "顯示",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "各網站設定",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "您在工具列彈出視窗中變更過過濾模式的網站。重設某個網站後，它將重新沿用預設模式。",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "尚無。所有網站均沿用預設模式。",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "使用預設值",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "對 {{hostname}} 使用預設模式",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "您用「選取」建立的元素隱藏規則，依網站分組。可在工具列彈出視窗中選取元素，或在下方新增網站。",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "新增網站（如 example.com）",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "此模式需要讀取和變更網站資料的權限，因此模式未變更。請再次選擇以重試。",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "「最佳」需要讀取此網站資料的權限。該權限未被授予，因此模式沒有改變。請再次按下「最佳」以重試。",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "按下「最佳」會要求讀取此網站資料的權限。",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "封鎖廣告和追蹤器。無需任何權限。",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "同時隱藏看得到的廣告。會使用讀取此網站的權限。",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "此網站正使用「完整」模式。按下「最佳」可切換。",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "此網站正使用「完整」模式。",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "瀏覽器最多允許同時使用 {{count}} 個過濾清單，您已達到上限。請關閉其他清單後再選擇新的清單。",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "這會用檔案中的內容取代您目前的所有設定（過濾模式、過濾清單、自訂過濾規則等），且無法復原。要繼續嗎？",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "無法還原。請選擇由 Purgis Lite 建立的備份檔案（JSON）。",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "需要讀取和變更網站資料的權限。請選擇「最佳」模式並授予該權限後再使用。",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "新增選擇器（如 .ad-banner）",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "這不是有效的主機名稱，變更已復原（如 example.com）。",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "無法將其辨識為 CSS 選擇器，變更已復原。",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "找不到可用的過濾規則。支援類似「example.com##.ad-banner」的行。",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "已新增 {{count}} 條過濾規則。",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "沒有符合「{{query}}」的過濾清單。",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "清除搜尋",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "不過濾（不封鎖任何內容）",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "完整（同時隱藏通用廣告版位）",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "uBlock Origin 的標準清單，用於封鎖廣告、追蹤器等。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "廣泛使用的廣告封鎖清單。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "由 EasyList 作者維護的追蹤器清單。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "由 Peter Lowe 發布的廣告和追蹤器主機名稱清單。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin 針對惡意軟體、網路釣魚等危險網站的過濾規則。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhaus 的惡意軟體散布網址封鎖清單。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard 和 uBlock Origin 針對行動裝置廣告的過濾規則。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "針對網站對區域網路（LAN）內裝置發起的連線。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard 和 uBlock Origin 針對網址中追蹤參數的過濾規則。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList 中針對 AI 小工具的部分。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "針對要求同意使用 Cookie 的提示。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "針對覆蓋頁面的提示（浮層）。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "針對社群媒體分享按鈕等小工具。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "針對聊天框等小工具。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "針對不屬於其他類別的惱人元素。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "針對請求傳送通知權限的彈出視窗。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "由 Stevo 維護的 AI 相關封鎖清單。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "仍在測試中的過濾規則清單。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "切換註解",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "複製",
+    "description": "Purgis dashboard"
   }
 }

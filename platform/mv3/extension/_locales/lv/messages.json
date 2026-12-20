@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Zemāk jāatlasa atlasītājs, lai tīmekļa lapā izceltu atbilstošos elementus. Klikšķināt uz atkritnes, lai noņemtu aizturētāju.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Mazāk konkrēts",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Konkrētāks",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Šo iestatījumu pārvalda jūsu administrators",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Atsaukt atlasi",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Noteikumi",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Aizsardzība",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Attēlojums",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Iestatījumi atsevišķām vietnēm",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Vietnes, kurām filtrēšanas režīmu mainījāt rīkjoslas uznirstošajā logā. Atiestatiet, lai atkal izmantotu noklusējuma režīmu.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Pagaidām nav. Visas vietnes izmanto noklusējuma režīmu.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Izmantot noklusējumu",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Izmantot noklusējuma režīmu vietnei {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Elementu slēpšanas noteikumi, ko izveidojāt ar „Atlasīt”, sagrupēti pa vietnēm. Atlasiet elementu rīkjoslas uznirstošajā logā vai pievienojiet vietni zemāk.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Pievienot vietni (piem., example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Šim režīmam nepieciešama atļauja lasīt un mainīt datus vietnēs, tāpēc režīms netika mainīts. Izvēlieties to vēlreiz, lai mēģinātu atkārtoti.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Režīmam „Labākais” nepieciešama atļauja lasīt šīs vietnes datus. Tā netika piešķirta, tāpēc režīms nemainījās. Nospiediet „Labākais” vēlreiz, lai mēģinātu atkārtoti.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Nospiežot „Labākais”, tiks lūgta atļauja lasīt šīs vietnes datus.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Bloķē reklāmas un izsekotājus. Atļauja nav nepieciešama.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Paslēpj arī redzamās reklāmas. Izmanto atļauju lasīt šo vietni.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Šī vietne darbojas režīmā „Pilnais”. Nospiediet „Labākais”, lai pārslēgtu.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Šī vietne darbojas režīmā „Pilnais”.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Pārlūks vienlaikus atļauj izmantot līdz {{count}} filtru sarakstiem, un jūs esat sasniedzis šo robežu. Izslēdziet citu sarakstu, lai izvēlētos citu.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Tas aizstās visus pašreizējos iestatījumus (filtrēšanas režīmus, filtru sarakstus, pielāgotos filtrus u. c.) ar faila saturu. To nevar atsaukt. Turpināt?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Neizdevās atjaunot. Izvēlieties Purgis Lite izveidotu rezerves kopijas failu (JSON).",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Nepieciešama atļauja lasīt un mainīt datus vietnēs. Izvēlieties režīmu „Labākais” un piešķiriet atļauju, lai to izmantotu.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Pievienot selektoru (piem., .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Tas nav derīgs resursdatora nosaukums, tāpēc izmaiņa tika atsaukta (piem., example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "To neizdevās nolasīt kā CSS selektoru, tāpēc izmaiņa tika atsaukta.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Derīgi filtri netika atrasti. Tiek pieņemtas rindas, piemēram, “example.com##.ad-banner”.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "Pievienoti filtri: {{count}}.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Nav filtru sarakstu, kas atbilstu “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Notīrīt meklēšanu",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "bez filtrēšanas (nekas netiek bloķēts)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "pilnais (paslēpj arī vispārīgas reklāmu vietas)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "Standarta uBlock Origin saraksts reklāmām, izsekotājiem un citam.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Plaši izmantots reklāmu bloķēšanas saraksts.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Izsekotāju saraksts no EasyList veidotājiem.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe publicēts reklāmu un izsekotāju resursdatoru nosaukumu saraksts.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin filtri bīstamām vietnēm, piemēram, ar ļaunprogrammatūru un pikšķerēšanu.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhaus bloķēšanas saraksts ar URL, ko izmanto ļaunprogrammatūras izplatīšanai.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard un uBlock Origin filtri reklāmām mobilajās ierīcēs.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Vērsts pret vietņu savienojumiem ar ierīcēm jūsu lokālajā tīklā (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard un uBlock Origin filtri URL izsekošanas parametriem.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList daļa, kas vērsta pret mākslīgā intelekta logrīkiem.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Vērsts pret paziņojumiem, kas lūdz piekrišanu sīkfailiem.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Vērsts pret paziņojumiem, kas aizsedz lapu (pārklājumiem).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Vērsts pret logrīkiem, piemēram, sociālo tīklu kopīgošanas pogām.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Vērsts pret logrīkiem, piemēram, tērzēšanas lodziņiem.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Vērsts pret citiem traucējošiem elementiem, kas neietilpst nevienā citā kategorijā.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Vērsts pret uznirstošajiem logiem, kas lūdz atļauju sūtīt paziņojumus.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Ar mākslīgo intelektu saistīts bloķēšanas saraksts, ko uztur Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Vēl testējamu filtru saraksts.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Pārslēgt komentāru",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Kopēt",
+    "description": "Purgis dashboard"
   }
 }

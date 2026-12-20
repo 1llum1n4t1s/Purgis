@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Dewiswch hidl isod i amlygu elfennau sy'n cyfateb yn y dudalen we. Cliciwch y bin sbwriel i dynnu hidl.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Llai penodol",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Mwy penodol",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Mae'r gosodiad hwn yn cael ei reoli gan eich gweinyddwr",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Dadwneud dewis",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Rheolau",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Amddiffyn",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Arddangos",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Gosodiadau fesul gwefan",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Gwefannau lle gwnaethoch newid y modd hidlo o ffenestr naid y bar offer. Ailosodwch un i ddilyn y modd diofyn eto.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Dim eto. Mae pob gwefan yn dilyn y modd diofyn.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Defnyddio'r diofyn",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Defnyddio'r modd diofyn ar gyfer {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Rheolau cuddio elfennau a wnaethoch gyda Dewis, wedi'u grwpio yn ôl gwefan. Dewiswch elfen o ffenestr naid y bar offer, neu ychwanegwch wefan isod.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Ychwanegu gwefan (e.e. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Mae'r modd hwn angen caniatâd i ddarllen a newid data ar wefannau, felly ni newidiwyd y modd. Dewiswch ef eto i roi cynnig arall arni.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Mae Priodol angen caniatâd i ddarllen data'r wefan hon. Ni chafodd ei roi, felly ni newidiodd y modd. Pwyswch Priodol eto i roi cynnig arall arni.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Mae pwyso Priodol yn gofyn am ganiatâd i ddarllen data'r wefan hon.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Yn rhwystro hysbysebion a thracwyr. Nid oes angen caniatâd.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Hefyd yn cuddio hysbysebion y gallwch eu gweld. Yn defnyddio'r caniatâd i ddarllen y wefan hon.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Mae'r wefan hon yn rhedeg yn y modd Cyflawn. Pwyswch Priodol i newid.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Mae'r wefan hon yn rhedeg yn y modd Cyflawn.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Mae'r porwr yn caniatáu hyd at {{count}} rhestr hidlo ar y tro, ac rydych wedi cyrraedd y terfyn hwnnw. Diffoddwch restr arall i ddewis un wahanol.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Mae hyn yn disodli eich holl osodiadau cyfredol (moddau hidlo, rhestri hidlo, hidlyddion personol a mwy) â chynnwys y ffeil. Ni ellir ei ddadwneud. Parhau?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Methu adfer. Dewiswch ffeil wrth gefn (JSON) a wnaed gan Purgis Lite.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Mae angen caniatâd i ddarllen a newid data ar wefannau. Dewiswch y modd Priodol a rhowch y caniatâd i'w ddefnyddio.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Ychwanegu dewisydd (e.e. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Nid yw hwnnw'n enw gwesteiwr dilys, felly cafodd y newid ei ddadwneud (e.e. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Ni ellid darllen hwnnw fel dewisydd CSS, felly cafodd y newid ei ddadwneud.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Ni chanfuwyd unrhyw hidlyddion defnyddiadwy. Derbynnir llinellau fel “example.com##.ad-banner”.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "Hidlyddion a ychwanegwyd: {{count}}.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Dim rhestri hidlo'n cyfateb i “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Clirio'r chwilio",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "dim hidlo (nid oes dim yn cael ei rwystro)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "cyflawn (hefyd yn cuddio mannau hysbysebu cyffredinol)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "Rhestr safonol uBlock Origin ar gyfer hysbysebion, tracwyr a mwy.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Rhestr a ddefnyddir yn eang i rwystro hysbysebion.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Rhestr ar gyfer tracwyr, gan wneuthurwyr EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Rhestr o enwau gwesteiwyr hysbysebion a thracwyr a gyhoeddir gan Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Hidlyddion uBlock Origin ar gyfer gwefannau peryglus fel maleiswedd a gwe-rwydo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Rhestr rwystro URLhaus o URLau a ddefnyddir i ddosbarthu maleiswedd.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Hidlyddion AdGuard ac uBlock Origin ar gyfer hysbysebion ar ddyfeisiau symudol.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Yn targedu cysylltiadau o wefannau i ddyfeisiau ar eich rhwydwaith lleol (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Hidlyddion AdGuard ac uBlock Origin ar gyfer paramedrau tracio mewn URLau.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Y rhan o EasyList sy'n targedu teclynnau AI.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Yn targedu hysbysiadau sy'n gofyn am gydsyniad i gwcis.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Yn targedu hysbysiadau sy'n gorchuddio'r dudalen (troshaenau).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Yn targedu teclynnau fel botymau rhannu cyfryngau cymdeithasol.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Yn targedu teclynnau fel blychau sgwrsio.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Yn targedu elfennau annifyr eraill nad ydynt yn ffitio unrhyw gategori arall.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Yn targedu ffenestri naid sy'n gofyn am ganiatâd i anfon hysbysiadau.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Rhestr rwystro sy'n gysylltiedig ag AI, a gynhelir gan Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Rhestr o hidlyddion sy'n dal i gael eu profi.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Toglo sylw",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Copïo",
+    "description": "Purgis dashboard"
   }
 }

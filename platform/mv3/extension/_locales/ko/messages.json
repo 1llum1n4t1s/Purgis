@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "아래의 필터를 선택하면 웹페이지의 일치하는 요소가 강조 표시됩니다. 필터를 삭제하려면 휴지통을 클릭합니다.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "덜 구체적",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "더 구체적",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "이 설정은 관리자가 관리합니다",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "선택 취소",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "규칙",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "보호",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "표시",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "사이트별 설정",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "툴바 팝업에서 필터링 모드를 바꾼 사이트입니다. 초기화하면 다시 기본 모드를 따릅니다.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "아직 없습니다. 모든 사이트가 기본 모드를 따릅니다.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "기본값 사용",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "{{hostname}}에 기본 모드 사용",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "선택 도구로 만든 요소 숨김 규칙을 사이트별로 묶어 보여 줍니다. 툴바 팝업에서 요소를 선택하거나 아래에서 사이트를 추가하세요.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "사이트 추가 (예: example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "이 모드에는 웹사이트의 데이터를 읽고 변경할 권한이 필요하여 모드가 바뀌지 않았습니다. 다시 선택하면 재시도합니다.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "최적 모드에는 이 사이트의 데이터를 읽을 권한이 필요합니다. 권한이 허용되지 않아 모드가 바뀌지 않았습니다. 다시 시도하려면 최적을 다시 누르세요.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "최적을 누르면 이 사이트의 데이터를 읽을 권한을 요청합니다.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "광고와 추적기를 차단합니다. 권한이 필요 없습니다.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "눈에 보이는 광고도 숨깁니다. 이 사이트를 읽는 권한을 사용합니다.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "이 사이트는 완전 모드로 작동 중입니다. 전환하려면 최적을 누르세요.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "이 사이트는 완전 모드로 작동 중입니다.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "브라우저는 필터 목록을 한 번에 최대 {{count}}개까지 허용하며, 그 한도에 도달했습니다. 다른 목록을 선택하려면 다른 목록을 끄세요.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "현재 설정(필터링 모드, 필터 목록, 사용자 지정 필터 등)이 모두 파일의 내용으로 바뀝니다. 되돌릴 수 없습니다. 계속할까요?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "복원할 수 없습니다. Purgis Lite에서 만든 백업 파일(JSON)을 선택하세요.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "웹사이트의 데이터를 읽고 변경할 권한이 필요합니다. 최적 모드를 선택하고 권한을 허용하세요.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "선택자 추가 (예: .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "올바른 호스트 이름이 아니므로 변경이 취소되었습니다 (예: example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "CSS 선택자로 읽을 수 없어 변경이 취소되었습니다.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "사용할 수 있는 필터가 없습니다. “example.com##.ad-banner” 같은 줄을 사용할 수 있습니다.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "필터 {{count}}개를 추가했습니다.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "“{{query}}”와(과) 일치하는 필터 목록이 없습니다.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "검색 지우기",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "필터링 없음 (아무것도 차단하지 않음)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "완전 (일반 광고 영역도 숨김)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "광고, 추적기 등을 위한 uBlock Origin 표준 목록입니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "광고 차단에 널리 쓰이는 목록입니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList 제작진이 만든 추적기 목록입니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe가 공개하는 광고 및 추적기 호스트 이름 목록입니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "멀웨어, 피싱 등 위험한 사이트를 위한 uBlock Origin 필터입니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "멀웨어 배포에 쓰이는 URL의 URLhaus 차단 목록입니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "모바일 기기의 광고를 위한 AdGuard 및 uBlock Origin 필터입니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "웹사이트에서 로컬 네트워크(LAN)의 기기로 향하는 연결을 대상으로 합니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL의 추적 매개변수를 위한 AdGuard 및 uBlock Origin 필터입니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "AI 위젯을 대상으로 하는 EasyList의 일부입니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "쿠키 동의를 요구하는 알림을 대상으로 합니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "페이지를 덮는 알림(오버레이)을 대상으로 합니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "소셜 미디어 공유 버튼 같은 위젯을 대상으로 합니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "채팅 상자 같은 위젯을 대상으로 합니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "다른 분류에 속하지 않는 기타 성가신 요소를 대상으로 합니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "알림 전송 권한을 요청하는 팝업을 대상으로 합니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo가 관리하는 AI 관련 차단 목록입니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "아직 테스트 중인 필터 목록입니다.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "주석 전환",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "복사",
+    "description": "Purgis dashboard"
   }
 }

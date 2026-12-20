@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "აირჩიეთ ქვემოთ ფილტრი შესაბამისი ნაწილების მოსანიშნად ვებგვერდზე. დაწკაპეთ სანაგვე ყუთი ფილტრის მოსაცილებლად.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "ნაკლებად ზუსტი",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "უფრო ზუსტი",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "ამ პარამეტრს თქვენი ადმინისტრატორი მართავს",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "შერჩევის გაუქმება",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "წესები",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "დაცვა",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "ჩვენება",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "საიტების პარამეტრები",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "საიტები, რომელთა გაფილტვრის რეჟიმი ხელსაწყოთა ზოლის ამომხტომიდან შეცვალეთ. საიტის ჩამოყრით ის ისევ ნაგულისხმევ რეჟიმს მიჰყვება.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "ჯერ არაფერია. ყველა საიტი ნაგულისხმევ რეჟიმს მიჰყვება.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "ნაგულისხმევის გამოყენება",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "ნაგულისხმევი რეჟიმის გამოყენება საიტზე {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "ნაწილების დამალვის წესები, რომლებიც შერჩევით შექმენით, საიტების მიხედვით დაჯგუფებული. ნაწილი აირჩიეთ ხელსაწყოთა ზოლის ამომხტომიდან ან ქვემოთ დაამატეთ საიტი.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "საიტის დამატება (მაგ. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "ამ რეჟიმს ვებსაიტებზე მონაცემების წაკითხვისა და შეცვლის ნებართვა სჭირდება, ამიტომ რეჟიმი არ შეიცვალა. ხელახლა სცადეთ მისი არჩევით.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "„წონასწორულს“ ამ საიტის მონაცემების წაკითხვის ნებართვა სჭირდება. ნებართვა არ მიცემულა, ამიტომ რეჟიმი არ შეიცვალა. ხელახლა სცადეთ „წონასწორულზე“ დაჭერით.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "„წონასწორულზე“ დაჭერისას მოგეთხოვებათ ამ საიტის მონაცემების წაკითხვის ნებართვა.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "ზღუდავს რეკლამებსა და მეთვალყურეებს. ნებართვა არ სჭირდება.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "მალავს ხილულ რეკლამებსაც. იყენებს ამ საიტის წაკითხვის ნებართვას.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "ეს საიტი „სრულ“ რეჟიმში მუშაობს. გადასართავად დააჭირეთ „წონასწორულს“.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "ეს საიტი „სრულ“ რეჟიმში მუშაობს.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "ბრაუზერი ერთდროულად მაქსიმუმ {{count}} ფილტრის სიას უშვებს და ეს ზღვარი მიღწეულია. სხვა სიის ასარჩევად გამორთეთ რომელიმე სხვა სია.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "ეს ჩაანაცვლებს თქვენს ყველა მიმდინარე პარამეტრს (გაფილტვრის რეჟიმებს, ფილტრის სიებს, მორგებულ ფილტრებს და სხვა) ფაილის შიგთავსით. მოქმედების გაუქმება შეუძლებელია. გავაგრძელოთ?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "აღდგენა ვერ მოხერხდა. აირჩიეთ Purgis Lite-ის მიერ შექმნილი მარქაფის ფაილი (JSON).",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "საჭიროა ვებსაიტებზე მონაცემების წაკითხვისა და შეცვლის ნებართვა. აირჩიეთ „წონასწორული“ რეჟიმი და მისი გამოსაყენებლად მიეცით ნებართვა.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "სელექტორის დამატება (მაგ. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "ეს ჰოსტის სწორი სახელი არ არის, ამიტომ ცვლილება გაუქმდა (მაგ. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "ეს ვერ წაიკითხა როგორც CSS სელექტორი, ამიტომ ცვლილება გაუქმდა.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "გამოსაყენებელი ფილტრები ვერ მოიძებნა. მიიღება ისეთი სტრიქონები, როგორიცაა „example.com##.ad-banner“.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "დაემატა {{count}} ფილტრი.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "„{{query}}“-ს ფილტრის არც ერთი სია არ ემთხვევა.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "ძიების გასუფთავება",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "ფილტრის გარეშე (არაფერი ზღუდავს)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "სრული (მალავს საერთო რეკლამის ადგილებსაც)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "uBlock Origin-ის სტანდარტული სია რეკლამების, მეთვალყურეებისა და სხვისთვის.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "რეკლამების შესაზღუდად ფართოდ გამოყენებული სია.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "მეთვალყურეებისთვის განკუთვნილი სია EasyList-ის შემქმნელებისგან.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe-ს მიერ გამოქვეყნებული რეკლამისა და მეთვალყურეების ჰოსტების სახელების სია.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin-ის ფილტრები სახიფათო საიტებისთვის, როგორიცაა მავნე პროგრამები და ფიშინგი.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhaus-ის შემზღუდავი სია იმ URL-ებისა, რომლებიც მავნე პროგრამების გასავრცელებლად გამოიყენება.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard-ისა და uBlock Origin-ის ფილტრები მობილურ მოწყობილობებზე რეკლამებისთვის.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "მიზანში იღებს ვებსაიტებიდან თქვენი ლოკალური ქსელის (LAN) მოწყობილობებთან კავშირებს.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard-ისა და uBlock Origin-ის ფილტრები URL-ებში თვალთვალის პარამეტრებისთვის.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList-ის ნაწილი, რომელიც AI ვიჯეტებს მიზანში იღებს.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "მიზანში იღებს ცნობებს, რომლებიც ფუნთუშებზე თანხმობას ითხოვს.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "მიზანში იღებს ცნობებს, რომლებიც გვერდს ფარავს (გადაფარვები).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "მიზანში იღებს ვიჯეტებს, როგორიცაა სოციალური ქსელების გაზიარების ღილაკები.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "მიზანში იღებს ვიჯეტებს, როგორიცაა ჩატის ფანჯრები.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "მიზანში იღებს სხვა შემაწუხებელ ნაწილებს, რომლებიც სხვა კატეგორიაში არ ჯდება.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "მიზანში იღებს ამომხტომებს, რომლებიც შეტყობინებების გაგზავნის ნებართვას ითხოვს.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "AI-სთან დაკავშირებული შემზღუდავი სია, რომელსაც Stevo წარმართავს.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "ფილტრების სია, რომელიც ჯერ გამოცდის პროცესშია.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "კომენტარის ჩართვა/გამორთვა",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "კოპირება",
+    "description": "Purgis dashboard"
   }
 }

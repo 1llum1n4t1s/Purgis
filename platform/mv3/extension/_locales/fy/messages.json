@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Selektearje hjirûnder in filter om oerienkommende eleminten yn de webside te markearjen. Klik op it jiskefet om in filter fuort te smiten.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Minder spesifyk",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Mear spesifyk",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Dizze ynstelling wurdt beheard troch jo behearder",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Kar ungedien meitsje",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Regels",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Beskerming",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Werjefte",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Ynstellingen per website",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Websites wêrfan jo de filtermodus wizige hawwe fia it pop-upfinster fan de arkbalke. Set der ien werom om wer de standertmodus te folgjen.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Noch gjin. Elke website folget de standertmodus.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Standert brûke",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "De standertmodus brûke foar {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Elemint-ferstopreglels dy't jo makke hawwe mei Kieze, groepearre per website. Kies in elemint út it pop-upfinster fan de arkbalke, of foegje hjirûnder in website ta.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "In website tafoegje (bgl. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Dizze modus hat tastimming nedich om gegevens op websites te lêzen en te wizigjen, dus de modus is net wizige. Selektearje him opnij om it nochris te besykjen.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Optimaal hat tastimming nedich om de gegevens fan dizze website te lêzen. Dy is net jûn, dus de modus is net wizige. Druk opnij op Optimaal om it nochris te besykjen.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "As jo op Optimaal drukke, wurdt der tastimming frege om de gegevens fan dizze website te lêzen.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Blokkearret advertinsjes en trackers. Gjin tastimming nedich.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Ferstoppet ek advertinsjes dy't jo sjen kinne. Brûkt de tastimming om dizze website te lêzen.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Dizze website wurket yn de modus Folslein. Druk op Optimaal om te wikseljen.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Dizze website wurket yn de modus Folslein.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "De browser stiet maksimaal {{count}} filterlisten tagelyk ta, en jo hawwe dy limyt berikt. Skeakelje in oare list út om in oare te kiezen.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Dit ferfangt al jo hjoeddeiske ynstellingen (filtermodi, filterlisten, oanpaste filters en mear) troch de ynhâld fan it bestân. It kin net ûngedien makke wurde. Trochgean?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Werstellen mislearre. Kies in reservekopybestân (JSON) dat makke is troch Purgis Lite.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Hat tastimming nedich om gegevens op websites te lêzen en te wizigjen. Kies de modus Optimaal en jou de tastimming om him te brûken.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "In selektor tafoegje (bgl. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Dat is gjin jildige hostnamme, dus de wiziging is ungedien makke (bgl. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Dat koe net as CSS-selektor lêzen wurde, dus de wiziging is ungedien makke.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Gjin brûkbere filters fûn. Rigels lykas \"example.com##.ad-banner\" wurde akseptearre.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "{{count}} filters tafoege.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Gjin filterlisten dy't oerienkomme mei \"{{query}}\".",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Sykopdracht wiskje",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "gjin filtering (der wurdt neat blokkearre)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "folslein (ferstoppet ek algemiene advertinsjeplakken)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "De standertlist fan uBlock Origin foar advertinsjes, trackers en mear.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "In breed brûkte list foar it blokkearjen fan advertinsjes.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "In list foar trackers, fan de makkers fan EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "In list mei hostnammen fan advertinsjes en trackers, publisearre troch Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin-filters foar gefaarlike websites lykas malware en phishing.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhaus-blokkearlist fan URL's dy't brûkt wurde om malware te fersprieden.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard- en uBlock Origin-filters foar advertinsjes op mobile apparaten.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Rjochtet him op ferbinings fan websites nei apparaten op jo lokale netwurk (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard- en uBlock Origin-filters foar folchparameters yn URL's.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "It part fan EasyList dat him rjochtet op AI-widgets.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Rjochtet him op meldingen dy't om tastimming foar cookies freegje.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Rjochtet him op meldingen dy't de side bedekke (overlays).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Rjochtet him op widgets lykas dielknoppen fan sosjale media.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Rjochtet him op widgets lykas chatfinsters.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Rjochtet him op oare ungeriifelike eleminten dy't yn gjin oare kategory passe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Rjochtet him op pop-ups dy't om tastimming freegje om meldingen te stjoeren.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "In blokkearlist oer AI, ûnderhâlden troch Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "In list mei filters dy't noch test wurde.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Kommentaar oan/út",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Kopiearje",
+    "description": "Purgis dashboard"
   }
 }

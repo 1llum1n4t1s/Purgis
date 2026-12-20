@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "เลือกตัวกรองด้านล่างเพื่อไฮไลต์องค์ประกอบที่ตรงกันในหน้าเว็บ คลิกที่ไอคอนถังขยะเพื่อลบตัวกรอง",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "เจาะจงน้อยลง",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "เจาะจงมากขึ้น",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "การตั้งค่านี้ถูกจัดการโดยผู้ดูแลระบบของคุณ",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "ยกเลิกการเลือก",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "กฎ",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "การป้องกัน",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "การแสดงผล",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "การตั้งค่าแยกตามเว็บไซต์",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "เว็บไซต์ที่คุณเปลี่ยนโหมดการกรองจากป๊อปอัปบนแถบเครื่องมือ รีเซ็ตเว็บไซต์ใดก็ได้เพื่อให้กลับไปใช้โหมดเริ่มต้นอีกครั้ง",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "ยังไม่มี ทุกเว็บไซต์ใช้โหมดเริ่มต้น",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "ใช้ค่าเริ่มต้น",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "ใช้โหมดเริ่มต้นสำหรับ {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "กฎซ่อนองค์ประกอบที่คุณสร้างด้วย “เลือก” จัดกลุ่มตามเว็บไซต์ เลือกองค์ประกอบจากป๊อปอัปบนแถบเครื่องมือ หรือเพิ่มเว็บไซต์ด้านล่าง",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "เพิ่มเว็บไซต์ (เช่น example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "โหมดนี้ต้องได้รับสิทธิ์อ่านและเปลี่ยนแปลงข้อมูลบนเว็บไซต์ จึงไม่ได้เปลี่ยนโหมด เลือกโหมดนี้อีกครั้งเพื่อลองใหม่",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "โหมดเหมาะสมที่สุดต้องได้รับสิทธิ์อ่านข้อมูลของเว็บไซต์นี้ แต่ไม่ได้รับอนุญาต จึงไม่ได้เปลี่ยนโหมด กดเหมาะสมที่สุดอีกครั้งเพื่อลองใหม่",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "การกดเหมาะสมที่สุดจะขอสิทธิ์อ่านข้อมูลของเว็บไซต์นี้",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "บล็อกโฆษณาและตัวติดตาม ไม่ต้องขอสิทธิ์",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "ซ่อนโฆษณาที่มองเห็นได้ด้วย ใช้สิทธิ์อ่านเว็บไซต์นี้",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "เว็บไซต์นี้ทำงานในโหมดสมบูรณ์ กดเหมาะสมที่สุดเพื่อเปลี่ยน",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "เว็บไซต์นี้ทำงานในโหมดสมบูรณ์",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "เบราว์เซอร์อนุญาตให้ใช้รายการตัวกรองพร้อมกันได้สูงสุด {{count}} รายการ และคุณถึงขีดจำกัดแล้ว ปิดรายการอื่นก่อนเพื่อเลือกรายการใหม่",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "การดำเนินการนี้จะแทนที่การตั้งค่าปัจจุบันทั้งหมดของคุณ (โหมดการกรอง รายการตัวกรอง ตัวกรองที่กำหนดเอง และอื่น ๆ) ด้วยเนื้อหาในไฟล์ และไม่สามารถย้อนกลับได้ ดำเนินการต่อหรือไม่",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "กู้คืนไม่ได้ โปรดเลือกไฟล์สำรอง (JSON) ที่สร้างโดย Purgis Lite",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "ต้องได้รับสิทธิ์อ่านและเปลี่ยนแปลงข้อมูลบนเว็บไซต์ เลือกโหมดเหมาะสมที่สุดและให้สิทธิ์เพื่อใช้งาน",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "เพิ่มตัวเลือก (เช่น .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "ชื่อโฮสต์ไม่ถูกต้อง จึงยกเลิกการเปลี่ยนแปลง (เช่น example.com)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "อ่านเป็นตัวเลือก CSS ไม่ได้ จึงยกเลิกการเปลี่ยนแปลง",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "ไม่พบตัวกรองที่ใช้ได้ รองรับบรรทัดแบบ “example.com##.ad-banner”",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "เพิ่มตัวกรอง {{count}} รายการแล้ว",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "ไม่พบรายการตัวกรองที่ตรงกับ “{{query}}”",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "ล้างการค้นหา",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "ไม่มีการกรอง (ไม่บล็อกอะไรเลย)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "สมบูรณ์ (ซ่อนช่องโฆษณาทั่วไปด้วย)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "รายการมาตรฐานของ uBlock Origin สำหรับโฆษณา ตัวติดตาม และอื่น ๆ",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "รายการที่ใช้กันอย่างแพร่หลายสำหรับบล็อกโฆษณา",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "รายการสำหรับตัวติดตาม จากผู้จัดทำ EasyList",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "รายการชื่อโฮสต์ของโฆษณาและตัวติดตามที่เผยแพร่โดย Peter Lowe",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "ตัวกรองของ uBlock Origin สำหรับเว็บไซต์อันตราย เช่น มัลแวร์และฟิชชิง",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "รายการบล็อก URL ของ URLhaus ที่ใช้แพร่กระจายมัลแวร์",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "ตัวกรองของ AdGuard และ uBlock Origin สำหรับโฆษณาบนอุปกรณ์เคลื่อนที่",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "มุ่งเป้าไปที่การเชื่อมต่อจากเว็บไซต์ไปยังอุปกรณ์ในเครือข่ายภายในของคุณ (LAN)",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "ตัวกรองของ AdGuard และ uBlock Origin สำหรับพารามิเตอร์ติดตามใน URL",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "ส่วนของ EasyList ที่มุ่งเป้าไปที่วิดเจ็ต AI",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "มุ่งเป้าไปที่ประกาศที่ขอความยินยอมในการใช้คุกกี้",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "มุ่งเป้าไปที่ประกาศที่บดบังหน้าเว็บ (โอเวอร์เลย์)",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "มุ่งเป้าไปที่วิดเจ็ต เช่น ปุ่มแชร์โซเชียลมีเดีย",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "มุ่งเป้าไปที่วิดเจ็ต เช่น กล่องแชต",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "มุ่งเป้าไปที่องค์ประกอบที่น่ารำคาญอื่น ๆ ซึ่งไม่เข้าหมวดใดเลย",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "มุ่งเป้าไปที่ป๊อปอัปที่ขอสิทธิ์ส่งการแจ้งเตือน",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "รายการบล็อกที่เกี่ยวกับ AI ดูแลโดย Stevo",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "รายการตัวกรองที่ยังอยู่ระหว่างการทดสอบ",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "สลับความคิดเห็น",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "คัดลอก",
+    "description": "Purgis dashboard"
   }
 }

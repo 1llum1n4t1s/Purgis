@@ -860,6 +860,15 @@ const updateHnSwitches = function() {
 
 /******************************************************************************/
 
+// Picking, zapping and reporting work on the page only while protection is
+// on: with it off, only the logger is left among the tools.
+const renderPickTools = function(isOn) {
+    const canPick = popupData.canElementPicker === true && isOn;
+    dom.cl.toggle('#gotoZap', 'canPick', canPick);
+    dom.cl.toggle('#gotoPick', 'canPick', canPick && !!popupData.userFiltersAreEnabled);
+    dom.cl.toggle('#gotoReport', 'canPick', canPick);
+};
+
 // Assume everything has to be done incrementally.
 
 const renderPopup = function() {
@@ -906,11 +915,7 @@ const renderPopup = function() {
         }
     }
 
-    const canPick = popupData.canElementPicker && isTrustedSite !== true;
-
-    dom.cl.toggle('#gotoZap', 'canPick', canPick);
-    dom.cl.toggle('#gotoPick', 'canPick', canPick && popupData.userFiltersAreEnabled);
-    dom.cl.toggle('#gotoReport', 'canPick', canPick);
+    renderPickTools(isTrustedSite !== true);
 
     let blocked, total;
     if ( popupData.pageCounts !== undefined ) {
@@ -1183,6 +1188,7 @@ const toggleTrustSwitch = function(ev) {
     const isOn = dom.cl.has(dom.body, 'off');
     renderPowerState(isOn);
     dom.attr('#blockedCount', 'hidden', isOn ? null : '');
+    renderPickTools(isOn);
     messaging.send('popupPanel', {
         what: 'toggleTrustedStatus',
         url: popupData.pageURL,

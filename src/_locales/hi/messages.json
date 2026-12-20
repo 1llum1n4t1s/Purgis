@@ -1315,6 +1315,370 @@
     "message": "प्रलेखन",
     "description": "Link to the documentation in the About pane"
   },
+  "dashboardUnsavedWarningHint": {
+    "message": "अगर आप अभी बाहर जाते हैं, तो बदलाव खो जाएँगे।",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "व्यवहार",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "बैकअप",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "और जानें",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "सूची",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "टेक्स्ट के रूप में संपादित करें",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "कोई विश्वस्त साइट नहीं है। “टेक्स्ट के रूप में संपादित करें” से एक जोड़ें, या कोई सूची इम्पोर्ट करें।",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "हटाएँ",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "{{name}} हटाएँ",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "अमान्य",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "इस साइट के लिए Purgis चालू है",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "इस साइट के लिए Purgis बंद है",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "इस साइट को बारीकी से सेट करें",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "पेज फिर से लोड करें",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "बंद करें",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "चुनें",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "मिटाएँ",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "रिपोर्ट",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "लॉगर",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "ऑटो",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "हल्की",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "गहरी",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "URL का विवरण दिखाएँ या छिपाएँ",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "यह साइट {{listname}} में सूचीबद्ध है।",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "यह साइट एक ब्लॉकिंग फ़िल्टर से मेल खाती है।",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "तकनीकी विवरण",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "इस सूची का होम पेज",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "हटाएँ",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "इस साइट के लिए Purgis चालू या बंद करें",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "Purgis इस पेज पर काम नहीं करता",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "बदलाव लागू करने के लिए पेज फिर से लोड करें",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "ये बदलाव सहेजे नहीं गए हैं। ब्राउज़र के दोबारा शुरू होने पर ये खो जाएँगे।",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "डिफ़ॉल्ट रूप से चालू",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "केवल ज़रूरत पड़ने पर ब्लॉक करें",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "कुछ पेज JavaScript के बिना काम करना बंद कर देते हैं।",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "आँकड़े",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "कनेक्शन नियम",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "कोई नियम नहीं",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "कुछ न करें",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "सभी साइटें",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "यह साइट",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "popupNoWebsite": {
+    "message": "वेबसाइट नहीं है",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "settingsStatusHeading": {
+    "message": "सुरक्षा की स्थिति",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "उपयोग में फ़िल्टर सूचियाँ",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "सूचियाँ आख़िरी बार अपडेट हुईं",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "विश्वस्त साइटें",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "फ़िल्टर सूचियाँ खोलें",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "जहाँ विज्ञापन या इमेज ब्लॉक हुई, वहाँ खाली डिब्बा नहीं छोड़ता।",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "राइट-क्लिक मेनू से एलिमेंट और बहुत कुछ जल्दी ब्लॉक करें।",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "आपकी सेटिंग्स और फ़िल्टर को आपके ब्राउज़र के क्लाउड सिंक स्टोरेज में रखने देता है।",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "ब्राउज़र को आपके ब्लॉक किए गए पतों से पहले से कनेक्ट होने से रोकता है।",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "लिंक पर क्लिक करने पर साइट को भेजे जाने वाले ट्रैकिंग पिंग रोकता है।",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "वीडियो कॉल और ऐसी सुविधाओं से आपके लोकल IP पते का पता चलने से रोकता है।",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "साइटों को CSP उल्लंघन रिपोर्ट भेजे जाने से रोकता है, ताकि उन्हें कम पता चले कि आप क्या ब्लॉक करते हैं।",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "उपनाम (CNAME) के पीछे छिपे विज्ञापन और ट्रैकर डोमेन ढूँढकर उन्हें ब्लॉक करता है।",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "मेरे नियम और उन्नत प्रयोक्ताओं के लिए अन्य स्क्रीन और सुविधाएँ दिखाता है।",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "इन्हें बदलने से हर साइट का डिफ़ॉल्ट व्यवहार बदल जाता है। कुछ साइटें खराब दिख सकती हैं या काम करना बंद कर सकती हैं। सिर्फ़ एक साइट के लिए बदलने के लिए पॉपअप के स्विच इस्तेमाल करें।",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "चालू होने पर, विज्ञापन के डिब्बे छिपाने वाले फ़िल्टर हर साइट पर काम करना बंद कर देते हैं।",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "आपके तय किए आकार से बड़ी इमेज और वीडियो को लोड होने से रोकता है।",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "वेब फ़ॉन्ट लोड नहीं करता, और टेक्स्ट आपके डिवाइस के फ़ॉन्ट में दिखाता है।",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "चेतावनी: चालू होने पर हर साइट पर JavaScript काम करना बंद कर देता है, और कई साइटें काम नहीं करतीं।",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "अपनी कस्टम सेटिंग्स का फ़ाइल में बैकअप लें, या फ़ाइल से अपनी कस्टम सेटिंग्स वापस लाएँ।",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "वापस नहीं लाया जा सका। कोई बैकअप फ़ाइल (टेक्स्ट या JSON) चुनें।",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "वापस नहीं लाया जा सका। फ़ाइल पढ़ी नहीं जा सकी।",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "वापस नहीं लाया जा सका। Purgis से बनी बैकअप फ़ाइल चुनें।",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "वापस लाते समय कुछ गड़बड़ हो गई। बैकअप फ़ाइल जाँचें और दोबारा कोशिश करें।",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "उन्नत",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "पूर्ववत करें",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "समस्या की रिपोर्ट करें",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "दस्तावेज़ खोलें",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "GitHub पर पूछें",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "किसी खास वेबसाइट पर फ़िल्टर की समस्याएँ (बचे रह गए विज्ञापन, खराब पेज आदि) Purgis के GitHub Issues में बताएँ। <u>GitHub खाता ज़रूरी है।</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "GitHub पर फ़िल्टर की समस्या बताएँ",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "GitHub पर बग की रिपोर्ट करें",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "वेब भर की फ़िल्टर सूचियों वाला पेज खोलें",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "इस सूची के निर्देश खोलें",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "साइट जोड़ें",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "जोड़ें",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "होस्ट नाम मान्य नहीं है। उदाहरण: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}} पहले से सूची में है।",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "हटाई जाएगी",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "जोड़ी जाएगी",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "{{name}} रखें",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}} हटाई जाएगी। इसे पक्का करने के लिए “परिवर्तन लागू करें” दबाएँ।",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}} सूची में वापस है।",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}} जोड़ी जाएगी। इसे पक्का करने के लिए “परिवर्तन लागू करें” दबाएँ।",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "मेरे फ़िल्टर",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "बिना श्रेणी के",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "वापस लाते समय कुछ गड़बड़ हो गई और सेटिंग सिर्फ़ आंशिक रूप से बदली गईं। Purgis कुछ सेकंड में फिर से शुरू होगा। बैकअप फ़ाइल जाँचें और दोबारा कोशिश करें।",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

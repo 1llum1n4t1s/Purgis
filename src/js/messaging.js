@@ -953,6 +953,14 @@ async function backupUserData() {
 async function restoreUserData(request) {
     const userData = request.userData;
 
+    // Purgis: fail before anything is wiped when the data is unusable
+    if (
+        userData instanceof Object === false ||
+        userData.userSettings instanceof Object === false
+    ) {
+        throw new Error('Not a backup of the settings');
+    }
+
     // https://github.com/LiCybora/NanoDefenderFirefox/issues/196
     //   Backup data could be from Chromium platform or from an older
     //   Firefox version.
@@ -974,6 +982,21 @@ async function restoreUserData(request) {
 
     // If we are going to restore all, might as well wipe out clean local
     // storages
+    // Purgis: once the storage is wiped, a failure leaves it partly written
+    //   while the memory still holds the old state: restart so that both agree
+    //   (after a pause long enough for the dashboard to show the failure).
+    try {
+        await restoreUserDataAfterWipe(request, userData);
+    } catch (reason) {
+        setTimeout(( ) => { vAPI.app.restart(); }, 5000);
+        const error = new Error(String(reason));
+        error.restarting = true;
+        throw error;
+    }
+    vAPI.app.restart();
+}
+
+async function restoreUserDataAfterWipe(request, userData) {
     await Promise.all([
         cacheStorage.clear(),
         vAPI.storage.clear(),
@@ -1030,8 +1053,6 @@ async function restoreUserData(request) {
     if ( Array.isArray(userData.selectedFilterLists) ) {
         await µb.saveSelectedFilterLists(userData.selectedFilterLists);
     }
-
-    vAPI.app.restart();
 }
 
 // Remove all stored data but keep global counts, people can become
@@ -1422,7 +1443,10 @@ async function onMessage(request) {
     case 'restoreUserData':
         return restoreUserData(request).then(
             ( ) => ({}),
-            reason => ({ error: String(reason) })
+            reason => ({
+                error: String(reason),
+                restarting: reason?.restarting === true,
+            })
         );
 
     case 'resetUserData':

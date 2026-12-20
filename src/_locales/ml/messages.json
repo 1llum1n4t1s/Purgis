@@ -1315,6 +1315,370 @@
     "message": "ഡോക്യുമെന്റേഷൻ",
     "description": "Link to the documentation in the About pane"
   },
+  "dashboardUnsavedWarningHint": {
+    "message": "ഇപ്പോൾ പുറത്തുപോയാൽ മാറ്റങ്ങൾ നഷ്ടപ്പെടും.",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "പെരുമാറ്റം",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "ബാക്കപ്പ്",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "കൂടുതലറിയുക",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "ലിസ്റ്റ്",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "ടെക്സ്റ്റായി എഡിറ്റ് ചെയ്യുക",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "വിശ്വസനീയ സൈറ്റുകളൊന്നുമില്ല. “ടെക്സ്റ്റായി എഡിറ്റ് ചെയ്യുക” ഉപയോഗിച്ച് ചേർക്കുക, അല്ലെങ്കിൽ ഒരു ലിസ്റ്റ് ഇമ്പോർട്ട് ചെയ്യുക.",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "നീക്കം ചെയ്യുക",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "{{name}} നീക്കം ചെയ്യുക",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "അസാധുവാണ്",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "ഈ സൈറ്റിൽ Purgis ഓൺ ആണ്",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "ഈ സൈറ്റിൽ Purgis ഓഫ് ആണ്",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "ഈ സൈറ്റ് ക്രമീകരിക്കുക",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "പേജ് റീലോഡ് ചെയ്യുക",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "അടയ്ക്കുക",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "തിരഞ്ഞെടുക്കുക",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "നീക്കുക",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "റിപ്പോർട്ട്",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "ലോഗർ",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "ഓട്ടോ",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "ലൈറ്റ്",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "ഡാർക്ക്",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "URL വിശദാംശങ്ങൾ കാണിക്കുക അല്ലെങ്കിൽ മറയ്ക്കുക",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "ഈ സൈറ്റ് {{listname}} ലിസ്റ്റിൽ ഉൾപ്പെട്ടിരിക്കുന്നു.",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "ഈ സൈറ്റ് ഒരു ബ്ലോക്കിംഗ് ഫിൽട്ടറുമായി പൊരുത്തപ്പെടുന്നു.",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "സാങ്കേതിക വിശദാംശങ്ങൾ",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "ഈ ലിസ്റ്റിന്റെ ഹോം പേജ്",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "നീക്കം ചെയ്യുക",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "ഈ സൈറ്റിൽ Purgis ഓൺ അല്ലെങ്കിൽ ഓഫ് ചെയ്യുക",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "ഈ പേജിൽ Purgis പ്രവർത്തിക്കില്ല",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "മാറ്റങ്ങൾ ബാധകമാക്കാൻ പേജ് റീലോഡ് ചെയ്യുക",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "ഈ മാറ്റങ്ങൾ സംരക്ഷിച്ചിട്ടില്ല. ബ്രൗസർ റീസ്റ്റാർട്ട് ചെയ്യുമ്പോൾ അവ നഷ്ടപ്പെടും.",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "സ്ഥിരമായി ഓൺ",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "ആവശ്യമുള്ളപ്പോൾ മാത്രം ബ്ലോക്ക് ചെയ്യുക",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "JavaScript ഇല്ലാതെ ചില പേജുകൾ പ്രവർത്തിക്കില്ല.",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "സ്ഥിതിവിവരക്കണക്കുകൾ",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "കണക്ഷൻ നിയമങ്ങൾ",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "നിയമമില്ല",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "ഒന്നും ചെയ്യരുത്",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "എല്ലാ സൈറ്റുകളും",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "ഈ സൈറ്റ്",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "popupNoWebsite": {
+    "message": "വെബ്സൈറ്റ് അല്ല",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "settingsStatusHeading": {
+    "message": "സംരക്ഷണ നില",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "ഉപയോഗത്തിലുള്ള ഫിൽട്ടർ ലിസ്റ്റുകൾ",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "ലിസ്റ്റുകൾ അവസാനം അപ്ഡേറ്റ് ചെയ്തത്",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "വിശ്വസനീയ സൈറ്റുകൾ",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "ഫിൽട്ടർ ലിസ്റ്റുകൾ തുറക്കുക",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "പരസ്യമോ ചിത്രമോ ബ്ലോക്ക് ചെയ്ത സ്ഥലത്ത് ശൂന്യമായ പെട്ടി അവശേഷിപ്പിക്കില്ല.",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "റൈറ്റ്-ക്ലിക്ക് മെനുവിൽ നിന്ന് ഘടകങ്ങളും മറ്റും വേഗത്തിൽ ബ്ലോക്ക് ചെയ്യുക.",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "നിങ്ങളുടെ ക്രമീകരണങ്ങളും ഫിൽട്ടറുകളും ബ്രൗസറിന്റെ ക്ലൗഡ് സിങ്ക് സ്റ്റോറേജിൽ സൂക്ഷിക്കാൻ അനുവദിക്കുന്നു.",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "നിങ്ങൾ ബ്ലോക്ക് ചെയ്യുന്ന വിലാസങ്ങളിലേക്ക് ബ്രൗസർ മുൻകൂട്ടി കണക്റ്റ് ചെയ്യുന്നത് തടയുന്നു.",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "ഒരു ലിങ്കിൽ ക്ലിക്ക് ചെയ്യുമ്പോൾ സൈറ്റിലേക്ക് അയയ്ക്കുന്ന ട്രാക്കിംഗ് പിംഗുകൾ തടയുന്നു.",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "വീഡിയോ കോളുകൾ പോലുള്ള സവിശേഷതകൾ വഴി നിങ്ങളുടെ ലോക്കൽ IP വിലാസം അറിയുന്നത് തടയുന്നു.",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "CSP ലംഘന റിപ്പോർട്ടുകൾ സൈറ്റുകളിലേക്ക് അയയ്ക്കുന്നത് തടയുന്നു, അതിനാൽ നിങ്ങൾ എന്താണ് ബ്ലോക്ക് ചെയ്യുന്നതെന്ന് അവർ കുറച്ചേ അറിയൂ.",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "ഒരു അപരനാമത്തിന് (CNAME) പിന്നിൽ മറഞ്ഞിരിക്കുന്ന പരസ്യ, ട്രാക്കർ ഡൊമെയ്‌നുകൾ കണ്ടെത്തി ബ്ലോക്ക് ചെയ്യുന്നു.",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "എന്റെ നിയമങ്ങളും വിദഗ്ധ ഉപയോക്താക്കൾക്കുള്ള മറ്റ് സ്ക്രീനുകളും സവിശേഷതകളും കാണിക്കുന്നു.",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "ഇവ മാറ്റുന്നത് എല്ലാ സൈറ്റുകളുടെയും സ്ഥിര പെരുമാറ്റം മാറ്റും. ചില സൈറ്റുകൾ തകരാറിലായതായി തോന്നുകയോ പ്രവർത്തിക്കാതിരിക്കുകയോ ചെയ്യാം. ഒരു സൈറ്റ് മാത്രം മാറ്റാൻ പോപ്പ്അപ്പിലെ സ്വിച്ചുകൾ ഉപയോഗിക്കുക.",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "ഓൺ ആക്കിയാൽ, പരസ്യ ബോക്സുകൾ മറയ്ക്കുന്ന ഫിൽട്ടറുകൾ എല്ലാ സൈറ്റുകളിലും പ്രവർത്തിക്കില്ല.",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "നിങ്ങൾ സജ്ജമാക്കിയ വലുപ്പത്തേക്കാൾ വലിയ ചിത്രങ്ങളും വീഡിയോകളും ലോഡ് ചെയ്യുന്നത് തടയുന്നു.",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "വെബ് ഫോണ്ടുകൾ ലോഡ് ചെയ്യാതെ, നിങ്ങളുടെ ഉപകരണത്തിലെ ഫോണ്ടുകൾ ഉപയോഗിച്ച് ടെക്സ്റ്റ് കാണിക്കുന്നു.",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "മുന്നറിയിപ്പ്: ഓൺ ആക്കിയാൽ, എല്ലാ സൈറ്റുകളിലും JavaScript പ്രവർത്തിക്കില്ല, പല സൈറ്റുകളും പ്രവർത്തിക്കാതാകും.",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "നിങ്ങളുടെ ഇഷ്ടാനുസൃത ക്രമീകരണങ്ങൾ ഒരു ഫയലിലേക്ക് ബാക്കപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ ഒരു ഫയലിൽ നിന്ന് പുനഃസ്ഥാപിക്കുക.",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "പുനഃസ്ഥാപിക്കാൻ കഴിഞ്ഞില്ല. ഒരു ബാക്കപ്പ് ഫയൽ (ടെക്സ്റ്റ് അല്ലെങ്കിൽ JSON) തിരഞ്ഞെടുക്കുക.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "പുനഃസ്ഥാപിക്കാൻ കഴിഞ്ഞില്ല. ഫയൽ വായിക്കാൻ കഴിഞ്ഞില്ല.",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "പുനഃസ്ഥാപിക്കാൻ കഴിഞ്ഞില്ല. Purgis ഉണ്ടാക്കിയ ഒരു ബാക്കപ്പ് ഫയൽ തിരഞ്ഞെടുക്കുക.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "പുനഃസ്ഥാപിക്കുമ്പോൾ എന്തോ പിഴവ് സംഭവിച്ചു. ബാക്കപ്പ് ഫയൽ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "വിപുലമായ",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "പഴയപടിയാക്കുക",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുക",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "ഡോക്യുമെന്റേഷൻ തുറക്കുക",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "GitHub-ൽ ചോദിക്കുക",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "ഒരു പ്രത്യേക വെബ്സൈറ്റിലെ ഫിൽട്ടർ പ്രശ്നങ്ങൾ (ബാക്കിയായ പരസ്യങ്ങൾ, തകരാറിലായ പേജ് തുടങ്ങിയവ) Purgis-ന്റെ GitHub Issues-ൽ റിപ്പോർട്ട് ചെയ്യുക. <u>GitHub അക്കൗണ്ട് ആവശ്യമാണ്.</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "GitHub-ൽ ഫിൽട്ടർ പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുക",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "GitHub-ൽ ബഗ് റിപ്പോർട്ട് ചെയ്യുക",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "വെബിലെ ഫിൽട്ടർ ലിസ്റ്റുകളെക്കുറിച്ചുള്ള പേജ് തുറക്കുക",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "ഈ ലിസ്റ്റിന്റെ നിർദ്ദേശങ്ങൾ തുറക്കുക",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "ഒരു സൈറ്റ് ചേർക്കുക",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "ചേർക്കുക",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "ഹോസ്റ്റ് നെയിം അസാധുവാണ്. ഉദാഹരണം: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}} ഇതിനകം ലിസ്റ്റിലുണ്ട്.",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "നീക്കം ചെയ്യും",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "ചേർക്കും",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "{{name}} നിലനിർത്തുക",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}} നീക്കം ചെയ്യും. സ്ഥിരീകരിക്കാൻ “മാറ്റങ്ങൾ വരുത്തു” അമർത്തുക.",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}} വീണ്ടും ലിസ്റ്റിലുണ്ട്.",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}} ചേർക്കും. സ്ഥിരീകരിക്കാൻ “മാറ്റങ്ങൾ വരുത്തു” അമർത്തുക.",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "എന്റെ ഫിൽട്ടറുകൾ",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "വിഭാഗീകരിക്കാത്തത്",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "പുനഃസ്ഥാപിക്കുമ്പോൾ എന്തോ പിഴവ് സംഭവിച്ചു, ക്രമീകരണങ്ങൾ ഭാഗികമായി മാത്രമേ മാറിയിട്ടുള്ളൂ. Purgis ഏതാനും സെക്കൻഡുകൾക്കുള്ളിൽ വീണ്ടും ആരംഭിക്കും. ബാക്കപ്പ് ഫയൽ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

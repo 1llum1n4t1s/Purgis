@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Elektu filtrilon suban por lumigi kongruajn elementojn en la retejo. Alklaku la rubujon por forigi filtrilon.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Malpli specifa",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Pli specifa",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Ĉi tiu agordo estas administrata de via administranto",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Malfari elekton",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Reguloj",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Protekto",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Aspekto",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Agordoj laŭ retejo",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Retejoj, kie vi ŝanĝis la filtran reĝimon el la ŝprucfenestro de la ilobreto. Reagordu unu por denove sekvi la implicitan reĝimon.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Ankoraŭ neniu. Ĉiuj retejoj sekvas la implicitan reĝimon.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Uzi implicitan",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Uzi la implicitan reĝimon por {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Reguloj pri kaŝo de elementoj, kiujn vi kreis per Elekti, grupigitaj laŭ retejo. Elektu elementon el la ŝprucfenestro de la ilobreto, aŭ aldonu retejon sube.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Aldoni retejon (ekz. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Ĉi tiu reĝimo bezonas permeson legi kaj ŝanĝi datumojn en retejoj, do la reĝimo ne ŝanĝiĝis. Elektu ĝin denove por reprovi.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Plej bona bezonas permeson legi la datumojn de ĉi tiu retejo. Ĝi ne estis donita, do la reĝimo ne ŝanĝiĝis. Premu Plej bona denove por reprovi.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Premi Plej bona petas permeson legi la datumojn de ĉi tiu retejo.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Blokas reklamojn kaj spurilojn. Ne necesas permeso.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Ankaŭ kaŝas reklamojn, kiujn vi vidas. Uzas la permeson legi ĉi tiun retejon.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Ĉi tiu retejo funkcias en plena reĝimo. Premu Plej bona por ŝanĝi.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Ĉi tiu retejo funkcias en plena reĝimo.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "La retumilo permesas ĝis {{count}} listojn de filtriloj samtempe, kaj vi atingis tiun limon. Malŝaltu alian liston por elekti alian.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Ĉi tio anstataŭigas ĉiujn viajn nunajn agordojn (filtrajn reĝimojn, listojn de filtriloj, proprajn filtrilojn kaj pli) per la enhavo de la dosiero. Ne eblas malfari. Daŭrigi?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Ne eblis restaŭri. Elektu savkopian dosieron (JSON) kreitan de Purgis Lite.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Necesas permeso legi kaj ŝanĝi datumojn en retejoj. Elektu la reĝimon Plej bona kaj donu la permeson por uzi ĝin.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Aldoni elektilon (ekz. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Tio ne estas valida gastignomo, do la ŝanĝo estis malfarita (ekz. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Tio ne povis esti legita kiel CSS-elektilo, do la ŝanĝo estis malfarita.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Neniuj uzeblaj filtriloj troviĝis. Linioj kiel “example.com##.ad-banner” estas akceptataj.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "Aldonitaj filtriloj: {{count}}.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Neniu listo de filtriloj kongruas kun “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Vakigi serĉon",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "sen filtrado (nenio estas blokata)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "plena (ankaŭ kaŝas ĝeneralajn reklamlokojn)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "La norma listo de uBlock Origin por reklamoj, spuriloj kaj pli.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Vaste uzata listo por bloki reklamojn.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Listo por spuriloj, de la kreintoj de EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Listo de gastignomoj de reklamoj kaj spuriloj, publikigita de Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Filtriloj de uBlock Origin por danĝeraj retejoj, kiel fiprogramaro kaj ŝtelado de datumoj (phishing).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Blokolisto de URLhaus kun URL-oj uzataj por distribui fiprogramaron.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Filtriloj de AdGuard kaj uBlock Origin por reklamoj sur porteblaj aparatoj.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Celas konektojn de retejoj al aparatoj en via loka reto (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Filtriloj de AdGuard kaj uBlock Origin por spuraj parametroj en URL-oj.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "La parto de EasyList, kiu celas AI-fenestraĵojn.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Celas sciigojn, kiuj petas konsenton pri kuketoj.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Celas sciigojn, kiuj kovras la paĝon (surmetaĵoj).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Celas fenestraĵojn kiel la butonojn por kunhavigo en sociaj retoj.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Celas fenestraĵojn kiel babilkestojn.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Celas aliajn ĝenajn elementojn, kiuj taŭgas en neniu alia kategorio.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Celas ŝprucfenestrojn, kiuj petas permeson sendi sciigojn.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Blokolisto rilata al AI, prizorgata de Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Listo de filtriloj ankoraŭ testataj.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Baskuli komenton",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Kopii",
+    "description": "Purgis dashboard"
   }
 }

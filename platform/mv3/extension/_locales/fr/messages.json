@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Choisissez un filtre ci-dessous pour surligner les éléments correspondants dans la page Web. Cliquez sur l'icône de poubelle pour supprimer un filtre.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Moins précis",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Plus précis",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Ce paramètre est géré par votre administrateur",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Annuler le choix",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Règles",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Protection",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Affichage",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Réglages par site",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Sites dont vous avez changé le mode de filtrage depuis la fenêtre de la barre d'outils. Réinitialisez-en un pour qu'il suive de nouveau le mode par défaut.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Aucun pour l'instant. Tous les sites suivent le mode par défaut.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Mode par défaut",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Utiliser le mode par défaut pour {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Règles de masquage d'éléments créées avec Choisir, regroupées par site. Choisissez un élément depuis la fenêtre de la barre d'outils, ou ajoutez un site ci-dessous.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Ajouter un site (p. ex. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Ce mode nécessite l'autorisation de lire et de modifier les données des sites Web, donc le mode n'a pas été changé. Sélectionnez-le de nouveau pour réessayer.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Le mode Optimal nécessite l'autorisation de lire les données de ce site. Elle n'a pas été accordée, donc le mode n'a pas changé. Appuyez de nouveau sur Optimal pour réessayer.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Appuyer sur Optimal demande l'autorisation de lire les données de ce site.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Bloque les publicités et les traceurs. Aucune autorisation requise.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Masque aussi les publicités visibles. Utilise l'autorisation de lire ce site.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Ce site fonctionne en mode Complet. Appuyez sur Optimal pour changer.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Ce site fonctionne en mode Complet.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Le navigateur autorise jusqu'à {{count}} listes de filtres à la fois, et cette limite est atteinte. Désactivez une autre liste pour en choisir une différente.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Cela remplace tous vos paramètres actuels (modes de filtrage, listes de filtres, filtres personnalisés, etc.) par le contenu du fichier. Cette action est irréversible. Continuer ?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Restauration impossible. Choisissez un fichier de sauvegarde (JSON) créé par Purgis Lite.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Nécessite l'autorisation de lire et de modifier les données des sites Web. Choisissez le mode Optimal et accordez l'autorisation pour l'utiliser.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Ajouter un sélecteur (p. ex. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Ce nom d'hôte n'est pas valide, la modification a donc été annulée (p. ex. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Ce texte n'a pas pu être lu comme un sélecteur CSS, la modification a donc été annulée.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Aucun filtre utilisable n'a été trouvé. Les lignes comme « example.com##.ad-banner » sont acceptées.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "{{count}} filtres ajoutés.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Aucune liste de filtres ne correspond à « {{query}} ».",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Effacer la recherche",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "aucun filtrage (rien n'est bloqué)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "complet (masque aussi les emplacements publicitaires génériques)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "La liste standard d'uBlock Origin pour les publicités, les traceurs et plus encore.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Une liste très utilisée pour bloquer les publicités.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Une liste pour les traceurs, par les créateurs d'EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Une liste de noms d'hôtes de publicité et de traceurs publiée par Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Filtres uBlock Origin pour les sites dangereux comme les logiciels malveillants et l'hameçonnage.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Liste de blocage URLhaus des URL servant à distribuer des logiciels malveillants.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Filtres AdGuard et uBlock Origin pour les publicités sur appareils mobiles.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Cible les connexions de sites Web vers des appareils de votre réseau local (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Filtres AdGuard et uBlock Origin pour les paramètres de pistage dans les URL.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "La partie d'EasyList qui cible les widgets d'IA.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Cible les avis demandant le consentement aux cookies.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Cible les avis qui recouvrent la page (superpositions).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Cible les widgets comme les boutons de partage des réseaux sociaux.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Cible les widgets comme les fenêtres de discussion.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Cible d'autres éléments gênants qui n'entrent dans aucune autre catégorie.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Cible les fenêtres qui demandent l'autorisation d'envoyer des notifications.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Une liste de blocage liée à l'IA, maintenue par Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Une liste de filtres encore en phase de test.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Commenter/décommenter",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Copier",
+    "description": "Purgis dashboard"
   }
 }

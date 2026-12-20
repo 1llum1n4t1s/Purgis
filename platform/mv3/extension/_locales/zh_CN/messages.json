@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "选择下面的过滤器以突出显示网页中匹配的元素。点击垃圾桶可移除过滤器。",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "更宽泛",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "更精确",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "此设置由您的管理员管理",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "撤销选取",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "规则",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "防护",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "显示",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "各网站设置",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "您在工具栏弹出窗口中更改过过滤模式的网站。重置某个网站后，它将重新沿用默认模式。",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "暂无。所有网站均沿用默认模式。",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "使用默认值",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "对 {{hostname}} 使用默认模式",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "您用“选取”创建的元素隐藏规则，按网站分组。可在工具栏弹出窗口中选取元素，或在下方添加网站。",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "添加网站（如 example.com）",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "此模式需要读取和更改网站数据的权限，因此模式未更改。请再次选择以重试。",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "“优化”需要读取此网站数据的权限。该权限未被授予，因此模式没有改变。请再次点击“优化”以重试。",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "点击“优化”将请求读取此网站数据的权限。",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "屏蔽广告和跟踪器。无需任何权限。",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "同时隐藏可见的广告。会使用读取此网站的权限。",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "此网站正使用“完全”模式。点击“优化”可切换。",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "此网站正使用“完全”模式。",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "浏览器最多允许同时使用 {{count}} 个过滤列表，您已达到上限。请关闭其他列表后再选择新的列表。",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "这会用文件中的内容替换您当前的所有设置（过滤模式、过滤列表、自定义过滤规则等），且无法撤销。要继续吗？",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "无法还原。请选择由 Purgis Lite 生成的备份文件（JSON）。",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "需要读取和更改网站数据的权限。请选择“优化”模式并授予该权限后再使用。",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "添加选择器（如 .ad-banner）",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "这不是有效的主机名，更改已撤销（如 example.com）。",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "无法将其识别为 CSS 选择器，更改已撤销。",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "未找到可用的过滤规则。支持类似“example.com##.ad-banner”的行。",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "已添加 {{count}} 条过滤规则。",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "没有与“{{query}}”匹配的过滤列表。",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "清除搜索",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "不过滤（不屏蔽任何内容）",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "完全（同时隐藏通用广告位）",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "uBlock Origin 的标准列表，用于屏蔽广告、跟踪器等。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "广泛使用的广告屏蔽列表。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "由 EasyList 作者维护的跟踪器列表。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "由 Peter Lowe 发布的广告和跟踪器主机名列表。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin 针对恶意软件、网络钓鱼等危险网站的过滤规则。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhaus 的恶意软件分发网址屏蔽列表。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard 和 uBlock Origin 针对移动设备广告的过滤规则。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "针对网站对本地网络（LAN）内设备发起的连接。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard 和 uBlock Origin 针对网址中跟踪参数的过滤规则。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList 中针对 AI 小组件的部分。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "针对要求同意使用 Cookie 的提示。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "针对覆盖页面的提示（浮层）。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "针对社交媒体分享按钮等小组件。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "针对聊天框等小组件。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "针对不属于其他类别的烦人元素。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "针对请求发送通知权限的弹窗。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "由 Stevo 维护的 AI 相关屏蔽列表。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "仍在测试中的过滤规则列表。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "切换注释",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "复制",
+    "description": "Purgis dashboard"
   }
 }

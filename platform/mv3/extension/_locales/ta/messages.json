@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "இணையப் பக்கத்தில் பொருந்தும் உறுப்புகளை முன்னிலைப்படுத்த கீழே உள்ள ஒரு வடிப்பானைத் தேர்ந்தெடுக்கவும். ஒரு வடிப்பானை அகற்ற குப்பைத் தொட்டியைக் கிளிக் செய்யவும்.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "குறைவான குறிப்பிட்டது",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "மேலும் குறிப்பிட்டது",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "இந்த அமைப்பை உங்கள் நிர்வாகி நிர்வகிக்கிறார்",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "தேர்வை செயல்தவிர்",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "விதிகள்",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "பாதுகாப்பு",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "காட்சி",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "ஒவ்வொரு தளத்திற்குமான அமைப்புகள்",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "கருவிப்பட்டி பாப்-அப்பிலிருந்து வடிகட்டல் முறையை மாற்றிய தளங்கள். இயல்புநிலை முறையை மீண்டும் பின்பற்ற ஒன்றை மீட்டமைக்கவும்.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "இன்னும் இல்லை. ஒவ்வொரு தளமும் இயல்புநிலை முறையைப் பின்பற்றுகிறது.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "இயல்புநிலையைப் பயன்படுத்து",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "{{hostname}} க்கு இயல்புநிலை முறையைப் பயன்படுத்து",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "தேர்வு கருவியால் நீங்கள் உருவாக்கிய உறுப்பு மறைப்பு விதிகள், தளவாரியாகக் குழுவாக்கப்பட்டவை. கருவிப்பட்டி பாப்-அப்பிலிருந்து ஓர் உறுப்பைத் தேர்ந்தெடுக்கவும், அல்லது கீழே ஒரு தளத்தைச் சேர்க்கவும்.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "ஒரு தளத்தைச் சேர்க்கவும் (எ.கா. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "இந்த முறைக்கு இணையதளங்களில் தரவைப் படிக்கவும் மாற்றவும் அனுமதி தேவை, எனவே முறை மாற்றப்படவில்லை. மீண்டும் முயல அதை மீண்டும் தேர்ந்தெடுக்கவும்.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "“சிறந்தது” முறைக்கு இந்தத் தளத்தின் தரவைப் படிக்க அனுமதி தேவை. அது வழங்கப்படவில்லை, எனவே முறை மாறவில்லை. மீண்டும் முயல “சிறந்தது” என்பதை மீண்டும் அழுத்தவும்.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "“சிறந்தது” என்பதை அழுத்தினால் இந்தத் தளத்தின் தரவைப் படிக்க அனுமதி கேட்கப்படும்.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "விளம்பரங்களையும் கண்காணிப்பிகளையும் தடுக்கிறது. அனுமதி தேவையில்லை.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "கண்ணுக்குத் தெரியும் விளம்பரங்களையும் மறைக்கிறது. இந்தத் தளத்தைப் படிக்கும் அனுமதியைப் பயன்படுத்துகிறது.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "இந்தத் தளம் முழுமையான முறையில் இயங்குகிறது. மாற்ற “சிறந்தது” என்பதை அழுத்தவும்.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "இந்தத் தளம் முழுமையான முறையில் இயங்குகிறது.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "உலாவி ஒரே நேரத்தில் அதிகபட்சம் {{count}} வடிப்பான் பட்டியல்களை அனுமதிக்கிறது, அந்த வரம்பை நீங்கள் அடைந்துவிட்டீர்கள். வேறொன்றைத் தேர்ந்தெடுக்க மற்றொரு பட்டியலை அணைக்கவும்.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "இது உங்களின் தற்போதைய அனைத்து அமைப்புகளையும் (வடிகட்டல் முறைகள், வடிப்பான் பட்டியல்கள், தனிப்பயன் வடிப்பான்கள் மற்றும் பல) கோப்பிலுள்ளவற்றால் மாற்றிவிடும். இதைச் செயல்தவிர்க்க முடியாது. தொடரவா?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "மீட்டெடுக்க முடியவில்லை. Purgis Lite உருவாக்கிய காப்புப் பிரதிக் கோப்பைத் (JSON) தேர்ந்தெடுக்கவும்.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "இணையதளங்களில் தரவைப் படிக்கவும் மாற்றவும் அனுமதி தேவை. “சிறந்தது” முறையைத் தேர்ந்தெடுத்து, இதைப் பயன்படுத்த அனுமதியை வழங்கவும்.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "ஒரு தேர்வியைச் சேர்க்கவும் (எ.கா. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "அது செல்லுபடியாகும் ஹோஸ்ட் பெயர் அல்ல, எனவே மாற்றம் செயல்தவிர்க்கப்பட்டது (எ.கா. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "அதை CSS தேர்வியாகப் படிக்க முடியவில்லை, எனவே மாற்றம் செயல்தவிர்க்கப்பட்டது.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "பயன்படுத்தக்கூடிய வடிப்பான்கள் எதுவும் கிடைக்கவில்லை. “example.com##.ad-banner” போன்ற வரிகள் ஏற்கப்படும்.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "{{count}} வடிப்பான்கள் சேர்க்கப்பட்டன.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "“{{query}}” உடன் பொருந்தும் வடிப்பான் பட்டியல்கள் எதுவும் இல்லை.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "தேடலை அழி",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "வடிகட்டல் இல்லை (எதுவும் தடுக்கப்படாது)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "முழுமையானது (பொதுவான விளம்பர இடங்களையும் மறைக்கும்)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "விளம்பரங்கள், கண்காணிப்பிகள் மற்றும் பலவற்றுக்கான நிலையான uBlock Origin பட்டியல்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "விளம்பரங்களைத் தடுக்க பரவலாகப் பயன்படுத்தப்படும் பட்டியல்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList உருவாக்குநர்களின் கண்காணிப்பிகளுக்கான பட்டியல்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe வெளியிடும் விளம்பர மற்றும் கண்காணிப்பி ஹோஸ்ட் பெயர்களின் பட்டியல்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "தீம்பொருள், ஃபிஷிங் போன்ற ஆபத்தான தளங்களுக்கான uBlock Origin வடிப்பான்கள்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "தீம்பொருளைப் பரப்பப் பயன்படுத்தப்படும் URL களின் URLhaus தடுப்புப் பட்டியல்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "மொபைல் சாதனங்களில் உள்ள விளம்பரங்களுக்கான AdGuard மற்றும் uBlock Origin வடிப்பான்கள்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "இணையதளங்களிலிருந்து உங்கள் உள்ளூர் பிணையத்தில் (LAN) உள்ள சாதனங்களுக்கான இணைப்புகளை இலக்காகக் கொள்கிறது.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL களில் உள்ள கண்காணிப்பு அளவுருக்களுக்கான AdGuard மற்றும் uBlock Origin வடிப்பான்கள்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "AI விட்ஜெட்களை இலக்காகக் கொள்ளும் EasyList இன் பகுதி.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "குக்கீகளுக்கு ஒப்புதல் கேட்கும் அறிவிப்புகளை இலக்காகக் கொள்கிறது.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "பக்கத்தை மறைக்கும் அறிவிப்புகளை (ஓவர்லேக்கள்) இலக்காகக் கொள்கிறது.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "சமூக ஊடகப் பகிர்வு பொத்தான்கள் போன்ற விட்ஜெட்களை இலக்காகக் கொள்கிறது.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "அரட்டைப் பெட்டிகள் போன்ற விட்ஜெட்களை இலக்காகக் கொள்கிறது.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "வேறு எந்த வகைக்கும் பொருந்தாத பிற தொந்தரவான உறுப்புகளை இலக்காகக் கொள்கிறது.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "அறிவிப்புகளை அனுப்ப அனுமதி கேட்கும் பாப்-அப்களை இலக்காகக் கொள்கிறது.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo பராமரிக்கும், AI தொடர்பான தடுப்புப் பட்டியல்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "இன்னும் சோதிக்கப்பட்டு வரும் வடிப்பான்களின் பட்டியல்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "கருத்துரையை மாற்று",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "நகலெடு",
+    "description": "Purgis dashboard"
   }
 }

@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Выберыце фільтр ніжэй, каб вылучыць адпаведныя элементы на старонцы. Націсніце на кошык, каб выдаліць фільтр.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Менш дакладна",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Больш дакладна",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Гэтай наладай кіруе ваш адміністратар",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Адмяніць выбар",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Правілы",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Абарона",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Адлюстраванне",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Налады для сайтаў",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Сайты, для якіх вы змянілі рэжым фільтравання ва ўсплывальным акне на панэлі інструментаў. Скіньце сайт, каб ён зноў выкарыстоўваў прадвызначаны рэжым.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Пакуль няма. Усе сайты выкарыстоўваюць прадвызначаны рэжым.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Прадвызначаны",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Выкарыстоўваць прадвызначаны рэжым для {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Правілы схавання элементаў, створаныя праз «Выбраць», згрупаваныя па сайтах. Выберыце элемент ва ўсплывальным акне на панэлі інструментаў або дадайце сайт ніжэй.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Дадаць сайт (напрыклад, example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Гэтаму рэжыму патрэбны дазвол на чытанне і змяненне даных на вэб-сайтах, таму рэжым не зменены. Выберыце яго яшчэ раз, каб паўтарыць.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Рэжыму «Аптымальны» патрэбны дазвол на чытанне даных гэтага сайта. Дазвол не быў дадзены, таму рэжым не змяніўся. Націсніце «Аптымальны» яшчэ раз, каб паўтарыць.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Пры націсканні «Аптымальны» будзе запыт дазволу на чытанне даных гэтага сайта.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Блакуе рэкламу і трэкеры. Дазвол не патрэбны.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Таксама хавае бачную рэкламу. Выкарыстоўвае дазвол на чытанне гэтага сайта.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Гэты сайт працуе ў рэжыме «Поўны». Націсніце «Аптымальны», каб пераключыцца.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Гэты сайт працуе ў рэжыме «Поўны».",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Браўзер дазваляе адначасова не больш за {{count}} спісаў фільтраў, і вы дасягнулі гэтага ліміту. Выключыце іншы спіс, каб выбраць новы.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Гэта заменіць усе вашы бягучыя налады (рэжымы фільтравання, спісы фільтраў, уласныя фільтры і інш.) змесцівам файла. Адмяніць гэта нельга. Працягнуць?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Не ўдалося аднавіць. Выберыце файл рэзервовай копіі (JSON), створаны Purgis Lite.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Патрабуецца дазвол на чытанне і змяненне даных на вэб-сайтах. Выберыце рэжым «Аптымальны» і дайце дазвол, каб выкарыстоўваць яго.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Дадаць селектар (напрыклад, .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Гэта няправільнае імя хоста, таму змена адменена (напрыклад, example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Не ўдалося прачытаць гэта як CSS-селектар, таму змена адменена.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Прыдатных фільтраў не знойдзена. Прымаюцца радкі кшталту “example.com##.ad-banner”.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "Дададзена фільтраў: {{count}}.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Няма спісаў фільтраў, якія адпавядаюць “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Ачысціць пошук",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "без фільтравання (нічога не блакуецца)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "поўны (таксама хавае агульныя рэкламныя месцы)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "Стандартны спіс uBlock Origin для рэкламы, трэкераў і іншага.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Шырока выкарыстоўваны спіс для блакавання рэкламы.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Спіс для трэкераў ад стваральнікаў EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Спіс імён хостаў рэкламы і трэкераў, які публікуе Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Фільтры uBlock Origin для небяспечных сайтаў, напрыклад з шкоднаснымі праграмамі і фішынгам.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Спіс блакавання URLhaus для URL, якія выкарыстоўваюцца для распаўсюджвання шкоднасных праграм.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Фільтры AdGuard і uBlock Origin для рэкламы на мабільных прыладах.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Скіравана на злучэнні з вэб-сайтаў з прыладамі ў вашай лакальнай сетцы (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Фільтры AdGuard і uBlock Origin для параметраў адсочвання ў URL.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Частка EasyList, скіраваная на віджэты штучнага інтэлекту.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Скіравана на паведамленні з просьбай даць згоду на cookies.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Скіравана на паведамленні, якія закрываюць старонку (накладкі).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Скіравана на віджэты, напрыклад кнопкі абагульвання ў сацсетках.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Скіравана на віджэты, напрыклад чаты.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Скіравана на іншыя назойлівыя элементы, якія не падыходзяць пад іншыя катэгорыі.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Скіравана на ўсплывальныя вокны з просьбай дазволу на адпраўку апавяшчэнняў.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Спіс блакавання, звязаны са штучным інтэлектам, які падтрымлівае Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Спіс фільтраў, якія яшчэ тэстуюцца.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Пераключыць каментарый",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Капіяваць",
+    "description": "Purgis dashboard"
   }
 }

@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "ವೆಬ್ ಪುಟದಲ್ಲಿ ಹೊಂದಾಣಿಕೆಯ ಅಂಶಗಳನ್ನು ಹೈಲೈಟ್ ಮಾಡಲು ಕೆಳಗಿನ ಶೋಧಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ. ಶೋಧಕವನ್ನು ತೆಗೆದುಹಾಕಲು ಕಸದ ಬುಟ್ಟಿಯ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "ಕಡಿಮೆ ನಿರ್ದಿಷ್ಟ",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "ಹೆಚ್ಚು ನಿರ್ದಿಷ್ಟ",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "ಈ ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು ನಿಮ್ಮ ನಿರ್ವಾಹಕರು ನಿರ್ವಹಿಸುತ್ತಾರೆ",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "ಆಯ್ಕೆ ರದ್ದುಮಾಡಿ",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "ನಿಯಮಗಳು",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "ರಕ್ಷಣೆ",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "ಪ್ರದರ್ಶನ",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "ಪ್ರತಿ-ಸೈಟ್ ಸೆಟ್ಟಿಂಗ್ಗಳು",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "ಟೂಲ್‌ಬಾರ್ ಪಾಪ್‌ಅಪ್‌ನಿಂದ ನೀವು ಶೋಧನಾ ವಿಧಾನವನ್ನು ಬದಲಾಯಿಸಿದ ಸೈಟ್‌ಗಳು. ಒಂದನ್ನು ಮರುಹೊಂದಿಸಿದರೆ ಅದು ಮತ್ತೆ ಡೀಫಾಲ್ಟ್ ವಿಧಾನವನ್ನು ಅನುಸರಿಸುತ್ತದೆ.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "ಇನ್ನೂ ಯಾವುದೂ ಇಲ್ಲ. ಪ್ರತಿ ಸೈಟ್ ಡೀಫಾಲ್ಟ್ ವಿಧಾನವನ್ನು ಅನುಸರಿಸುತ್ತದೆ.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "ಡೀಫಾಲ್ಟ್ ಬಳಸಿ",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "{{hostname}} ಗಾಗಿ ಡೀಫಾಲ್ಟ್ ವಿಧಾನವನ್ನು ಬಳಸಿ",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "\"ಆಯ್ಕೆ\" ಮೂಲಕ ನೀವು ರಚಿಸಿದ, ಸೈಟ್ ಪ್ರಕಾರ ಗುಂಪುಮಾಡಿದ ಅಂಶ-ಮರೆಮಾಚುವ ನಿಯಮಗಳು. ಟೂಲ್‌ಬಾರ್ ಪಾಪ್‌ಅಪ್‌ನಿಂದ ಒಂದು ಅಂಶವನ್ನು ಆಯ್ಕೆಮಾಡಿ, ಅಥವಾ ಕೆಳಗೆ ಸೈಟ್ ಸೇರಿಸಿ.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "ಸೈಟ್ ಸೇರಿಸಿ (ಉದಾ. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "ಈ ವಿಧಾನಕ್ಕೆ ವೆಬ್‌ಸೈಟ್‌ಗಳಲ್ಲಿನ ದತ್ತಾಂಶವನ್ನು ಓದಲು ಮತ್ತು ಬದಲಾಯಿಸಲು ಅನುಮತಿ ಬೇಕು, ಆದ್ದರಿಂದ ವಿಧಾನವನ್ನು ಬದಲಾಯಿಸಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು ಅದನ್ನು ಮತ್ತೆ ಆಯ್ಕೆಮಾಡಿ.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "\"ಸೂಕ್ತ\"ಕ್ಕೆ ಈ ಸೈಟ್‌ನ ದತ್ತಾಂಶವನ್ನು ಓದಲು ಅನುಮತಿ ಬೇಕು. ಅನುಮತಿ ನೀಡಲಿಲ್ಲ, ಆದ್ದರಿಂದ ವಿಧಾನ ಬದಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲು \"ಸೂಕ್ತ\" ಅನ್ನು ಮತ್ತೆ ಒತ್ತಿ.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "\"ಸೂಕ್ತ\" ಒತ್ತಿದರೆ ಈ ಸೈಟ್‌ನ ದತ್ತಾಂಶವನ್ನು ಓದಲು ಅನುಮತಿ ಕೇಳಲಾಗುತ್ತದೆ.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "ಜಾಹೀರಾತುಗಳು ಮತ್ತು ಟ್ರ್ಯಾಕರ್‌ಗಳನ್ನು ನಿರ್ಬಂಧಿಸುತ್ತದೆ. ಅನುಮತಿ ಅಗತ್ಯವಿಲ್ಲ.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "ಕಾಣುವ ಜಾಹೀರಾತುಗಳನ್ನೂ ಮರೆಮಾಡುತ್ತದೆ. ಈ ಸೈಟ್ ಓದಲು ಅನುಮತಿಯನ್ನು ಬಳಸುತ್ತದೆ.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "ಈ ಸೈಟ್ \"ಪೂರ್ಣ\" ವಿಧಾನದಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆ. ಬದಲಾಯಿಸಲು \"ಸೂಕ್ತ\" ಒತ್ತಿ.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "ಈ ಸೈಟ್ \"ಪೂರ್ಣ\" ವಿಧಾನದಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತಿದೆ.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "ಬ್ರೌಸರ್ ಒಂದೇ ಬಾರಿಗೆ ಗರಿಷ್ಠ {{count}} ಶೋಧಕ ಪಟ್ಟಿಗಳನ್ನು ಅನುಮತಿಸುತ್ತದೆ, ಮತ್ತು ನೀವು ಆ ಮಿತಿಯನ್ನು ತಲುಪಿದ್ದೀರಿ. ಬೇರೆಯದನ್ನು ಆರಿಸಲು ಇನ್ನೊಂದು ಪಟ್ಟಿಯನ್ನು ಆಫ್ ಮಾಡಿ.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "ಇದು ನಿಮ್ಮ ಎಲ್ಲಾ ಪ್ರಸ್ತುತ ಸೆಟ್ಟಿಂಗ್ಗಳನ್ನು (ಶೋಧನಾ ವಿಧಾನಗಳು, ಶೋಧಕ ಪಟ್ಟಿಗಳು, ಕಸ್ಟಮ್ ಶೋಧಕಗಳು ಮತ್ತು ಇನ್ನಷ್ಟು) ಫೈಲ್‌ನ ವಿಷಯದಿಂದ ಬದಲಾಯಿಸುತ್ತದೆ. ಇದನ್ನು ರದ್ದುಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ. ಮುಂದುವರಿಯುವುದೇ?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "ಮರುಸ್ಥಾಪಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. Purgis Lite ರಚಿಸಿದ ಬ್ಯಾಕಪ್ ಫೈಲ್ (JSON) ಆಯ್ಕೆಮಾಡಿ.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "ವೆಬ್‌ಸೈಟ್‌ಗಳಲ್ಲಿನ ದತ್ತಾಂಶವನ್ನು ಓದಲು ಮತ್ತು ಬದಲಾಯಿಸಲು ಅನುಮತಿ ಬೇಕು. \"ಸೂಕ್ತ\" ವಿಧಾನವನ್ನು ಆರಿಸಿ ಮತ್ತು ಅದನ್ನು ಬಳಸಲು ಅನುಮತಿ ನೀಡಿ.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "ಸೆಲೆಕ್ಟರ್ ಸೇರಿಸಿ (ಉದಾ. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "ಅದು ಮಾನ್ಯ ಹೋಸ್ಟ್ ಹೆಸರಲ್ಲ, ಆದ್ದರಿಂದ ಬದಲಾವಣೆಯನ್ನು ರದ್ದುಮಾಡಲಾಗಿದೆ (ಉದಾ. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "ಅದನ್ನು CSS ಸೆಲೆಕ್ಟರ್ ಆಗಿ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಬದಲಾವಣೆಯನ್ನು ರದ್ದುಮಾಡಲಾಗಿದೆ.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "ಬಳಸಬಹುದಾದ ಶೋಧಕಗಳು ಸಿಗಲಿಲ್ಲ. \"example.com##.ad-banner\" ತರಹದ ಸಾಲುಗಳನ್ನು ಸ್ವೀಕರಿಸಲಾಗುತ್ತದೆ.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "{{count}} ಶೋಧಕಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "\"{{query}}\" ಗೆ ಹೊಂದುವ ಶೋಧಕ ಪಟ್ಟಿಗಳಿಲ್ಲ.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "ಶೋಧನೆ ಇಲ್ಲ (ಯಾವುದನ್ನೂ ನಿರ್ಬಂಧಿಸುವುದಿಲ್ಲ)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "ಪೂರ್ಣ (ಸಾಮಾನ್ಯ ಜಾಹೀರಾತು ಸ್ಥಳಗಳನ್ನೂ ಮರೆಮಾಡುತ್ತದೆ)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "ಜಾಹೀರಾತುಗಳು, ಟ್ರ್ಯಾಕರ್‌ಗಳು ಮತ್ತು ಇನ್ನಷ್ಟಕ್ಕಾಗಿ ಪ್ರಮಾಣಿತ uBlock Origin ಪಟ್ಟಿ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "ಜಾಹೀರಾತುಗಳನ್ನು ನಿರ್ಬಂಧಿಸಲು ವ್ಯಾಪಕವಾಗಿ ಬಳಸುವ ಪಟ್ಟಿ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList ರಚನೆಕಾರರಿಂದ, ಟ್ರ್ಯಾಕರ್‌ಗಳಿಗಾಗಿ ಒಂದು ಪಟ್ಟಿ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe ಪ್ರಕಟಿಸಿದ ಜಾಹೀರಾತು ಮತ್ತು ಟ್ರ್ಯಾಕರ್ ಹೋಸ್ಟ್ ಹೆಸರುಗಳ ಪಟ್ಟಿ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "ಮಾಲ್‌ವೇರ್ ಮತ್ತು ಫಿಶಿಂಗ್‌ನಂತಹ ಅಪಾಯಕಾರಿ ಸೈಟ್‌ಗಳಿಗಾಗಿ uBlock Origin ಶೋಧಕಗಳು.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "ಮಾಲ್‌ವೇರ್ ಹಂಚಲು ಬಳಸುವ URL ಗಳ URLhaus ನಿರ್ಬಂಧ ಪಟ್ಟಿ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "ಮೊಬೈಲ್ ಸಾಧನಗಳಲ್ಲಿನ ಜಾಹೀರಾತುಗಳಿಗಾಗಿ AdGuard ಮತ್ತು uBlock Origin ಶೋಧಕಗಳು.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "ವೆಬ್‌ಸೈಟ್‌ಗಳಿಂದ ನಿಮ್ಮ ಸ್ಥಳೀಯ ಜಾಲದ (LAN) ಸಾಧನಗಳಿಗೆ ಆಗುವ ಸಂಪರ್ಕಗಳನ್ನು ಗುರಿಯಾಗಿಸುತ್ತದೆ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL ಗಳಲ್ಲಿನ ಟ್ರ್ಯಾಕಿಂಗ್ ನಿಯತಾಂಕಗಳಿಗಾಗಿ AdGuard ಮತ್ತು uBlock Origin ಶೋಧಕಗಳು.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "AI ವಿಜೆಟ್‌ಗಳನ್ನು ಗುರಿಯಾಗಿಸುವ EasyList ನ ಭಾಗ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "ಕುಕೀಗಳಿಗೆ ಒಪ್ಪಿಗೆ ಕೇಳುವ ಸೂಚನೆಗಳನ್ನು ಗುರಿಯಾಗಿಸುತ್ತದೆ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "ಪುಟವನ್ನು ಮುಚ್ಚುವ ಸೂಚನೆಗಳನ್ನು (ಓವರ್‌ಲೇ) ಗುರಿಯಾಗಿಸುತ್ತದೆ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮ ಹಂಚಿಕೆ ಬಟನ್‌ಗಳಂತಹ ವಿಜೆಟ್‌ಗಳನ್ನು ಗುರಿಯಾಗಿಸುತ್ತದೆ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "ಚಾಟ್ ಬಾಕ್ಸ್‌ಗಳಂತಹ ವಿಜೆಟ್‌ಗಳನ್ನು ಗುರಿಯಾಗಿಸುತ್ತದೆ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "ಬೇರೆ ಯಾವ ವರ್ಗಕ್ಕೂ ಹೊಂದದ ಇತರ ಕಿರಿಕಿರಿ ಅಂಶಗಳನ್ನು ಗುರಿಯಾಗಿಸುತ್ತದೆ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "ಅಧಿಸೂಚನೆಗಳನ್ನು ಕಳುಹಿಸಲು ಅನುಮತಿ ಕೇಳುವ ಪಾಪ್-ಅಪ್‌ಗಳನ್ನು ಗುರಿಯಾಗಿಸುತ್ತದೆ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo ನಿರ್ವಹಿಸುವ, AI ಗೆ ಸಂಬಂಧಿಸಿದ ನಿರ್ಬಂಧ ಪಟ್ಟಿ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "ಇನ್ನೂ ಪರೀಕ್ಷಿಸಲಾಗುತ್ತಿರುವ ಶೋಧಕಗಳ ಪಟ್ಟಿ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "ಕಾಮೆಂಟ್ ಟಾಗಲ್ ಮಾಡಿ",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "ನಕಲಿಸಿ",
+    "description": "Purgis dashboard"
   }
 }

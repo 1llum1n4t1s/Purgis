@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "వెబ్ పేజీలో సరిపోలే మూలకాలను హైలైట్ చేయడానికి క్రింద ఒక ఫిల్టర్‌ను ఎంచుకోండి. ఫిల్టర్‌ను తొలగించడానికి చెత్త డబ్బాపై క్లిక్ చేయండి.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "తక్కువ నిర్దిష్టం",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "మరింత నిర్దిష్టం",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "ఈ సెట్టింగ్‌ను మీ అడ్మినిస్ట్రేటర్ నిర్వహిస్తున్నారు",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "ఎంపికను రద్దు చేయి",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "నియమాలు",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "రక్షణ",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "ప్రదర్శన",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "సైట్ వారీ సెట్టింగ్‌లు",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "టూల్‌బార్ పాప్-అప్ నుండి మీరు వడపోత మోడ్‌ను మార్చిన సైట్లు. మళ్ళీ డిఫాల్ట్ మోడ్‌ను అనుసరించడానికి ఒకదాన్ని రీసెట్ చేయండి.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "ఇంకా ఏవీ లేవు. ప్రతి సైట్ డిఫాల్ట్ మోడ్‌ను అనుసరిస్తుంది.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "డిఫాల్ట్ ఉపయోగించు",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "{{hostname}} కోసం డిఫాల్ట్ మోడ్‌ను ఉపయోగించు",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "మీరు “ఎంచు”తో చేసిన మూలకాలను దాచే నియమాలు, సైట్ వారీగా సమూహపరచబడ్డాయి. టూల్‌బార్ పాప్-అప్ నుండి ఒక మూలకాన్ని ఎంచుకోండి, లేదా దిగువన సైట్‌ను జోడించండి.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "సైట్‌ను జోడించండి (ఉదా. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "ఈ మోడ్‌కు వెబ్‌సైట్లలోని డేటాను చదవడానికి మరియు మార్చడానికి అనుమతి అవసరం, కాబట్టి మోడ్ మారలేదు. మళ్ళీ ప్రయత్నించడానికి దీన్ని మళ్ళీ ఎంచుకోండి.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "అత్యుత్తమ మోడ్‌కు ఈ సైట్ డేటాను చదవడానికి అనుమతి అవసరం. అది ఇవ్వబడలేదు, కాబట్టి మోడ్ మారలేదు. మళ్ళీ ప్రయత్నించడానికి అత్యుత్తమను మళ్ళీ నొక్కండి.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "అత్యుత్తమను నొక్కితే ఈ సైట్ డేటాను చదవడానికి అనుమతి అడుగుతుంది.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "ప్రకటనలను మరియు ట్రాకర్లను నిరోధిస్తుంది. అనుమతి అవసరం లేదు.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "కనిపించే ప్రకటనలను కూడా దాచిపెడుతుంది. ఈ సైట్‌ను చదవడానికి అనుమతిని ఉపయోగిస్తుంది.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "ఈ సైట్ పూర్తి మోడ్‌లో నడుస్తోంది. మారడానికి అత్యుత్తమను నొక్కండి.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "ఈ సైట్ పూర్తి మోడ్‌లో నడుస్తోంది.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "బ్రౌజర్ ఒకేసారి గరిష్టంగా {{count}} వడపోత జాబితాలను అనుమతిస్తుంది, మీరు ఆ పరిమితిని చేరుకున్నారు. మరొకదాన్ని ఎంచుకోవడానికి ఇంకో జాబితాను ఆఫ్ చేయండి.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "ఇది మీ ప్రస్తుత సెట్టింగ్‌లన్నింటినీ (వడపోత మోడ్‌లు, వడపోత జాబితాలు, అనుకూల ఫిల్టర్లు మరియు మరిన్ని) ఫైల్‌లోని వాటితో భర్తీ చేస్తుంది. దీన్ని రద్దు చేయలేరు. కొనసాగించాలా?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "పునరుద్ధరించలేకపోయాము. Purgis Lite తయారుచేసిన బ్యాకప్ ఫైల్‌ను (JSON) ఎంచుకోండి.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "వెబ్‌సైట్లలోని డేటాను చదవడానికి మరియు మార్చడానికి అనుమతి అవసరం. అత్యుత్తమ మోడ్‌ను ఎంచుకుని, దీన్ని ఉపయోగించడానికి అనుమతి ఇవ్వండి.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "సెలెక్టర్‌ను జోడించండి (ఉదా. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "అది చెల్లుబాటు అయ్యే హోస్ట్ పేరు కాదు, కాబట్టి మార్పు రద్దు చేయబడింది (ఉదా. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "దాన్ని CSS సెలెక్టర్‌గా చదవలేకపోయాము, కాబట్టి మార్పు రద్దు చేయబడింది.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "ఉపయోగపడే ఫిల్టర్లు ఏవీ కనుగొనబడలేదు. “example.com##.ad-banner” వంటి పంక్తులు ఆమోదించబడతాయి.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "{{count}} ఫిల్టర్లు జోడించబడ్డాయి.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "“{{query}}”కు సరిపోలే వడపోత జాబితాలు లేవు.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "శోధనను తీసివేయి",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "వడపోత లేదు (ఏదీ నిరోధించబడదు)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "పూర్తి (సాధారణ ప్రకటన స్థలాలను కూడా దాచిపెడుతుంది)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "ప్రకటనలు, ట్రాకర్లు మరియు మరిన్నింటి కోసం ప్రామాణిక uBlock Origin జాబితా.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "ప్రకటనలను నిరోధించడానికి విస్తృతంగా ఉపయోగించే జాబితా.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList తయారీదారుల నుండి ట్రాకర్ల కోసం ఒక జాబితా.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe ప్రచురించిన ప్రకటన మరియు ట్రాకర్ హోస్ట్ పేర్ల జాబితా.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "మాల్వేర్ మరియు ఫిషింగ్ వంటి ప్రమాదకరమైన సైట్ల కోసం uBlock Origin ఫిల్టర్లు.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "మాల్వేర్‌ను పంపిణీ చేయడానికి ఉపయోగించే URLల URLhaus నిరోధక జాబితా.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "మొబైల్ పరికరాల్లోని ప్రకటనల కోసం AdGuard మరియు uBlock Origin ఫిల్టర్లు.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "వెబ్‌సైట్ల నుండి మీ స్థానిక నెట్‌వర్క్ (LAN)లోని పరికరాలకు వెళ్ళే అనుసంధానాలను లక్ష్యంగా చేసుకుంటుంది.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URLలలోని ట్రాకింగ్ పారామితుల కోసం AdGuard మరియు uBlock Origin ఫిల్టర్లు.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "AI విడ్జెట్లను లక్ష్యంగా చేసుకునే EasyList భాగం.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "కుకీల సమ్మతిని అడిగే నోటీసులను లక్ష్యంగా చేసుకుంటుంది.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "పేజీని కప్పివేసే నోటీసులను (ఓవర్‌లేలు) లక్ష్యంగా చేసుకుంటుంది.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "సోషల్ మీడియా షేర్ బటన్‌ల వంటి విడ్జెట్లను లక్ష్యంగా చేసుకుంటుంది.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "చాట్ బాక్స్‌ల వంటి విడ్జెట్లను లక్ష్యంగా చేసుకుంటుంది.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "మరే వర్గానికీ చెందని ఇతర ఇబ్బందికరమైన అంశాలను లక్ష్యంగా చేసుకుంటుంది.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "నోటిఫికేషన్‌లు పంపడానికి అనుమతి అడిగే పాప్-అప్‌లను లక్ష్యంగా చేసుకుంటుంది.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo నిర్వహించే, AIకి సంబంధించిన నిరోధక జాబితా.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "ఇంకా పరీక్షిస్తున్న ఫిల్టర్ల జాబితా.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "వ్యాఖ్యను టోగుల్ చేయండి",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "కాపీ చేయి",
+    "description": "Purgis dashboard"
   }
 }

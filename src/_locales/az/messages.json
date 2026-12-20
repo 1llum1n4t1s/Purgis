@@ -1316,8 +1316,368 @@
     "description": "Link to the documentation in the About pane"
   },
   "popupNoWebsite": {
-    "message": "veb sayt deyil",
+    "message": "Veb-sayt deyil",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "dashboardUnsavedWarningHint": {
+    "message": "İndi çıxsanız, dəyişikliklər itəcək.",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "Davranış",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "Nüsxələmə",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "Ətraflı məlumat",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "Siyahı",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "Mətn kimi redaktə et",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "Etibarlı sayt yoxdur. “Mətn kimi redaktə et” ilə əlavə edin və ya siyahı idxal edin.",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "Sil",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "Sil: {{name}}",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "Yararsız",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "Purgis bu sayt üçün aktivdir",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "Purgis bu sayt üçün söndürülüb",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "Bu saytı dəqiq tənzimlə",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "Səhifəni yenidən yüklə",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "Bağla",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "Seç",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "Təmizlə",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "Bildir",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "Jurnal",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "Avtomatik",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "Açıq",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "Tünd",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "URL təfərrüatlarını göstər və ya gizlət",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "Bu sayt {{listname}} siyahısındadır.",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "Bu sayt əngəlləmə filtrinə uyğun gəlir.",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "Texniki təfərrüatlar",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "Bu siyahının ana səhifəsi",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "Sil",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "Bu sayt üçün Purgis-u işə sal və ya söndür",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "Purgis bu səhifədə işləmir",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "Dəyişiklikləri tətbiq etmək üçün səhifəni yenidən yükləyin",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "Bu dəyişikliklər saxlanılmayıb. Brauzer yenidən başladıqda itəcək.",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "Standart olaraq aktiv",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "Yalnız lazım olduqda əngəllə",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "Bəzi səhifələr JavaScript olmadan işləmir.",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "Statistika",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "Bağlantı qaydaları",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "Qayda yoxdur",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "Heç nə etmə",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "Bütün saytlar",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "Bu sayt",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "settingsStatusHeading": {
+    "message": "Qoruma vəziyyəti",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "İstifadə olunan filtr siyahıları",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "Siyahıların son yenilənməsi",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "Etibarlı saytlar",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "Filtr siyahılarını aç",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "Əngəllənmiş reklam və ya şəkil yerində boş qutu qalmır.",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "Elementləri və daha çoxunu sağ klik menyusundan tez əngəlləyin.",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "Tənzimləmələrinizi və filtrlərinizi brauzerinizin bulud sinxronizasiya yaddaşında saxlamağa imkan verir.",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "Brauzerin əngəllədiyiniz ünvanlara əvvəlcədən qoşulmasının qarşısını alır.",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "Keçidə kliklədiyiniz zaman saytlara göndərilən izləmə siqnallarını dayandırır.",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "Lokal IP-ünvanınızın video zənglər və oxşar funksiyalar vasitəsilə öyrənilməsinin qarşısını alır.",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "CSP pozuntusu hesabatlarının saytlara göndərilməsini dayandırır, beləliklə, saytlar nəyi əngəllədiyiniz barədə daha az məlumat əldə edir.",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "Ləqəbin (CNAME) arxasında gizlənən reklam və izləyici domenlərini tapıb əngəlləyir.",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "Qaydalarım və qabaqcıl istifadəçilər üçün digər ekranları və funksiyaları göstərir.",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "Bunları dəyişmək bütün saytların standart davranışını dəyişir. Bəzi saytlar xarab görünə və ya işləməyə bilər. Yalnız bir saytı dəyişmək üçün açılan pəncərədəki açarlardan istifadə edin.",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "Aktiv olduqda reklam bloklarını gizlədən filtrlər bütün saytlarda işləməyi dayandırır.",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "Təyin etdiyiniz ölçüdən böyük şəkil və videoların yüklənməsini dayandırır.",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "Veb şriftləri yükləmir, mətni cihazınızın şriftləri ilə göstərir.",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "Xəbərdarlıq: aktiv olduqda JavaScript bütün saytlarda işləməyi dayandırır və bir çox sayt işləməz.",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "Fərdi tənzimləmələrinizi fayla nüsxələyin və ya fayldan bərpa edin.",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "Bərpa etmək mümkün olmadı. Ehtiyat nüsxə faylı (mətn və ya JSON) seçin.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "Bərpa etmək mümkün olmadı. Fayl oxuna bilmədi.",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "Bərpa etmək mümkün olmadı. Purgis tərəfindən yaradılmış ehtiyat nüsxə faylı seçin.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "Bərpa zamanı xəta baş verdi. Ehtiyat nüsxə faylını yoxlayın və yenidən cəhd edin.",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "Qabaqcıl",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "Geri al",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "Problem bildir",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "Sənədləşməni aç",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "GitHub-da soruş",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "Konkret veb-saytdakı filtr problemlərini (qalan reklamlar, xarab səhifə və s.) Purgis-in GitHub Issues bölməsində bildirin. <u>GitHub hesabı tələb olunur.</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "GitHub-da filtr problemi bildir",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "GitHub-da xəta bildir",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "Vebdəki filtr siyahıları haqqında səhifəni aç",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "Bu siyahının təlimatlarını aç",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "Sayt əlavə et",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "Əlavə et",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "Host adı yararsızdır. Nümunə: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}} artıq siyahıdadır.",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "Silinəcək",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "Əlavə ediləcək",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "Saxla: {{name}}",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}} silinəcək. Qəti etmək üçün “Dəyişiklikləri tətbiq et” düyməsinə basın.",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}} yenidən siyahıdadır.",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}} əlavə olunacaq. Qəti etmək üçün “Dəyişiklikləri tətbiq et” düyməsinə basın.",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "Filtrlərim",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "Kateqoriyasız",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "Bərpa zamanı xəta baş verdi və tənzimləmələr yalnız qismən dəyişdirildi. Purgis bir neçə saniyədən sonra yenidən başlayacaq. Ehtiyat nüsxə faylını yoxlayın və yenidən cəhd edin.",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
   "dummy": {
     "message": "This entry must be the last one",

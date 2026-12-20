@@ -1315,6 +1315,370 @@
     "message": "Dogfennaeth",
     "description": "Link to the documentation in the About pane"
   },
+  "dashboardUnsavedWarningHint": {
+    "message": "Os byddwch yn gadael nawr, bydd y newidiadau'n cael eu colli.",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "Ymddygiad",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "Copi wrth gefn",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "Dysgu rhagor",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "Rhestr",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "Golygu fel testun",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "Dim gwefannau dibynadwy. Ychwanegwch un gyda \"Golygu fel testun\", neu fewnforiwch restr.",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "Tynnu",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "Tynnu {{name}}",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "Annilys",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "Mae Purgis ymlaen ar gyfer y wefan hon",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "Mae Purgis i ffwrdd ar gyfer y wefan hon",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "Mireinio'r wefan hon",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "Ail-lwytho'r dudalen",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "Diystyru",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "Dewis",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "Saethu",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "Adrodd",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "Logiwr",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "Awto",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "Golau",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "Tywyll",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "Dangos neu guddio manylion yr URL",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "Mae'r wefan hon ar {{listname}}.",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "Mae'r wefan hon yn cyfateb i hidl rhwystro.",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "Manylion technegol",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "Hafan y rhestr hon",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "Tynnu",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "Troi Purgis ymlaen neu i ffwrdd ar gyfer y wefan hon",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "Nid yw Purgis yn gweithio ar y dudalen hon",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "Ail-lwythwch y dudalen i roi eich newidiadau ar waith",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "Nid yw'r newidiadau hyn wedi'u cadw. Cânt eu colli pan fydd y porwr yn ailgychwyn.",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "Ymlaen yn ddiofyn",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "Rhwystro dim ond pan fo angen",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "Mae rhai tudalennau'n rhoi'r gorau i weithio heb JavaScript.",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "Ystadegau",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "Rheolau cysylltu",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "Dim rheol",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "Gwneud dim",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "Pob gwefan",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "Y wefan hon",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "popupNoWebsite": {
+    "message": "Nid gwefan",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "settingsStatusHeading": {
+    "message": "Statws amddiffyn",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "Rhestri hidlo ar waith",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "Rhestri wedi'u diweddaru ddiwethaf",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "Gwefannau dibynadwy",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "Agor y rhestri hidlo",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "Nid yw'n gadael blwch gwag lle cafodd hysbyseb neu ddelwedd ei rhwystro.",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "Rhwystrwch elfennau a mwy yn gyflym o'r ddewislen clic dde.",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "Yn caniatáu i chi gadw eich gosodiadau a'ch hidlyddion yn storfa cysoni cwmwl eich porwr.",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "Yn atal y porwr rhag cysylltu ymlaen llaw â chyfeiriadau rydych yn eu rhwystro.",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "Yn atal y pingiau tracio a anfonir at wefan pan fyddwch yn clicio dolen.",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "Yn atal eich cyfeiriad IP lleol rhag cael ei ddarganfod trwy alwadau fideo a nodweddion tebyg.",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "Yn atal adroddiadau torri CSP rhag cael eu hanfon at wefannau, fel eu bod yn dysgu llai am yr hyn rydych yn ei rwystro.",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "Yn dod o hyd i barthau hysbysebion a thracwyr sydd wedi'u cuddio y tu ôl i alias (CNAME), ac yn eu rhwystro.",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "Yn dangos Fy rheolau a sgriniau a nodweddion eraill ar gyfer defnyddwyr profiadol.",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "Mae newid y rhain yn newid ymddygiad diofyn pob gwefan. Efallai y bydd rhai gwefannau'n edrych wedi torri neu'n rhoi'r gorau i weithio. I newid un wefan yn unig, defnyddiwch y switshis yn y ffenestr naid.",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "Pan fydd ymlaen, mae'r hidlyddion sy'n cuddio blychau hysbysebion yn rhoi'r gorau i weithio ar bob gwefan.",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "Yn atal delweddau a fideos sy'n fwy na'r maint a osodwch rhag llwytho.",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "Nid yw'n llwytho ffontiau gwe, ac yn dangos testun gyda ffontiau eich dyfais.",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "Rhybudd: pan fydd ymlaen, mae JavaScript yn rhoi'r gorau i weithio ar bob gwefan, ac mae llawer o wefannau'n rhoi'r gorau i weithio.",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "Gwnewch gopi wrth gefn o'ch gosodiadau personol i ffeil, neu adferwch eich gosodiadau personol o ffeil.",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "Methu adfer. Dewiswch ffeil wrth gefn (testun neu JSON).",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "Methu adfer. Ni ellid darllen y ffeil.",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "Methu adfer. Dewiswch ffeil wrth gefn a wnaed gan Purgis.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "Aeth rhywbeth o'i le wrth adfer. Gwiriwch y ffeil wrth gefn a rhowch gynnig arall arni.",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "Uwch",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "Dadwneud",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "Adrodd am broblem",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "Agor y ddogfennaeth",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "Gofyn ar GitHub",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "Adroddwch am broblemau hidlo gyda gwefannau penodol (hysbysebion ar ôl, tudalen wedi torri ac ati) yn GitHub Issues Purgis. <u>Mae angen cyfrif GitHub.</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "Adrodd am broblem hidlo ar GitHub",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "Adrodd am nam ar GitHub",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "Agor y dudalen am restri hidlo o bob rhan o'r we",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "Agor cyfarwyddiadau'r rhestr hon",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "Ychwanegu gwefan",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "Ychwanegu",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "Nid yw enw'r gwesteiwr yn ddilys. Enghraifft: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "Mae {{name}} eisoes yn y rhestr.",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "I'w dynnu",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "I'w ychwanegu",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "Cadw {{name}}",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "Bydd {{name}} yn cael ei dynnu. Pwyswch Rhoi'r newidiadau ar waith i'w wneud yn derfynol.",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "Mae {{name}} yn ôl yn y rhestr.",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "Bydd {{name}} yn cael ei ychwanegu. Pwyswch Rhoi'r newidiadau ar waith i'w wneud yn derfynol.",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "Fy hidlyddion",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "Heb gategori",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "Aeth rhywbeth o'i le wrth adfer a dim ond rhan o'r gosodiadau a ddisodlwyd. Bydd Purgis yn ailgychwyn ymhen ychydig eiliadau. Gwiriwch y ffeil wrth gefn a rhowch gynnig arall arni.",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

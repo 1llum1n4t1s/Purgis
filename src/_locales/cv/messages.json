@@ -1315,6 +1315,370 @@
     "message": "Документаци",
     "description": "Link to the documentation in the About pane"
   },
+  "dashboardUnsavedWarningHint": {
+    "message": "Халех тухсан, улшӑнусем ҫухалӗҫ.",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "Ӗҫлев",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "Резерв копи",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "Ытларах пӗл",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "Йыш",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "Текст пек улӑштар",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "Шанчӑклӑ сайтсем ҫук. «Текст пек улӑштар» урлӑ хуш е йыша импортла.",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "Кӑлар",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "{{name}} кӑлар",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "Тӗрӗс мар",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "Purgis ку сайтра ӗҫлет",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "Purgis ку сайтра ӗҫлемест",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "Ку сайта тӗрӗсле",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "Страницӑна каллех ҫӳкле",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "Хуп",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "Суйла",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "Тасат",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "Пӗлтер",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "Журнал",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "Автоматла",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "Ҫутӑ",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "Тӗттӗм",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "URL сӑнарӗсене кӑтарт е пытар",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "Ку сайт {{listname}} йышра.",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "Ку сайт чарас фильтрпа килӗшет.",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "Техника сӑнарӗсем",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "Ку йышӑн тӗп страници",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "Кӑлар",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "Ку сайтшӑн Purgis-а ҫут е сӳнтер",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "Purgis ку страницӑра ӗҫлемест",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "Улшӑнусене кӑтартас тесен страницӑна каллех ҫӳкле",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "Ку улшӑнусене упраман. Браузера каллех ҫӳлесен вӗсем ҫухалӗҫ.",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "Пуҫламӑшран ҫутӑ",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "Кирлех пулсан ҫеҫ чар",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "Хӑшпӗр страницӑсем JavaScript-сӑр ӗҫлемеҫҫӗ.",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "Статистика",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "Ҫыхӑну йӗркисем",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "Йӗрки ҫук",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "Нимӗн те ан тӑвас",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "Пур сайт та",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "Ку сайт",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "popupNoWebsite": {
+    "message": "Сайт мар",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "settingsStatusHeading": {
+    "message": "Хӳтӗлев лару-тӑрӑвӗ",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "Усӑ куракан фильтр йышӗсем",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "Йышсем юлашки хут ҫӗнелнӗ",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "Шанчӑклӑ сайтсем",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "Фильтр йышӗсене уҫ",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "Чарнӑ реклама е ӳкерчӗк вырӑнне пушӑ тӑваткал юлмасть.",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "Элементсене тата ыттине контекст меню урлӑ хӑвӑрт чар.",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "Ӗнерлевсемпе фильтрсене браузерӑн пӗлӗт синхронлав управ вырӑнӗнче упрама май парать.",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "Браузера эсир чарнӑ адрессемпе малтанах ҫыхӑнма чарать.",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "Ссылкӑна пусни ҫинчен сайта янӑ сӑнав пингсене чарать.",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "Видеопалӑртусем тата ҫавнашкал ӗҫсем урлӑ сирӗн вырӑнти IP-адреса пӗлме памасть.",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "Сайтсене CSP пӑсни ҫинчен пӗлтерӳсене ярасран чарать, ҫавӑнпа вӗсем эсир мӗн чарнине сахалрах пӗлеҫҫӗ.",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "Алиас (CNAME) хыҫне пытарнӑ реклама тата сӑнавҫӑ домечӗсене тупса чарать.",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "Ӑста усӑҫсем валли «Манӑн йӗркесем» тата ытти экран, ӗҫсене кӑтартать.",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "Ку ӗнерлевсене улӑштарсан, пур сайтӑн пуҫламӑш ӗҫлевӗ улшӑнать. Хӑшпӗр сайт арпашӑнса тӑма е ӗҫлеме чарӑнма пултарать. Пӗр сайтшӑн ҫеҫ улӑштарас тесен, pop-up ҫинчи переключательсемпе усӑ курӑр.",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "Ҫутатсан, реклама чӳречисене пытаракан фильтрсем пур сайтра та ӗҫлеме чарӑнаҫҫӗ.",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "Эсир ҫирӗплетнӗ виҫерен пысӑкрах ӳкерчӗксемпе видеосене ҫӳлеме чарать.",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "Веб-шрифтсене ҫӳлемест, ҫыруна хӑвӑр хатӗр шрифчӗсемпе кӑтартать.",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "Асӑрхаттару: ҫутатсан, JavaScript пур сайтра та ӗҫлеме чарӑнать, нумай сайт ӗҫлемест.",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "Хӑвӑр ӗнерлевсене файла упрӑр е файлран каялла тавӑр.",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "Каялла тавайми пулчӗ. Резерв файла суйлӑр (текст е JSON).",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "Каялла тавайми пулчӗ. Файла вулайми пулчӗ.",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "Каялла тавайми пулчӗ. Purgis туса хатӗрленӗ резерв файла суйлӑр.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "Каялла тавнӑ чухне ҫӑмха пулчӗ. Резерв файла тӗрӗслӗр те каллех пӑхӑр.",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "Хушма",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "Каялла тавӑр",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "Пӑтӑрмах ҫинчен пӗлтер",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "Документацие уҫ",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "GitHub-ра ыйт",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "Пӗр-пӗр сайтри фильтр пӑтӑрмахӗсем ҫинчен (юлнӑ реклама, арпашӑннӑ страница тата ыт.) Purgis GitHub Issues-ра пӗлтерӗр. <u>GitHub аккаунчӗ кирлӗ.</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "GitHub-ра фильтр пӑтӑрмахӗ ҫинчен пӗлтер",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "GitHub-ра йӑнӑш ҫинчен пӗлтер",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "Интернетри фильтр йышӗсем ҫинчен страницӑна уҫ",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "Ку йышӑн кӑтартӑвӗсене уҫ",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "Сайт хуш",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "Хуш",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "Хост ячӗ тӗрӗс мар. Тӗслӗх: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}} йышра пур.",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "Кӑларӗҫ",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "Хушӗҫ",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "{{name}} хӑвар",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}} кӑларӗҫ. Ҫирӗплетес тесен «Улшӑнӑва ҫирӗплет» тӗкӗнӗр.",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}} каллех йышра.",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}} хушӗҫ. Ҫирӗплетес тесен «Улшӑнӑва ҫирӗплет» тӗкӗнӗр.",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "Манӑн фильтрсем",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "Ушкӑнсӑр",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "Каялла тавнӑ чухне ҫӑмха пулчӗ, ҫавӑнпа Ӗнерлев пайӗпе ҫеҫ улшӑнчӗ. Purgis темиҫе ҫеккунтран каллех пуҫланӗ. Резерв файла тӗрӗслӗр те каллех пӑхӑр.",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
+  },
   "dummy": {
     "message": "Ку ҫыру юлашки пулмалла",
     "description": "so we dont need to deal with comma for last entry"

@@ -1315,6 +1315,370 @@
     "message": "Փաստաթղթավորում",
     "description": "Link to the documentation in the About pane"
   },
+  "dashboardUnsavedWarningHint": {
+    "message": "Եթե հիմա դուրս գաք, փոփոխությունները կկորչեն։",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "Վարք",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "Պահուստավորում",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "Իմանալ ավելին",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "Ցանկ",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "Խմբագրել որպես տեքստ",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "Վստահված կայքեր չկան։ Ավելացրեք մեկը «Խմբագրել որպես տեքստ» տարբերակով կամ ներմուծեք ցանկ։",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "Հեռացնել",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "Հեռացնել {{name}}-ը",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "Անվավեր",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "Purgis-ը միացված է այս կայքի համար",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "Purgis-ն անջատված է այս կայքի համար",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "Այս կայքի նուրբ կարգավորում",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "Վերաբեռնել էջը",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "Փակել",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "Ընտրել",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "Ջնջել",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "Հաղորդել",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "Մատյան",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "Ավտոմատ",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "Լուսավոր",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "Մութ",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "Ցույց տալ կամ թաքցնել URL-ի մանրամասները",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "Այս կայքը ներառված է հետևյալ ցանկում՝ {{listname}}։",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "Այս կայքը համապատասխանում է արգելափակման զտիչի։",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "Տեխնիկական մանրամասներ",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "Այս ցանկի գլխավոր էջը",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "Հեռացնել",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "Միացնել կամ անջատել Purgis-ը այս կայքի համար",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "Purgis-ը չի աշխատում այս էջում",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "Վերաբեռնեք էջը՝ փոփոխությունները կիրառելու համար",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "Այս փոփոխությունները չեն պահպանվել։ Դրանք կկորչեն դիտարկիչը վերագործարկելիս։",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "Լռելյայն միացված",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "Արգելափակել միայն անհրաժեշտության դեպքում",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "Որոշ էջեր առանց JavaScript-ի չեն աշխատում։",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "Վիճակագրություն",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "Միացման կանոններ",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "Կանոն չկա",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "Ոչինչ չանել",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "Բոլոր կայքերը",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "Այս կայքը",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "popupNoWebsite": {
+    "message": "Կայք չէ",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "settingsStatusHeading": {
+    "message": "Պաշտպանության վիճակ",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "Օգտագործվող զտիչների ցանկեր",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "Ցանկերի վերջին թարմացումը",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "Վստահված կայքեր",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "Բացել զտիչների ցանկերը",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "Չի թողնում դատարկ վանդակ այնտեղ, որտեղ գովազդ կամ պատկեր է արգելափակվել։",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "Արագ արգելափակեք տարրեր և ավելին աջ կտտոցի ընտրացանկից։",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "Թույլ է տալիս պահել ձեր կարգավորումներն ու զտիչները դիտարկիչի ամպային համաժամացման պահեստում։",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "Թույլ չի տալիս դիտարկիչին նախօրոք միանալ ձեր արգելափակած հասցեներին։",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "Կանգնեցնում է հետագծող ազդանշանների ուղարկումը կայքին՝ հղումը կտտացնելիս։",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "Թույլ չի տալիս տեսազանգերի և նմանատիպ գործառույթների միջոցով իմանալ ձեր տեղական IP-հասցեն։",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "Թույլ չի տալիս կայքերին ուղարկել CSP խախտումների հաշվետվություններ, ուստի նրանք քիչ բան են իմանում՝ ինչն եք արգելափակում։",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "Գտնում է կեղծանվան (CNAME) հետևում թաքնված գովազդի և հետագծիչների դոմեյնները և արգելափակում դրանք։",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "Ցուցադրում է «Իմ կանոնները» և այլ էկրաններ ու գործառույթներ հմուտ օգտվողների համար։",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "Դրանք փոխելը փոխում է բոլոր կայքերի լռելյայն վարքը։ Որոշ կայքեր կարող են վատ երևալ կամ դադարել աշխատել։ Միայն մեկ կայքը փոխելու համար օգտագործեք ելնող լուսամուտի փոխարկիչները։",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "Միացված լինելիս գովազդային վանդակները թաքցնող զտիչները դադարում են աշխատել բոլոր կայքերում։",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "Թույլ չի տալիս բեռնել ձեր սահմանած չափից մեծ պատկերներ և տեսանյութեր։",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "Չի բեռնում վեբ տառատեսակները և տեքստը ցույց է տալիս ձեր սարքի տառատեսակներով։",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "Զգուշացում. միացված լինելիս JavaScript-ը դադարում է աշխատել բոլոր կայքերում, և շատ կայքեր չեն աշխատում։",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "Պահուստավորեք ձեր անհատական կարգավորումները նիշքում կամ վերականգնեք դրանք նիշքից։",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "Չհաջողվեց վերականգնել։ Ընտրեք պահուստային նիշք (տեքստ կամ JSON)։",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "Չհաջողվեց վերականգնել։ Նիշքը հնարավոր չեղավ կարդալ։",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "Չհաջողվեց վերականգնել։ Ընտրեք Purgis-ի ստեղծած պահուստային նիշք։",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "Վերականգնելիս սխալ տեղի ունեցավ։ Ստուգեք պահուստային նիշքը և կրկին փորձեք։",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "Ընդլայնված",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "Հետարկել",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "Հաղորդել խնդրի մասին",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "Բացել փաստաթղթերը",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "Հարցնել GitHub-ում",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "Կոնկրետ կայքում զտիչների հետ կապված խնդիրների մասին (մնացած գովազդ, կոտրված էջ և այլն) հաղորդեք Purgis-ի GitHub Issues-ում։ <u>Պահանջվում է GitHub հաշիվ։</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "Հաղորդել զտիչի խնդրի մասին GitHub-ում",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "Հաղորդել սխալի մասին GitHub-ում",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "Բացել համացանցի զտիչների ցանկերի մասին էջը",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "Բացել այս ցանկի հրահանգները",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "Ավելացնել կայք",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "Ավելացնել",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "Հոսթի անունը անվավեր է։ Օրինակ՝ example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}}-ը արդեն ցանկում է։",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "Կհեռացվի",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "Կավելացվի",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "Պահել {{name}}-ը",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}}-ը կհեռացվի։ Սեղմեք «Կիրառել փոփոխությունները»՝ վերջնականապես հաստատելու համար։",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}}-ը կրկին ցանկում է։",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}}-ը կավելացվի։ Սեղմեք «Կիրառել փոփոխությունները»՝ վերջնականապես հաստատելու համար։",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "Իմ զտիչները",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "Առանց կարգի",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "Վերականգնելիս սխալ տեղի ունեցավ, և կարգավորումները փոխարինվեցին միայն մասամբ։ Purgis-ը մի քանի վայրկյանից կվերագործարկվի։ Ստուգեք պահուստային նիշքը և կրկին փորձեք։",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

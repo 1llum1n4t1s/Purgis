@@ -1315,6 +1315,370 @@
     "message": "ප්‍රලේඛනය",
     "description": "Link to the documentation in the About pane"
   },
+  "dashboardUnsavedWarningHint": {
+    "message": "ඔබ දැන් පිටවන්නේ නම්, වෙනස්කම් අහිමි වේ.",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "හැසිරීම",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "උපස්ථය",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "වැඩිදුර දැනගන්න",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "ලැයිස්තුව",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "පෙළ ලෙස සංස්කරණය කරන්න",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "විශ්වාසදායී අඩවි නැත. “පෙළ ලෙස සංස්කරණය කරන්න” මගින් එකක් එක් කරන්න, නැතහොත් ලැයිස්තුවක් ආයාත කරන්න.",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "ඉවත් කරන්න",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "{{name}} ඉවත් කරන්න",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "අවලංගුයි",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "මෙම අඩවිය සඳහා Purgis සබලයි",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "මෙම අඩවිය සඳහා Purgis අබලයි",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "මෙම අඩවිය සියුම්ව සකසන්න",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "පිටුව නැවත පූරණය කරන්න",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "වසන්න",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "තෝරන්න",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "සඟවන්න",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "වාර්තා කරන්න",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "ලොගර්",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "ස්වයංක්‍රීය",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "ලා",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "අඳුරු",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "URL විස්තර පෙන්වන්න හෝ සඟවන්න",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "මෙම අඩවිය {{listname}} හි ලැයිස්තුගත කර ඇත.",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "මෙම අඩවිය අවහිර කිරීමේ පෙරහනකට ගැළපේ.",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "තාක්ෂණික විස්තර",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "මෙම ලැයිස්තුවේ මුල් පිටුව",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "ඉවත් කරන්න",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "මෙම අඩවිය සඳහා Purgis සබල හෝ අබල කරන්න",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "මෙම පිටුවේ Purgis ක්‍රියා නොකරයි",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "ඔබගේ වෙනස්කම් යෙදීමට පිටුව නැවත පූරණය කරන්න",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "මෙම වෙනස්කම් සුරැකී නැත. බ්‍රවුසරය නැවත ආරම්භ කළ විට ඒවා අහිමි වේ.",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "පෙරනිමියෙන් සබලයි",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "අවශ්‍ය විට පමණක් අවහිර කරන්න",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "සමහර පිටු JavaScript නොමැතිව ක්‍රියා නොකරයි.",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "සංඛ්‍යාලේඛන",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "සම්බන්ධතා නීති",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "නීතියක් නැත",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "කිසිවක් නොකරන්න",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "සියලු අඩවි",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "මෙම අඩවිය",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "popupNoWebsite": {
+    "message": "වෙබ් අඩවියක් නොවේ",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "settingsStatusHeading": {
+    "message": "ආරක්ෂණ තත්ත්වය",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "භාවිතයේ ඇති පෙරහන් ලැයිස්තු",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "ලැයිස්තු අවසන් වරට යාවත්කාලීන කළේ",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "විශ්වාසදායී අඩවි",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "පෙරහන් ලැයිස්තු විවෘත කරන්න",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "දැන්වීමක් හෝ රූපයක් අවහිර කළ තැන හිස් කොටුවක් ඉතිරි නොකරයි.",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "දකුණු-ක්ලික් මෙනුවෙන් මූලද්‍රව්‍ය සහ තවත් දේ ඉක්මනින් අවහිර කරන්න.",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "ඔබගේ සැකසුම් සහ පෙරහන් ඔබගේ බ්‍රවුසරයේ මේඝ සමමුහුර්ත ආචයනයේ තබා ගැනීමට ඉඩ දෙයි.",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "ඔබ අවහිර කරන ලිපින වෙත බ්‍රවුසරය කලින්ම සම්බන්ධ වීම නවත්වයි.",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "ඔබ සබැඳියක් ක්ලික් කළ විට අඩවියකට යවන ලුහුබැඳීමේ ඇමතුම් නවත්වයි.",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "වීඩියෝ ඇමතුම් සහ ඒ වැනි විශේෂාංග හරහා ඔබගේ දේශීය IP ලිපිනය දැනගැනීම වළක්වයි.",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "CSP උල්ලංඝන වාර්තා අඩවි වෙත යැවීම නවත්වයි, එවිට ඔබ අවහිර කරන දේ ගැන ඔවුන් දැනගන්නේ අඩුවෙනි.",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "අන්වර්ථ නාමයක් (CNAME) පිටුපස සැඟවුණු දැන්වීම් සහ ලුහුබැඳීම් වසම් සොයාගෙන ඒවා අවහිර කරයි.",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "මාගේ නීති සහ උසස් පරිශීලකයන් සඳහා වන වෙනත් තිර සහ විශේෂාංග පෙන්වයි.",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "මේවා වෙනස් කිරීමෙන් සෑම අඩවියකම පෙරනිමි හැසිරීම වෙනස් වේ. සමහර අඩවි නිවැරදිව නොපෙනෙන්නට හෝ ක්‍රියා නොකරන්නට පුළුවන. එක් අඩවියක් පමණක් වෙනස් කිරීමට, උත්පතනයේ ඇති ස්විච භාවිතා කරන්න.",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "සබල විට, දැන්වීම් කොටු සඟවන පෙරහන් සියලු අඩවිවල ක්‍රියා කිරීම නවත්වයි.",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "ඔබ සකසන ප්‍රමාණයට වඩා විශාල රූප සහ වීඩියෝ පූරණය වීම නවත්වයි.",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "වෙබ් අකුරු පූරණය නොකර, ඔබගේ උපාංගයේ අකුරුවලින් පෙළ පෙන්වයි.",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "අවවාදයයි: සබල විට, සියලු අඩවිවල JavaScript ක්‍රියා නොකරන අතර බොහෝ අඩවි ක්‍රියා නොකරයි.",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "ඔබගේ අභිරුචි සැකසුම් ගොනුවකට උපස්ථ කරන්න, නැතහොත් ගොනුවකින් ප්‍රතිසාධනය කරන්න.",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "ප්‍රතිසාධනය කළ නොහැකි විය. උපස්ථ ගොනුවක් (පෙළ හෝ JSON) තෝරන්න.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "ප්‍රතිසාධනය කළ නොහැකි විය. ගොනුව කියවිය නොහැකි විය.",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "ප්‍රතිසාධනය කළ නොහැකි විය. Purgis විසින් සාදන ලද උපස්ථ ගොනුවක් තෝරන්න.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "ප්‍රතිසාධනය කිරීමේදී යම් දෙයක් වැරදුණි. උපස්ථ ගොනුව පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "උසස්",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "අහෝසි කරන්න",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "ගැටලුවක් වාර්තා කරන්න",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "ලේඛන විවෘත කරන්න",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "GitHub හි විමසන්න",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "නිශ්චිත වෙබ් අඩවියක පෙරහන් ගැටලු (ඉතිරි වූ දැන්වීම්, කැඩුණු පිටුවක් ආදිය) Purgis හි GitHub Issues හි වාර්තා කරන්න. <u>GitHub ගිණුමක් අවශ්‍යයි.</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "GitHub හි පෙරහන් ගැටලුවක් වාර්තා කරන්න",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "GitHub හි දෝෂයක් වාර්තා කරන්න",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "වෙබයේ ඇති පෙරහන් ලැයිස්තු පිළිබඳ පිටුව විවෘත කරන්න",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "මෙම ලැයිස්තුවේ උපදෙස් විවෘත කරන්න",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "අඩවියක් එක් කරන්න",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "එක් කරන්න",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "සත්කාරක නාමය වලංගු නැත. උදාහරණය: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}} දැනටමත් ලැයිස්තුවේ ඇත.",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "ඉවත් කරනු ලැබේ",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "එක් කරනු ලැබේ",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "{{name}} තබා ගන්න",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}} ඉවත් කරනු ලැබේ. අවසන් කිරීමට වෙනස්කම් යොදන්න ඔබන්න.",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}} නැවත ලැයිස්තුවේ ඇත.",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}} එක් කරනු ලැබේ. අවසන් කිරීමට වෙනස්කම් යොදන්න ඔබන්න.",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "මාගේ පෙරහන්",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "වර්ග නොකළ",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "ප්‍රතිසාධනය කිරීමේදී යම් දෙයක් වැරදුණි, සැකසුම් අර්ධ වශයෙන් පමණක් ප්‍රතිස්ථාපනය විය. තත්පර කිහිපයකින් Purgis නැවත ආරම්භ වේ. උපස්ථ ගොනුව පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

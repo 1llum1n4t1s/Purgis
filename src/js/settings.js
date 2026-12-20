@@ -94,7 +94,7 @@ async function restoreFromFile(file) {
         }).then(response => {
             if ( typeof response?.error !== 'string' ) { return; }
             console.error(response.error);
-            reportError('restoreFailed');
+            reportError(response.restarting ? 'restoreFailedRestart' : 'restoreFailed');
         }).catch(reason => {
             console.error(reason);
         });

@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "વેબ પેજમાં મેળ ખાતા તત્વોને હાઇલાઇટ કરવા નીચે ફિલ્ટર પસંદ કરો. ફિલ્ટર દૂર કરવા કચરાપેટી પર ક્લિક કરો.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "ઓછું ચોક્કસ",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "વધુ ચોક્કસ",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "આ સેટિંગ તમારા એડમિનિસ્ટ્રેટર દ્વારા સંચાલિત છે",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "પસંદગી પૂર્વવત્ કરો",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "નિયમો",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "સુરક્ષા",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "પ્રદર્શન",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "સાઇટ મુજબ સેટિંગ્સ",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "જે સાઇટ્સ માટે તમે ટૂલબાર પૉપઅપમાંથી ફિલ્ટરિંગ મોડ બદલ્યો છે. મૂળભૂત મોડ ફરી અનુસરવા માટે કોઈ એકને રીસેટ કરો.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "હજી કોઈ નથી. દરેક સાઇટ મૂળભૂત મોડને અનુસરે છે.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "મૂળભૂત વાપરો",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "{{hostname}} માટે મૂળભૂત મોડ વાપરો",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "તમે પસંદ કરો વડે બનાવેલા તત્વ-છુપાવવાના નિયમો, સાઇટ મુજબ જૂથબદ્ધ. ટૂલબાર પૉપઅપમાંથી તત્વ પસંદ કરો, અથવા નીચે સાઇટ ઉમેરો.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "સાઇટ ઉમેરો (દા.ત. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "આ મોડને વેબસાઇટ્સ પરનો ડેટા વાંચવા અને બદલવાની પરવાનગી જોઈએ છે, તેથી મોડ બદલાયો નથી. ફરી પ્રયાસ કરવા માટે તેને ફરીથી પસંદ કરો.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "શ્રેષ્ઠને આ સાઇટનો ડેટા વાંચવાની પરવાનગી જોઈએ છે. તે આપવામાં આવી નથી, તેથી મોડ બદલાયો નથી. ફરી પ્રયાસ કરવા માટે શ્રેષ્ઠ ફરીથી દબાવો.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "શ્રેષ્ઠ દબાવવાથી આ સાઇટનો ડેટા વાંચવાની પરવાનગી માંગવામાં આવશે.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "જાહેરાતો અને ટ્રેકર્સ અવરોધિત કરે છે. કોઈ પરવાનગી જરૂરી નથી.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "તમને દેખાતી જાહેરાતો પણ છુપાવે છે. આ સાઇટ વાંચવાની પરવાનગીનો ઉપયોગ કરે છે.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "આ સાઇટ સંપૂર્ણ મોડમાં ચાલે છે. બદલવા માટે શ્રેષ્ઠ દબાવો.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "આ સાઇટ સંપૂર્ણ મોડમાં ચાલે છે.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "બ્રાઉઝર એક સાથે વધુમાં વધુ {{count}} ફિલ્ટર યાદીઓ માન્ય રાખે છે, અને તમે તે મર્યાદા સુધી પહોંચી ગયા છો. બીજી યાદી પસંદ કરવા માટે કોઈ અન્ય યાદી બંધ કરો.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "આ તમારા બધા વર્તમાન સેટિંગ્સ (ફિલ્ટરિંગ મોડ, ફિલ્ટર યાદીઓ, કસ્ટમ ફિલ્ટર્સ અને વધુ) ને ફાઇલની સામગ્રીથી બદલી નાખે છે. તેને પૂર્વવત્ કરી શકાતું નથી. ચાલુ રાખીએ?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "પુનઃસ્થાપિત કરી શકાયું નથી. Purgis Lite દ્વારા બનાવેલી બેકઅપ ફાઇલ (JSON) પસંદ કરો.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "વેબસાઇટ્સ પરનો ડેટા વાંચવા અને બદલવાની પરવાનગી જોઈએ છે. શ્રેષ્ઠ મોડ પસંદ કરો અને તેનો ઉપયોગ કરવા પરવાનગી આપો.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "સિલેક્ટર ઉમેરો (દા.ત. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "તે માન્ય હોસ્ટ નામ નથી, તેથી ફેરફાર પૂર્વવત્ કરવામાં આવ્યો (દા.ત. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "તે CSS સિલેક્ટર તરીકે વાંચી શકાયું નથી, તેથી ફેરફાર પૂર્વવત્ કરવામાં આવ્યો.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "કોઈ ઉપયોગી ફિલ્ટર્સ મળ્યા નથી. “example.com##.ad-banner” જેવી લીટીઓ સ્વીકારાય છે.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "{{count}} ફિલ્ટર્સ ઉમેર્યા.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "“{{query}}” સાથે મેળ ખાતી કોઈ ફિલ્ટર યાદી નથી.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "શોધ સાફ કરો",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "કોઈ ફિલ્ટરિંગ નથી (કશું અવરોધિત નથી)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "સંપૂર્ણ (સામાન્ય જાહેરાત જગ્યાઓ પણ છુપાવે છે)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "જાહેરાતો, ટ્રેકર્સ અને વધુ માટેની પ્રમાણભૂત uBlock Origin યાદી.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "જાહેરાતો અવરોધિત કરવા માટેની વ્યાપકપણે વપરાતી યાદી.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList બનાવનારાઓ તરફથી ટ્રેકર્સ માટેની યાદી.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe દ્વારા પ્રકાશિત જાહેરાત અને ટ્રેકર હોસ્ટ નામોની યાદી.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "માલવેર અને ફિશિંગ જેવી જોખમી સાઇટ્સ માટેના uBlock Origin ફિલ્ટર્સ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "માલવેર ફેલાવવા માટે વપરાતા URL ની URLhaus બ્લોકલિસ્ટ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "મોબાઇલ ઉપકરણો પરની જાહેરાતો માટેના AdGuard અને uBlock Origin ફિલ્ટર્સ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "વેબસાઇટ્સથી તમારા સ્થાનિક નેટવર્ક (LAN) પરના ઉપકરણો સુધીના કનેક્શનને લક્ષ્ય બનાવે છે.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL માંના ટ્રેકિંગ પેરામીટર્સ માટેના AdGuard અને uBlock Origin ફિલ્ટર્સ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList નો AI વિજેટ્સને લક્ષ્ય બનાવતો ભાગ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "કૂકીઝની સંમતિ માંગતી સૂચનાઓને લક્ષ્ય બનાવે છે.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "પેજને ઢાંકી દેતી સૂચનાઓ (ઓવરલે) ને લક્ષ્ય બનાવે છે.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "સોશિયલ મીડિયા શેર બટન જેવા વિજેટ્સને લક્ષ્ય બનાવે છે.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "ચેટ બૉક્સ જેવા વિજેટ્સને લક્ષ્ય બનાવે છે.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "અન્ય કોઈ શ્રેણીમાં ન બેસતા અન્ય હેરાન કરતા તત્વોને લક્ષ્ય બનાવે છે.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "સૂચનાઓ મોકલવાની પરવાનગી માંગતા પૉપઅપ્સને લક્ષ્ય બનાવે છે.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo દ્વારા જાળવવામાં આવતી AI સંબંધિત બ્લોકલિસ્ટ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "હજી પરીક્ષણ હેઠળ હોય તેવા ફિલ્ટર્સની યાદી.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "ટિપ્પણી ટૉગલ કરો",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "કૉપિ કરો",
+    "description": "Purgis dashboard"
   }
 }

@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Välj ett filter nedan för att markera matchande element på webbsidan. Klicka på papperskorgen för att ta bort ett filter.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Mindre specifik",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Mer specifik",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Den här inställningen hanteras av din administratör",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Ångra val",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Regler",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Skydd",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Visning",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Inställningar per webbplats",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Webbplatser där du har ändrat filtreringsläget från verktygsfältets popup-fönster. Återställ en för att åter följa standardläget.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Inga ännu. Alla webbplatser följer standardläget.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Använd standard",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Använd standardläget för {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Regler för att dölja element som du har skapat med Välj, grupperade efter webbplats. Välj ett element från verktygsfältets popup-fönster eller lägg till en webbplats nedan.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Lägg till en webbplats (t.ex. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Det här läget kräver behörighet att läsa och ändra data på webbplatser, så läget ändrades inte. Välj det igen för att försöka på nytt.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Optimal kräver behörighet att läsa den här webbplatsens data. Den beviljades inte, så läget ändrades inte. Tryck på Optimal igen för att försöka på nytt.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Om du trycker på Optimal ombeds du ge behörighet att läsa den här webbplatsens data.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Blockerar annonser och spårare. Ingen behörighet behövs.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Döljer även annonser som syns. Använder behörigheten att läsa den här webbplatsen.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Den här webbplatsen kör i läget Fullständig. Tryck på Optimal för att byta.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Den här webbplatsen kör i läget Fullständig.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Webbläsaren tillåter högst {{count}} filterlistor samtidigt, och du har nått den gränsen. Stäng av en annan lista för att välja en ny.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Detta ersätter alla dina nuvarande inställningar (filtreringslägen, filterlistor, anpassade filter med mera) med innehållet i filen. Det går inte att ångra. Fortsätta?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Det gick inte att återställa. Välj en säkerhetskopia (JSON) som har gjorts av Purgis Lite.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Kräver behörighet att läsa och ändra data på webbplatser. Välj läget Optimal och ge behörigheten för att använda detta.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Lägg till en selektor (t.ex. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Det är inte ett giltigt värdnamn, så ändringen ångrades (t.ex. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Det gick inte att tolka som en CSS-selektor, så ändringen ångrades.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Inga användbara filter hittades. Rader som “example.com##.ad-banner” accepteras.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "{{count}} filter har lagts till.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Inga filterlistor matchar “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Rensa sökningen",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "ingen filtrering (inget blockeras)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "fullständig (döljer även generella annonsplatser)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "Standardlistan från uBlock Origin för annonser, spårare med mera.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "En mycket använd lista för att blockera annonser.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "En lista för spårare, från skaparna av EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "En lista över värdnamn för annonser och spårare, publicerad av Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin-filter för farliga webbplatser, till exempel skadlig programvara och nätfiske.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhaus blockeringslista över webbadresser som används för att sprida skadlig programvara.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard- och uBlock Origin-filter för annonser på mobila enheter.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Riktar sig mot anslutningar från webbplatser till enheter i ditt lokala nätverk (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard- och uBlock Origin-filter för spårningsparametrar i webbadresser.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Den del av EasyList som riktar sig mot AI-widgetar.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Riktar sig mot meddelanden som ber om samtycke till cookies.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Riktar sig mot meddelanden som täcker sidan (överlägg).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Riktar sig mot widgetar som delningsknappar för sociala medier.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Riktar sig mot widgetar som chattrutor.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Riktar sig mot andra störande element som inte passar i någon annan kategori.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Riktar sig mot popup-fönster som ber om tillåtelse att skicka aviseringar.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "En blockeringslista relaterad till AI, underhållen av Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "En lista med filter som fortfarande testas.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Växla kommentar",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Kopiera",
+    "description": "Purgis dashboard"
   }
 }

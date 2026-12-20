@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Valitse alta suodatin korostaaksesi verkkosivulta sitä vastaavat elementit. Poista suodatin klikkamalla roskakoria.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Yleisempi",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Tarkempi",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Ylläpitäjäsi hallinnoi tätä asetusta",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Peru valinta",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Säännöt",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Suojaus",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Näyttö",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Sivustokohtaiset asetukset",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Sivustot, joiden suodatustilaa olet muuttanut työkalupalkin ponnahdusikkunasta. Palauta sivusto, jotta se noudattaa taas oletustilaa.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Ei vielä yhtään. Kaikki sivustot noudattavat oletustilaa.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Käytä oletusta",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Käytä oletustilaa sivustolle {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Valitse-työkalulla tekemäsi elementtien piilotussäännöt sivustoittain ryhmiteltyinä. Valitse elementti työkalupalkin ponnahdusikkunasta tai lisää sivusto alla.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Lisää sivusto (esim. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Tämä tila vaatii oikeuden lukea ja muuttaa verkkosivustojen tietoja, joten tilaa ei muutettu. Yritä uudelleen valitsemalla se uudestaan.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Optimaalinen vaatii oikeuden lukea tämän sivuston tietoja. Oikeutta ei myönnetty, joten tila ei muuttunut. Yritä uudelleen painamalla Optimaalinen.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Optimaalinen-painikkeen painaminen pyytää oikeutta lukea tämän sivuston tietoja.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Estää mainokset ja seuraimet. Ei vaadi oikeuksia.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Piilottaa myös näkyvät mainokset. Käyttää oikeutta lukea tätä sivustoa.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Tämä sivusto käyttää täyttä tilaa. Vaihda painamalla Optimaalinen.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Tämä sivusto käyttää täyttä tilaa.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Selain sallii enintään {{count}} suodatinlistaa kerrallaan, ja olet saavuttanut rajan. Poista toinen lista käytöstä, jotta voit valita toisen.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Tämä korvaa kaikki nykyiset asetuksesi (suodatustilat, suodatinlistat, omat suodattimet ja muuta) tiedoston sisällöllä. Toimintoa ei voi kumota. Jatketaanko?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Palautus epäonnistui. Valitse Purgis Liten tekemä varmuuskopiotiedosto (JSON).",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Vaatii oikeuden lukea ja muuttaa verkkosivustojen tietoja. Valitse Optimaalinen-tila ja myönnä oikeus sen käyttöön.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Lisää valitsin (esim. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Tämä ei ole kelvollinen isäntänimi, joten muutos peruttiin (esim. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Tätä ei voitu lukea CSS-valitsimena, joten muutos peruttiin.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Käyttökelpoisia suodattimia ei löytynyt. Rivit, kuten “example.com##.ad-banner”, kelpaavat.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "Lisättiin {{count}} suodatinta.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Mikään suodatinlista ei vastaa hakua “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Tyhjennä haku",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "ei suodatusta (mitään ei estetä)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "täysi (piilottaa myös yleiset mainospaikat)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "uBlock Originin vakiolista mainoksille, seuraimille ja muulle.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Laajasti käytetty lista mainosten estämiseen.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Seuraimien lista EasyListin tekijöiltä.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowen julkaisema lista mainos- ja seurantapalvelimien isäntänimistä.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Originin suodattimet vaarallisille sivustoille, kuten haittaohjelmille ja tietojenkalastelulle.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhausin estolista haittaohjelmien levittämiseen käytetyistä URL-osoitteista.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuardin ja uBlock Originin suodattimet mobiililaitteiden mainoksille.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Kohdistuu verkkosivustojen yhteyksiin paikallisen verkkosi (LAN) laitteisiin.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuardin ja uBlock Originin suodattimet URL-osoitteiden seurantaparametreille.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyListin osa, joka kohdistuu tekoälyvimpaimiin.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Kohdistuu evästeiden hyväksyntää pyytäviin ilmoituksiin.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Kohdistuu sivun peittäviin ilmoituksiin (peittokuviin).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Kohdistuu vimpaimiin, kuten sosiaalisen median jakopainikkeisiin.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Kohdistuu vimpaimiin, kuten keskusteluruutuihin.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Kohdistuu muihin ärsyttäviin elementteihin, jotka eivät sovi muihin luokkiin.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Kohdistuu ponnahdusikkunoihin, jotka pyytävät lupaa ilmoitusten lähettämiseen.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Tekoälyyn liittyvä estolista, jota ylläpitää Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Lista suodattimista, joita vielä testataan.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Vaihda kommentti",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Kopioi",
+    "description": "Purgis dashboard"
   }
 }

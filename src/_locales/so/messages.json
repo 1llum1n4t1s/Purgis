@@ -1315,6 +1315,370 @@
     "message": "Dokumentasho",
     "description": "Link to the documentation in the About pane"
   },
+  "dashboardUnsavedWarningHint": {
+    "message": "Haddii aad hadda tagto, isbeddelada waa lumi doonaan.",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "Hab-dhaqanka",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "Kayd",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "Wax dheeraad ah ka baro",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "Liis",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "U tafatir qoraal ahaan",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "Ma jiraan goobo lagu kalsoon yahay. Ku dar adigoo isticmaalaya “U tafatir qoraal ahaan”, ama soo deji liis.",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "Ka saar",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "Ka saar {{name}}",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "Aan sax ahayn",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "Purgis waa shidan yahay goobtan",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "Purgis waa damaan yahay goobtan",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "Si faahfaahsan u hagaaji goobtan",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "Dib u shub bogga",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "Xir",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "Dooro",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "Qari",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "Soo sheeg",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "Logger",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "Toos",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "Iftiin",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "Mugdi",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "Tus ama qari faahfaahinta URL-ka",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "Goobtan waxay ku jirtaa {{listname}}.",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "Goobtan waxay la mid tahay shaandhada xannibaadda.",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "Faahfaahin farsamo",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "Bogga hore ee liiskan",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "Ka saar",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "Shid ama dami Purgis goobtan",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "Purgis kuma shaqeeyo bogganan",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "Dib u shub bogga si isbeddelada loo dabaqo",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "Isbeddeladan lama keydin. Waa lumayaan marka browserka dib loo bilaabo.",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "Si caadi ah ayaa loo shiday",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "Xannibi marka loo baahdo oo keliya",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "Bogag qaar ma shaqeeyaan JavaScript la'aanteed.",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "Tirakoob",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "Xeerarka isku xirka",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "Xeer ma jiro",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "Waxba ha yeelin",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "Dhammaan goobaha",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "Goobtan",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "popupNoWebsite": {
+    "message": "Ma aha goob shabakad",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "settingsStatusHeading": {
+    "message": "Xaaladda ilaalinta",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "Liisaska shaandhada ee la isticmaalayo",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "Liisaska waxaa la cusboonaysiiyay",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "Goobaha lagu kalsoon yahay",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "Fur liisaska shaandhada",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "Ma reebo sanduuq madhan meeshii xayeysiis ama sawir la xannibay.",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "Si degdeg ah u xannibi walxaha iyo wax kale oo ka mid ah liiska midigta-guji.",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "Wuxuu kuu ogolaadaa inaad dejintaada iyo shaandhooyinkaaga ku hayso kaydka isku-dhafka daruuraha ee browserkaaga.",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "Wuxuu ka hor istaagaa browserka inuu hore ugu xirmo ciwaannada aad xannibto.",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "Wuxuu joojiyaa dhawaaqyada raadraaca ee loo diro goob marka aad link gujiso.",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "Wuxuu ka ilaaliyaa in cinwaanka IP-gaaga gudaha laga ogaado wicitaannada muuqaalka iyo sifooyin la mid ah.",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "Wuxuu joojiyaa in warbixinnada ku xad-gudubka CSP loo diro goobaha, si ay wax yar uga ogaadaan waxa aad xannibto.",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "Wuxuu helaa domain-yada xayeysiisyada iyo raadraacayaasha ku dhex qarsoon magac kale (CNAME), wuuna xannibaa.",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "Wuxuu muujiyaa Xeerarkayga iyo shaashado iyo sifooyin kale oo loogu talagalay isticmaalayaasha horumarsan.",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "Beddelaadda tan waxay beddeshaa hab-dhaqanka caadiga ah ee goob walba. Goobaha qaar way khalkhali karaan ama way joogsan karaan. Si aad goob keliya u beddesho, isticmaal furayaasha ku jira soo-bandhigga.",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "Marka la shido, shaandhooyinka qariya sanduuqyada xayeysiiska ayaa ka joogsada goob kasta.",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "Wuxuu joojiyaa in la shubo sawirro iyo muuqaallo ka weyn cabbirka aad dejiso.",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "Ma shubo farta shabakadda, wuxuuna qoraalka ku muujiyaa farta aaladdaada.",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "Digniin: marka la shido, JavaScript wuxuu ka joogsadaa goob kasta, goobo badan na ma shaqeeyaan.",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "Dejintaada gaarka ah ku kaydi fayl, ama ka soo celi fayl.",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "Lama soo celin karin. Dooro fayl kayd ah (qoraal ama JSON).",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "Lama soo celin karin. Faylka lama akhriyi karin.",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "Lama soo celin karin. Dooro fayl kayd ah oo uu sameeyay Purgis.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "Wax khalad ah ayaa dhacay markii la soo celinayay. Hubi faylka kaydka oo mar kale isku day.",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "Horumarsan",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "Ka noqo",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "Soo sheeg dhibaato",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "Fur dukumentiyada",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "Weydii GitHub",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "Dhibaatooyinka shaandhada ee goob gaar ah (xayeysiisyo hadhay, bog jilicsan iwm.) ku soo sheeg GitHub Issues ee Purgis. <u>Waxay u baahan tahay akoon GitHub.</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "Ku soo sheeg dhibaato shaandhada GitHub",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "Ku soo sheeg cilad GitHub",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "Fur bogga ku saabsan liisaska shaandhada ee shabakadda",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "Fur tilmaamaha liiskan",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "Ku dar goob",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "Ku dar",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "Magaca martigeliyaha ma sax aha. Tusaale: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}} horey ayuu liiska ugu jiray.",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "Waa la saarayaa",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "Waa la darayaa",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "Hay {{name}}",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}} waa la saarayaa. Taabo Ku dabaq isbeddelada si aad u xaqiijiso.",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}} liiska ayuu ku soo noqday.",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}} waa la darayaa. Taabo Ku dabaq isbeddelada si aad u xaqiijiso.",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "Shaandhooyinkayga",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "Aan la qeexin",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "Wax khalad ah ayaa dhacay markii la soo celinayay, dejinta waxaa la beddelay qayb ahaan oo keliya. Purgis wuxuu dib u bilaaban doonaa dhawr ilbiriqsi gudahood. Hubi faylka kaydka oo mar kale isku day.",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

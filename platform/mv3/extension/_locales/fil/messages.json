@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Select a filter below to highlight matching elements in the web page. Click the trash can to remove a filter.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Mas pangkalahatan",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Mas tiyak",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Pinamamahalaan ng iyong administrator ang setting na ito",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "I-undo ang pagpili",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Mga panuntunan",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Proteksyon",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Display",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Mga setting kada site",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Mga site na binago mo ang mode ng pagfi-filter mula sa popup ng toolbar. I-reset ang isa para sundan ulit nito ang default na mode.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Wala pa. Sinusunod ng bawat site ang default na mode.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Gamitin ang default",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Gamitin ang default na mode para sa {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Mga panuntunan sa pagtatago ng elemento na ginawa mo gamit ang Pumili, nakapangkat kada site. Pumili ng elemento mula sa popup ng toolbar, o magdagdag ng site sa ibaba.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Magdagdag ng site (hal. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Kailangan ng mode na ito ng pahintulot na magbasa at magbago ng data sa mga website, kaya hindi nabago ang mode. Piliin itong muli para subukan ulit.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Kailangan ng Pinainam ng pahintulot na basahin ang data ng site na ito. Hindi ito ibinigay, kaya hindi nagbago ang mode. Pindutin ulit ang Pinainam para subukan muli.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Hihingi ng pahintulot na basahin ang data ng site na ito kapag pinindot ang Pinainam.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Hinaharang ang mga ad at tracker. Hindi kailangan ng pahintulot.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Itinatago rin ang mga ad na nakikita mo. Ginagamit ang pahintulot na basahin ang site na ito.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Nasa mode na Kumpleto ang site na ito. Pindutin ang Pinainam para lumipat.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Nasa mode na Kumpleto ang site na ito.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Pinapayagan ng browser ang hanggang {{count}} listahan ng filter nang sabay, at naabot mo na ang limitasyong iyon. I-off ang ibang listahan para pumili ng iba.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Papalitan nito ang lahat ng kasalukuyan mong setting (mga mode ng pagfi-filter, listahan ng filter, custom na filter at iba pa) ng nilalaman ng file. Hindi na ito maibabalik. Magpatuloy?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Hindi maibalik. Pumili ng backup file (JSON) na ginawa ng Purgis Lite.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Kailangan ng pahintulot na magbasa at magbago ng data sa mga website. Piliin ang mode na Pinainam at ibigay ang pahintulot para magamit ito.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Magdagdag ng selector (hal. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Hindi wastong host name iyon, kaya binawi ang pagbabago (hal. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Hindi iyon mabasa bilang CSS selector, kaya binawi ang pagbabago.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Walang nahanap na magagamit na filter. Tinatanggap ang mga linyang tulad ng \"example.com##.ad-banner\".",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "Nagdagdag ng {{count}} filter.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Walang listahan ng filter na tumutugma sa \"{{query}}\".",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "I-clear ang paghahanap",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "walang pagfi-filter (walang hinaharang)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "kumpleto (itinatago rin ang mga pangkalahatang puwesto ng ad)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "Ang karaniwang listahan ng uBlock Origin para sa mga ad, tracker at iba pa.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Malawakang ginagamit na listahan sa pagharang ng mga ad.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Listahan para sa mga tracker, mula sa mga gumawa ng EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Listahan ng mga host name ng ad at tracker na inilathala ni Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Mga filter ng uBlock Origin para sa mga mapanganib na site tulad ng malware at phishing.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Blocklist ng URLhaus ng mga URL na ginagamit sa pagpapakalat ng malware.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Mga filter ng AdGuard at uBlock Origin para sa mga ad sa mga mobile device.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Tinutugunan ang mga koneksyon mula sa mga website papunta sa mga device sa iyong lokal na network (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Mga filter ng AdGuard at uBlock Origin para sa mga tracking parameter sa mga URL.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Ang bahagi ng EasyList na tumutugon sa mga AI widget.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Tinutugunan ang mga paalala na humihingi ng pahintulot sa cookies.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Tinutugunan ang mga paalala na tumatakip sa pahina (mga overlay).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Tinutugunan ang mga widget tulad ng mga share button ng social media.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Tinutugunan ang mga widget tulad ng mga chat box.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Tinutugunan ang iba pang nakakaabalang elemento na walang ibang kategorya.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Tinutugunan ang mga popup na humihingi ng pahintulot na magpadala ng mga notification.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Blocklist na may kaugnayan sa AI, pinapanatili ni Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Listahan ng mga filter na sinusubukan pa.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "I-toggle ang komento",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Kopyahin",
+    "description": "Purgis dashboard"
   }
 }

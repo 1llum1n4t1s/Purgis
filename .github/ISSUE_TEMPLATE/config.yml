@@ -2,7 +2,4 @@ blank_issues_enabled: false
 contact_links:
   - name: Purgis Issues
     url: https://github.com/1llum1n4t1s/Purgis/issues
-    about: Report issues with Purgis in the Purgis issue tracker.
-  - name: Filter List Issues
-    url: https://github.com/uBlockOrigin/uAssets/issues
-    about: Report issues with filter lists or broken website functionality in the uAssets issue tracker.
+    about: Report issues with Purgis, including filter list problems and broken website functionality, in the Purgis issue tracker.

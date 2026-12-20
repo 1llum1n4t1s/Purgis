@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Pasirinkite filtrą žemiau, kad paryškintumėte atitinkančius elementus tinklalapyje. Spustelėkite šiukšliadėžę, kad pašalintumėte filtrą.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Mažiau konkretu",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Konkretiau",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Šį nustatymą valdo jūsų administratorius",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Atšaukti parinkimą",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Taisyklės",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Apsauga",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Rodymas",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Nustatymai svetainėms",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Svetainės, kurioms filtravimo režimą pakeitėte įrankių juostos iškylančiajame lange. Atstatykite, kad vėl būtų taikomas numatytasis režimas.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Kol kas nėra. Visoms svetainėms taikomas numatytasis režimas.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Naudoti numatytąjį",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Naudoti numatytąjį režimą svetainei {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Elementų slėpimo taisyklės, sukurtos naudojant „Parinkti“, sugrupuotos pagal svetainę. Parinkite elementą įrankių juostos iškylančiajame lange arba žemiau pridėkite svetainę.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Pridėti svetainę (pvz., example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Šiam režimui reikia leidimo skaityti ir keisti duomenis svetainėse, todėl režimas nepakeistas. Pasirinkite jį dar kartą, kad bandytumėte iš naujo.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Režimui „Optimalus“ reikia leidimo skaityti šios svetainės duomenis. Jis nesuteiktas, todėl režimas nepasikeitė. Dar kartą paspauskite „Optimalus“, kad bandytumėte iš naujo.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Paspaudus „Optimalus“, bus paprašyta leidimo skaityti šios svetainės duomenis.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Blokuoja reklamas ir sekliklius. Leidimo nereikia.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Taip pat paslepia matomas reklamas. Naudoja leidimą skaityti šią svetainę.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Ši svetainė veikia režimu „Pilnas“. Paspauskite „Optimalus“, kad perjungtumėte.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Ši svetainė veikia režimu „Pilnas“.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Naršyklė leidžia vienu metu naudoti iki {{count}} filtrų sąrašų, o jūs pasiekėte šią ribą. Išjunkite kitą sąrašą, kad galėtumėte pasirinkti kitą.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Tai pakeis visus dabartinius nustatymus (filtravimo režimus, filtrų sąrašus, pasirinktinius filtrus ir kt.) failo turiniu. To atšaukti negalima. Tęsti?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Nepavyko atkurti. Pasirinkite Purgis Lite sukurtą atsarginės kopijos failą (JSON).",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Reikia leidimo skaityti ir keisti duomenis svetainėse. Pasirinkite režimą „Optimalus“ ir suteikite leidimą, kad galėtumėte jį naudoti.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Pridėti selektorių (pvz., .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Tai netinkamas domeno vardas, todėl pakeitimas atšauktas (pvz., example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Nepavyko perskaityti kaip CSS selektoriaus, todėl pakeitimas atšauktas.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Tinkamų filtrų nerasta. Priimamos eilutės, pvz., „example.com##.ad-banner“.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "Pridėta filtrų: {{count}}.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Nėra filtrų sąrašų, atitinkančių „{{query}}“.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Išvalyti paiešką",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "be filtravimo (nieko neblokuojama)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "pilnas (taip pat slepia bendrines reklamos vietas)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "Standartinis uBlock Origin sąrašas reklamoms, sekliklių ir kt.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Plačiai naudojamas reklamų blokavimo sąrašas.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Sekliklių sąrašas, kurį sukūrė EasyList autoriai.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Reklamų ir sekliklių domenų vardų sąrašas, kurį skelbia Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin filtrai pavojingoms svetainėms, pvz., su kenkėjiškomis programomis ir sukčiavimu (phishing).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhaus blokavimo sąrašas URL, naudojamų kenkėjiškoms programoms platinti.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard ir uBlock Origin filtrai reklamoms mobiliuosiuose įrenginiuose.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Nukreiptas į svetainių ryšius su įrenginiais jūsų vietiniame tinkle (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard ir uBlock Origin filtrai URL sekimo parametrams.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList dalis, nukreipta į dirbtinio intelekto valdiklius.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Nukreiptas į pranešimus, prašančius sutikimo naudoti slapukus.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Nukreiptas į pranešimus, dengiančius puslapį (uždangas).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Nukreiptas į valdiklius, pvz., socialinių tinklų dalijimosi mygtukus.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Nukreiptas į valdiklius, pvz., pokalbių langus.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Nukreiptas į kitus erzinančius elementus, nepriklausančius jokiai kitai kategorijai.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Nukreiptas į iškylančiuosius langus, prašančius leidimo siųsti pranešimus.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Su dirbtiniu intelektu susijęs blokavimo sąrašas, kurį prižiūri Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Dar bandomų filtrų sąrašas.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Perjungti komentarą",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Kopijuoti",
+    "description": "Purgis dashboard"
   }
 }

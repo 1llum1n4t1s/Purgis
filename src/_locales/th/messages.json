@@ -1315,6 +1315,370 @@
     "message": "Documentation",
     "description": "Link to the documentation in the About pane"
   },
+  "dashboardUnsavedWarningHint": {
+    "message": "หากออกตอนนี้ การเปลี่ยนแปลงจะสูญหาย",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "ลักษณะการทำงาน",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "การสำรองข้อมูล",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "ดูเพิ่มเติม",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "รายการ",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "แก้ไขเป็นข้อความ",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "ไม่มีเว็บไซต์ที่เชื่อถือได้ เพิ่มได้ด้วย “แก้ไขเป็นข้อความ” หรือนำเข้ารายการ",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "ลบ",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "ลบ {{name}}",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "ไม่ถูกต้อง",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "Purgis เปิดอยู่สำหรับเว็บไซต์นี้",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "Purgis ปิดอยู่สำหรับเว็บไซต์นี้",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "ปรับแต่งเว็บไซต์นี้",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "โหลดหน้านี้ใหม่",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "ปิด",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "เลือก",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "ลบทิ้ง",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "แจ้งปัญหา",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "บันทึก",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "อัตโนมัติ",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "สว่าง",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "มืด",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "แสดงหรือซ่อนรายละเอียดของ URL",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "เว็บไซต์นี้อยู่ใน {{listname}}",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "เว็บไซต์นี้ตรงกับตัวกรองที่บล็อก",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "รายละเอียดทางเทคนิค",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "หน้าแรกของรายการนี้",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "ลบ",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "เปิดหรือปิด Purgis สำหรับเว็บไซต์นี้",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "Purgis ไม่ทำงานในหน้านี้",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "โหลดหน้าใหม่เพื่อให้การเปลี่ยนแปลงมีผล",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "ยังไม่ได้บันทึกการเปลี่ยนแปลงเหล่านี้ และจะสูญหายเมื่อรีสตาร์ตเบราว์เซอร์",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "เปิดไว้เป็นค่าเริ่มต้น",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "บล็อกเมื่อจำเป็นเท่านั้น",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "บางหน้าจะใช้งานไม่ได้หากไม่มี JavaScript",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "สถิติ",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "กฎการเชื่อมต่อ",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "ไม่มีกฎ",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "ไม่ทำอะไร",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "ทุกเว็บไซต์",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "เว็บไซต์นี้",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "popupNoWebsite": {
+    "message": "ไม่ใช่เว็บไซต์",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "settingsStatusHeading": {
+    "message": "สถานะการป้องกัน",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "รายการตัวกรองที่ใช้อยู่",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "อัปเดตรายการล่าสุด",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "เว็บไซต์ที่เชื่อถือได้",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "เปิดรายการตัวกรอง",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "ไม่ทิ้งกรอบว่างไว้ในที่ที่โฆษณาหรือรูปภาพถูกบล็อก",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "บล็อกองค์ประกอบและอื่น ๆ ได้อย่างรวดเร็วจากเมนูคลิกขวา",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "ให้คุณเก็บการตั้งค่าและตัวกรองไว้ในที่เก็บข้อมูลซิงก์บนคลาวด์ของเบราว์เซอร์",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "ไม่ให้เบราว์เซอร์เชื่อมต่อล่วงหน้าไปยังที่อยู่ที่คุณบล็อกไว้",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "หยุดการส่งสัญญาณติดตามไปยังเว็บไซต์เมื่อคุณคลิกลิงก์",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "ป้องกันไม่ให้ที่อยู่ IP ภายในเครื่องของคุณถูกล่วงรู้ผ่านวิดีโอคอลและฟีเจอร์ที่คล้ายกัน",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "หยุดการส่งรายงานการละเมิด CSP ไปยังเว็บไซต์ เพื่อให้เว็บไซต์รู้น้อยลงว่าคุณบล็อกอะไรไว้",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "ค้นหาโดเมนโฆษณาและตัวติดตามที่ซ่อนอยู่หลังชื่อแฝง (CNAME) แล้วบล็อก",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "แสดงกฎของฉันและหน้าจอกับฟีเจอร์อื่น ๆ สำหรับผู้ใช้ขั้นสูง",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "การเปลี่ยนค่าเหล่านี้จะเปลี่ยนพฤติกรรมเริ่มต้นของทุกเว็บไซต์ บางเว็บไซต์อาจแสดงผลผิดเพี้ยนหรือใช้งานไม่ได้ หากต้องการเปลี่ยนเพียงเว็บไซต์เดียว ให้ใช้สวิตช์ในป๊อปอัป",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "เมื่อเปิด ตัวกรองที่ซ่อนกล่องโฆษณาจะหยุดทำงานบนทุกเว็บไซต์",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "ไม่ให้โหลดรูปภาพและวิดีโอที่ใหญ่กว่าขนาดที่คุณตั้งไว้",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "ไม่โหลดเว็บฟอนต์ และแสดงข้อความด้วยฟอนต์ของอุปกรณ์คุณ",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "คำเตือน: เมื่อเปิด JavaScript จะหยุดทำงานบนทุกเว็บไซต์ และเว็บไซต์จำนวนมากจะใช้งานไม่ได้",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "สำรองการตั้งค่าที่กำหนดเองของคุณลงไฟล์ หรือกู้คืนการตั้งค่าที่กำหนดเองจากไฟล์",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "กู้คืนไม่ได้ โปรดเลือกไฟล์สำรอง (ข้อความหรือ JSON)",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "กู้คืนไม่ได้ อ่านไฟล์ไม่ได้",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "กู้คืนไม่ได้ โปรดเลือกไฟล์สำรองที่สร้างโดย Purgis",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "เกิดข้อผิดพลาดระหว่างการกู้คืน โปรดตรวจสอบไฟล์สำรองแล้วลองอีกครั้ง",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "ขั้นสูง",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "เลิกทำ",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "แจ้งปัญหา",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "เปิดเอกสารประกอบ",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "ถามบน GitHub",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "แจ้งปัญหาตัวกรองบนเว็บไซต์ใดเว็บไซต์หนึ่ง (โฆษณาที่ยังเหลืออยู่ หน้าเว็บที่แสดงผลผิดเพี้ยน และอื่น ๆ) ได้ที่ GitHub Issues ของ Purgis <u>ต้องมีบัญชี GitHub</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "แจ้งปัญหาตัวกรองบน GitHub",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "แจ้งข้อบกพร่องบน GitHub",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "เปิดหน้าเกี่ยวกับรายการตัวกรองจากทั่วเว็บ",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "เปิดคำแนะนำของรายการนี้",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "เพิ่มเว็บไซต์",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "เพิ่ม",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "ชื่อโฮสต์ไม่ถูกต้อง ตัวอย่าง: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}} อยู่ในรายการแล้ว",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "จะถูกลบ",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "จะถูกเพิ่ม",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "เก็บ {{name}} ไว้",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}} จะถูกลบ กด “ใช้การเปลี่ยนแปลง” เพื่อยืนยัน",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}} กลับมาอยู่ในรายการแล้ว",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}} จะถูกเพิ่ม กด “ใช้การเปลี่ยนแปลง” เพื่อยืนยัน",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "ตัวกรองของฉัน",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "ไม่มีหมวดหมู่",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "เกิดข้อผิดพลาดระหว่างการกู้คืน และการตั้งค่าถูกแทนที่เพียงบางส่วน Purgis จะรีสตาร์ทในอีกไม่กี่วินาที โปรดตรวจสอบไฟล์สำรองแล้วลองอีกครั้ง",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

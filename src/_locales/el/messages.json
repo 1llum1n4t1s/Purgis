@@ -1316,8 +1316,368 @@
     "description": "Link to the documentation in the About pane"
   },
   "popupNoWebsite": {
-    "message": "δεν είναι ιστότοπος",
+    "message": "Δεν είναι ιστότοπος",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "dashboardUnsavedWarningHint": {
+    "message": "Αν φύγετε τώρα, οι αλλαγές θα χαθούν.",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "Συμπεριφορά",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "Αντίγραφο ασφαλείας",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "Μάθετε περισσότερα",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "Λίστα",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "Επεξεργασία ως κείμενο",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "Δεν υπάρχουν αξιόπιστες τοποθεσίες. Προσθέστε μία με «Επεξεργασία ως κείμενο» ή εισαγάγετε μια λίστα.",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "Αφαίρεση",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "Αφαίρεση του {{name}}",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "Μη έγκυρο",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "Το Purgis είναι ενεργό σε αυτόν τον ιστότοπο",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "Το Purgis είναι ανενεργό σε αυτόν τον ιστότοπο",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "Προσαρμογή αυτού του ιστότοπου",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "Επαναφόρτωση της σελίδας",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "Κλείσιμο",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "Επιλογή",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "Αφαίρεση",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "Αναφορά",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "Καταγραφή",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "Αυτόματο",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "Φωτεινό",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "Σκοτεινό",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "Εμφάνιση ή απόκρυψη λεπτομερειών URL",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "Ο ιστότοπος αυτός περιλαμβάνεται στο {{listname}}.",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "Ο ιστότοπος αυτός ταιριάζει με ένα φίλτρο φραγής.",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "Τεχνικές λεπτομέρειες",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "Αρχική σελίδα αυτής της λίστας",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "Αφαίρεση",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "Ενεργοποίηση ή απενεργοποίηση του Purgis για αυτόν τον ιστότοπο",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "Το Purgis δεν λειτουργεί σε αυτήν τη σελίδα",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "Επαναφορτώστε τη σελίδα για να εφαρμοστούν οι αλλαγές σας",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "Αυτές οι αλλαγές δεν έχουν αποθηκευτεί. Θα χαθούν όταν γίνει επανεκκίνηση του προγράμματος περιήγησης.",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "Ενεργά από προεπιλογή",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "Φραγή μόνο όταν χρειάζεται",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "Ορισμένες σελίδες δεν λειτουργούν χωρίς JavaScript.",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "Στατιστικά",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "Κανόνες σύνδεσης",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "Κανένας κανόνας",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "Καμία ενέργεια",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "Όλοι οι ιστότοποι",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "Αυτός ο ιστότοπος",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "settingsStatusHeading": {
+    "message": "Κατάσταση προστασίας",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "Λίστες φίλτρων σε χρήση",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "Τελευταία ενημέρωση λιστών",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "Αξιόπιστες τοποθεσίες",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "Άνοιγμα λιστών φίλτρων",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "Δεν αφήνει κενό πλαίσιο εκεί όπου έγινε φραγή διαφήμισης ή εικόνας.",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "Κάντε γρήγορα φραγή στοιχείων και άλλες ενέργειες από το μενού δεξιού κλικ.",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "Σας επιτρέπει να κρατάτε τις ρυθμίσεις και τα φίλτρα σας στον χώρο συγχρονισμού cloud του προγράμματος περιήγησης.",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "Εμποδίζει το πρόγραμμα περιήγησης να συνδέεται εκ των προτέρων σε διευθύνσεις που αποκλείετε.",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "Σταματά τα ping παρακολούθησης που στέλνονται σε έναν ιστότοπο όταν κάνετε κλικ σε έναν σύνδεσμο.",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "Εμποδίζει να γίνει γνωστή η τοπική σας διεύθυνση IP μέσω βιντεοκλήσεων και παρόμοιων λειτουργιών.",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "Σταματά την αποστολή αναφορών παραβίασης CSP στους ιστότοπους, ώστε να μαθαίνουν λιγότερα για το τι αποκλείετε.",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "Εντοπίζει και αποκλείει τομείς διαφημίσεων και ιχνηλατών που κρύβονται πίσω από ένα ψευδώνυμο (CNAME).",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "Εμφανίζει τους Κανόνες μου και άλλες οθόνες και λειτουργίες για προχωρημένους χρήστες.",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "Αν τα αλλάξετε, αλλάζει η προεπιλεγμένη συμπεριφορά όλων των ιστοτόπων. Ορισμένοι ιστότοποι μπορεί να εμφανίζονται λάθος ή να σταματήσουν να λειτουργούν. Για να αλλάξετε μόνο έναν ιστότοπο, χρησιμοποιήστε τους διακόπτες στο αναδυόμενο παράθυρο.",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "Όταν είναι ενεργό, τα φίλτρα που κρύβουν πλαίσια διαφημίσεων σταματούν να λειτουργούν σε όλους τους ιστότοπους.",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "Εμποδίζει τη φόρτωση εικόνων και βίντεο μεγαλύτερων από το μέγεθος που ορίζετε.",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "Δεν φορτώνει γραμματοσειρές ιστού και εμφανίζει το κείμενο με τις γραμματοσειρές της συσκευής σας.",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "Προειδοποίηση: όταν είναι ενεργό, η JavaScript σταματά να λειτουργεί σε όλους τους ιστότοπους και πολλοί ιστότοποι παύουν να λειτουργούν.",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "Δημιουργήστε αντίγραφο ασφαλείας των προσαρμοσμένων ρυθμίσεών σας σε αρχείο ή επαναφέρετέ τες από αρχείο.",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "Η επαναφορά απέτυχε. Επιλέξτε ένα αρχείο αντιγράφου ασφαλείας (κείμενο ή JSON).",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "Η επαναφορά απέτυχε. Δεν ήταν δυνατή η ανάγνωση του αρχείου.",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "Η επαναφορά απέτυχε. Επιλέξτε ένα αρχείο αντιγράφου ασφαλείας που δημιουργήθηκε από το Purgis.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "Κάτι πήγε στραβά κατά την επαναφορά. Ελέγξτε το αρχείο αντιγράφου ασφαλείας και δοκιμάστε ξανά.",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "Σύνθετα",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "Αναίρεση",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "Αναφορά προβλήματος",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "Άνοιγμα των οδηγιών",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "Ερώτηση στο GitHub",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "Αναφέρετε προβλήματα φίλτρων σε συγκεκριμένους ιστότοπους (διαφημίσεις που έμειναν, κατεστραμμένη σελίδα κ.λπ.) στα GitHub Issues του Purgis. <u>Απαιτείται λογαριασμός GitHub.</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "Αναφορά προβλήματος φίλτρου στο GitHub",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "Αναφορά σφάλματος στο GitHub",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "Άνοιγμα της σελίδας για λίστες φίλτρων από όλο τον ιστό",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "Άνοιγμα των οδηγιών αυτής της λίστας",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "Προσθήκη ιστότοπου",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "Προσθήκη",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "Το όνομα κόμβου δεν είναι έγκυρο. Παράδειγμα: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "Το {{name}} υπάρχει ήδη στη λίστα.",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "Προς αφαίρεση",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "Προς προσθήκη",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "Διατήρηση του {{name}}",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "Το {{name}} θα αφαιρεθεί. Πατήστε «Εφαρμογή αλλαγών» για να οριστικοποιηθεί.",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "Το {{name}} επέστρεψε στη λίστα.",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "Το {{name}} θα προστεθεί. Πατήστε «Εφαρμογή αλλαγών» για να οριστικοποιηθεί.",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "Τα φίλτρα μου",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "Χωρίς κατηγορία",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "Κάτι πήγε στραβά κατά την επαναφορά και οι ρυθμίσεις αντικαταστάθηκαν μόνο εν μέρει. Το Purgis θα επανεκκινηθεί σε λίγα δευτερόλεπτα. Ελέγξτε το αρχείο αντιγράφου ασφαλείας και δοκιμάστε ξανά.",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
   "dummy": {
     "message": "Αυτή η καταχώρηση θα πρέπει να είναι τελευταία",

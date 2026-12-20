@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "בחרו את המסנן למטה להצגת הרכיבים התואמים בדף האינטרנט. לחצו על פח האשפה למחיקת המסנן.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "פחות ספציפי",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "ספציפי יותר",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "הגדרה זו מנוהלת על ידי מנהל המערכת שלך",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "בטל בחירה",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "כללים",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "הגנה",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "תצוגה",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "הגדרות לפי אתר",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "אתרים שבהם שינית את מצב הסינון מהחלון הקופץ בסרגל הכלים. אפס אתר כדי שיחזור לפעול לפי מצב ברירת המחדל.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "אין עדיין. כל האתרים פועלים לפי מצב ברירת המחדל.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "השתמש בברירת מחדל",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "השתמש במצב ברירת המחדל עבור {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "כללי הסתרת אלמנטים שיצרת באמצעות ״בחר״, מקובצים לפי אתר. בחר אלמנט מהחלון הקופץ בסרגל הכלים, או הוסף אתר למטה.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "הוסף אתר (למשל example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "מצב זה דורש הרשאה לקרוא ולשנות נתונים באתרים, ולכן המצב לא שונה. בחר בו שוב כדי לנסות שוב.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "מצב ״מיטבי״ דורש הרשאה לקרוא את נתוני האתר הזה. ההרשאה לא ניתנה, ולכן המצב לא השתנה. לחץ שוב על ״מיטבי״ כדי לנסות שוב.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "לחיצה על ״מיטבי״ מבקשת הרשאה לקרוא את נתוני האתר הזה.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "חוסם פרסומות וגורמי מעקב. לא נדרשת הרשאה.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "מסתיר גם פרסומות הנראות לעין. משתמש בהרשאה לקרוא את האתר הזה.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "אתר זה פועל במצב ״מלא״. לחץ על ״מיטבי״ כדי לעבור.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "אתר זה פועל במצב ״מלא״.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "הדפדפן מאפשר עד {{count}} רשימות מסננים בו-זמנית, והגעת למגבלה. כבה רשימה אחרת כדי לבחור רשימה שונה.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "פעולה זו מחליפה את כל ההגדרות הנוכחיות שלך (מצבי סינון, רשימות מסננים, מסננים מותאמים אישית ועוד) בתוכן הקובץ. לא ניתן לבטל אותה. להמשיך?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "לא ניתן לשחזר. בחר קובץ גיבוי (JSON) שנוצר על ידי Purgis Lite.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "נדרשת הרשאה לקרוא ולשנות נתונים באתרים. בחר במצב ״מיטבי״ ואשר את ההרשאה כדי להשתמש בו.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "הוסף בורר (למשל .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "זה אינו שם מארח תקין, ולכן השינוי בוטל (למשל example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "לא ניתן היה לקרוא זאת כבורר CSS, ולכן השינוי בוטל.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "לא נמצאו מסננים שמישים. שורות כמו “example.com##.ad-banner” מתקבלות.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "נוספו {{count}} מסננים.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "אין רשימות מסננים התואמות ל-“{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "נקה חיפוש",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "ללא סינון (שום דבר לא נחסם)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "מלא (מסתיר גם משבצות פרסום גנריות)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "הרשימה הרגילה של uBlock Origin לפרסומות, גורמי מעקב ועוד.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "רשימה בשימוש נרחב לחסימת פרסומות.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "רשימה לגורמי מעקב, מיוצרי EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "רשימת שמות מארחים של פרסומות וגורמי מעקב שמפרסם Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "מסנני uBlock Origin לאתרים מסוכנים כמו תוכנות זדוניות והונאות דיוג.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "רשימת חסימה של URLhaus לכתובות המשמשות להפצת תוכנות זדוניות.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "מסנני AdGuard ו-uBlock Origin לפרסומות במכשירים ניידים.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "מכוון לחיבורים מאתרים למכשירים ברשת המקומית שלך (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "מסנני AdGuard ו-uBlock Origin לפרמטרי מעקב בכתובות URL.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "החלק ב-EasyList שמכוון לווידג׳טים של בינה מלאכותית.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "מכוון להודעות המבקשות הסכמה לעוגיות.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "מכוון להודעות המכסות את הדף (שכבות-על).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "מכוון לווידג׳טים כמו כפתורי שיתוף ברשתות חברתיות.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "מכוון לווידג׳טים כמו תיבות צ׳אט.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "מכוון לאלמנטים מטרידים אחרים שאינם שייכים לקטגוריה אחרת.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "מכוון לחלונות קופצים המבקשים הרשאה לשלוח התראות.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "רשימת חסימה הקשורה לבינה מלאכותית, בתחזוקת Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "רשימת מסננים שעדיין נמצאים בבדיקה.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "הפעל או כבה הערה",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "העתק",
+    "description": "Purgis dashboard"
   }
 }

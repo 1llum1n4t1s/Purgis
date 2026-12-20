@@ -1315,6 +1315,370 @@
     "message": "Documentation",
     "description": "Link to the documentation in the About pane"
   },
+  "dashboardUnsavedWarningHint": {
+    "message": "אם תעזוב עכשיו, השינויים יאבדו.",
+    "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
+  },
+  "settingsBehavior": {
+    "message": "התנהגות",
+    "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsBackup": {
+    "message": "גיבוי",
+    "description": "Section for backing up and restoring the settings. Same wording as the Purgis Lite settings"
+  },
+  "settingsInfoLinkLabel": {
+    "message": "מידע נוסף",
+    "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
+  },
+  "whitelistViewList": {
+    "message": "רשימה",
+    "description": "Button in the 'Trusted sites' pane: show one row per trusted site"
+  },
+  "whitelistViewText": {
+    "message": "עריכה כטקסט",
+    "description": "Button in the 'Trusted sites' pane: show the text editor"
+  },
+  "whitelistListEmpty": {
+    "message": "אין אתרים מהימנים. הוסף אתר באמצעות “עריכה כטקסט”, או ייבא רשימה.",
+    "description": "Shown in the list of the 'Trusted sites' pane when it has no entry"
+  },
+  "whitelistEntryRemove": {
+    "message": "הסר",
+    "description": "Button on a row of the list in the 'Trusted sites' pane"
+  },
+  "whitelistEntryRemoveLabel": {
+    "message": "הסר את {{name}}",
+    "description": "Accessible name of the remove button of a row in the 'Trusted sites' list. {{name}} is the site"
+  },
+  "whitelistEntryInvalid": {
+    "message": "לא תקין",
+    "description": "Marker on a row of the 'Trusted sites' list whose text is not a valid entry"
+  },
+  "popupPowerOn": {
+    "message": "Purgis פועל באתר זה",
+    "description": "Status line under the power button when filtering is on"
+  },
+  "popupPowerOff": {
+    "message": "Purgis כבוי באתר זה",
+    "description": "Status line under the power button when filtering is off"
+  },
+  "popupSiteSwitchesTitle": {
+    "message": "כוונון מדויק של אתר זה",
+    "description": "Title above the per-site switches (block popups, block large media, hide elements, block remote fonts, block JavaScript). Each switch is on when what its caption says is in effect."
+  },
+  "popupTipRefresh": {
+    "message": "טען מחדש את הדף",
+    "description": "Tooltip of the button that reloads the page after a change"
+  },
+  "popupDismissWarning": {
+    "message": "סגור",
+    "description": "Accessible label of the button that hides a warning"
+  },
+  "popupToolPicker": {
+    "message": "בחר",
+    "description": "Short caption of the element picker button"
+  },
+  "popupToolZapper": {
+    "message": "מחק",
+    "description": "Short caption of the element zapper button"
+  },
+  "popupToolReport": {
+    "message": "דווח",
+    "description": "Short caption of the report button"
+  },
+  "popupToolLogger": {
+    "message": "מתעד",
+    "description": "Short caption of the logger button"
+  },
+  "settingsThemeAuto": {
+    "message": "אוטומטי",
+    "description": "Theme option that follows the OS"
+  },
+  "settingsThemeLight": {
+    "message": "בהיר",
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": {
+    "message": "כהה",
+    "description": "Dark theme option"
+  },
+  "blockedUrlToggle": {
+    "message": "הצג או הסתר פרטי כתובת URL",
+    "description": "Accessible name of the button on the block page that expands the blocked URL into its parameters"
+  },
+  "blockedReasonList": {
+    "message": "אתר זה מופיע ב-{{listname}}.",
+    "description": "Block page: plain-language reason. {{listname}} is replaced by the name of the filter list (or several names)"
+  },
+  "blockedReasonGeneric": {
+    "message": "אתר זה תואם למסנן חסימה.",
+    "description": "Block page: plain-language reason used when the name of the filter list is not available"
+  },
+  "blockedDetailsLabel": {
+    "message": "פרטים טכניים",
+    "description": "Block page: summary of the collapsed section that holds the filter syntax"
+  },
+  "listHomeLinkLabel": {
+    "message": "דף הבית של רשימה זו",
+    "description": "Purgis dashboard"
+  },
+  "customFilterRemoveLabel": {
+    "message": "הסר",
+    "description": "Purgis dashboard"
+  },
+  "popupPowerToggle": {
+    "message": "הפעל או כבה את Purgis באתר זה",
+    "description": "Accessible label of the power button"
+  },
+  "popupPowerNoPage": {
+    "message": "Purgis אינו פועל בדף זה",
+    "description": "Status line under the power button on pages Purgis does not work on (a new tab, the browser's own pages)"
+  },
+  "popupReloadNeeded": {
+    "message": "טען מחדש את הדף כדי להחיל את השינויים",
+    "description": "Notice in the popup after a change that needs a reload; the reload button is next to it"
+  },
+  "popupUnsavedChanges": {
+    "message": "השינויים הללו לא נשמרו. הם יאבדו עם הפעלה מחדש של הדפדפן.",
+    "description": "Notice in the popup while temporary changes to the dynamic filtering rules exist; the save and revert buttons are next to it"
+  },
+  "popupSwitchGroupDefault": {
+    "message": "פעיל כברירת מחדל",
+    "description": "Heading of the per-site switches that are on unless the user turns them off (hide elements)"
+  },
+  "popupSwitchGroupOptional": {
+    "message": "חסום רק בעת הצורך",
+    "description": "Heading of the per-site switches that block more and are off by default"
+  },
+  "popupScriptingWarning": {
+    "message": "חלק מהדפים מפסיקים לפעול ללא JavaScript.",
+    "description": "Note under the block-JavaScript switch in the popup"
+  },
+  "popupStatsToggle": {
+    "message": "סטטיסטיקה",
+    "description": "Caption of the popup button that shows or hides the statistics"
+  },
+  "popupFirewallToggle": {
+    "message": "כללי חיבור",
+    "description": "Caption of the popup button that shows or hides the dynamic filtering pane (rules per connection)"
+  },
+  "popupRuleNone": {
+    "message": "אין כלל",
+    "description": "Accessible name of a dynamic filtering cell that has no rule"
+  },
+  "popupRuleNoop": {
+    "message": "אל תעשה דבר",
+    "description": "Accessible name of a dynamic filtering cell that neither blocks nor allows"
+  },
+  "popupScopeGlobal": {
+    "message": "כל האתרים",
+    "description": "Accessible name of the column of dynamic filtering rules for all sites"
+  },
+  "popupScopeLocal": {
+    "message": "אתר זה",
+    "description": "Accessible name of the column of dynamic filtering rules for the current site"
+  },
+  "popupNoWebsite": {
+    "message": "לא אתר אינטרנט",
+    "description": "Shown in the popup instead of the site name on pages that are not websites"
+  },
+  "settingsStatusHeading": {
+    "message": "מצב ההגנה",
+    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
+  },
+  "settingsStatusLists": {
+    "message": "רשימות מסננים בשימוש",
+    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
+  },
+  "settingsStatusCount": {
+    "message": "{{count}}",
+    "description": "A count in the status card of the settings pane"
+  },
+  "settingsStatusUpdated": {
+    "message": "הרשימות עודכנו לאחרונה",
+    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
+  },
+  "settingsStatusTrusted": {
+    "message": "אתרים מהימנים",
+    "description": "Label of the number of trusted sites, in the status card of the settings pane"
+  },
+  "settingsStatusOpenLists": {
+    "message": "פתח את רשימות המסננים",
+    "description": "Button of the status card of the settings pane, that opens the filter lists"
+  },
+  "settingsCollapseBlockedNote": {
+    "message": "לא משאיר תיבה ריקה במקום שבו נחסמה מודעה או תמונה.",
+    "description": "Note under the setting to hide the placeholders of blocked elements"
+  },
+  "settingsContextMenuNote": {
+    "message": "חסום אלמנטים ועוד במהירות מתפריט הלחצן הימני.",
+    "description": "Note under the setting about the context menu"
+  },
+  "settingsCloudStorageNote": {
+    "message": "מאפשר לשמור את ההגדרות והמסננים שלך באחסון הסנכרון בענן של הדפדפן.",
+    "description": "Note under the setting about cloud storage"
+  },
+  "settingsPrefetchingDisabledNote": {
+    "message": "מונע מהדפדפן להתחבר מראש לכתובות שחסמת.",
+    "description": "Note under the setting to disable pre-fetching"
+  },
+  "settingsHyperlinkAuditingDisabledNote": {
+    "message": "מפסיק את שליחת פינגי המעקב לאתר בעת לחיצה על קישור.",
+    "description": "Note under the setting to disable hyperlink auditing"
+  },
+  "settingsWebRTCIPAddressHiddenNote": {
+    "message": "מונע חשיפה של כתובת ה-IP המקומית שלך באמצעות שיחות וידאו ותכונות דומות.",
+    "description": "Note under the setting about WebRTC"
+  },
+  "settingsNoCSPReportsNote": {
+    "message": "מונע שליחת דיווחי הפרת CSP לאתרים, כך שהם לומדים פחות על מה שאתה חוסם.",
+    "description": "Note under the setting to block CSP reports"
+  },
+  "settingsUncloakCnameNote": {
+    "message": "מאתר דומיינים של פרסומות ושל גורמי מעקב המוסתרים מאחורי כינוי (CNAME), וחוסם אותם.",
+    "description": "Note under the setting to uncloak canonical names"
+  },
+  "settingsAdvancedUserNote": {
+    "message": "מציג את הכללים שלי ומסכים ותכונות נוספים למשתמשים מתקדמים.",
+    "description": "Note under the setting to show the features for advanced users"
+  },
+  "settingPerSiteSwitchWarning": {
+    "message": "שינוי ההגדרות האלה משנה את התנהגות ברירת המחדל של כל האתרים. אתרים מסוימים עלולים להיראות שבורים או להפסיק לפעול. כדי לשנות אתר אחד בלבד, השתמש במתגים בחלון הקופץ.",
+    "description": "Warning under the heading of the defaults of the per-site switches"
+  },
+  "settingsNoCosmeticFilteringNote": {
+    "message": "כשהאפשרות פעילה, המסננים שמסתירים תיבות פרסומות מפסיקים לפעול בכל האתרים.",
+    "description": "Note under the setting to disable cosmetic filtering"
+  },
+  "settingsNoLargeMediaNote": {
+    "message": "מונע טעינה של תמונות וסרטונים הגדולים מהגודל שהגדרת.",
+    "description": "Note under the setting to block large media elements"
+  },
+  "settingsNoRemoteFontsNote": {
+    "message": "לא טוען פונטי אינטרנט, ומציג טקסט בפונטים של המכשיר שלך.",
+    "description": "Note under the setting to block remote fonts"
+  },
+  "settingsNoScriptingNote": {
+    "message": "אזהרה: כשהאפשרות פעילה, JavaScript מפסיק לפעול בכל האתרים, ואתרים רבים מפסיקים לפעול.",
+    "description": "Warning under the setting to disable JavaScript by default"
+  },
+  "settingsBackupSummary": {
+    "message": "גבה את ההגדרות המותאמות שלך לקובץ, או שחזר אותן מקובץ.",
+    "description": "Summary of the backup card of the settings pane"
+  },
+  "restoreWrongType": {
+    "message": "לא ניתן לשחזר. בחר קובץ גיבוי (טקסט או JSON).",
+    "description": "Shown under the backup card when the file chosen to restore from is not a text or JSON file"
+  },
+  "restoreUnreadable": {
+    "message": "לא ניתן לשחזר. לא ניתן היה לקרוא את הקובץ.",
+    "description": "Shown under the backup card when the file chosen to restore from could not be read"
+  },
+  "restoreInvalidFile": {
+    "message": "לא ניתן לשחזר. בחר קובץ גיבוי שנוצר על ידי Purgis.",
+    "description": "Shown under the backup card when the file chosen to restore from is not a backup of Purgis"
+  },
+  "restoreFailed": {
+    "message": "משהו השתבש בעת השחזור. בדוק את קובץ הגיבוי ונסה שוב.",
+    "description": "Shown under the backup card when restoring from a backup failed"
+  },
+  "advancedSectionLabel": {
+    "message": "מתקדם",
+    "description": "Label of a section with the settings that most users don't need"
+  },
+  "customFilterUndoLabel": {
+    "message": "בטל",
+    "description": "Label of the button that takes back the removal of an entry"
+  },
+  "aboutReportIssue": {
+    "message": "דווח על בעיה",
+    "description": "Link to the page to report an issue, in the About pane"
+  },
+  "supportOpenDocsButton": {
+    "message": "פתח את התיעוד",
+    "description": "Button of the 'Documentation' section in Support pane"
+  },
+  "supportAskButton": {
+    "message": "שאל ב-GitHub",
+    "description": "Button of the 'Questions and support' section in Support pane"
+  },
+  "supportFilterIssueText": {
+    "message": "דווח על בעיות מסננים באתר מסוים (פרסומות שנותרו, דף שבור וכדומה) ב-GitHub Issues של Purgis. <u>נדרש חשבון GitHub.</u>",
+    "description": "First paragraph of 'Filter issues' section in Support pane"
+  },
+  "supportReportFilterButton": {
+    "message": "דווח על בעיית מסנן ב-GitHub",
+    "description": "Button of the 'Filter issues' section in Support pane"
+  },
+  "supportReportBugButton": {
+    "message": "דווח על באג ב-GitHub",
+    "description": "Button of the 'Bug report' section in Support pane"
+  },
+  "3pWikiLinkLabel": {
+    "message": "פתח את הדף על רשימות מסננים מרחבי הרשת",
+    "description": "Accessible name of the link to the page about filter lists from around the web"
+  },
+  "3pInstructionsLabel": {
+    "message": "פתח את ההוראות של רשימה זו",
+    "description": "Accessible name of the link to the instructions of a filter list"
+  },
+  "whitelistAddLabel": {
+    "message": "הוסף אתר",
+    "description": "Label of the field to add a trusted site"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com",
+    "description": "Example of a host name, in the field to add a trusted site"
+  },
+  "whitelistAddButton": {
+    "message": "הוסף",
+    "description": "Button to add a trusted site"
+  },
+  "whitelistAddInvalid": {
+    "message": "שם המארח אינו תקין. דוגמה: example.com",
+    "description": "Shown when what was typed to add as a trusted site is not valid"
+  },
+  "whitelistAddDuplicate": {
+    "message": "{{name}} כבר נמצא ברשימה.",
+    "description": "Shown when the trusted site to add is already in the list"
+  },
+  "whitelistEntryPending": {
+    "message": "יוסר",
+    "description": "Note of a trusted site that will be removed when the changes are applied"
+  },
+  "whitelistEntryNew": {
+    "message": "יתווסף",
+    "description": "Note of a trusted site that will be added when the changes are applied"
+  },
+  "whitelistEntryUndoLabel": {
+    "message": "השאר את {{name}}",
+    "description": "Accessible name of the button that takes back the removal of a trusted site"
+  },
+  "whitelistAnnounceRemoved": {
+    "message": "{{name}} יוסר. לחץ על ״החל שינויים״ כדי לאשר.",
+    "description": "Announced after a trusted site was taken out of the list"
+  },
+  "whitelistAnnounceUndone": {
+    "message": "{{name}} חזר לרשימה.",
+    "description": "Announced after the removal of a trusted site was taken back"
+  },
+  "whitelistAnnounceAdded": {
+    "message": "{{name}} יתווסף. לחץ על ״החל שינויים״ כדי לאשר.",
+    "description": "Announced after a trusted site was added to the list"
+  },
+  "3pGroupUser": {
+    "message": "המסננים שלי",
+    "description": "Name of the group of filter lists that holds the filters the user wrote (the heading is not shown; it is the accessible name of the group)"
+  },
+  "3pGroupUnknown": {
+    "message": "ללא קטגוריה",
+    "description": "Name of the group of filter lists that belong to no known group"
+  },
+  "restoreFailedRestart": {
+    "message": "משהו השתבש בעת השחזור, וההגדרות הוחלפו רק באופן חלקי. Purgis יופעל מחדש בעוד כמה שניות. בדוק את קובץ הגיבוי ונסה שוב.",
+    "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
+  },
   "dummy": {
     "message": "ערך זה חייב להיות האחרון",
     "description": "so we dont need to deal with comma for last entry"

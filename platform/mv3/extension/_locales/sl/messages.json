@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Spodaj izberite filter, da označite ustrezne elemente na spletni strani. Kliknite koš za odstranitev filtra.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Manj natančno",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Natančneje",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "To nastavitev upravlja vaš skrbnik",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Razveljavi izbiro",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Pravila",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Zaščita",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Prikaz",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Nastavitve po straneh",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Strani, za katere ste način filtriranja spremenili v pojavnem oknu v orodni vrstici. Ponastavite stran, da bo spet uporabljala privzeti način.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Zaenkrat nobene. Vse strani uporabljajo privzeti način.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Uporabi privzeto",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Uporabi privzeti način za {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Pravila za skrivanje elementov, ki ste jih ustvarili z možnostjo Izberi, razvrščena po straneh. Element izberite v pojavnem oknu v orodni vrstici ali spodaj dodajte stran.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Dodaj stran (npr. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Ta način zahteva dovoljenje za branje in spreminjanje podatkov na spletnih mestih, zato način ni bil spremenjen. Znova ga izberite, če želite poskusiti še enkrat.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Optimalno zahteva dovoljenje za branje podatkov te strani. Ni bilo odobreno, zato se način ni spremenil. Za nov poskus znova pritisnite Optimalno.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Ko pritisnete Optimalno, bo zahtevano dovoljenje za branje podatkov te strani.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Blokira oglase in sledilnike. Dovoljenje ni potrebno.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Skrije tudi vidne oglase. Uporablja dovoljenje za branje te strani.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Ta stran deluje v popolnem načinu. Za preklop pritisnite Optimalno.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Ta stran deluje v popolnem načinu.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Brskalnik hkrati dovoljuje največ {{count}} seznamov filtrov in to omejitev ste dosegli. Za izbiro drugega seznama izklopite kakšnega drugega.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "S tem boste vse trenutne nastavitve (načine filtriranja, sezname filtrov, filtre po meri in drugo) zamenjali z vsebino datoteke. Tega ni mogoče razveljaviti. Želite nadaljevati?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Obnovitev ni uspela. Izberite datoteko varnostne kopije (JSON), ki jo je ustvaril Purgis Lite.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Zahteva dovoljenje za branje in spreminjanje podatkov na spletnih mestih. Izberite način Optimalno in odobrite dovoljenje, da ga lahko uporabite.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Dodaj izbirnik (npr. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "To ni veljavno ime gostitelja, zato je bila sprememba razveljavljena (npr. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Tega ni bilo mogoče prebrati kot izbirnik CSS, zato je bila sprememba razveljavljena.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Najdenih ni bilo nobenih uporabnih filtrov. Sprejete so vrstice, kot je »example.com##.ad-banner«.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "Dodanih filtrov: {{count}}.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Noben seznam filtrov ne ustreza »{{query}}«.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Počisti iskanje",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "brez filtriranja (nič ni blokirano)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "popolno (skrije tudi splošna oglasna mesta)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "Standardni seznam uBlock Origin za oglase, sledilnike in drugo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Pogosto uporabljen seznam za blokiranje oglasov.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Seznam sledilnikov, ki ga pripravljajo ustvarjalci seznama EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Seznam imen gostiteljev oglasov in sledilnikov, ki ga objavlja Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Filtri uBlock Origin za nevarna spletna mesta, kot sta zlonamerna programska oprema in lažno predstavljanje.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Seznam blokiranih URL-jev URLhaus, ki se uporabljajo za razširjanje zlonamerne programske opreme.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Filtri AdGuard in uBlock Origin za oglase na mobilnih napravah.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Cilja povezave s spletnih strani do naprav v vašem lokalnem omrežju (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Filtri AdGuard in uBlock Origin za sledilne parametre v URL-jih.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Del seznama EasyList, ki cilja na pripomočke z umetno inteligenco.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Cilja na obvestila, ki zahtevajo soglasje za piškotke.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Cilja na obvestila, ki prekrivajo stran (prekrivni elementi).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Cilja na pripomočke, kot so gumbi za deljenje na družabnih omrežjih.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Cilja na pripomočke, kot so okna za klepet.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Cilja na druge moteče elemente, ki ne sodijo v nobeno drugo kategorijo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Cilja na pojavna okna, ki zahtevajo dovoljenje za pošiljanje obvestil.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Seznam za blokiranje, povezan z umetno inteligenco, ki ga vzdržuje Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Seznam filtrov, ki so še v preizkušanju.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Preklopi komentar",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Kopiraj",
+    "description": "Purgis dashboard"
   }
 }

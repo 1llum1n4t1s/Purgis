@@ -263,7 +263,7 @@ body.off .p-segmented > button {
 .p-tools {
     display: grid;
     gap: var(--p-space-1);
-    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
     }
 .p-tool {
     align-items: center;

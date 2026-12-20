@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Веб-беттегі сәйкес элементтерді түспен ерекшелеу үшін төмендегі сүзгіні таңдаңыз. Сүзгіні өшіру үшін қоқыс шелегін шертіңіз.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Азырақ нақты",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Нақтырақ",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Бұл баптауды әкімшіңіз басқарады",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Таңдауды болдырмау",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Ережелер",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Қорғаныс",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Көрініс",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Сайттарға арналған баптаулар",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Сүзгілеу режимін саймандар панеліндегі қалқымалы терезеден өзгерткен сайттар. Үнсіз келісім бойынша режимге қайта оралу үшін сайтты бастапқы күйге келтіріңіз.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Әзірге жоқ. Барлық сайт үнсіз келісім бойынша режимді қолданады.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Үнсіз келісімді қолдану",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "{{hostname}} үшін үнсіз келісім бойынша режимді қолдану",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "«Таңдау» арқылы жасаған, сайттар бойынша топтастырылған элементтерді жасыру ережелері. Элементті саймандар панеліндегі қалқымалы терезеден таңдаңыз немесе төменнен сайт қосыңыз.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Сайт қосу (мысалы, example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Бұл режимге веб-сайттардағы деректерді оқуға және өзгертуге рұқсат керек, сондықтан режим өзгертілмеді. Қайталап көру үшін оны қайта таңдаңыз.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "«Оңтайлы» режимге осы сайттың деректерін оқуға рұқсат керек. Рұқсат берілмеді, сондықтан режим өзгермеді. Қайталап көру үшін «Оңтайлы» түймесін қайта басыңыз.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "«Оңтайлы» түймесін басқанда осы сайттың деректерін оқуға рұқсат сұралады.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Жарнама мен трекерлерді блоктайды. Рұқсат қажет емес.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Көрінетін жарнаманы да жасырады. Осы сайтты оқуға рұқсатты пайдаланады.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Бұл сайт «Толық» режимде жұмыс істеп тұр. Ауысу үшін «Оңтайлы» түймесін басыңыз.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Бұл сайт «Толық» режимде жұмыс істеп тұр.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Браузер бір уақытта ең көбі {{count}} сүзгі тізіміне рұқсат етеді, ал сіз бұл шекке жеттіңіз. Басқасын таңдау үшін өзге тізімді сөндіріңіз.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Бұл қазіргі барлық баптауларыңызды (сүзгілеу режимдері, сүзгі тізімдері, пайдаланушылық сүзгілер және т.б.) файлдың мазмұнымен ауыстырады. Мұны болдырмау мүмкін емес. Жалғастыру керек пе?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Қалпына келтіру мүмкін болмады. Purgis Lite жасаған сақтық көшірме файлын (JSON) таңдаңыз.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Веб-сайттардағы деректерді оқуға және өзгертуге рұқсат керек. «Оңтайлы» режимді таңдап, оны пайдалану үшін рұқсат беріңіз.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Селектор қосу (мысалы, .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Бұл жарамды хост атауы емес, сондықтан өзгеріс болдырылмады (мысалы, example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Бұл CSS селекторы ретінде оқылмады, сондықтан өзгеріс болдырылмады.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Қолдануға болатын сүзгілер табылмады. «example.com##.ad-banner» сияқты жолдар қабылданады.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "{{count}} сүзгі қосылды.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "«{{query}}» сұрауына сәйкес сүзгі тізімдері жоқ.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Іздеуді тазалау",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "сүзгілеусіз (ештеңе блокталмайды)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "толық (жалпы жарнама орындарын да жасырады)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "Жарнама, трекерлер және басқалар үшін uBlock Origin-нің стандартты тізімі.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Жарнаманы блоктауға кеңінен қолданылатын тізім.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList авторларынан трекерлерге арналған тізім.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe жариялаған жарнама және трекер хост атауларының тізімі.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Зиянды бағдарлама мен фишинг сияқты қауіпті сайттарға арналған uBlock Origin сүзгілері.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Зиянды бағдарламаны таратуға қолданылатын URL-дардың URLhaus блоктау тізімі.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Мобильді құрылғылардағы жарнамаға арналған AdGuard және uBlock Origin сүзгілері.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Веб-сайттардан жергілікті желідегі (LAN) құрылғыларға қосылымдарды нысанаға алады.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL-дардағы бақылау параметрлеріне арналған AdGuard және uBlock Origin сүзгілері.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList-тің AI виджеттерін нысанаға алатын бөлігі.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Cookie файлдарына келісім сұрайтын хабарландыруларды нысанаға алады.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Бетті жауып тұратын хабарландыруларды (оверлейлерді) нысанаға алады.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Әлеуметтік желіде бөлісу түймелері сияқты виджеттерді нысанаға алады.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Чат терезелері сияқты виджеттерді нысанаға алады.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Басқа санатқа сәйкес келмейтін өзге кедергі элементтерін нысанаға алады.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Хабарландыру жіберуге рұқсат сұрайтын қалқымалы терезелерді нысанаға алады.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo жүргізетін AI-ге қатысты блоктау тізімі.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Әлі сынақтан өтіп жатқан сүзгілер тізімі.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Түсініктемені қосу/өшіру",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Көшіру",
+    "description": "Purgis dashboard"
   }
 }

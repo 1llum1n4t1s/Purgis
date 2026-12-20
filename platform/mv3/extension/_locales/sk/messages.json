@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Vyberte filter na zvýraznenie zodpovedajúcich prvkov na webovej stránke. Ak chcete filter odstrániť, kliknite na kôš.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Menej konkrétne",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Konkrétnejšie",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Toto nastavenie spravuje váš správca",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Zrušiť výber",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Pravidlá",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Ochrana",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Zobrazenie",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Nastavenia pre jednotlivé stránky",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Stránky, pre ktoré ste zmenili režim filtrovania vo vyskakovacom okne na paneli nástrojov. Obnovením stránky použijete znova predvolený režim.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Zatiaľ žiadne. Všetky stránky používajú predvolený režim.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Použiť predvolený",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Použiť predvolený režim pre {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Pravidlá skrývania prvkov, ktoré ste vytvorili pomocou funkcie Vybrať, zoskupené podľa stránok. Vyberte prvok vo vyskakovacom okne na paneli nástrojov alebo nižšie pridajte stránku.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Pridať stránku (napr. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Tento režim vyžaduje povolenie na čítanie a zmenu údajov na webových stránkach, preto sa režim nezmenil. Vyberte ho znova a skúste to ešte raz.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Režim Optimálny vyžaduje povolenie na čítanie údajov tejto stránky. Nebolo udelené, preto sa režim nezmenil. Stlačením tlačidla Optimálny to skúste znova.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Stlačením tlačidla Optimálny sa zobrazí žiadosť o povolenie na čítanie údajov tejto stránky.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Blokuje reklamy a sledovače. Nevyžaduje povolenie.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Skrýva aj viditeľné reklamy. Používa povolenie na čítanie tejto stránky.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Táto stránka používa kompletný režim. Stlačením tlačidla Optimálny ho zmeníte.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Táto stránka používa kompletný režim.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Prehliadač povoľuje naraz najviac {{count}} zoznamov filtrov a tento limit ste dosiahli. Ak chcete vybrať iný zoznam, vypnite niektorý z ostatných.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Týmto nahradíte všetky aktuálne nastavenia (režimy filtrovania, zoznamy filtrov, vlastné filtre a ďalšie) obsahom súboru. Túto akciu nie je možné vrátiť späť. Pokračovať?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Obnovenie sa nepodarilo. Vyberte súbor zálohy (JSON) vytvorený rozšírením Purgis Lite.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Vyžaduje povolenie na čítanie a zmenu údajov na webových stránkach. Ak ho chcete použiť, vyberte režim Optimálny a udeľte povolenie.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Pridať selektor (napr. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Toto nie je platný názov hostiteľa, preto sa zmena vrátila späť (napr. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Toto sa nepodarilo prečítať ako CSS selektor, preto sa zmena vrátila späť.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Nenašli sa žiadne použiteľné filtre. Prijímajú sa riadky ako „example.com##.ad-banner“.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "Pridané filtre: {{count}}.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Žiadne zoznamy filtrov nezodpovedajú výrazu „{{query}}“.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Vymazať vyhľadávanie",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "bez filtrovania (nič sa neblokuje)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "kompletný (skrýva aj všeobecné reklamné miesta)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "Štandardný zoznam uBlock Origin pre reklamy, sledovače a ďalšie.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Široko používaný zoznam na blokovanie reklám.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Zoznam sledovačov od tvorcov EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Zoznam názvov hostiteľov reklám a sledovačov, ktorý zverejňuje Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Filtre uBlock Origin pre nebezpečné stránky, ako je malware a phishing.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Zoznam blokovaných URL adries zo služby URLhaus, ktoré sa používajú na šírenie malwaru.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Filtre AdGuard a uBlock Origin pre reklamy na mobilných zariadeniach.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Cieli na pripojenia webových stránok k zariadeniam vo vašej lokálnej sieti (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Filtre AdGuard a uBlock Origin pre sledovacie parametre v URL adresách.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Časť zoznamu EasyList, ktorá cieli na AI widgety.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Cieli na oznámenia so žiadosťou o súhlas s cookies.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Cieli na oznámenia, ktoré zakrývajú stránku (prekrytia).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Cieli na widgety, napríklad tlačidlá zdieľania na sociálnych sieťach.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Cieli na widgety, napríklad chatovacie okná.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Cieli na ďalšie rušivé prvky, ktoré nepatria do žiadnej inej kategórie.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Cieli na vyskakovacie okná so žiadosťou o povolenie odosielať oznámenia.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Zoznam blokovania súvisiaci s AI, ktorý udržiava Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Zoznam filtrov, ktoré sa stále testujú.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Prepnúť komentár",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Kopírovať",
+    "description": "Purgis dashboard"
   }
 }

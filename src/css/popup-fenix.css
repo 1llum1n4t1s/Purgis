@@ -308,7 +308,8 @@ body.off .p-switch-group {
     font-weight: 600;
     }
 
-#basicTools .needPick:not(.canPick) {
+#basicTools .needPick:not(.canPick),
+body.off #basicTools .needPick {
     display: none;
     }
 

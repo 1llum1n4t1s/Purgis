@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "Chagua kichujio hapa chini ili kuangazia vipengele vinavyolingana kwenye ukurasa wa wavuti. Bonyeza pipa la taka ili kuondoa kichujio.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "Mahususi kidogo",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "Mahususi zaidi",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "Mpangilio huu unasimamiwa na msimamizi wako",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "Tendua uteuzi",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "Sheria",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "Ulinzi",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Onyesho",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "Mipangilio ya kila tovuti",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "Tovuti ambazo ulibadilisha hali ya uchujaji kutoka kwenye kibukizi cha upau wa vidhibiti. Weka upya moja ili ifuate hali chaguo-msingi tena.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "Bado hakuna. Kila tovuti inafuata hali chaguo-msingi.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "Tumia chaguo-msingi",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "Tumia hali chaguo-msingi kwa {{hostname}}",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "Sheria za kuficha vipengele ulizounda kwa Chagua, zilizopangwa kwa tovuti. Chagua kipengele kutoka kwenye kibukizi cha upau wa vidhibiti, au ongeza tovuti hapa chini.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "Ongeza tovuti (mf. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "Hali hii inahitaji ruhusa ya kusoma na kubadilisha data kwenye tovuti, kwa hivyo hali haikubadilishwa. Ichague tena ili ujaribu upya.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "Hali ya Bora inahitaji ruhusa ya kusoma data ya tovuti hii. Haikutolewa, kwa hivyo hali haikubadilika. Bonyeza Bora tena ili ujaribu upya.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "Kubonyeza Bora kunaomba ruhusa ya kusoma data ya tovuti hii.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "Huzuia matangazo na vifuatiliaji. Hakuna ruhusa inayohitajika.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "Pia huficha matangazo unayoyaona. Hutumia ruhusa ya kusoma tovuti hii.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "Tovuti hii inatumia hali Kamili. Bonyeza Bora ili ubadilishe.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "Tovuti hii inatumia hali Kamili.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "Kivinjari kinaruhusu hadi orodha {{count}} za vichujio kwa wakati mmoja, nawe umefikia kikomo hicho. Zima orodha nyingine ili kuchagua tofauti.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "Hii inabadilisha mipangilio yako yote ya sasa (hali za uchujaji, orodha za vichujio, vichujio maalum na zaidi) kwa maudhui ya faili. Haiwezi kutenduliwa. Endelea?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "Imeshindwa kurejesha. Chagua faili ya chelezo (JSON) iliyotengenezwa na Purgis Lite.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "Inahitaji ruhusa ya kusoma na kubadilisha data kwenye tovuti. Chagua hali Bora na utoe ruhusa ili uitumie.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "Ongeza kiteuzi (mf. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "Hilo si jina sahihi la seva, kwa hivyo mabadiliko yametenduliwa (mf. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "Hilo halikuweza kusomwa kama kiteuzi cha CSS, kwa hivyo mabadiliko yametenduliwa.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "Hakuna vichujio vinavyotumika vilivyopatikana. Mistari kama “example.com##.ad-banner” inakubaliwa.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "Vichujio {{count}} vimeongezwa.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Hakuna orodha ya vichujio inayolingana na “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Futa utafutaji",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "hakuna uchujaji (hakuna kinachozuiwa)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "kamili (pia huficha nafasi za matangazo za jumla)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "Orodha ya kawaida ya uBlock Origin ya matangazo, vifuatiliaji na zaidi.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Orodha inayotumika sana kuzuia matangazo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Orodha ya vifuatiliaji, kutoka kwa waundaji wa EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Orodha ya majina ya seva za matangazo na vifuatiliaji iliyochapishwa na Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Vichujio vya uBlock Origin vya tovuti hatari kama programu hasidi na hadaa (phishing).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Orodha ya kuzuia ya URLhaus ya URL zinazotumika kusambaza programu hasidi.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Vichujio vya AdGuard na uBlock Origin vya matangazo kwenye vifaa vya mkononi.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Inalenga miunganisho kutoka tovuti hadi vifaa kwenye mtandao wako wa ndani (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Vichujio vya AdGuard na uBlock Origin vya vigezo vya ufuatiliaji kwenye URL.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Sehemu ya EasyList inayolenga wijeti za AI.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Inalenga arifa zinazoomba idhini ya vidakuzi.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Inalenga arifa zinazofunika ukurasa (overlay).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Inalenga wijeti kama vitufe vya kushiriki vya mitandao ya kijamii.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Inalenga wijeti kama visanduku vya gumzo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Inalenga vipengele vingine vya kero visivyofaa kategoria nyingine yoyote.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Inalenga vibukizi vinavyoomba ruhusa ya kutuma arifa.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Orodha ya kuzuia inayohusiana na AI, inayotunzwa na Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Orodha ya vichujio ambavyo bado vinajaribiwa.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "Washa au zima maoni",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "Nakili",
+    "description": "Purgis dashboard"
   }
 }

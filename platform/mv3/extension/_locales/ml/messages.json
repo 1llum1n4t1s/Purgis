@@ -314,5 +314,221 @@
   "unpickerUsage": {
     "message": "വെബ് പേജിലെ പൊരുത്തപ്പെടുന്ന മൂലകങ്ങൾ ഹൈലൈറ്റ് ചെയ്യാൻ ചുവടെയുള്ള ഒരു ഫിൽട്ടർ തിരഞ്ഞെടുക്കുക. ഒരു ഫിൽട്ടർ നീക്കം ചെയ്യാൻ ട്രാഷ് ഐക്കൺ ക്ലിക്ക് ചെയ്യുക.",
     "description": "Summary description on how to use the tool to remove custom filters"
+  },
+  "pickerSliderLess": {
+    "message": "കുറഞ്ഞ കൃത്യത",
+    "description": "Tooltip of the button which moves the picker slider one step toward a less specific match"
+  },
+  "pickerSliderMore": {
+    "message": "കൂടുതൽ കൃത്യത",
+    "description": "Tooltip of the button which moves the picker slider one step toward a more specific match"
+  },
+  "settingManagedByAdmin": {
+    "message": "ഈ ക്രമീകരണം നിങ്ങളുടെ അഡ്മിനിസ്ട്രേറ്റർ നിയന്ത്രിക്കുന്നു",
+    "description": "Tooltip of a setting which cannot be changed because an administrator set it"
+  },
+  "popupToolUnpicker": {
+    "message": "തിരഞ്ഞെടുപ്പ് റദ്ദാക്കുക",
+    "description": "Short caption of the button that removes custom filters"
+  },
+  "popupToolMatchedRules": {
+    "message": "നിയമങ്ങൾ",
+    "description": "Short caption of the matched rules button (developer mode)"
+  },
+  "protectionSectionLabel": {
+    "message": "സംരക്ഷണം",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "പ്രദർശനം",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionLabel": {
+    "message": "ഓരോ സൈറ്റിനുമുള്ള ക്രമീകരണങ്ങൾ",
+    "description": "Purgis dashboard"
+  },
+  "siteModesSectionNote": {
+    "message": "ടൂൾബാർ പോപ്പ്അപ്പിൽ നിന്ന് ഫിൽട്ടറിംഗ് മോഡ് മാറ്റിയ സൈറ്റുകൾ. വീണ്ടും സ്ഥിര മോഡ് പിന്തുടരാൻ ഒന്ന് റീസെറ്റ് ചെയ്യുക.",
+    "description": "Purgis dashboard"
+  },
+  "siteModesEmpty": {
+    "message": "ഇതുവരെ ഒന്നുമില്ല. എല്ലാ സൈറ്റുകളും സ്ഥിര മോഡ് പിന്തുടരുന്നു.",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetButton": {
+    "message": "സ്ഥിരം ഉപയോഗിക്കുക",
+    "description": "Purgis dashboard"
+  },
+  "siteModeResetLabel": {
+    "message": "{{hostname}}-ന് സ്ഥിര മോഡ് ഉപയോഗിക്കുക",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersLead": {
+    "message": "“തിരഞ്ഞെടുക്കുക” ഉപയോഗിച്ച് നിങ്ങൾ ഉണ്ടാക്കിയ ഘടകങ്ങൾ മറയ്ക്കുന്ന നിയമങ്ങൾ, സൈറ്റ് അനുസരിച്ച് ഗ്രൂപ്പ് ചെയ്തത്. ടൂൾബാർ പോപ്പ്അപ്പിൽ നിന്ന് ഒരു ഘടകം തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ താഴെ ഒരു സൈറ്റ് ചേർക്കുക.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSite": {
+    "message": "ഒരു സൈറ്റ് ചേർക്കുക (ഉദാ. example.com)",
+    "description": "Purgis dashboard"
+  },
+  "modePermissionDenied": {
+    "message": "ഈ മോഡിന് വെബ്സൈറ്റുകളിലെ ഡാറ്റ വായിക്കാനും മാറ്റാനും അനുമതി ആവശ്യമാണ്, അതിനാൽ മോഡ് മാറ്റിയില്ല. വീണ്ടും ശ്രമിക്കാൻ ഇത് ഒരിക്കൽ കൂടി തിരഞ്ഞെടുക്കുക.",
+    "description": "Purgis dashboard"
+  },
+  "popupModePermissionDenied": {
+    "message": "ഒപ്റ്റിമൽ മോഡിന് ഈ സൈറ്റിന്റെ ഡാറ്റ വായിക്കാൻ അനുമതി ആവശ്യമാണ്. അനുമതി ലഭിച്ചില്ല, അതിനാൽ മോഡ് മാറിയില്ല. വീണ്ടും ശ്രമിക്കാൻ ഒപ്റ്റിമൽ ഒരിക്കൽ കൂടി അമർത്തുക.",
+    "description": "Popup note under the mode control after the user declined the permission request: says what happened and how to retry"
+  },
+  "popupModeNeedsPermission": {
+    "message": "ഒപ്റ്റിമൽ അമർത്തുമ്പോൾ ഈ സൈറ്റിന്റെ ഡാറ്റ വായിക്കാൻ അനുമതി ചോദിക്കും.",
+    "description": "Popup note shown before the user presses Optimal while the site permission is not granted yet"
+  },
+  "popupModeHintBasic": {
+    "message": "പരസ്യങ്ങളും ട്രാക്കറുകളും ബ്ലോക്ക് ചെയ്യുന്നു. അനുമതി ആവശ്യമില്ല.",
+    "description": "Popup description of the selected Basic filtering mode"
+  },
+  "popupModeHintOptimal": {
+    "message": "കാണുന്ന പരസ്യങ്ങളും മറയ്ക്കുന്നു. ഈ സൈറ്റ് വായിക്കാനുള്ള അനുമതി ഉപയോഗിക്കുന്നു.",
+    "description": "Popup description of the selected Optimal filtering mode"
+  },
+  "popupModeHintComplete": {
+    "message": "ഈ സൈറ്റ് പൂർണ്ണമായ മോഡിലാണ് പ്രവർത്തിക്കുന്നത്. മാറ്റാൻ ഒപ്റ്റിമൽ അമർത്തുക.",
+    "description": "Popup description when the site uses Complete, a mode the two-way control has no button for"
+  },
+  "popupModeHintCompleteLocked": {
+    "message": "ഈ സൈറ്റ് പൂർണ്ണമായ മോഡിലാണ് പ്രവർത്തിക്കുന്നത്.",
+    "description": "Popup description when the site uses Complete and the administrator does not allow changing the mode"
+  },
+  "rulesetLimitReached": {
+    "message": "ബ്രൗസർ ഒരേസമയം {{count}} ഫിൽട്ടർ ലിസ്റ്റുകൾ വരെ മാത്രമേ അനുവദിക്കൂ, നിങ്ങൾ ആ പരിധിയിലെത്തി. മറ്റൊന്ന് തിരഞ്ഞെടുക്കാൻ ഒരു ലിസ്റ്റ് ഓഫ് ചെയ്യുക.",
+    "description": "Purgis dashboard"
+  },
+  "restoreConfirm": {
+    "message": "ഇത് നിങ്ങളുടെ നിലവിലെ എല്ലാ ക്രമീകരണങ്ങളെയും (ഫിൽട്ടറിംഗ് മോഡുകൾ, ഫിൽട്ടർ ലിസ്റ്റുകൾ, ഇഷ്ടാനുസൃത ഫിൽട്ടറുകൾ തുടങ്ങിയവ) ഫയലിലെ ഉള്ളടക്കം കൊണ്ട് മാറ്റിസ്ഥാപിക്കും. ഇത് പഴയപടിയാക്കാൻ കഴിയില്ല. തുടരണോ?",
+    "description": "Purgis dashboard"
+  },
+  "restoreInvalidFile": {
+    "message": "പുനഃസ്ഥാപിക്കാൻ കഴിഞ്ഞില്ല. Purgis Lite ഉണ്ടാക്കിയ ഒരു ബാക്കപ്പ് ഫയൽ (JSON) തിരഞ്ഞെടുക്കുക.",
+    "description": "Purgis dashboard"
+  },
+  "enableStrictBlockNeedsOptimal": {
+    "message": "വെബ്സൈറ്റുകളിലെ ഡാറ്റ വായിക്കാനും മാറ്റാനും അനുമതി ആവശ്യമാണ്. ഒപ്റ്റിമൽ മോഡ് തിരഞ്ഞെടുത്ത് ഉപയോഗിക്കാൻ അനുമതി നൽകുക.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersAddSelector": {
+    "message": "ഒരു സെലക്ടർ ചേർക്കുക (ഉദാ. .ad-banner)",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidHostname": {
+    "message": "അത് സാധുവായ ഹോസ്റ്റ് നെയിം അല്ല, അതിനാൽ മാറ്റം പഴയപടിയാക്കി (ഉദാ. example.com).",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersInvalidSelector": {
+    "message": "അത് CSS സെലക്ടറായി വായിക്കാൻ കഴിഞ്ഞില്ല, അതിനാൽ മാറ്റം പഴയപടിയാക്കി.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportNone": {
+    "message": "ഉപയോഗിക്കാവുന്ന ഫിൽട്ടറുകളൊന്നും കണ്ടെത്തിയില്ല. “example.com##.ad-banner” പോലുള്ള വരികൾ സ്വീകരിക്കും.",
+    "description": "Purgis dashboard"
+  },
+  "customFiltersImportDone": {
+    "message": "{{count}} ഫിൽട്ടറുകൾ ചേർത്തു.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatch": {
+    "message": "“{{query}}” എന്നതുമായി പൊരുത്തപ്പെടുന്ന ഫിൽട്ടർ ലിസ്റ്റുകളില്ല.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "തിരയൽ മായ്ക്കുക",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote0": {
+    "message": "ഫിൽട്ടറിംഗ് ഇല്ല (ഒന്നും ബ്ലോക്ക് ചെയ്യുന്നില്ല)",
+    "description": "Purgis dashboard"
+  },
+  "siteModeNote3": {
+    "message": "പൂർണ്ണമായ (പൊതുവായ പരസ്യ സ്ലോട്ടുകളും മറയ്ക്കുന്നു)",
+    "description": "Purgis dashboard"
+  },
+  "listDesc_ublock_filters": {
+    "message": "പരസ്യങ്ങൾ, ട്രാക്കറുകൾ എന്നിവയ്ക്കും മറ്റുമുള്ള സ്റ്റാൻഡേർഡ് uBlock Origin ലിസ്റ്റ്.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "പരസ്യങ്ങൾ ബ്ലോക്ക് ചെയ്യാൻ വ്യാപകമായി ഉപയോഗിക്കുന്ന ലിസ്റ്റ്.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList നിർമ്മാതാക്കളുടെ ട്രാക്കർ ലിസ്റ്റ്.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe പ്രസിദ്ധീകരിക്കുന്ന പരസ്യ, ട്രാക്കർ ഹോസ്റ്റ് നെയിമുകളുടെ ലിസ്റ്റ്.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "മാൽവെയർ, ഫിഷിംഗ് പോലുള്ള അപകടകരമായ സൈറ്റുകൾക്കുള്ള uBlock Origin ഫിൽട്ടറുകൾ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "മാൽവെയർ വിതരണം ചെയ്യാൻ ഉപയോഗിക്കുന്ന URL-കളുടെ URLhaus ബ്ലോക്ക്ലിസ്റ്റ്.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "മൊബൈൽ ഉപകരണങ്ങളിലെ പരസ്യങ്ങൾക്കുള്ള AdGuard, uBlock Origin ഫിൽട്ടറുകൾ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "വെബ്സൈറ്റുകളിൽ നിന്ന് നിങ്ങളുടെ ലോക്കൽ നെറ്റ്‌വർക്കിലെ (LAN) ഉപകരണങ്ങളിലേക്കുള്ള കണക്ഷനുകളെ ലക്ഷ്യമിടുന്നു.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL-കളിലെ ട്രാക്കിംഗ് പാരാമീറ്ററുകൾക്കുള്ള AdGuard, uBlock Origin ഫിൽട്ടറുകൾ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "AI വിജറ്റുകളെ ലക്ഷ്യമിടുന്ന EasyList-ന്റെ ഭാഗം.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "കുക്കികൾക്ക് സമ്മതം ചോദിക്കുന്ന അറിയിപ്പുകളെ ലക്ഷ്യമിടുന്നു.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "പേജിനെ മൂടുന്ന അറിയിപ്പുകളെ (ഓവർലേകൾ) ലക്ഷ്യമിടുന്നു.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "സോഷ്യൽ മീഡിയ ഷെയർ ബട്ടണുകൾ പോലുള്ള വിജറ്റുകളെ ലക്ഷ്യമിടുന്നു.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "ചാറ്റ് ബോക്സുകൾ പോലുള്ള വിജറ്റുകളെ ലക്ഷ്യമിടുന്നു.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "മറ്റൊരു വിഭാഗത്തിലും പെടാത്ത മറ്റ് ശല്യപ്പെടുത്തുന്ന ഘടകങ്ങളെ ലക്ഷ്യമിടുന്നു.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "അറിയിപ്പുകൾ അയയ്ക്കാൻ അനുമതി ചോദിക്കുന്ന പോപ്പ്അപ്പുകളെ ലക്ഷ്യമിടുന്നു.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo പരിപാലിക്കുന്ന, AI-യുമായി ബന്ധപ്പെട്ട ബ്ലോക്ക്ലിസ്റ്റ്.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "ഇപ്പോഴും പരീക്ഷിച്ചുകൊണ്ടിരിക്കുന്ന ഫിൽട്ടറുകളുടെ ലിസ്റ്റ്.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "sandboxToggleCommentLabel": {
+    "message": "കമന്റ് ടോഗിൾ ചെയ്യുക",
+    "description": "Purgis dashboard"
+  },
+  "customFilterCopyLabel": {
+    "message": "പകർത്തുക",
+    "description": "Purgis dashboard"
   }
 }
