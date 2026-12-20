@@ -162,8 +162,11 @@ body.off .p-power-status {
     font-size: var(--p-text-sm);
     margin: var(--p-space-2) 0 0;
     }
+.p-hint:empty {
+    display: none;
+    }
 
-/* 3択の切り替え */
+/* 強さの切り替え（MV3 版は2択） */
 .p-segmented {
     background-color: var(--p-surface-2);
     border-radius: var(--p-radius-sm);

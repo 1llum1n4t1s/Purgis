@@ -4,6 +4,18 @@
     width: 340px;
     }
 
+/* 電源ボタンの下の、このページでブロックした数 */
+.p-power-count {
+    color: var(--p-ink-2);
+    font-size: var(--p-text-sm);
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+    text-align: center;
+    }
+.p-power-count[hidden] {
+    display: none;
+    }
+
 /* サイトでない画面（新しいタブなど）では、サイトに対する操作を隠す */
 body.nodata .needData {
     display: none;

@@ -8,7 +8,7 @@ The current host name in a fully rounded Surface pill with a hairline border, 14
 
 ### Strength Control
 One panel with a 12px/600 muted title, the control and a 12px muted hint.
-- **MV3 (Purgis Lite):** a three-way segmented control (Basic, Optimal, Complete) on a Well track with 3px padding. The selected segment is a raised Segment Thumb with the Lift shadow and Teal Text. "Off" is not a fourth segment: the power button sets it. It behaves as a radio group: only the selected segment (or the first, when off) is a Tab stop, and arrow keys, Home and End move and apply the selection.
+- **MV3 (Purgis Lite):** a two-way segmented control (Basic, Optimal; a site already set to Complete shows as Optimal) on a Well track with 3px padding. The selected segment is a raised Segment Thumb with the Lift shadow and Teal Text. "Off" is not a fourth segment: the power button sets it. It behaves as a radio group: only the selected segment (or the first, when off) is a Tab stop, and arrow keys, Home and End move and apply the selection.
 - **MV2 (Purgis):** five per-site switches (Block pop-ups, Block large media, Hide elements, Block remote fonts, Block JavaScript). A switch is on when what its caption says is in effect. The stored `no-cosmetic-filtering` value means the opposite of "Hide elements", so `popup-fenix.js` inverts that one for display only and the stored value stays compatible with upstream. Each is a 36px row with an icon, a caption and a 34 by 20px pill track. The track is Resting Grey when off and Purgis Teal when on, and the icon of an active switch turns Teal Text. Count badges sit on the icons. When protection is off, the whole list dims.
 
 ### Tool Strip

@@ -26,6 +26,7 @@
     <section class="p-power needData">
         <button id="powerSwitch" class="p-power-btn" type="button" aria-pressed="true" aria-label="popupPowerToggle"><span class="fa-icon">power-off</span></button>
         <p id="powerStatus" class="p-power-status" aria-live="polite"></p>
+        <p id="blockedCount" class="p-power-count" hidden></p>
     </section>
 
     <section class="p-panel p-strength needData">
@@ -33,9 +34,8 @@
         <div class="p-segmented" role="radiogroup" aria-label="popupFilteringModeLabel">
             <button type="button" role="radio" data-level="1" aria-checked="false"><span data-i18n="filteringMode1Name">_</span></button>
             <button type="button" role="radio" data-level="2" aria-checked="false"><span data-i18n="filteringMode2Name">_</span></button>
-            <button type="button" role="radio" data-level="3" aria-checked="false"><span data-i18n="filteringMode3Name">_</span></button>
         </div>
-        <p class="p-hint" data-i18n="popupStrengthHint">_</p>
+        <p class="p-hint" role="status"></p>
     </section>
 
     <nav class="p-tools localTools needHTTP">

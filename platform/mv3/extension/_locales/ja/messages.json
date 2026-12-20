@@ -100,7 +100,7 @@
     "description": "The header text for the default filtering mode section"
   },
   "defaultFilteringModeDescription": {
-    "message": "サイトごとにモードを変えない限り、このモードが使われます。迷ったら「最適」のままで大丈夫です。サイトごとのモードは、ツールバーのポップアップでいつでも変えられ、そこでは「完全」も選べます。",
+    "message": "サイトごとにモードを変えない限り、このモードが使われます。迷ったら「最適」のままで大丈夫です。サイトごとのモードは、ツールバーのポップアップでいつでも変えられます。",
     "description": "This describes the default filtering mode setting"
   },
   "filteringMode0Name": {
@@ -335,13 +335,13 @@
     "message": "下のフィルターを選択すると、ウェブページ内の一致する要素がハイライトされます。フィルタを削除するには、ゴミ箱をクリックしてください。",
     "description": "Summary description on how to use the tool to remove custom filters"
   },
+  "popupBlockedCount": {
+    "message": "このページで {{count}} 件ブロック",
+    "description": "Number of requests blocked on the current page, shown under the power button"
+  },
   "popupPowerToggle": {
     "message": "このサイトでのオン／オフを切り替える",
     "description": "Accessible label of the power button"
-  },
-  "popupStrengthHint": {
-    "message": "強いほど多く止めますが、表示が崩れるサイトもあります。",
-    "description": "Hint under the filtering mode choices"
   },
   "popupToolUnpicker": {
     "message": "選択を戻す",

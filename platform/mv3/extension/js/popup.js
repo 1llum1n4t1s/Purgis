@@ -45,8 +45,14 @@ function renderAdminRules() {
 const BLOCKING_MODE_MAX = 3;
 let currentLevel = 0;
 let lastOnLevel = 0;
+// このタブでブロックした数。数えていない（ツールバーの件数表示がオフ）ときは null。
+let blockedCount = null;
 
-// オン／オフのボタンと、強さの3択を今のレベルに合わせる。
+// ポップアップに並ぶのは「基本」と「最適」の2択。すでに「完全」（3）にしてあるサイトは
+// そのまま「完全」で動き、ここでは「最適」と表示する。
+const shownLevelOf = level => Math.min(level, 2);
+
+// オン／オフのボタンと、強さの2択を今のレベルに合わせる。
 // レベル 0（フィルタリングなし）をオフとして扱う。
 function renderFilteringMode(level) {
     const isOn = level > 0;
@@ -55,16 +61,40 @@ function renderFilteringMode(level) {
     // ラジオグループの作法に合わせ、Tab で止まるのは選択中のボタンだけにする。
     // オフ（どれも選ばれていない）のときは先頭のボタンで止まる。
     const buttons = qsa$('.p-segmented > button[data-level]');
+    const shownLevel = shownLevelOf(level);
     const hasChecked = Array.from(buttons).some(a =>
-        parseInt(a.dataset.level, 10) === level
+        parseInt(a.dataset.level, 10) === shownLevel
     );
     for ( const [ i, button ] of Array.from(buttons).entries() ) {
-        const checked = parseInt(button.dataset.level, 10) === level;
+        const checked = parseInt(button.dataset.level, 10) === shownLevel;
         dom.attr(button, 'aria-checked', checked ? 'true' : 'false');
         const focusable = checked || hasChecked === false && i === 0;
         dom.attr(button, 'tabindex', focusable ? '0' : '-1');
     }
     if ( isOn ) { lastOnLevel = level; }
+    renderBlockedCount(isOn);
+}
+
+function renderBlockedCount(isOn) {
+    const element = qs$('#blockedCount');
+    element.hidden = isOn === false || blockedCount === null;
+    if ( element.hidden ) { return; }
+    element.textContent = i18n$('popupBlockedCount')
+        .replace('{{count}}', blockedCount.toLocaleString());
+}
+
+// ブラウザーは、ツールバーの件数表示がオンのとき、タブごとのブロック数を
+// バッジの文字として持っている。それを読んで、ポップアップにも出す。
+async function readBlockedCount() {
+    blockedCount = null;
+    if ( popupPanelData.showBlockedCount !== true ) { return; }
+    if ( typeof currentTab.id !== 'number' ) { return; }
+    try {
+        const text = await browser.action.getBadgeText({ tabId: currentTab.id });
+        const count = text === '' ? 0 : parseInt(text.replace(/\D/g, ''), 10);
+        if ( isNaN(count) === false ) { blockedCount = count; }
+    } catch {
+    }
 }
 
 async function setFilteringMode(level, commit = false) {
@@ -104,7 +134,7 @@ async function commitFilteringMode(beforeLevel, afterLevel) {
             return;
         }
     }
-    dom.text('.p-strength .p-hint', i18n$('popupStrengthHint'));
+    dom.text('.p-strength .p-hint', '');
     const actualLevel = await sendMessage({
         what: 'setFilteringMode',
         hostname: targetHostname,
@@ -139,7 +169,7 @@ dom.on('.p-segmented', 'click', ev => {
     const button = ev.target.closest('button[data-level]');
     if ( button === null ) { return; }
     const level = parseInt(button.dataset.level, 10);
-    if ( level === currentLevel ) { return; }
+    if ( currentLevel > 0 && level === shownLevelOf(currentLevel) ) { return; }
     setFilteringMode(level, true);
 });
 
@@ -175,7 +205,7 @@ dom.on('.p-segmented', 'keydown', ev => {
     const target = buttons[j];
     target.focus();
     const level = parseInt(target.dataset.level, 10);
-    if ( level === currentLevel ) { return; }
+    if ( currentLevel > 0 && level === shownLevelOf(currentLevel) ) { return; }
     setFilteringMode(level, true);
 });
 
@@ -293,6 +323,7 @@ async function init() {
 
     renderAdminRules();
 
+    await readBlockedCount();
     setFilteringMode(popupPanelData.level);
 
     renderHostname(qs$('#hostname'), {

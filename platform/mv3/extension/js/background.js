@@ -572,6 +572,7 @@ async function onMessage(request, sender) {
             hasOmnipotence: results[0],
             level: results[1],
             autoReload: rulesetConfig.autoReload,
+            showBlockedCount: rulesetConfig.showBlockedCount,
             isSideloaded,
             developerMode: rulesetConfig.developerMode,
             disabledFeatures: results[2],

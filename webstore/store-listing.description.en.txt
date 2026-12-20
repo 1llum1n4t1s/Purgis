@@ -3,7 +3,7 @@ Purgis Lite is a content blocker that blocks ads, trackers, coin miners, popups 
 Key features
 
 - Blocks right after install: EasyList, EasyPrivacy, uBlock filters and other well-known filter lists are bundled, so it works without any setup.
-- Per-site control from the popup: choose how strongly the current site is filtered, from No filtering, Basic, Optimal to Complete.
+- Per-site control from the popup: choose how strongly the current site is filtered, from No filtering, Basic to Optimal.
 - Hide what annoys you: pick elements on the page with the element picker and hide them.
 - Custom filters: write your own filters, or import other filter lists by URL.
 - 70+ languages with light and dark themes that follow your system.

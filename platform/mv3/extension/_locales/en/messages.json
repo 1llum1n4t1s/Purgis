@@ -100,7 +100,7 @@
     "description": "The header text for the default filtering mode section"
   },
   "defaultFilteringModeDescription": {
-    "message": "The default filtering mode will be overridden by per-website filtering modes. You can adjust the filtering mode on any given website according to whichever mode works best on that website. If unsure, keep Optimal. The popup also offers Complete for a given website.",
+    "message": "The default filtering mode will be overridden by per-website filtering modes. You can adjust the filtering mode on any given website according to whichever mode works best on that website. If unsure, keep Optimal.",
     "description": "This describes the default filtering mode setting"
   },
   "filteringMode0Name": {
@@ -335,13 +335,13 @@
     "message": "Select a filter below to highlight matching elements in the web page. Click the trash can to remove a filter.",
     "description": "Summary description on how to use the tool to remove custom filters"
   },
+  "popupBlockedCount": {
+    "message": "{{count}} blocked on this page",
+    "description": "Number of requests blocked on the current page, shown under the power button"
+  },
   "popupPowerToggle": {
     "message": "Turn Purgis on or off for this site",
     "description": "Accessible label of the power button"
-  },
-  "popupStrengthHint": {
-    "message": "Stronger levels block more, but can break some sites.",
-    "description": "Hint under the filtering mode choices"
   },
   "popupToolUnpicker": {
     "message": "Undo pick",
