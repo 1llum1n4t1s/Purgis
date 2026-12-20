@@ -1,6 +1,6 @@
 # Design Tokens
 
-Full token set of the Purgis design system. The `colors`, `typography`, `rounded` and `spacing` groups are normative in the [DESIGN.md](../../DESIGN.md) frontmatter (impeccable reads them there) and this copy must stay in sync. Component defaults built on these tokens are in [component-tokens.md](component-tokens.md).
+Full token set of the Purgis design system. The `colors`, `typography`, `rounded` and `spacing` groups are normative in the [DESIGN.md](../../DESIGN.md) frontmatter (impeccable reads them there) and this copy must stay in sync. The danger and warning colours are not in these groups; their values are in [colors.md](colors.md). Component defaults built on these tokens are in [component-tokens.md](component-tokens.md).
 
 ```yaml
 name: Purgis
@@ -35,7 +35,7 @@ colors:
   teal-deep: "#0d6e67"
   teal-deep-dark: "#4cc9be"
   off-grey: "#7c8987"
-  off-grey-dark: "#6c747b"
+  off-grey-dark: "#808990"
   focus: "#0f8f86"
   focus-dark: "#4cc9be"
 typography:

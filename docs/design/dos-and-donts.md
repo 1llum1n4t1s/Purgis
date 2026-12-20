@@ -13,12 +13,12 @@
 - **Do** give each surface one hero answer: the 88px power button in the popup, and the "Back" button on block pages.
 - **Do** take every colour, radius, space and font from `src/css/purgis-tokens.css` (`--p-*`). Dashboards and block pages receive the same values through `src/css/purgis-theme.css`, which maps the upstream theme variables and the teal `--primary-*` ramp. The popups load only the tokens, so upstream variables there are not bridged.
 - **Do** define a light value and a `-dark` sibling for every new colour.
-- **Do** keep the tool strip to one row of icon-over-caption tools with the same short captions in both editions.
+- **Do** keep the tool strip to icon-over-caption tools, in one row unless the captions need a second, with the same short captions in both editions.
 - **Do** keep popup counts to one secondary line with tabular numerals: the blocked count is a single 12px muted line under the power status in both editions, and MV2 adds 14px/600 values over 12px muted captions in its closed-by-default stats row.
 - **Do** make the safe action primary on block pages: "Back" in Deep Teal leads, and "Proceed" stays on the neutral button surface at the far end.
 - **Do** use the same concepts, words and layout in Purgis and Purgis Lite, and differ only where the engines differ (MV3 segmented strength against MV2 per-site switches and stats).
 - **Do** add new Purgis strings to `src/_locales/*/messages.json` before the `"dummy"` entry. A string Purgis Lite also shows is written only there and listed in `platform/mv3/shared-locale-keys.json`; `platform/mv3/extension/_locales` keeps only Lite-only strings and Lite-specific wording of a shared key name (the edition name).
-- **Do** keep layouts loose enough for longer translations: equal-width tools shrink with `minmax(0, 1fr)`, and the site pill ellipsizes.
+- **Do** keep layouts loose enough for longer translations: equal-width tools wrap below 72px (`minmax(72px, 1fr)`), and the site pill ellipsizes the subdomain only.
 
 ### Don't:
 - **Don't** put a dashboard in the popup: no rows of numbers and buttons like uBlock Origin's popup, which leaves the user unsure where to look.

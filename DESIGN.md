@@ -31,7 +31,7 @@ colors:
   teal-deep: "#0d6e67"
   teal-deep-dark: "#4cc9be"
   off-grey: "#7c8987"
-  off-grey-dark: "#6c747b"
+  off-grey-dark: "#808990"
   focus: "#0f8f86"
   focus-dark: "#4cc9be"
 typography:
@@ -112,6 +112,9 @@ The look is deliberately the category standard: calm, flat surfaces in light and
 - [Typography](docs/design/typography.md): the system Japanese UI sans and the size hierarchy.
 - [Layout, elevation and shapes](docs/design/layout-and-surfaces.md): spacing, flat one-level cards and corners.
 - [Components](docs/design/components.md): power button, site pill, strength control, block page, dashboard sidebar, setting cards and inputs.
+- [Strength control](docs/design/strength-control.md): states, keyboard use and stored values in both editions.
+- [MV2 popup parts](docs/design/mv2-popup-parts.md): stats line, section buttons, notices and dynamic-filtering cells.
+- [Block page](docs/design/block-page.md): contents and button rules of the page shown instead of a blocked document.
 - [Do's and don'ts](docs/design/dos-and-donts.md): key characteristics and guard rails for new screens.
 - [Scriptlet injection data](docs/design/scriptlet-injection.md): the packed string format shared by the scriptlet generator and the injected template.
 - [Cosmetic filter data](docs/design/cosmetic-filter-data.md): how Purgis Lite stores and looks up element-hiding filters.
