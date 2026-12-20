@@ -7,15 +7,18 @@ The one hero. It is an 88px teal circle with a 36px power glyph in Teal Ink and 
 The current host name in a fully rounded Surface pill with a hairline border, 14px/600, centred and ellipsized. The registrable domain is set in 700.
 
 ### Strength Control
-One panel with a 12px/600 muted title, the control and a 12px muted hint.
+One panel with a 12px/600 muted title and the control. In MV3 a 12px muted note appears under the control only when the browser permission for the chosen mode was refused; it takes no space otherwise.
 - **MV3 (Purgis Lite):** a two-way segmented control (Basic, Optimal; a site already set to Complete shows as Optimal) on a Well track with 3px padding. The selected segment is a raised Segment Thumb with the Lift shadow and Teal Text. "Off" is not a fourth segment: the power button sets it. It behaves as a radio group: only the selected segment (or the first, when off) is a Tab stop, and arrow keys, Home and End move and apply the selection.
 - **MV2 (Purgis):** five per-site switches (Block pop-ups, Block large media, Hide elements, Block remote fonts, Block JavaScript). A switch is on when what its caption says is in effect. The stored `no-cosmetic-filtering` value means the opposite of "Hide elements", so `popup-fenix.js` inverts that one for display only and the stored value stays compatible with upstream. Each is a 36px row with an icon, a caption and a 34 by 20px pill track. The track is Resting Grey when off and Purgis Teal when on, and the icon of an active switch turns Teal Text. Count badges sit on the icons. When protection is off, the whole list dims.
 
 ### Tool Strip
 One row of equal-width tools, 56px tall, each an icon over a 12px caption. They have no fill at rest and a Hover fill on hover. Tools appear only where they work. Both editions use the same short captions: Pick, Zap and Report, plus Logger in MV2 and Undo pick and Rules in MV3 when available. Settings is not a tool: it is the cog icon button in the header.
 
+### Blocked Count (MV3 only)
+One centred 12px Muted Ink line with tabular numerals under the power status: the number of requests blocked on this page. `popup.js` reads it from the per-tab toolbar badge the browser keeps, so Purgis Lite needs no counter of its own. The cost is that the line is hidden when the toolbar count setting is off; it is also hidden when protection is off.
+
 ### Stats Line (MV2 only)
-One secondary row under the switches, hidden by default until "More" is pressed. Each stat is a 14px/600 tabular value over a 12px muted caption, side by side. MV3 shows no counts.
+One secondary row under the switches, hidden by default until "More" is pressed. Each stat is a 14px/600 tabular value over a 12px muted caption, side by side.
 
 ### Icon Button
 A 34px square with 8px corners and a Muted Ink glyph. It takes a Hover fill and ink on hover. In MV2, the save, revert and reload rule buttons beside the power button use the same shape on Surface with a hairline border, and they appear only when needed.

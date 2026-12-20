@@ -14,7 +14,7 @@
 - **Do** take every colour, radius, space and font from `src/css/purgis-tokens.css` (`--p-*`). Dashboards and block pages receive the same values through `src/css/purgis-theme.css`, which maps the upstream theme variables and the teal `--primary-*` ramp. The popups load only the tokens, so upstream variables there are not bridged.
 - **Do** define a light value and a `-dark` sibling for every new colour.
 - **Do** keep the tool strip to one row of icon-over-caption tools with the same short captions in both editions.
-- **Do** keep counts, where an edition has them, in one secondary line of 14px/600 tabular values over 12px muted captions.
+- **Do** keep popup counts to one secondary line with tabular numerals: in MV2, 14px/600 values over 12px muted captions; in MV3, a single 12px muted sentence under the power status.
 - **Do** make the safe action primary on block pages: "Back" in Deep Teal leads, and "Proceed" stays on the neutral button surface at the far end.
 - **Do** use the same concepts, words and layout in Purgis and Purgis Lite, and differ only where the engines differ (MV3 segmented strength against MV2 per-site switches and stats).
 - **Do** add new Purgis strings to `src/_locales/*/messages.json` before the `"dummy"` entry. A string Purgis Lite also shows is written only there and listed in `platform/mv3/shared-locale-keys.json`; `platform/mv3/extension/_locales` keeps only Lite-only strings and Lite-specific wording of a shared key name (the edition name).
