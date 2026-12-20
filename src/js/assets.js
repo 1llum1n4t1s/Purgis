@@ -26,6 +26,7 @@ import cacheStorage from './cachestorage.js';
 import { i18n$ } from './i18n.js';
 import logger from './logger.js';
 import { orphanizeString } from './text-utils.js';
+import { purgisAssets } from './purgis-assets.js';
 import { ubolog } from './console.js';
 import µb from './background.js';
 
@@ -530,6 +531,7 @@ function getAssetSourceRegistry() {
             if ( bin instanceof Object ) {
                 if ( bin.assetSourceRegistry instanceof Object ) {
                     assetSourceRegistry = bin.assetSourceRegistry;
+                    addPurgisAssetSources();
                     ubolog('Loaded assetSourceRegistry');
                     return assetSourceRegistry;
                 }
@@ -549,6 +551,20 @@ function getAssetSourceRegistry() {
     }
 
     return assetSourceRegistryPromise;
+}
+
+// The lists of Purgis are not part of the upstream 'assets.json': add those
+// missing from the registry loaded from storage.
+function addPurgisAssetSources() {
+    let modified = false;
+    for ( const [ assetKey, details ] of Object.entries(purgisAssets) ) {
+        if ( assetSourceRegistry[assetKey] !== undefined ) { continue; }
+        registerAssetSource(assetKey, details);
+        modified = true;
+    }
+    if ( modified ) {
+        saveAssetSourceRegistry(true);
+    }
 }
 
 function registerAssetSource(assetKey, newDict) {
@@ -615,6 +631,7 @@ function updateAssetSourceRegistry(json, silent = false) {
     let newDict;
     try {
         newDict = JSON.parse(json);
+        Object.assign(newDict, purgisAssets);
         newDict['assets.json'].defaultListset =
             Array.from(Object.entries(newDict))
                 .filter(a => a[1].content === 'filters' && a[1].off === undefined)
