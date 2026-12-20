@@ -26,7 +26,7 @@ import cacheStorage from './cachestorage.js';
 import { i18n$ } from './i18n.js';
 import logger from './logger.js';
 import { orphanizeString } from './text-utils.js';
-import { purgisAssets } from './purgis-assets.js';
+import { purgisAssets } from './shared/purgis-assets.js';
 import { ubolog } from './console.js';
 import µb from './background.js';
 

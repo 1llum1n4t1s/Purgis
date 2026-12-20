@@ -403,14 +403,6 @@
     "message": "The browser allows up to {{count}} filter lists at once. Turn off another list to enable this one.",
     "description": "Purgis dashboard"
   },
-  "showUnusedLists": {
-    "message": "Show {{count}} unused",
-    "description": "Purgis dashboard"
-  },
-  "hideUnusedLists": {
-    "message": "Hide unused",
-    "description": "Purgis dashboard"
-  },
   "sandboxToggleCommentLabel": {
     "message": "Toggle comment",
     "description": "Purgis dashboard"

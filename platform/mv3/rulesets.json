@@ -81,26 +81,6 @@
     "homeURL": "https://github.com/AdguardTeam/AdguardFilters#adguard-filters"
   },
   {
-    "id": "adguard-generic",
-    "name": "AdGuard – Ads",
-    "group": "ads",
-    "enabled": false,
-    "urls": [
-      "https://filters.adtidy.org/extension/ublock/filters/2_without_easylist.txt"
-    ],
-    "homeURL": "https://github.com/AdguardTeam/AdguardFilters#adguard-filters"
-  },
-  {
-    "id": "adguard-search-ads",
-    "name": "AdGuard – Search Ads and Self-Promotion",
-    "group": "ads",
-    "enabled": false,
-    "urls": [
-      "https://filters.adtidy.org/extension/ublock/filters/10.txt"
-    ],
-    "homeURL": "https://github.com/AdguardTeam/AdguardFilters#adguard-filters"
-  },
-  {
     "id": "block-lan",
     "name": "Block Outsider Intrusion into LAN",
     "group": "privacy",
@@ -449,50 +429,6 @@
       "https://filters.adtidy.org/extension/ublock/filters/7.txt"
     ],
     "homeURL": "https://github.com/AdguardTeam/AdguardFilters#adguard-filters"
-  },
-  {
-    "id": "jpn-jpf-plus",
-    "group": "regions",
-    "name": "🇯🇵jp: AdGuard Japanese filter Plus",
-    "tags": "ads japanese 日本語",
-    "enabled": false,
-    "urls": [
-      "https://yuki2718.github.io/adblock2/japanese/jpf-plus.txt"
-    ],
-    "homeURL": "https://github.com/Yuki2718/adblock2"
-  },
-  {
-    "id": "jpn-mochi",
-    "group": "regions",
-    "name": "🇯🇵jp: もちフィルタ",
-    "tags": "ads japanese 日本語",
-    "enabled": false,
-    "urls": [
-      "https://raw.githubusercontent.com/eEIi0A5L/adblock_filter/master/mochi_filter.txt"
-    ],
-    "homeURL": "https://eeii0a5l.github.io/mochifilter_homepage/mochi.html"
-  },
-  {
-    "id": "jpn-tamago",
-    "group": "regions",
-    "name": "🇯🇵jp: たまごフィルタ (mobile)",
-    "tags": "ads japanese 日本語",
-    "enabled": false,
-    "urls": [
-      "https://raw.githubusercontent.com/eEIi0A5L/adblock_filter/master/tamago_filter.txt"
-    ],
-    "homeURL": "https://eeii0a5l.github.io/mochifilter_homepage/tamago.html"
-  },
-  {
-    "id": "jpn-kdroidwin",
-    "group": "regions",
-    "name": "🇯🇵jp: uB-filter-by-kdroidwin",
-    "tags": "ads japanese 日本語",
-    "enabled": false,
-    "urls": [
-      "https://raw.githubusercontent.com/Kdroidwin/uB-filter-by-kdroidwin/refs/heads/main/uBlockorigin.txt"
-    ],
-    "homeURL": "https://github.com/Kdroidwin/uB-filter-by-kdroidwin"
   },
   {
     "id": "kor-1",

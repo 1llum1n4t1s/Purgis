@@ -22,15 +22,12 @@
 import { dom, qs$, qsa$ } from './dom.js';
 import { hashFromIterable, nodeFromTemplate } from './dashboard.js';
 import { i18n, i18n$ } from './i18n.js';
-import { localRead, localWrite, sendMessage } from './ext.js';
-import { watchListExpanders } from './shared/list-expander.js';
+import { sendMessage } from './ext.js';
 
 /******************************************************************************/
 
 const rulesetMap = new Map();
 const visuallyEnabledRulesets = new Set();
-
-let hideUnusedSet = new Set([ 'ads', 'regions', 'imported' ]);
 
 /******************************************************************************/
 
@@ -46,7 +43,7 @@ function renderTotalRuleCounts() {
     let ruleCount = 0;
     for ( const listEntry of qsa$('#lists .listEntry[data-role="leaf"][data-rulesetid]') ) {
         if ( qs$(listEntry, 'input[type="checkbox"]:checked') === null ) { continue; }
-        if ( listEntry.dataset.imported === undefined ) {
+        if ( listEntry.dataset.imported === undefined && listEntry.dataset.downloadable === undefined ) {
             rulesetCount += 1;
         }
         const stats = rulesetStats(listEntry.dataset.rulesetid);
@@ -62,7 +59,7 @@ function renderTotalRuleCounts() {
     const max = self.cachedRulesetData.maxNumberOfEnabledRulesets;
     const atLimit = rulesetCount >= max;
     dom.cl.toggle(dom.body, 'noMoreRuleset', atLimit);
-    for ( const input of qsa$('#lists .listEntry[data-role="leaf"][data-rulesetid]:not([data-imported]):not(.fromAdmin) > .detailbar input[type="checkbox"]') ) {
+    for ( const input of qsa$('#lists .listEntry[data-role="leaf"][data-rulesetid]:not([data-imported]):not([data-downloadable]):not(.fromAdmin) > .detailbar input[type="checkbox"]') ) {
         if ( atLimit && input.checked === false ) {
             input.disabled = true;
             input.dataset.limited = '';
@@ -82,22 +79,6 @@ function renderTotalRuleCounts() {
 
 /******************************************************************************/
 
-function renderUnusedToggle(listEntry, unusedCount) {
-    if ( listEntry.dataset.role !== 'rootnode' ) { return; }
-    let button = qs$(listEntry, ':scope > .unusedToggle');
-    if ( button === null ) {
-        button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'unusedToggle';
-        listEntry.append(button);
-    }
-    button.hidden = unusedCount === 0;
-    const hiding = dom.cl.has(listEntry, 'hideUnused');
-    button.textContent = hiding
-        ? i18n$('showUnusedLists').replace('{{count}}', renderNumber(unusedCount))
-        : i18n$('hideUnusedLists');
-}
-
 function updateNodes(listEntries) {
     listEntries = listEntries || qs$('#lists');
     const sublistSelector = '.listEntry[data-rulesetid] > .detailbar input';
@@ -109,7 +90,6 @@ function updateNodes(listEntries) {
         const totalCount = qsa$(listEntry, sublistSelector).length;
         const checkedCount = qsa$(listEntry, checkedSublistSelector).length;
         dom.text(countElem, `${checkedCount}/${totalCount}`);
-        renderUnusedToggle(listEntry, Array.from(qsa$(listEntry, ":scope > .listEntries > .listEntry:not(.isDefault)")).filter(e => qs$(e, ":scope > .detailbar input:not(:checked)") !== null).length);
         const checkboxElem = qs$(listEntry, ':scope > .detailbar .checkbox');
         if ( checkboxElem === null ) { continue; }
         const checkboxInput = qs$(checkboxElem, 'input');
@@ -188,8 +168,12 @@ export async function renderFilterLists(incremental = false) {
         }
         const isImported = ruleset.group === 'imported';
         dom.cl.toggle(listEntry, 'isDefault',
-            ruleset.enabled === true && isImported === false
+            ruleset.enabled === true && isImported === false &&
+            ruleset.downloadable !== true
         );
+        if ( ruleset.downloadable ) {
+            listEntry.dataset.downloadable = '';
+        }
         if ( isImported ) {
             listEntry.dataset.imported = '';
         }
@@ -229,7 +213,23 @@ export async function renderFilterLists(incremental = false) {
         const listEntries = qs$(`#lists .listEntry[data-nodeid="${parentkey}"] > .listEntries`) ||
             qs$('#lists > .listEntries') ||
             nodeFromTemplate('listEntries', '.listEntries');
-        if ( depth !== 0 ) {
+        if ( parentkey === 'regions' ) {
+            // By language key ('jpn' of 'jpn-1'), the lists which are not
+            // stock ones after the stock ones
+            const reEmojis = /\p{Emoji}+/gu;
+            const langKeyOf = ([ key, details ]) => details.langKey || key.split('-')[0];
+            treeEntries.sort((a, b) => {
+                const c = langKeyOf(a).localeCompare(langKeyOf(b));
+                if ( c !== 0 ) { return c; }
+                const ad = a[1].downloadable === true;
+                const bd = b[1].downloadable === true;
+                if ( ad !== bd ) { return ad ? 1 : -1; }
+                if ( ad ) {
+                    return (a[1].name || '').replace(reEmojis, '').localeCompare((b[1].name || '').replace(reEmojis, ''));
+                }
+                return a[0].localeCompare(b[0]);
+            });
+        } else if ( depth !== 0 ) {
             const reEmojis = /\p{Emoji}+/gu;
             treeEntries.sort((a ,b) => {
                 const ap = a[1].preferred === true;
@@ -248,7 +248,6 @@ export async function renderFilterLists(incremental = false) {
                 listEntry.dataset.rulesetid = listid;
             } else {
                 listEntry.dataset.nodeid = listid;
-                dom.cl.toggle(listEntry, 'hideUnused', hideUnusedSet.has(listid));
             }
             if ( newEntry ) {
                 qs$(listEntry, ':scope > .detailbar .listname').append(
@@ -316,8 +315,6 @@ export async function renderFilterLists(incremental = false) {
         ],
     ];
 
-    dom.cl.toggle(dom.body, 'hideUnused', mustHideUnusedLists('*'));
-
     // Build list tree
     const listTree = {};
     const groupNames = new Map();
@@ -374,54 +371,6 @@ export async function renderFilterLists(incremental = false) {
 
     renderTotalRuleCounts();
 }
-
-/******************************************************************************/
-
-// Collapsing of unused lists.
-
-function mustHideUnusedLists(which) {
-    const hideAll = hideUnusedSet.has('*');
-    if ( which === '*' ) { return hideAll; }
-    return hideUnusedSet.has(which) !== hideAll;
-}
-
-function toggleHideUnusedLists(which) {
-    const doesHideAll = hideUnusedSet.has('*');
-    if ( which === '*' ) {
-        const mustHide = doesHideAll === false;
-        hideUnusedSet.clear();
-        if ( mustHide ) {
-            hideUnusedSet.add(which);
-        }
-        dom.cl.toggle('#lists', 'hideUnused', mustHide);
-        dom.cl.toggle('.listEntry[data-nodeid]', 'hideUnused', mustHide);
-    } else {
-        const doesHide = hideUnusedSet.has(which);
-        if ( doesHide ) {
-            hideUnusedSet.delete(which);
-        } else {
-            hideUnusedSet.add(which);
-        }
-        const mustHide = doesHide === doesHideAll;
-        const groupSelector = `.listEntry[data-nodeid="${which}"]`;
-        dom.cl.toggle(groupSelector, 'hideUnused', mustHide);
-    }
-
-    localWrite('hideUnusedFilterLists', Array.from(hideUnusedSet));
-    updateNodes();
-}
-
-// Initialize from saved state.
-localRead('hideUnusedFilterLists').then(value => {
-    if ( Array.isArray(value) === false ) { return; }
-    hideUnusedSet = new Set(value);
-    for ( const listEntry of qsa$('[data-nodeid]') ) {
-        dom.cl.toggle(listEntry, 'hideUnused',
-            hideUnusedSet.has(listEntry.dataset.nodeid)
-        );
-    }
-    updateNodes();
-});
 
 /******************************************************************************/
 
@@ -564,11 +513,6 @@ async function start() {
     await renderFilterLists();
 
     dom.on('#findInLists', 'input', searchFilterLists);
-    dom.on('#lists', 'click', '.listEntry[data-nodeid] > .detailbar, .listExpander, .unusedToggle', ev => {
-        toggleHideUnusedLists(
-            dom.attr(ev.target.closest('[data-nodeid]'), 'data-nodeid')
-        );
-    });
     dom.on('#lists', 'change', '.listEntry input[type="checkbox"]', ev => {
         const input = ev.target;
         const listEntry = input.closest('.listEntry');
@@ -602,7 +546,3 @@ async function start() {
 
 dom.onFirstShown(start, qs$('section[data-pane="rulesets"]'));
 
-// Purgis
-watchListExpanders(qs$('#lists'), entry => dom.cl.has(entry, 'hideUnused') === false);
-
-/******************************************************************************/

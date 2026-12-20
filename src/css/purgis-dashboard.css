@@ -520,28 +520,6 @@ body > .editorFrame.cm-maximized {
     display: none;
     }
 
-/* グループの未使用リストの表示切り替え */
-.listEntry > .unusedToggle {
-    align-self: flex-start;
-    background: transparent;
-    border: 0;
-    border-radius: var(--p-radius-sm);
-    color: var(--p-accent-text);
-    cursor: pointer;
-    font: inherit;
-    font-size: var(--p-text-sm);
-    font-weight: 600;
-    margin: 0 var(--p-space-3) var(--p-space-2);
-    padding: var(--p-space-1) var(--p-space-2);
-    }
-.listEntry > .unusedToggle:hover {
-    background-color: var(--p-surface-2);
-    }
-.listEntry > .unusedToggle[hidden],
-#lists.searchMode .unusedToggle {
-    display: none;
-    }
-
 @media (max-width: 760px) {
     :root {
         --d-gutter: 16px;

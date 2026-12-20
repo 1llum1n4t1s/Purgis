@@ -403,14 +403,6 @@
     "message": "ブラウザーが同時に有効にできるフィルターリストは {{count}} 個までです。ほかのリストをオフにすると、このリストを有効にできます。",
     "description": "Purgis dashboard"
   },
-  "showUnusedLists": {
-    "message": "未使用の{{count}}件を表示",
-    "description": "Purgis dashboard"
-  },
-  "hideUnusedLists": {
-    "message": "未使用を隠す",
-    "description": "Purgis dashboard"
-  },
   "sandboxToggleCommentLabel": {
     "message": "コメントの切り替え",
     "description": "Purgis dashboard"

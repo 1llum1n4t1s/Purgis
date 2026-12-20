@@ -154,16 +154,6 @@ body.committing #commit-spinner {
     display: flex;
     flex-direction: column;
     }
-.listEntry[data-nodeid] > .detailbar .listExpander {
-    cursor: pointer;
-    }
-.listEntry[data-role="rootnode"] > .detailbar,
-.listEntry[data-nodeid] > .detailbar .count {
-    cursor: pointer;
-    }
-.listEntry[data-role="rootnode"] > .detailbar > *:not(.listExpander) {
-    pointer-events: none;
-    }
 .listEntry[data-role="rootnode"]:has(> .listEntries:empty) {
     display: none;
     }
@@ -174,24 +164,11 @@ body.committing #commit-spinner {
     display: flex;
     flex-direction: column;
     }
-.listEntry.hideUnused > .listEntries > .listEntry:not(.isDefault):has(> .detailbar input:not(:checked)) {
-    display: none;
-    }
 .listEntry.fromAdmin:has(> .detailbar input[disabled]:not(:checked)) {
     display: none;
     }
 .listEntry > * {
     unicode-bidi: embed;
-    }
-.listEntry[data-nodeid="default"] > .detailbar > .listExpander {
-    display: none;
-    }
-.listEntry > .detailbar > .listExpander svg {
-    transform: rotate(180deg);
-    transform-origin: 50%;
-    }
-.listEntry.hideUnused > .detailbar > .listExpander svg {
-    transform: rotate(90deg);
     }
 .listEntry .checkbox:has(input[disabled]),
 .listEntry .checkbox:has(input[disabled]) ~ span {
@@ -238,9 +215,6 @@ body.noMoreRuleset .listEntry[data-role="leaf"]:has(> .detailbar input:not(:chec
     }
 #lists.searchMode > .listEntries .listEntry {
     display: none;
-    }
-#lists.searchMode > .listEntries .listExpander {
-    visibility: hidden;
     }
 
 body:not([data-supports~="compiled-filters"]) section[data-pane="rulesets"] aside,

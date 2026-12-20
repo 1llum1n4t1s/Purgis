@@ -18,19 +18,34 @@
 
 */
 
-// Filter lists which Purgis offers in addition to those of the 'assets.json'
-// of uBlock Origin. That file is replaced by the upstream one whenever it
-// updates, so the lists added here are merged to the registry each time it is
-// loaded or updated.
+// Filter lists which Purgis offers in addition to the stock ones. They are
+// downloaded when selected, in both editions.
+//
+// MV2: the `assets.json` of uBlock Origin is replaced by the upstream one
+// whenever it updates, so the lists added here are merged to the registry each
+// time it is loaded or updated.
+//
+// MV3: the lists are imported lists (the URL is the ruleset id) presented with
+// the stock ones, see `ruleset-manager.js`. A static ruleset would have to be
+// part of the package.
 //
 // None of them is enabled by default. They carry no `lang` either, which would
 // have them enabled on first use for the users of that language.
-// The matching rulesets of the MV3 edition are in `platform/mv3/rulesets.json`.
 
 const adguard = 'https://filters.adtidy.org/extension/ublock/filters';
 const adguardSupport = 'https://github.com/AdguardTeam/AdguardFilters#adguard-filters';
 
 export const purgisAssets = {
+    // Same as in the upstream 'assets.json', which the MV3 edition lacks
+    'adguard-generic': {
+        content: 'filters',
+        group: 'ads',
+        off: true,
+        title: 'AdGuard – Ads',
+        tags: 'ads',
+        contentURL: `${adguard}/2_without_easylist.txt`,
+        supportURL: adguardSupport,
+    },
     'adguard-search-ads': {
         content: 'filters',
         group: 'ads',

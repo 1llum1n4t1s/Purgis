@@ -44,7 +44,9 @@ import { dnr } from './ext-compat.js';
 import { fetchJSON } from './fetch.js';
 import { getAdminRulesets } from './admin.js';
 import { hasBroadHostPermissions } from './ext-utils.js';
+import { purgisAssets } from './shared/purgis-assets.js';
 import { rulesFromText } from './dnr-parser.js';
+import { supportsOffscreenDocument } from './ext-offscreen.js';
 
 /******************************************************************************/
 
@@ -75,6 +77,26 @@ const isStrictBlockRule = rule => {
 
 /******************************************************************************/
 
+// Lists offered with the stock ones, which are downloaded when selected: these
+// are imported lists, their id is their URL. They can't be compiled without an
+// offscreen document.
+const downloadableLists = new Map(Object.entries(supportsOffscreenDocument ? purgisAssets : {}).map(([ key, a ]) => [
+    a.contentURL,
+    {
+        id: a.contentURL,
+        // Same key as the stock lists, which the regions are sorted by
+        langKey: key.split('-')[0],
+        name: a.title,
+        group: a.group,
+        tags: a.tags,
+        enabled: false,
+        homeURL: a.supportURL,
+        downloadable: true,
+        rules: { total: 0, plain: 0, regex: 0 },
+        filters: { total: 0, accepted: 0, rejected: 0 },
+    },
+]));
+
 export function getRulesetDetails() {
     if ( getRulesetDetails.rulesetDetailsPromise === undefined ) {
         getRulesetDetails.rulesetDetailsPromise = fetchJSON('/rulesets/ruleset-details');
@@ -84,7 +106,23 @@ export function getRulesetDetails() {
         getImportedLists(),
     ]).then(results => {
         const [ stock, imported ] = results;
-        return new Map(stock.concat(imported).map(entry => [ entry.id, entry ]));
+        const out = new Map(stock.map(entry => [ entry.id, entry ]));
+        for ( const [ id, entry ] of downloadableLists ) {
+            out.set(id, entry);
+        }
+        for ( const entry of imported ) {
+            const downloadable = downloadableLists.get(entry.id);
+            if ( downloadable === undefined ) {
+                out.set(entry.id, entry);
+                continue;
+            }
+            // Keep the data of the imported list, but show it in its group
+            const { name, group, tags, homeURL } = downloadable;
+            out.set(entry.id, {
+                ...entry, name, group, tags, homeURL, downloadable: true,
+            });
+        }
+        return out;
     });
 }
 
@@ -463,6 +501,8 @@ export async function getDefaultRulesetsFromEnv() {
     const out = [];
     for ( const ruleset of rulesetDetails.values() ) {
         if ( ruleset.group === 'imported' ) { continue; }
+        // Selected by the user, never a default
+        if ( ruleset.downloadable ) { continue; }
         const { id, enabled } = ruleset;
         if ( enabled ) {
             out.push(id);
@@ -602,6 +642,19 @@ async function updateEnabledRulesets(toEnable, toDisable, out) {
 
 /******************************************************************************/
 
+// Lists to download are imported when selected for the first time.
+async function importSelectedDownloadableLists(ids) {
+    const toImport = ids.filter(id => downloadableLists.has(id));
+    if ( toImport.length === 0 ) { return; }
+    const importedIds = new Set((await getImportedLists()).map(a => a.id));
+    const toAdd = toImport.filter(id => importedIds.has(id) === false);
+    if ( toAdd.length === 0 ) { return; }
+    await addImportedLists(toAdd.map(id => {
+        const { name, homeURL } = downloadableLists.get(id);
+        return { url: id, name, homeURL };
+    }));
+}
+
 async function enableRulesets(ids) {
     const afterIds = new Set(ids);
     const [
@@ -623,6 +676,8 @@ async function enableRulesets(ids) {
             afterIds.delete(id);
         }
     }
+
+    await importSelectedDownloadableLists(Array.from(afterIds));
 
     const enableRulesetSet = new Set();
     const disableRulesetSet = new Set();
