@@ -1,14 +1,14 @@
 name: Publish packages
 # 版タグ v<x.y.z> を main の commit へ付けて push すると、次を行う。GitHub Release は作らない。
-#   1. package: MV3（Chromium / Firefox / Edge）と Firefox 向け MV2（Purgis）のパッケージを作って検証し、成果物として保存する。
+#   1. package: MV3（Chromium / Edge）と Firefox 向け MV2（Purgis）のパッケージを作って検証し、成果物として保存する。
 #   2. publish-cws: Purgis Lite の Chromium zip を Chrome Web Store へ下書きとしてアップロードする（申請はしない）。
-#   3. publish-amo: Purgis Lite（MV3）と Purgis（MV2）の xpi を Firefox AMO へ別々に提出する。
+#   3. publish-amo: Purgis（MV2）の xpi を Firefox AMO へ提出する（Firefox 向けの Purgis Lite は配らない）。
 # CWS の申請は、掲載画像などを Dashboard で整えた後に cws-submit.yml を手動で実行して行う。
 # Edge Add-ons へは送らない（zip を作って成果物に残すだけ）。
 # MV2 版の版番号は dist/version が正本だが、配信ではタグの版（package.json）で上書きしてビルドする。
 #
 # ビルドは package job で 1 回だけ行う。publish-cws・publish-amo はその成果物を取り直して再検証し、
-# package が出力したチェックサムと一致したものだけを送る。CWS と AMO（とその 2 つの xpi）は互いに独立していて、
+# package が出力したチェックサムと一致したものだけを送る。CWS と AMO は互いに独立していて、
 # どれかが失敗しても残りは進む。失敗した job だけは `gh run rerun <id> --failed` で再実行する。
 #
 # 必要な Secrets（Settings > Secrets and variables > Actions）:
@@ -43,7 +43,6 @@ jobs:
       version: ${{ steps.version.outputs.version }}
       artifact: purgis-lite-${{ steps.version.outputs.version }}
       sha256-chromium-lite: ${{ steps.verify.outputs.sha256-chromium-lite }}
-      sha256-firefox-lite: ${{ steps.verify.outputs.sha256-firefox-lite }}
       sha256-firefox-mv2: ${{ steps.verify.outputs.sha256-firefox-mv2 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -97,7 +96,7 @@ jobs:
           set -euo pipefail
           make ubol-codemirror
           mkdir -p dist/build/mv3-data
-          for p in chromium firefox edge; do
+          for p in chromium edge; do
             tools/make-mv3.sh "$RELEASE_VERSION" "$p"
           done
 
@@ -125,17 +124,16 @@ jobs:
         run: |
           set -euo pipefail
           cd dist/build
-          ls -l PurgisLite_"$RELEASE_VERSION".* Purgis_"$RELEASE_VERSION".firefox.xpi
-          sha256sum PurgisLite_"$RELEASE_VERSION".* Purgis_"$RELEASE_VERSION".firefox.xpi | tee SHA256SUMS.txt
+          ls -l PurgisLite_"$RELEASE_VERSION".*.zip Purgis_"$RELEASE_VERSION".firefox.xpi
+          sha256sum PurgisLite_"$RELEASE_VERSION".*.zip Purgis_"$RELEASE_VERSION".firefox.xpi | tee SHA256SUMS.txt
 
       - name: マニフェストの版と名前を確認
         env:
           RELEASE_VERSION: ${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
-          for p in chromium firefox edge; do
-            ext=zip; [ "$p" = firefox ] && ext=xpi
-            unzip -p "dist/build/PurgisLite_${RELEASE_VERSION}.${p}.${ext}" manifest.json | jq -e --arg v "$RELEASE_VERSION" '.version == $v and (.short_name == "Purgis Lite")'
+          for p in chromium edge; do
+            unzip -p "dist/build/PurgisLite_${RELEASE_VERSION}.${p}.zip" manifest.json | jq -e --arg v "$RELEASE_VERSION" '.version == $v and (.short_name == "Purgis Lite")'
           done
           unzip -p "dist/build/Purgis_${RELEASE_VERSION}.firefox.xpi" manifest.json | jq -e --arg v "$RELEASE_VERSION" '.version == $v and (.short_name == "Purgis")'
 
@@ -144,7 +142,6 @@ jobs:
           name: purgis-lite-${{ steps.version.outputs.version }}
           path: |
             dist/build/PurgisLite_*.zip
-            dist/build/PurgisLite_*.xpi
             dist/build/Purgis_*.firefox.xpi
             dist/build/SHA256SUMS.txt
           if-no-files-found: error
@@ -226,7 +223,7 @@ jobs:
 
   publish-amo:
     name: Firefox AMO に submission（${{ matrix.label }}）
-    # package が成功したときだけ動く。CWS の job とも、matrix のもう一方とも独立している（fail-fast: false）。
+    # package が成功したときだけ動く。CWS の job とも独立している（fail-fast: false）。
     needs: package
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -237,9 +234,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - variant: firefox-lite
-            label: Purgis Lite（MV3）
-            metadata: .amo-metadata.lite.json
           - variant: firefox-mv2
             label: Purgis（MV2）
             metadata: .amo-metadata.mv2.json
@@ -280,14 +274,13 @@ jobs:
           ARTIFACT: ${{ needs.package.outputs.artifact }}
           RELEASE_VERSION: ${{ needs.package.outputs.version }}
           VARIANT: ${{ matrix.variant }}
-          EXPECTED_SHA256: ${{ matrix.variant == 'firefox-lite' && needs.package.outputs.sha256-firefox-lite || needs.package.outputs.sha256-firefox-mv2 }}
+          EXPECTED_SHA256: ${{ needs.package.outputs.sha256-firefox-mv2 }}
         run: |
           set -euo pipefail
           dir="$RUNNER_TEMP/release"
           gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$ARTIFACT" --dir "$dir"
           (cd "$dir" && sha256sum --check --strict SHA256SUMS.txt)
           case "$VARIANT" in
-            firefox-lite) archive="$dir/PurgisLite_${RELEASE_VERSION}.firefox.xpi" ;;
             firefox-mv2) archive="$dir/Purgis_${RELEASE_VERSION}.firefox.xpi" ;;
             *) echo "::error::不明な variant: $VARIANT"; exit 1 ;;
           esac

@@ -5,8 +5,8 @@
 //   bun scripts/verify-release-artifact.mjs <variant> <archive>
 //       配布物 1 つを検査し、sha256 などを JSON 1 行で標準出力へ出す。
 //   bun scripts/verify-release-artifact.mjs all <dist/build>
-//       4 つの配布物を版から決まる名前で探して全部検査し、variant ごとの JSON を出す。
-// variant: chromium-lite（Purgis Lite・CWS）/ edge-lite（作るだけ）/ firefox-lite（Purgis Lite・AMO）/ firefox-mv2（Purgis・AMO）
+//       3 つの配布物を版から決まる名前で探して全部検査し、variant ごとの JSON を出す。
+// variant: chromium-lite（Purgis Lite・CWS）/ edge-lite（作るだけ）/ firefox-mv2（Purgis・AMO）
 // 検査に落ちたときは ARTIFACT_GUARD_REJECTED で終了コード 1 になる。
 // 依存は足さない。zip は central directory を自前で読み、重複・不正なパス・CRC 不一致を拒否する。
 
@@ -25,7 +25,6 @@ const check = (condition, message) => {
 };
 
 const SEMVER = /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/;
-const LITE_GECKO_ID = 'purgis-lite@1llum1n4t1s.github.io';
 const MV2_GECKO_ID = 'purgis@1llum1n4t1s.github.io';
 
 export const VARIANTS = {
@@ -39,11 +38,6 @@ export const VARIANTS = {
         manifestVersion: 3, name: 'Purgis Lite', shortName: 'Purgis Lite', gecko: null,
         required: [ 'js/background.js', 'dashboard.html', 'popup.html' ],
     },
-    'firefox-lite': {
-        file: version => `PurgisLite_${version}.firefox.xpi`,
-        manifestVersion: 3, name: 'Purgis Lite', shortName: 'Purgis Lite', gecko: LITE_GECKO_ID,
-        required: [ 'js/background.js', 'dashboard.html', 'popup.html' ],
-    },
     'firefox-mv2': {
         file: version => `Purgis_${version}.firefox.xpi`,
         manifestVersion: 2, name: 'Purgis', shortName: 'Purgis', gecko: MV2_GECKO_ID,
@@ -51,9 +45,8 @@ export const VARIANTS = {
     },
 };
 
-// AMO の掲載情報（variant ごと）。firefox-lite は Purgis Lite（MV3）、firefox-mv2 は Purgis（MV2）。
+// AMO の掲載情報（variant ごと）。firefox-mv2 は Purgis（MV2）。
 export const AMO_METADATA = {
-    'firefox-lite': '.amo-metadata.lite.json',
     'firefox-mv2': '.amo-metadata.mv2.json',
 };
 
@@ -73,11 +66,9 @@ export function verifyRelease() {
 export function verifySource() {
     const release = verifyRelease();
     const json = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'));
-    const liteFirefox = json('platform/mv3/firefox/manifest.json');
     const mv2Firefox = json('platform/firefox/manifest.json');
-    check(liteFirefox.browser_specific_settings?.gecko?.id === LITE_GECKO_ID, 'Purgis Lite の gecko id が想定と違います');
     check(mv2Firefox.browser_specific_settings?.gecko?.id === MV2_GECKO_ID, 'Purgis の gecko id が想定と違います');
-    check(liteFirefox.short_name === VARIANTS['firefox-lite'].shortName && mv2Firefox.short_name === VARIANTS['firefox-mv2'].shortName, 'short_name が想定と違います');
+    check(mv2Firefox.short_name === VARIANTS['firefox-mv2'].shortName, 'short_name が想定と違います');
     // AMO へ送る掲載情報。新規アドオンの作成にも使うので、必須の項目と長さを送信前に確かめる。
     for ( const [ variantName, file ] of Object.entries(AMO_METADATA) ) {
         const metadata = json(file);
