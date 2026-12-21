@@ -2,7 +2,7 @@
 run_options := $(filter-out $@,$(MAKECMDGOALS))
 
 .PHONY: all clean cleanassets test lint chromium opera firefox npm dig \
-	mv3-chromium mv3-firefox mv3-edge mv3-safari ubol-codemirror \
+	mv3-chromium mv3-firefox mv3-edge mv3-safari ubol-codemirror ubol-codemirror-rebuild \
 	compare maxcost medcost mincost modifiers record wasm \
 	publish-chromium publish-edge publish-firefox \
 	publish-dev-chromium publish-dev-firefox \
@@ -70,11 +70,18 @@ dist/build/mv3-data:
 	mkdir -p dist/build/mv3-data
 
 # Purgis: サブモジュールの Makefile は npm を使うため、同じ手順を Bun で回す
+# コミット済みの bundle をそのまま使う。前提ファイルを付けると checkout 後の時刻しだいで
+# 配信の CI が作り直すので、作るのは bundle が無いときと ubol-codemirror-rebuild を指定したときだけ
 codemirror-ubol := platform/mv3/extension/lib/codemirror/codemirror-ubol
-$(codemirror-ubol)/dist/cm6.bundle.ubol.min.js: $(codemirror-ubol)/src/editor.ubol.js
-	cd $(codemirror-ubol) && bun install && bun --bun run rollup && bun --bun run minify
+build-codemirror-ubol = cd $(codemirror-ubol) && bun install --frozen-lockfile && bun --bun run rollup && bun --bun run minify
+
+$(codemirror-ubol)/dist/cm6.bundle.ubol.min.js:
+	$(build-codemirror-ubol)
 
 ubol-codemirror: $(codemirror-ubol)/dist/cm6.bundle.ubol.min.js
+
+ubol-codemirror-rebuild:
+	$(build-codemirror-ubol)
 
 dist/build/PurgisLite.chromium: tools/make-mv3.sh $(mv3-sources) $(platform) $(mv3-data) dist/build/mv3-data
 	tools/make-mv3.sh chromium

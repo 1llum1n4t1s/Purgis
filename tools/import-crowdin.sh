@@ -28,13 +28,16 @@ for dir in $SRC/*/; do
   if [[ $deslang == 'en' ]]; then
     continue
   fi
+  # Purgis: 丸ごと上書きせず、Purgis に無いキーだけを足す（tools/merge-locales.mjs）
   # ubo
-  mkdir -p "$DES/$deslang/" && cp "$SRC/$srclang/messages.json" "$DES/$deslang/"
+  bun tools/merge-locales.mjs "$SRC/$srclang/messages.json" "$DES/$deslang/messages.json"
   # ubo lite
-  mkdir -p "$DESMV3/$deslang/" && cp "$SRC/$srclang/uBO-Lite/messages.json" "$DESMV3/$deslang/"
+  bun tools/merge-locales.mjs "$SRC/$srclang/uBO-Lite/messages.json" "$DESMV3/$deslang/messages.json"
   # descriptions
   #cp "$SRC/$srclang/description.txt" "./dist/description/description-${deslang}.txt"
-  cp "$SRC/$srclang/uBO-Lite/webstore.txt" "./platform/mv3/description/webstore.$deslang.txt"
+  # Purgis: 版名を書き換えた既存の説明文は残し、無い言語だけを足す
+  webstore="./platform/mv3/description/webstore.$deslang.txt"
+  [[ -e $webstore ]] || cp "$SRC/$srclang/uBO-Lite/webstore.txt" "$webstore"
 done
 
 # Output files with possible misuse of `$`, as this can lead to severe

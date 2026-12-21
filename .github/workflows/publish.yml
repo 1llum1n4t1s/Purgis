@@ -109,6 +109,12 @@ jobs:
           tools/pull-assets.sh
           tools/make-firefox.sh "$RELEASE_VERSION"
 
+      - name: ビルド内の参照切れを確認
+        # 共有部品のコピー漏れはビルドが通っても実行時まで分からないため、配信するビルドを成果物にする前に調べる。
+        run: |
+          bun tools/check-build-imports.mjs \
+            dist/build/PurgisLite.chromium dist/build/PurgisLite.edge dist/build/Purgis.firefox
+
       - name: 全 variant の配布物を検証
         # manifest の版・name・short_name・拡張機能 ID・必須ファイル・_locales・禁止ファイルを検査し、sha256 を出力する。
         # これが通らなければ、後続の job（アップロード・提出）は動かない。
