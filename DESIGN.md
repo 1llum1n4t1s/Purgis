@@ -114,4 +114,6 @@ Tokens and shared CSS/JS live once under `src/` and are copied into both builds;
 - [Do's and don'ts](docs/design/dos-and-donts.md): key characteristics and guard rails for new screens.
 - [Scriptlet injection data](docs/design/scriptlet-injection.md): the packed string format shared by the scriptlet generator and the injected template.
 - [Cosmetic filter data](docs/design/cosmetic-filter-data.md): how Purgis Lite stores and looks up element-hiding filters.
+- [Dynamic rule quota](docs/design/dynamic-rule-quota.md): how Purgis Lite shares the browser's rule limits between list, user and imported rules.
+- [Imported list updates](docs/design/imported-list-updates.md): download, retry and re-registration of downloaded lists in Purgis Lite.
 - [List syntax detection](docs/design/list-syntax-detection.md): telling AdGuard lists from uBlock Origin lists to evaluate `!#if`.

@@ -16,6 +16,7 @@ Purgis は uBlock Origin のフォークで、MV2 版（Purgis: `src/` と `plat
 - Lint: `bun run lint`。テストスクリプトは無い（`bun run test` は常に失敗する）。
 - MV3 ビルド: `make mv3-chromium`（`mv3-firefox`・`mv3-edge`・`mv3-safari` も同様）。
 - MV2 ビルド: `tools/pull-assets.sh` のあと `make chromium firefox`。
+- MV3 版のエディター（`platform/mv3/extension/lib/codemirror/codemirror-ubol`）の `src/` を変えたら `make ubol-codemirror-rebuild` で bundle を作り直す。通常のビルドはコミット済みの bundle をそのまま使い、ソースの変更を拾わない。
 - 参照切れの確認: ビルド後に `bun tools/check-build-imports.mjs dist/build/Purgis.chromium dist/build/PurgisLite.chromium`。共有部品のコピー漏れはビルドが通っても実行時まで分からないため、共有部品やビルドスクリプトを変えたら確かめる。CI では、`.github/workflows/dependency-validation.yml`（Dependabot の PR と手動実行）が全ビルドを、`.github/workflows/publish.yml`（配信時）が配信するビルドを、同じ確認にかける。
 - 性能の比較: MV3 ビルドのあと `bun tools/bench/bench.mjs --ext purgis=dist/build/PurgisLite.chromium [--ext ubol=<展開した uBO Lite>] --runs 3`。インストール済みの Chrome を画面なしで起動し、拡張機能なしとありで `tools/bench/sites.txt` のページを開いて、読み込み時間・CPU・転送量などを比べる。`--import <設定名>=<リストの URL>` を足すと、リストを取り込んだ状態で測れる。結果は `dist/bench/<日時>/` の `summary.md`（中央値の表）と `results.json`（生データ）。通信の揺れが大きいので、1回だけの結果で判断しない。
 
@@ -28,10 +29,9 @@ Purgis は uBlock Origin のフォークで、MV2 版（Purgis: `src/` と `plat
   - フィルター一覧のカード（開閉・並び順・上限）を変える前に [docs/agents/filter-list-card.md](docs/agents/filter-list-card.md) を読む。
 - 色・文字・角丸は `src/css/purgis-tokens.css` のトークン（`--p-*`）を使い、ライト・ダークの両方の値を必ず用意する。上流の画面へは `purgis-theme.css` の対応付けで反映する。
 - 上流（uBlock Origin）との互換のため、内部識別子（`µBlock`・`uBO`、フィルター構文名、バックアップ形式）とソースの著作権表記は変えない。上流の変更を取り込みやすくするため。
-- 文言は両版で1か所に書く。両版で使う文言は `src/_locales`（`"dummy"` の直前）だけに置き、MV3 版も使うキーを `platform/mv3/shared-locale-keys.json` に足す。`platform/mv3/extension/_locales` には MV3 版だけの文言と、版名など MV3 版で言い回しが違う文言だけを置く。ビルド時に `tools/mv3-locales.mjs` が合成し、共有キーが MV3 側にも残っているとビルドを止める。
+- 文言は両版で1か所に書く。両版で使う文言は `src/_locales`（`"dummy"` の直前）だけに置き、MV3 版も使うキーを `platform/mv3/shared-locale-keys.json` に足す。`platform/mv3/extension/_locales` には MV3 版だけの文言と、版名など MV3 版で言い回しが違う文言だけを置く。ビルド時に `tools/mv3-locales.mjs` が合成し、共有キーが MV3 側にも残っているとビルドを止める。上流の翻訳は `tools/import-crowdin.sh` で取り込む（丸ごと上書きすると Purgis の翻訳と版名が消えるため、無いキーだけを足す）。共有キーも MV3 側に足されるので、続けて `bun tools/mv3-locales.mjs prune` で取り除く。
 - `src/js/resources/*.js`・`src/js/urlskip.js`・`src/js/arglist-parser.js`・`src/js/jsonpath.js` の先頭の `// @bun` は消さない。MV3 のビルドがこれらの関数の元のソース（`fn.toString()`）を scriptlet に埋め込むため、Bun に書き換えさせないための指定。この指定のあるファイルを Bun は Latin-1 として読むので、コードの中の ASCII 以外の文字は `\u00d7` のようにエスケープする。
 - 名前を変えるのは利用者に見える表示（manifest の名前、`_locales` の文言、アイコン）に限る。
-- 一覧に出すフィルターリストのうち Purgis 独自のもの（上流の `assets/assets.json` に無いもの）は、`src/js/shared/purgis-assets.js` の 1 か所に書く。両版とも選んだときにダウンロードする方式で、MV2 版はこのファイルを一覧に合流させ（`assets.json` は上流の更新で丸ごと置き換わるので、独自のリストを直接書かない）、MV3 版は「インポートしたリスト」として、標準のリストと同じ一覧に出す（`ruleset-manager.js`。静的ルールセットにするとパッケージに同梱する再配布になるので、`platform/mv3/rulesets.json` には足さない）。あるリストが片方の版で自分を無効にする場合は、その版の一覧に出さない（`mv3: false`）。既定は無効にし、`lang` は付けない（付けると、その言語の利用者に初回から有効になる）。
+- Purgis 独自のフィルターリスト（上流の `assets/assets.json` に無いもの）は `src/js/shared/purgis-assets.js` の 1 か所に書き、既定は無効にする。足す・変える前に [docs/agents/additional-filter-lists.md](docs/agents/additional-filter-lists.md) を読む。
 - `CHANGELOG.md` は Purgis の版（1.0.0 以降）と、その下に続く上流 uBlock Origin の版（1.77 以前）の記録を 1 つに持つ。公開済みの版の節はどちらも書き換えず、新しい変更は先頭の `# 未リリース` に足す。
-- 配信は `.github/workflows/publish.yml` が MV3（chromium・edge）と Firefox 向け MV2 を作り、`scripts/verify-release-artifact.mjs` で版・`short_name`・拡張機能 ID・必須ファイル・禁止物を検査してから、Chrome ウェブストア（Purgis Lite の chromium、下書きのアップロード。申請は `cws-submit.yml` の手動実行）と Firefox AMO（Purgis の MV2 版だけ。Firefox 向けの Purgis Lite は配らない）へ送る。Edge は作るだけで送らない。配信する版は両版とも `package.json` の版（タグ `v<x.y.z>` と一致させる）で、`dist/version` は配信時に上書きされる。版や名前の扱いを変えるときはこの検査と合わせる。
-- `scripts/Publish-*.ps1`・`*.cs` は他の拡張機能（CleanReload）と同じ配信処理の移植で、PowerShell 7 が `Add-Type` で C# を読み込んで動かす。ストア API の処理を共通にそろえるための例外で、そのほかの補助スクリプトは Bun で書く。
+- 配信は版タグの push で `.github/workflows/publish.yml` が行う。配信のワークフロー・`scripts/`・版や名前の扱いを変える前に [docs/agents/release-delivery.md](docs/agents/release-delivery.md) を読む。
