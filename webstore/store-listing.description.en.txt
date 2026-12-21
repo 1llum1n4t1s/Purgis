@@ -10,7 +10,7 @@ Key features
 
 Privacy
 
-Purgis Lite does not collect or transmit your browsing history or personal information. The standard filters are bundled with the extension, so it normally makes no network requests.
+Purgis Lite does not collect or transmit your browsing history or personal information. The standard filters are bundled with the extension, so it normally makes no network requests. When you add a list by URL or enable one of the additional lists, it is downloaded from its publisher, and downloaded again by scheduled updates and by "Update now". On the filter list page, an updated list is also read once more from its publisher to check how much the lists overlap.
 
 License
 

@@ -1,6 +1,6 @@
 # Privacy Policy - Purgis / Purgis Lite
 
-Last updated: December 19, 2026
+Last updated: December 21, 2026
 
 ## Overview
 
@@ -15,19 +15,19 @@ Settings, custom filters, the list of allowed or blocked sites and block statist
 ## Network Requests
 
 - **Purgis (MV2)**: To update filter lists (EasyList, uBlock filters and others), it sends ordinary download requests to each list's host (CDNs such as `ublockorigin.github.io` and `cdn.jsdelivr.net`, and the list maintainers' servers). The requests carry no browsing information. The Public Suffix List is updated the same way.
-- **Purgis Lite (MV3)**: The standard filters are bundled with the extension, so it normally makes no network requests. It downloads a list only when you add a URL under "Imported lists", and only from that URL.
+- **Purgis Lite (MV3)**: The standard filters are bundled with the extension, so it normally makes no network requests. It downloads a list when you add a URL under "Imported lists", or when you enable one of the additional filter lists shown in the list (such as the AdGuard and Japanese lists; all are off by default). Each list is downloaded from its own URL (its publisher), and enabled lists are downloaded again by scheduled updates and by "Update now". When you open the filter list page, a list that has been updated is also read once more from the same URL, to check how much the enabled lists overlap.
 - In both editions, only filter lists are downloaded, and no user information is attached to the requests.
 
 ## Permissions
 
 ### Purgis Lite (MV3)
 
-- **declarativeNetRequest / declarativeNetRequestFeedback**: register blocking rules with the browser and count blocked requests.
-- **scripting / userScripts**: inject element-hiding rules and anti-circumvention scripts into pages, only on sites where you have granted access.
+- **declarativeNetRequest**: register blocking rules with the browser and show the number of blocked requests on the toolbar icon.
+- **scripting / userScripts**: inject element-hiding rules and anti-circumvention scripts into pages, only on sites where you have granted access. If you turn on "Hide notification permission prompts" in the settings, scripting is also used to inject a script that suppresses sites' requests for notification permission.
 - **activeTab**: switch the filtering mode and pick elements on the page where you press the toolbar button.
 - **storage / unlimitedStorage**: save settings and filters.
-- **alarms**: periodic internal housekeeping.
-- **offscreen**: parse filters and fetch imported lists in an internal browser page.
+- **alarms**: scheduled updates of additional and imported lists, and periodic internal housekeeping.
+- **offscreen**: parse filters and fetch additional and imported lists in an internal browser page.
 - **Host access (all sites)**: apply blocking and element hiding on every site. Page content is never read out and sent anywhere.
 
 ### Purgis (MV2)
