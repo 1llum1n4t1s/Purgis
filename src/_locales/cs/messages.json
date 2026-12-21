@@ -1679,6 +1679,86 @@
     "message": "Při obnovování se něco pokazilo a nastavení bylo nahrazeno jen částečně. Purgis se za několik sekund restartuje. Zkontrolujte soubor zálohy a zkuste to znovu.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "Standardní seznam uBlock Origin pro reklamy, sledovače a další.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Široce používaný seznam pro blokování reklam.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Seznam sledovačů od tvůrců EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Seznam názvů hostitelů reklam a sledovačů, který vydává Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Filtry uBlock Origin pro nebezpečné weby, například se škodlivým softwarem a phishingem.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Seznam URL používaných k šíření škodlivého softwaru od URLhaus.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Filtry AdGuard a uBlock Origin pro reklamy na mobilních zařízeních.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Míří na připojení z webů k zařízením ve vaší místní síti (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Filtry AdGuard a uBlock Origin pro sledovací parametry v URL.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Část EasyListu, která míří na widgety s umělou inteligencí.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Míří na oznámení se žádostí o souhlas s cookies.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Míří na oznámení, která zakrývají stránku (překryvy).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Míří na widgety, například tlačítka pro sdílení na sociálních sítích.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Míří na widgety, například okna chatu.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Míří na další rušivé prvky, které nepatří do žádné jiné kategorie.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Míří na vyskakovací okna, která žádají o povolení k odesílání oznámení.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Blokovací seznam související s umělou inteligencí, který spravuje Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Seznam filtrů, které se ještě testují.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Žádný seznam filtrů neodpovídá „{{query}}“.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Zrušit hledání",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "Tento záznam musí být poslední",
     "description": "so we dont need to deal with comma for last entry"

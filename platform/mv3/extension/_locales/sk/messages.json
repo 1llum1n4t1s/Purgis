@@ -435,14 +435,6 @@
     "message": "Pridané filtre: {{count}}.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Žiadne zoznamy filtrov nezodpovedajú výrazu „{{query}}“.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Vymazať vyhľadávanie",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "bez filtrovania (nič sa neblokuje)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "kompletný (skrýva aj všeobecné reklamné miesta)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "Štandardný zoznam uBlock Origin pre reklamy, sledovače a ďalšie.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Široko používaný zoznam na blokovanie reklám.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Zoznam sledovačov od tvorcov EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Zoznam názvov hostiteľov reklám a sledovačov, ktorý zverejňuje Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "Filtre uBlock Origin pre nebezpečné stránky, ako je malware a phishing.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "Zoznam blokovaných URL adries zo služby URLhaus, ktoré sa používajú na šírenie malwaru.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "Filtre AdGuard a uBlock Origin pre reklamy na mobilných zariadeniach.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Cieli na pripojenia webových stránok k zariadeniam vo vašej lokálnej sieti (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "Filtre AdGuard a uBlock Origin pre sledovacie parametre v URL adresách.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "Časť zoznamu EasyList, ktorá cieli na AI widgety.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Cieli na oznámenia so žiadosťou o súhlas s cookies.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Cieli na oznámenia, ktoré zakrývajú stránku (prekrytia).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Cieli na widgety, napríklad tlačidlá zdieľania na sociálnych sieťach.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Cieli na widgety, napríklad chatovacie okná.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Cieli na ďalšie rušivé prvky, ktoré nepatria do žiadnej inej kategórie.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Cieli na vyskakovacie okná so žiadosťou o povolenie odosielať oznámenia.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Zoznam blokovania súvisiaci s AI, ktorý udržiava Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Zoznam filtrov, ktoré sa stále testujú.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Prepnúť komentár",

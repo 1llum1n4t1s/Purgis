@@ -531,9 +531,10 @@ function getAssetSourceRegistry() {
             if ( bin instanceof Object ) {
                 if ( bin.assetSourceRegistry instanceof Object ) {
                     assetSourceRegistry = bin.assetSourceRegistry;
-                    addPurgisAssetSources();
-                    ubolog('Loaded assetSourceRegistry');
-                    return assetSourceRegistry;
+                    return addPurgisAssetSources().then(( ) => {
+                        ubolog('Loaded assetSourceRegistry');
+                        return assetSourceRegistry;
+                    });
                 }
             }
             return assets.fetchText(
@@ -553,14 +554,33 @@ function getAssetSourceRegistry() {
     return assetSourceRegistryPromise;
 }
 
-// The lists of Purgis are not part of the upstream 'assets.json': add those
-// missing from the registry loaded from storage.
-function addPurgisAssetSources() {
+// The lists of Purgis are not all part of the upstream 'assets.json': bring the
+// registry loaded from storage up to date with their definitions. The upstream
+// definition of a list wins over ours.
+async function addPurgisAssetSources() {
+    let upstream;
+    try {
+        let { content } = await assetCacheRead('assets.json');
+        if ( Boolean(content) === false ) {
+            ({ content } = await assets.fetchText(µb.assetsJsonPath));
+        }
+        upstream = JSON.parse(content);
+    } catch {
+    }
     let modified = false;
     for ( const [ assetKey, details ] of Object.entries(purgisAssets) ) {
-        if ( assetSourceRegistry[assetKey] !== undefined ) { continue; }
-        registerAssetSource(assetKey, details);
-        modified = true;
+        const current = assetSourceRegistry[assetKey];
+        if ( current !== undefined ) {
+            // Without the upstream definitions, only add what is missing
+            if ( upstream === undefined ) { continue; }
+            if ( upstream[assetKey] !== undefined ) { continue; }
+        }
+        const before = JSON.stringify(current);
+        delete assetSourceRegistry[assetKey];
+        registerAssetSource(assetKey, upstream?.[assetKey] ?? details);
+        if ( JSON.stringify(assetSourceRegistry[assetKey]) !== before ) {
+            modified = true;
+        }
     }
     if ( modified ) {
         saveAssetSourceRegistry(true);
@@ -631,7 +651,10 @@ function updateAssetSourceRegistry(json, silent = false) {
     let newDict;
     try {
         newDict = JSON.parse(json);
-        Object.assign(newDict, purgisAssets);
+        // The upstream definition of a list wins over ours
+        for ( const [ assetKey, details ] of Object.entries(purgisAssets) ) {
+            newDict[assetKey] ??= { ...details };
+        }
         newDict['assets.json'].defaultListset =
             Array.from(Object.entries(newDict))
                 .filter(a => a[1].content === 'filters' && a[1].off === undefined)

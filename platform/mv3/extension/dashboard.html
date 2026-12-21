@@ -62,6 +62,7 @@
         <div class="settingCard">
         <div class="settingRow" data-platform-exclude="safari"><label id="strictBlockMode"><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span data-i18n="enableStrictBlockLabel"></span><span class="rowNote" data-i18n="enableStrictBlockLegend"></span><span class="rowNote" id="strictBlockNeeds" data-i18n="enableStrictBlockNeedsOptimal" hidden></span></span></label></div>
         <div class="settingRow"><label id="popupBlockMode"><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span data-i18n="enablePopupBlockLabel"></span><span class="rowNote" data-i18n="enablePopupBlockLegend"></span></span></label></div>
+        <div class="settingRow"><label id="notificationPromptDisabled"><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="rowText"><span data-i18n="settingsNotificationPromptDisabledPrompt"></span><span class="rowNote" data-i18n="settingsNotificationPromptDisabledNote"></span></span></label></div>
         </div>
     </div>
     <div class="settingGroup">
@@ -100,6 +101,7 @@
         </div>
         <div class="pageActions">
             <div class="searchfield"><input id="findInLists" type="search" spellcheck="false" placeholder="findListsPlaceholder" aria-label="findListsPlaceholder"></div>
+            <button id="updateListsButton" class="iconified dontshrink" type="button" disabled hidden><span class="fa-icon">refresh</span><span data-i18n="3pUpdateNow">_</span><span class="hover"></span></button>
             <button id="addListButton" class="iconified dontshrink" type="button" aria-controls="importRulesetURL" aria-expanded="false"><span class="fa-icon">plus</span><span data-i18n="customListImportLabel">_</span><span class="hover"></span></button>
         </div>
     </header>
@@ -218,7 +220,7 @@
 <template id="listEntryLeaf">
     <div class="listEntry" data-role="leaf">
         <span class="detailbar">
-            <label><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="listtext"><span class="listname forinput"></span><span class="listdesc"></span></span>
+            <label><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="listtext"><span class="listname forinput"></span><span class="listdesc"></span><span class="listoverlap"></span></span>
             </label>
             <span class="iconbar"><!--
              --><button type="button" class="fa-icon support doRemove" data-i18n-title="customFilterRemoveLabel" aria-label="customFilterRemoveLabel">trash-o</button><!--

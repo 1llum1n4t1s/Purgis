@@ -62,6 +62,8 @@ export class ModeEditor {
         const { modes } = modesFromText(editor.getEditorText());
         if ( modes instanceof Object === false ) { return; }
         const modesAfter = await sendMessage({ what: 'setFilteringModeDetails', modes });
+        // On failure, keep what is in the editor, still to be saved
+        if ( modesAfter === undefined || modesAfter.error ) { return; }
         const text = textFromModes(modesAfter);
         editor.setEditorText(text);
         return true;

@@ -44,6 +44,7 @@ import process from 'process';
 import { randomUUID } from 'crypto';
 import redirectResourcesMap from './js/redirect-resources.js';
 import { safeReplace } from './js/offscreen/safe-replace.js';
+import { signatureOf } from './js/shared/list-overlap.js';
 
 /******************************************************************************/
 
@@ -1063,6 +1064,13 @@ async function rulesetFromURLs(assetDetails) {
         { env, extensionPaths, secret, networkBad }
     );
     networkBad = results.networkBad;
+
+    // What the list contains, to tell whether two lists overlap (the text of
+    // the list is not in the package)
+    const signature = signatureOf(assetDetails.text);
+    writeFile(`${rulesetDir}/signature/${assetDetails.id}.bin`,
+        new Uint8Array(signature.buffer, signature.byteOffset, signature.byteLength)
+    );
 
     // Release memory used by filter list content
     assetDetails.text = undefined;

@@ -1679,6 +1679,86 @@
     "message": "Nešto je pošlo po zlu pri vraćanju i postavke su zamijenjene samo djelomično. Purgis će se ponovno pokrenuti za nekoliko sekundi. Provjeri datoteku sigurnosne kopije i pokušaj ponovno.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "Standardna lista uBlock Origin za reklame, alate za praćenje i više.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Široko korištena lista za blokiranje reklama.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Lista za alate za praćenje, od autora liste EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Lista naziva hostova reklama i alata za praćenje koju objavljuje Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Filteri uBlock Origin za opasne stranice poput zlonamjernog softvera i phishinga.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Lista blokiranja URLhaus s URL-ovima koji se koriste za širenje zlonamjernog softvera.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Filteri AdGuard i uBlock Origin za reklame na mobilnim uređajima.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Cilja veze web-stranica prema uređajima na tvojoj lokalnoj mreži (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Filteri AdGuard i uBlock Origin za parametre praćenja u URL-ovima.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Dio liste EasyList koji cilja AI widgete.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Cilja obavijesti koje traže pristanak za kolačiće.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Cilja obavijesti koje prekrivaju stranicu (preklapanja).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Cilja widgete poput gumba za dijeljenje na društvenim mrežama.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Cilja widgete poput okvira za chat.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Cilja druge dosadne elemente koji ne spadaju ni u jednu drugu kategoriju.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Cilja skočne prozore koji traže dopuštenje za slanje obavijesti.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Lista blokiranja povezana s AI-jem, koju održava Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Lista filtera koji se još testiraju.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Nijedna lista filtera ne odgovara upitu “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Očisti pretraživanje",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "Ova stavka mora biti posljednja",
     "description": "so we dont need to deal with comma for last entry"

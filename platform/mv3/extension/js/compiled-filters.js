@@ -39,10 +39,14 @@ import {
     updateImportedListData,
 } from './imported-lists.js';
 
+import {
+    intersectHostnameIters,
+    matchesFromHostnames,
+} from './utils.js';
+
 import { dnr } from './ext-compat.js';
 import { getFilteringModeDetails } from './mode-manager.js';
 import { getSandboxFilters } from './filter-manager.js';
-import { matchesFromHostnames } from './utils.js';
 import { supportsOffscreenDocument } from './ext-offscreen.js';
 import { ubolLog } from './debug.js';
 
@@ -53,7 +57,11 @@ async function parseRawFilters() {
         promise: offscreenPromise,
         resolve: offscreenResolve,
     } = Promise.withResolvers();
+    const offscreenURL = runtime.getURL('/js/offscreen/compile-filters.html');
     const handler = (request, sender, callback) => {
+        // Only from our compiler, which is not in a tab
+        if ( sender.tab !== undefined ) { return; }
+        if ( sender.url !== offscreenURL ) { return; }
         if ( typeof request !== 'object' ) { return; }
         switch ( request?.what ) {
         case 'compileFilters:getResourceTypes':
@@ -96,50 +104,51 @@ async function parseRawFilters() {
         resolve: timeoutResolve,
     } = Promise.withResolvers();
     self.setTimeout(timeoutResolve, 60000);
-    const [ result ] = await Promise.all([
-        Promise.race([ offscreenPromise, timeoutPromise ]),
-        createOffscreenDocument('/js/offscreen/compile-filters.html'),
-    ]);
-    runtime.onMessage.removeListener(handler);
-    await closeOffscreenDocument();
-    return result;
+    // A failure must not leave the listener or the document behind, the next
+    // compilation would fail too
+    try {
+        const [ result ] = await Promise.all([
+            Promise.race([ offscreenPromise, timeoutPromise ]),
+            createOffscreenDocument('/js/offscreen/compile-filters.html'),
+        ]);
+        return result;
+    } finally {
+        runtime.onMessage.removeListener(handler);
+        await closeOffscreenDocument();
+    }
 }
 
 /******************************************************************************/
 
-function prepareUserScripts(id, none, result) {
+// `excluded` are the sites where the scripts must not run. When this includes
+// all sites, `allowed` are the only sites where they can.
+function prepareUserScripts(excluded, allowed, result) {
     const out = [];
-    const excludeHostnames = none.has('all-urls') === false
-        ? [ ...none ]
-        : [];
-    const excludeMatches = excludeHostnames.length !== 0
-        ? matchesFromHostnames(excludeHostnames)
-        : [];
-    if ( result?.ISOLATED?.length ) {
-        for ( const script of result.ISOLATED ) {
+    const everywhereExcluded = excluded.has('all-urls');
+    const excludeMatches = matchesFromHostnames(
+        [ ...excluded ].filter(a => a !== 'all-urls')
+    );
+    const targetHostnames = hostnames => {
+        if ( everywhereExcluded === false ) { return hostnames; }
+        // What both cover, whichever is the broader one. `hostnames` is
+        // '*' for a script meant to run everywhere.
+        const list = [ hostnames ].flat();
+        return Array.from(new Set([
+            ...intersectHostnameIters(list, allowed),
+            ...intersectHostnameIters(allowed, list),
+        ]));
+    };
+    for ( const [ key, world ] of [ [ 'ISOLATED', 'USER_SCRIPT' ], [ 'MAIN', 'MAIN' ] ] ) {
+        for ( const script of result?.[key] ?? [] ) {
+            const matches = matchesFromHostnames(targetHostnames(script.hostnames));
+            if ( matches.length === 0 ) { continue; }
             const directive = {
                 id: script.id,
-                world: 'USER_SCRIPT',
+                world,
                 allFrames: true,
                 js: [ { code: script.code } ],
                 runAt: 'document_start',
-                matches: matchesFromHostnames(script.hostnames),
-            };
-            if ( excludeMatches.length !== 0 ) {
-                directive.excludeMatches = excludeMatches.slice();
-            }
-            out.push(directive);
-        }
-    }
-    if ( result?.MAIN?.length ) {
-        for ( const script of result.MAIN ) {
-            const directive = {
-                id: script.id,
-                world: 'MAIN',
-                allFrames: true,
-                js: [ { code: script.code } ],
-                runAt: 'document_start',
-                matches: matchesFromHostnames(script.hostnames),
+                matches,
             };
             if ( excludeMatches.length !== 0 ) {
                 directive.excludeMatches = excludeMatches.slice();
@@ -227,28 +236,24 @@ async function register() {
     }
 
     const [
-        { none, basic },
+        { none, basic, optimal, complete },
         { sandbox, imported },
     ] = await Promise.all([
         getFilteringModeDetails(),
         readUserScripts(),
     ]);
 
-    const toAdd = [];
-    const sandboxScripts = await prepareUserScripts('sandbox',
-        none,
-        sandbox
-    );
-    if ( sandboxScripts.length ) {
-        toAdd.push(...sandboxScripts);
-    }
-    const importedScripts = await prepareUserScripts('imported',
-        new Set([ ...none, ...basic ]),
-        imported
-    );
-    if ( importedScripts.length ) {
-        toAdd.push(...importedScripts);
-    }
+    const toAdd = [
+        // The user's own filters also run in basic mode
+        ...prepareUserScripts(none,
+            [ ...basic, ...optimal, ...complete ],
+            sandbox
+        ),
+        ...prepareUserScripts(new Set([ ...none, ...basic ]),
+            [ ...optimal, ...complete ],
+            imported
+        ),
+    ];
     if ( supportsUserScripts() && toAdd.length ) {
         // User scripts may have been allowed after the service worker
         // started, in which case messaging was never enabled for the
@@ -296,8 +301,7 @@ async function update() {
 
 export async function updateCompiledFilters() {
     if ( supportsOffscreenDocument !== true ) { return false; }
-    pendingRegister = pendingRegister.then(( ) => update());
-    return pendingRegister;
+    return queueRegister(update);
 }
 
 /******************************************************************************/
@@ -307,10 +311,16 @@ export async function updateCompiledFilters() {
 
 export async function registerUserScripts() {
     if ( supportsOffscreenDocument !== true ) { return false; }
-    pendingRegister = pendingRegister.then(( ) => register());
-    return pendingRegister;
+    return queueRegister(register);
 }
 
 /******************************************************************************/
 
 let pendingRegister = Promise.resolve();
+
+// A failure is reported to the caller only, the next operations still run
+function queueRegister(op) {
+    const result = pendingRegister.then(op);
+    pendingRegister = result.catch(( ) => { });
+    return result;
+}

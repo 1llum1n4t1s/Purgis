@@ -435,14 +435,6 @@
     "message": "Vichujio {{count}} vimeongezwa.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Hakuna orodha ya vichujio inayolingana na “{{query}}”.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Futa utafutaji",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "hakuna uchujaji (hakuna kinachozuiwa)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "kamili (pia huficha nafasi za matangazo za jumla)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "Orodha ya kawaida ya uBlock Origin ya matangazo, vifuatiliaji na zaidi.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Orodha inayotumika sana kuzuia matangazo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Orodha ya vifuatiliaji, kutoka kwa waundaji wa EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Orodha ya majina ya seva za matangazo na vifuatiliaji iliyochapishwa na Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "Vichujio vya uBlock Origin vya tovuti hatari kama programu hasidi na hadaa (phishing).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "Orodha ya kuzuia ya URLhaus ya URL zinazotumika kusambaza programu hasidi.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "Vichujio vya AdGuard na uBlock Origin vya matangazo kwenye vifaa vya mkononi.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Inalenga miunganisho kutoka tovuti hadi vifaa kwenye mtandao wako wa ndani (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "Vichujio vya AdGuard na uBlock Origin vya vigezo vya ufuatiliaji kwenye URL.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "Sehemu ya EasyList inayolenga wijeti za AI.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Inalenga arifa zinazoomba idhini ya vidakuzi.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Inalenga arifa zinazofunika ukurasa (overlay).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Inalenga wijeti kama vitufe vya kushiriki vya mitandao ya kijamii.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Inalenga wijeti kama visanduku vya gumzo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Inalenga vipengele vingine vya kero visivyofaa kategoria nyingine yoyote.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Inalenga vibukizi vinavyoomba ruhusa ya kutuma arifa.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Orodha ya kuzuia inayohusiana na AI, inayotunzwa na Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Orodha ya vichujio ambavyo bado vinajaribiwa.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Washa au zima maoni",

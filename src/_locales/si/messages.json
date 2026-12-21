@@ -1679,6 +1679,86 @@
     "message": "ප්‍රතිසාධනය කිරීමේදී යම් දෙයක් වැරදුණි, සැකසුම් අර්ධ වශයෙන් පමණක් ප්‍රතිස්ථාපනය විය. තත්පර කිහිපයකින් Purgis නැවත ආරම්භ වේ. උපස්ථ ගොනුව පරීක්ෂා කර නැවත උත්සාහ කරන්න.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "දැන්වීම්, ලුහුබැඳීම් සහ තවත් දේ සඳහා සම්මත uBlock Origin ලැයිස්තුව.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "දැන්වීම් අවහිර කිරීම සඳහා බහුලව භාවිතා වන ලැයිස්තුවකි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList නිර්මාණකරුවන්ගෙන් ලුහුබැඳීම් සඳහා වන ලැයිස්තුවකි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe විසින් ප්‍රකාශයට පත් කරන දැන්වීම් සහ ලුහුබැඳීම් සත්කාරක නාම ලැයිස්තුවකි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "අනිෂ්ට මෘදුකාංග සහ ෆිෂින් වැනි භයානක අඩවි සඳහා uBlock Origin පෙරහන්.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "අනිෂ්ට මෘදුකාංග බෙදාහැරීමට භාවිතා කරන URL වල URLhaus අවහිර ලැයිස්තුව.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "ජංගම උපාංගවල දැන්වීම් සඳහා AdGuard සහ uBlock Origin පෙරහන්.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "වෙබ් අඩවි වලින් ඔබගේ දේශීය ජාලයේ (LAN) උපාංග වෙත සම්බන්ධතා ඉලක්ක කරයි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL වල ඇති ලුහුබැඳීමේ පරාමිති සඳහා AdGuard සහ uBlock Origin පෙරහන්.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "AI විජට් ඉලක්ක කරන EasyList හි කොටස.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "කුකී සඳහා කැමැත්ත ඉල්ලන දැනුම්දීම් ඉලක්ක කරයි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "පිටුව වසා ඇති දැනුම්දීම් (උඩුගත) ඉලක්ක කරයි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "සමාජ මාධ්‍ය බෙදාගැනීමේ බොත්තම් වැනි විජට් ඉලක්ක කරයි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "චැට් කොටු වැනි විජට් ඉලක්ක කරයි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "වෙනත් කිසිදු ප්‍රවර්ගයකට නොගැළපෙන අනෙකුත් කරදරකාරී මූලද්‍රව්‍ය ඉලක්ක කරයි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "දැනුම්දීම් යැවීමට අවසරය ඉල්ලන උත්පතන ඉලක්ක කරයි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo විසින් නඩත්තු කරන AI ආශ්‍රිත අවහිර ලැයිස්තුවකි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "තවමත් පරීක්ෂා කරමින් පවතින පෙරහන් ලැයිස්තුවකි.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "“{{query}}” ට ගැළපෙන පෙරහන් ලැයිස්තු නැත.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "සෙවුම හිස් කරන්න",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

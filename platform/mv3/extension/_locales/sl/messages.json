@@ -435,14 +435,6 @@
     "message": "Dodanih filtrov: {{count}}.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Noben seznam filtrov ne ustreza »{{query}}«.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Počisti iskanje",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "brez filtriranja (nič ni blokirano)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "popolno (skrije tudi splošna oglasna mesta)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "Standardni seznam uBlock Origin za oglase, sledilnike in drugo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Pogosto uporabljen seznam za blokiranje oglasov.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Seznam sledilnikov, ki ga pripravljajo ustvarjalci seznama EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Seznam imen gostiteljev oglasov in sledilnikov, ki ga objavlja Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "Filtri uBlock Origin za nevarna spletna mesta, kot sta zlonamerna programska oprema in lažno predstavljanje.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "Seznam blokiranih URL-jev URLhaus, ki se uporabljajo za razširjanje zlonamerne programske opreme.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "Filtri AdGuard in uBlock Origin za oglase na mobilnih napravah.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Cilja povezave s spletnih strani do naprav v vašem lokalnem omrežju (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "Filtri AdGuard in uBlock Origin za sledilne parametre v URL-jih.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "Del seznama EasyList, ki cilja na pripomočke z umetno inteligenco.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Cilja na obvestila, ki zahtevajo soglasje za piškotke.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Cilja na obvestila, ki prekrivajo stran (prekrivni elementi).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Cilja na pripomočke, kot so gumbi za deljenje na družabnih omrežjih.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Cilja na pripomočke, kot so okna za klepet.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Cilja na druge moteče elemente, ki ne sodijo v nobeno drugo kategorijo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Cilja na pojavna okna, ki zahtevajo dovoljenje za pošiljanje obvestil.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Seznam za blokiranje, povezan z umetno inteligenco, ki ga vzdržuje Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Seznam filtrov, ki so še v preizkušanju.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Preklopi komentar",

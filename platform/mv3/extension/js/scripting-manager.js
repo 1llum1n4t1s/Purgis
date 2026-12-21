@@ -34,6 +34,7 @@ import { getEnabledRulesetsDetails } from './ruleset-manager.js';
 import { getFilteringModeDetails } from './mode-manager.js';
 import { registerCustomFilters } from './filter-manager.js';
 import { registerJob } from './alarms.js';
+import { registerPreventNotificationPrompt } from './prevent-notification-prompt.js';
 import { registerPreventPopup } from './prevent-popup.js';
 import { registerToolbarIconToggler } from './action.js';
 
@@ -353,15 +354,19 @@ function registerScriptlet(context, scriptletDetails) {
         ...filteringModeDetails.complete,
     ];
 
+    // Nowhere to run, e.g. every site is in basic or no-filtering mode
+    if ( hasBroadHostPermission === false && permissionGrantedHostnames.length === 0 ) {
+        return;
+    }
+
     for ( const world of [ 'ISOLATED', 'MAIN' ] ) {
         const js = [];
-        const matches = [];
-        let excludeMatches = [];
-        if ( hasBroadHostPermission ) {
-            excludeMatches = [ ...permissionRevokedMatches ];
-        } else if ( permissionGrantedHostnames.length !== 0 ) {
-            matches.push(...permissionGrantedHostnames);
-        }
+        const matches = hasBroadHostPermission
+            ? [ '*' ]
+            : [ ...permissionGrantedHostnames ];
+        const excludeMatches = hasBroadHostPermission
+            ? [ ...permissionRevokedMatches ]
+            : [];
         for ( const { id } of rulesetsDetails ) {
             if ( scriptletDetails.has(id) === false ) { continue; }
             const details = scriptletDetails.get(id);
@@ -379,9 +384,6 @@ function registerScriptlet(context, scriptletDetails) {
             runAt: 'document_start',
             world,
         };
-        if ( matches.length === 0 ) {
-            matches.push('*');
-        }
         directive.matches = ut.matchesFromHostnames(matches);
         normalizeMatches(directive.matches);
         if ( excludeMatches.length !== 0 ) {
@@ -400,9 +402,12 @@ function registerScriptlet(context, scriptletDetails) {
 
 export async function registerContentScripts() {
     if ( browser.scripting === undefined ) { return false; }
-    registerContentScripts.pendingOp =
-        registerContentScripts.pendingOp.then(( ) => registerContentScripts.register());
-    return registerContentScripts.pendingOp;
+    const result = registerContentScripts.pendingOp.then(( ) =>
+        registerContentScripts.register()
+    );
+    // A failure is reported to the caller only, the next operations still run
+    registerContentScripts.pendingOp = result.catch(( ) => { });
+    return result;
 }
 registerContentScripts.pendingOp = Promise.resolve();
 
@@ -431,6 +436,7 @@ registerContentScripts.register = async function register() {
         registerGeneric(context, genericDetails),
         registerCustomFilters(context),
         registerPreventPopup(context),
+        registerPreventNotificationPrompt(context),
         registerToolbarIconToggler(context),
     ]);
 

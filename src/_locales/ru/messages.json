@@ -1679,6 +1679,86 @@
     "message": "При восстановлении что-то пошло не так, и настройки были заменены лишь частично. Purgis перезапустится через несколько секунд. Проверьте файл резервной копии и повторите попытку.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "Стандартный список uBlock Origin для рекламы, трекеров и не только.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Широко используемый список для блокировки рекламы.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Список трекеров от создателей EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Список имён хостов рекламы и трекеров, который ведёт Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Фильтры uBlock Origin для опасных сайтов: вредоносных и фишинговых.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Список блокировки URLhaus: адреса, используемые для распространения вредоносных программ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Фильтры AdGuard и uBlock Origin для рекламы на мобильных устройствах.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Блокирует подключения с веб-сайтов к устройствам в вашей локальной сети (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Фильтры AdGuard и uBlock Origin для отслеживающих параметров в URL.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Часть EasyList, нацеленная на ИИ-виджеты.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Блокирует уведомления с запросом согласия на cookie.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Блокирует уведомления, закрывающие страницу (оверлеи).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Блокирует виджеты, например кнопки «Поделиться» соцсетей.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Блокирует виджеты, например окна чата.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Блокирует прочие раздражающие элементы, не подходящие ни в одну другую категорию.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Блокирует всплывающие запросы разрешения на отправку уведомлений.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Список блокировки, связанный с ИИ, который ведёт Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Список фильтров, которые ещё тестируются.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Нет списков фильтров, соответствующих «{{query}}».",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Очистить поиск",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "Эта запись должна быть последней",
     "description": "so we dont need to deal with comma for last entry"

@@ -1679,6 +1679,86 @@
     "message": "Atjaunošanas laikā radās kļūda, un iestatījumi tika aizstāti tikai daļēji. Purgis pēc dažām sekundēm tiks restartēts. Pārbaudiet rezerves kopijas failu un mēģiniet vēlreiz.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "Standarta uBlock Origin saraksts reklāmām, izsekotājiem un citam.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Plaši izmantots reklāmu bloķēšanas saraksts.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Izsekotāju saraksts no EasyList veidotājiem.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe publicēts reklāmu un izsekotāju resursdatoru nosaukumu saraksts.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin filtri bīstamām vietnēm, piemēram, ar ļaunprogrammatūru un pikšķerēšanu.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhaus bloķēšanas saraksts ar URL, ko izmanto ļaunprogrammatūras izplatīšanai.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard un uBlock Origin filtri reklāmām mobilajās ierīcēs.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Vērsts pret vietņu savienojumiem ar ierīcēm jūsu lokālajā tīklā (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard un uBlock Origin filtri URL izsekošanas parametriem.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList daļa, kas vērsta pret mākslīgā intelekta logrīkiem.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Vērsts pret paziņojumiem, kas lūdz piekrišanu sīkfailiem.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Vērsts pret paziņojumiem, kas aizsedz lapu (pārklājumiem).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Vērsts pret logrīkiem, piemēram, sociālo tīklu kopīgošanas pogām.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Vērsts pret logrīkiem, piemēram, tērzēšanas lodziņiem.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Vērsts pret citiem traucējošiem elementiem, kas neietilpst nevienā citā kategorijā.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Vērsts pret uznirstošajiem logiem, kas lūdz atļauju sūtīt paziņojumus.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Ar mākslīgo intelektu saistīts bloķēšanas saraksts, ko uztur Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Vēl testējamu filtru saraksts.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Nav filtru sarakstu, kas atbilstu “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Notīrīt meklēšanu",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "Šim ierakstam ir jābūt pēdējam",
     "description": "so we dont need to deal with comma for last entry"

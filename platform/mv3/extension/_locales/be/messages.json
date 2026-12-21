@@ -435,14 +435,6 @@
     "message": "Дададзена фільтраў: {{count}}.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Няма спісаў фільтраў, якія адпавядаюць “{{query}}”.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Ачысціць пошук",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "без фільтравання (нічога не блакуецца)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "поўны (таксама хавае агульныя рэкламныя месцы)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "Стандартны спіс uBlock Origin для рэкламы, трэкераў і іншага.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Шырока выкарыстоўваны спіс для блакавання рэкламы.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Спіс для трэкераў ад стваральнікаў EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Спіс імён хостаў рэкламы і трэкераў, які публікуе Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "Фільтры uBlock Origin для небяспечных сайтаў, напрыклад з шкоднаснымі праграмамі і фішынгам.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "Спіс блакавання URLhaus для URL, якія выкарыстоўваюцца для распаўсюджвання шкоднасных праграм.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "Фільтры AdGuard і uBlock Origin для рэкламы на мабільных прыладах.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Скіравана на злучэнні з вэб-сайтаў з прыладамі ў вашай лакальнай сетцы (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "Фільтры AdGuard і uBlock Origin для параметраў адсочвання ў URL.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "Частка EasyList, скіраваная на віджэты штучнага інтэлекту.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Скіравана на паведамленні з просьбай даць згоду на cookies.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Скіравана на паведамленні, якія закрываюць старонку (накладкі).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Скіравана на віджэты, напрыклад кнопкі абагульвання ў сацсетках.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Скіравана на віджэты, напрыклад чаты.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Скіравана на іншыя назойлівыя элементы, якія не падыходзяць пад іншыя катэгорыі.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Скіравана на ўсплывальныя вокны з просьбай дазволу на адпраўку апавяшчэнняў.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Спіс блакавання, звязаны са штучным інтэлектам, які падтрымлівае Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Спіс фільтраў, якія яшчэ тэстуюцца.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Пераключыць каментарый",

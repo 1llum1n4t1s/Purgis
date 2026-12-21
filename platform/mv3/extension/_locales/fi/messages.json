@@ -435,14 +435,6 @@
     "message": "Lisättiin {{count}} suodatinta.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Mikään suodatinlista ei vastaa hakua “{{query}}”.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Tyhjennä haku",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "ei suodatusta (mitään ei estetä)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "täysi (piilottaa myös yleiset mainospaikat)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "uBlock Originin vakiolista mainoksille, seuraimille ja muulle.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Laajasti käytetty lista mainosten estämiseen.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Seuraimien lista EasyListin tekijöiltä.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Peter Lowen julkaisema lista mainos- ja seurantapalvelimien isäntänimistä.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "uBlock Originin suodattimet vaarallisille sivustoille, kuten haittaohjelmille ja tietojenkalastelulle.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "URLhausin estolista haittaohjelmien levittämiseen käytetyistä URL-osoitteista.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "AdGuardin ja uBlock Originin suodattimet mobiililaitteiden mainoksille.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Kohdistuu verkkosivustojen yhteyksiin paikallisen verkkosi (LAN) laitteisiin.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "AdGuardin ja uBlock Originin suodattimet URL-osoitteiden seurantaparametreille.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "EasyListin osa, joka kohdistuu tekoälyvimpaimiin.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Kohdistuu evästeiden hyväksyntää pyytäviin ilmoituksiin.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Kohdistuu sivun peittäviin ilmoituksiin (peittokuviin).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Kohdistuu vimpaimiin, kuten sosiaalisen median jakopainikkeisiin.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Kohdistuu vimpaimiin, kuten keskusteluruutuihin.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Kohdistuu muihin ärsyttäviin elementteihin, jotka eivät sovi muihin luokkiin.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Kohdistuu ponnahdusikkunoihin, jotka pyytävät lupaa ilmoitusten lähettämiseen.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Tekoälyyn liittyvä estolista, jota ylläpitää Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Lista suodattimista, joita vielä testataan.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Vaihda kommentti",

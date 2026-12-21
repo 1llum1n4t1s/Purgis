@@ -118,6 +118,7 @@ const userSettingsDefault = {
     ignoreGenericCosmeticFilters: false,
     importedLists: [],
     largeMediaSize: 50,
+    notificationPromptDisabled: false,
     parseAllABPHideFilters: true,
     popupPanelSections: 0b111,
     prefetchingDisabled: true,

@@ -435,14 +435,6 @@
     "message": "Hidlyddion a ychwanegwyd: {{count}}.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Dim rhestri hidlo'n cyfateb i “{{query}}”.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Clirio'r chwilio",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "dim hidlo (nid oes dim yn cael ei rwystro)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "cyflawn (hefyd yn cuddio mannau hysbysebu cyffredinol)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "Rhestr safonol uBlock Origin ar gyfer hysbysebion, tracwyr a mwy.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Rhestr a ddefnyddir yn eang i rwystro hysbysebion.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Rhestr ar gyfer tracwyr, gan wneuthurwyr EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Rhestr o enwau gwesteiwyr hysbysebion a thracwyr a gyhoeddir gan Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "Hidlyddion uBlock Origin ar gyfer gwefannau peryglus fel maleiswedd a gwe-rwydo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "Rhestr rwystro URLhaus o URLau a ddefnyddir i ddosbarthu maleiswedd.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "Hidlyddion AdGuard ac uBlock Origin ar gyfer hysbysebion ar ddyfeisiau symudol.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Yn targedu cysylltiadau o wefannau i ddyfeisiau ar eich rhwydwaith lleol (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "Hidlyddion AdGuard ac uBlock Origin ar gyfer paramedrau tracio mewn URLau.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "Y rhan o EasyList sy'n targedu teclynnau AI.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Yn targedu hysbysiadau sy'n gofyn am gydsyniad i gwcis.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Yn targedu hysbysiadau sy'n gorchuddio'r dudalen (troshaenau).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Yn targedu teclynnau fel botymau rhannu cyfryngau cymdeithasol.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Yn targedu teclynnau fel blychau sgwrsio.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Yn targedu elfennau annifyr eraill nad ydynt yn ffitio unrhyw gategori arall.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Yn targedu ffenestri naid sy'n gofyn am ganiatâd i anfon hysbysiadau.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Rhestr rwystro sy'n gysylltiedig ag AI, a gynhelir gan Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Rhestr o hidlyddion sy'n dal i gael eu profi.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Toglo sylw",

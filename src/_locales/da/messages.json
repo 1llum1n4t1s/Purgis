@@ -1679,6 +1679,86 @@
     "message": "Noget gik galt under gendannelsen, og indstillingerne blev kun delvist erstattet. Purgis genstarter om få sekunder. Tjek sikkerhedskopifilen, og prøv igen.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "Standardlisten fra uBlock Origin til annoncer, trackere og meget mere.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "En udbredt liste til blokering af annoncer.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "En liste over trackere fra skaberne af EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "En liste over værtsnavne for annoncer og trackere, udgivet af Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin-filtre til farlige websteder som malware og phishing.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhaus' blokeringsliste over URL'er, der bruges til at distribuere malware.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard- og uBlock Origin-filtre til annoncer på mobile enheder.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Retter sig mod forbindelser fra websteder til enheder på dit lokale netværk (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard- og uBlock Origin-filtre til sporingsparametre i URL'er.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Den del af EasyList, der retter sig mod AI-widgets.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Retter sig mod beskeder, der beder om samtykke til cookies.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Retter sig mod beskeder, der dækker siden (overlays).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Retter sig mod widgets som deleknapper til sociale medier.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Retter sig mod widgets som chatbokse.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Retter sig mod andre irriterende elementer, der ikke passer i nogen anden kategori.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Retter sig mod pop-ups, der beder om tilladelse til at sende notifikationer.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "En AI-relateret blokeringsliste, vedligeholdt af Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "En liste over filtre, der stadig testes.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Ingen filterlister matcher “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Ryd søgning",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "Denne post skal være den sidste",
     "description": "so we dont need to deal with comma for last entry"

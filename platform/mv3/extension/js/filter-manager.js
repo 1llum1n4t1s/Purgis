@@ -45,24 +45,27 @@ const isCSS = a => isProcedural(a) === false;
 
 /******************************************************************************/
 
+// A failure is reported to the caller only, the next operations still run
+function queueStorageOp(op) {
+    const result = pendingStorageOp.then(op);
+    pendingStorageOp = result.catch(( ) => { });
+    return result;
+}
+
 async function keysFromStorage() {
-    pendingStorageOp = pendingStorageOp.then(( ) => localKeys());
-    return pendingStorageOp;
+    return queueStorageOp(( ) => localKeys());
 }
 
 async function readFromStorage(key) {
-    pendingStorageOp = pendingStorageOp.then(( ) => localRead(key));
-    return pendingStorageOp;
+    return queueStorageOp(( ) => localRead(key));
 }
 
 async function writeToStorage(key, value) {
-    pendingStorageOp = pendingStorageOp.then(( ) => localWrite(key, value));
-    return pendingStorageOp;
+    return queueStorageOp(( ) => localWrite(key, value));
 }
 
 async function removeFromStorage(key) {
-    pendingStorageOp = pendingStorageOp.then(( ) => localRemove(key));
-    return pendingStorageOp;
+    return queueStorageOp(( ) => localRemove(key));
 }
 
 let pendingStorageOp = Promise.resolve();

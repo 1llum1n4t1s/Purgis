@@ -1679,6 +1679,86 @@
     "message": "Si è verificato un errore durante il ripristino e le impostazioni sono state sostituite solo in parte. Purgis si riavvierà tra qualche secondo. Controlla il file di backup e riprova.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "La lista standard di uBlock Origin per pubblicità, tracciatori e altro.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Una lista molto diffusa per bloccare la pubblicità.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Una lista per i tracciatori, dagli autori di EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Una lista di nomi host di pubblicità e tracciatori pubblicata da Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Filtri di uBlock Origin per siti pericolosi, come malware e phishing.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Lista di blocco di URLhaus con gli URL usati per distribuire malware.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Filtri di AdGuard e uBlock Origin per la pubblicità sui dispositivi mobili.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Colpisce le connessioni dai siti web ai dispositivi della tua rete locale (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Filtri di AdGuard e uBlock Origin per i parametri di tracciamento negli URL.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "La parte di EasyList che colpisce i widget di IA.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Colpisce gli avvisi che chiedono il consenso ai cookie.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Colpisce gli avvisi che coprono la pagina (overlay).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Colpisce widget come i pulsanti di condivisione sui social.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Colpisce widget come le finestre di chat.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Colpisce altri elementi fastidiosi che non rientrano in nessuna altra categoria.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Colpisce i pop-up che chiedono l'autorizzazione a inviare notifiche.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Una lista di blocco legata all'IA, gestita da Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Una lista di filtri ancora in fase di test.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Nessuna lista dei filtri corrisponde a “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Cancella ricerca",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

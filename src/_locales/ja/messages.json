@@ -1679,6 +1679,398 @@
     "message": "復元の途中でエラーが起きて、設定が一部だけ書き換わりました。数秒後に Purgis を再起動します。バックアップファイルの内容を確かめて、もう一度お試しください。",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "settingsNotificationPromptDisabledPrompt": {
+    "message": "通知の許可ダイアログを表示しない",
+    "description": "Label of the setting that hides the notification permission prompt sites open"
+  },
+  "settingsNotificationPromptDisabledNote": {
+    "message": "サイトが通知の許可を求めるダイアログを出さないようにします。サイトには「回答なし」と見え、許可もブロックもしたことにはなりません。すでに許可したサイトの通知は届きます。",
+    "description": "Note under the setting that hides the notification permission prompt"
+  },
+  "listDesc_ublock_filters": {
+    "message": "広告やトラッカーなどに対応する、uBlock Origin 標準のフィルターリストです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "広告のブロック向けに広く使われているフィルターリストです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList と同じ開発元の、トラッカー向けフィルターリストです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe さんが公開している、広告やトラッカーのホスト名のリストです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "マルウェアやフィッシングなど、危険なサイトを対象にした uBlock Origin のフィルターです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "マルウェアの配布に使われた URL をまとめた、URLhaus のブロックリストです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "モバイル向けの広告を対象にした、AdGuard と uBlock Origin のフィルターです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "ウェブサイトからローカルネットワーク（LAN）内の機器へ接続しようとする通信を対象にします。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL に付いた追跡用のパラメーターを対象にした、AdGuard と uBlock Origin のフィルターです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList のうち、AI 関連のウィジェットを対象にした部分です。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Cookie の利用に同意を求めるバナーなどの通知を対象にします。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "ページの上に重なって表示される通知（オーバーレイ）を対象にします。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "SNS の共有ボタンなどのウィジェットを対象にします。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "チャットなどのウィジェットを対象にします。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "ほかの分類に入らない、ページ上の邪魔な要素を対象にします。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "通知の許可を求めるポップアップなどを対象にします。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo さんが管理する、AI 関連のブロックリストです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "試験中のフィルターを集めたリストです。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_alb_0": {
+    "message": "アルバニア語のサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ara_0": {
+    "message": "アラビア語のサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_bgr_0": {
+    "message": "ブルガリア語のサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_chn_0": {
+    "message": "中国語のサイトの広告や不要な要素を対象にします。AdGuard が作っています。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_cze_0": {
+    "message": "チェコ語・スロバキア語のサイトの広告や不要な要素を対象にします。EasyList をもとにしたリストです。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_deu_0": {
+    "message": "ドイツ語のサイトの広告や不要な要素を対象にします。EasyList をもとにしたリストです。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_est_0": {
+    "message": "エストニア語のサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_fin_0": {
+    "message": "フィンランド語のサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_fra_0": {
+    "message": "フランス語のサイトの広告や不要な要素を対象にします。AdGuard が作っています。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_grc_0": {
+    "message": "ギリシャ語のサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_hrv_0": {
+    "message": "クロアチア語・セルビア語のサイトの広告や不要な要素を対象にします。Dandelion Sprout が作っています。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_hun_0": {
+    "message": "ハンガリー語のサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_idn_0": {
+    "message": "インドネシア・マレーシアのサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ind_0": {
+    "message": "インド・スリランカ・ネパールのサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_irn_0": {
+    "message": "ペルシア語のサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_isl_0": {
+    "message": "アイスランド語のサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_isr_0": {
+    "message": "ヘブライ語のサイトの広告や不要な要素を対象にします。EasyList をもとにしたリストです。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ita_0": {
+    "message": "イタリア語のサイトの広告や不要な要素を対象にします。EasyList をもとにしたリストです。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_jpn_1": {
+    "message": "日本語のサイトの広告や不要な要素を対象にします。AdGuard が作っています。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_kor_1": {
+    "message": "韓国語のサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ltu_0": {
+    "message": "リトアニア語のサイトの広告や不要な要素を対象にします。EasyList をもとにしたリストです。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_lva_0": {
+    "message": "ラトビア語のサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_mkd_0": {
+    "message": "マケドニア語のサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_nld_0": {
+    "message": "オランダ語のサイトの広告や不要な要素を対象にします。AdGuard が作っています。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_nor_0": {
+    "message": "ノルウェー語・デンマーク語・アイスランド語のサイトの広告や不要な要素を対象にします。Dandelion Sprout が作っています。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_pol_0": {
+    "message": "ポーランド語のサイトの広告や不要な要素を対象にします。uBlock Origin 向けの公式のポーランド語フィルターです。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_pol_3": {
+    "message": "ポーランドの CERT Polska が警告している、フィッシングや詐欺などの危険なサイトのアドレスを対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_rou_1": {
+    "message": "ルーマニア・モルドバのサイトの広告や不要な要素を対象にします。Romanian Ad Block List の軽量版です。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_rus_0": {
+    "message": "ロシア語のサイトの広告や不要な要素を対象にします。ウクライナ・ウズベキスタン・カザフスタンのサイトも対象です。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_rus_1": {
+    "message": "ロシア語のサイトのアクセス解析カウンター（訪問者の統計用スクリプト）を対象にします。RU AdList への追加リストです。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_spa_0": {
+    "message": "スペイン語のサイトの広告や不要な要素を対象にします。EasyList をもとにしたリストです。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_spa_1": {
+    "message": "スペイン語・ポルトガル語のサイトの広告や不要な要素を対象にします。AdGuard が作っています。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_svn_0": {
+    "message": "スロベニア語のサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_swe_1": {
+    "message": "スウェーデン語のサイトの広告や不要な要素を対象にします。Frellwit が作っています。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_tha_0": {
+    "message": "タイ語のサイトの広告や不要な要素を対象にします。EasyList をもとにしたリストです。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_tur_0": {
+    "message": "トルコ語のサイトの広告や不要な要素を対象にします。AdGuard が作っています。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ukr_0": {
+    "message": "ウクライナ語のサイトの広告や不要な要素を対象にします。AdGuard が作っています。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_vie_1": {
+    "message": "ベトナム語のサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_adguard_generic": {
+    "message": "AdGuard 独自の広告フィルターです（EasyList 由来の部分は含みません）。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_adguard_search_ads": {
+    "message": "検索結果の中の広告と、サイトが自分のサービスを宣伝する表示を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_jpn_jpf_plus": {
+    "message": "日本語のサイト向けの追加のフィルターです。AdGuard Japanese と一緒に使います。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_jpn_mochi": {
+    "message": "日本語のサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_jpn_tamago": {
+    "message": "日本語のサイトの広告や不要な要素を対象にします。スマートフォンのブラウザー向けです。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_jpn_tofukko": {
+    "message": "日本語のサイトの広告や不要な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_jpn_kdroidwin": {
+    "message": "日本語のサイトの広告や不要な要素を対象にします。uBlock Origin 向けに作られています。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ublock_privacy": {
+    "message": "uBlock Origin 独自の、トラッカーやプライバシーの漏れを対象にするフィルターです。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ublock_unbreak": {
+    "message": "他のフィルターリストで表示が壊れるサイトを直すフィルターです。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ublock_quick_fixes": {
+    "message": "最近の広告や表示崩れの問題に、通常の更新を待たずに対応するフィルターです。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ublock_annoyances": {
+    "message": "Cookie の通知やオーバーレイなどの邪魔な表示を対象にする、uBlock Origin 独自のフィルターです。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ublock_cookies_adguard": {
+    "message": "Cookie の通知を対象にする uBlock Origin 独自のフィルターです。AdGuard のリストへの追加分です。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ublock_cookies_easylist": {
+    "message": "Cookie の通知を対象にする uBlock Origin 独自のフィルターです。EasyList のリストへの追加分です。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_adguard_cookies": {
+    "message": "Cookie の同意を求める通知を対象にします（AdGuard）。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_fanboy_cookiemonster": {
+    "message": "Cookie の同意を求める通知を対象にします（EasyList）。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_fanboy_thirdparty_social": {
+    "message": "他のサイトに埋め込まれた Facebook のボタン・ウィジェット・トラッカーを対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_adguard_popup_overlays": {
+    "message": "ページを覆うポップアップやオーバーレイを対象にします（AdGuard）。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_adguard_mobile_app_banners": {
+    "message": "スマートフォンのアプリのインストールを促すバナーを対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_adguard_other_annoyances": {
+    "message": "ほかの分類に当てはまらない邪魔な要素を対象にします（AdGuard）。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_adguard_widgets": {
+    "message": "チャットボックスなど、他のサービスのウィジェットを対象にします（AdGuard）。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_easylist_annoyances": {
+    "message": "ほかの分類に当てはまらない邪魔な要素を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_easylist_chat": {
+    "message": "チャットボックスなどのウィジェットを対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_fanboy_ai_suggestions": {
+    "message": "EasyList のうち、AI のウィジェットを対象にする部分です。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_easylist_newsletters": {
+    "message": "メールマガジンの購読を促す通知を対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_easylist_notifications": {
+    "message": "通知の許可を求めるポップアップを対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_dpollock_0": {
+    "message": "Dan Pollock が公開している、広告・トラッカー・マルウェアのサーバーのホスト名の一覧です。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_plowe_0": {
+    "message": "Peter Lowe が公開している、広告とトラッカーのホスト名の一覧です。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_urlhaus_1": {
+    "message": "マルウェアの配布に使われている URL の一覧（URLhaus）です。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_curben_phishing": {
+    "message": "フィッシングサイトのアドレスの一覧です（curben が作っています）。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ubol_tests": {
+    "message": "Purgis Lite の開発者向けのテスト用フィルターです。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_adguard_social": {
+    "message": "SNS のシェアボタンなどのウィジェットを対象にします（AdGuard）。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_fanboy_social": {
+    "message": "SNS のシェアボタンなどのウィジェットを対象にします（EasyList）。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listOverlapSmall": {
+    "message": "このリストの約 {{percent}}% は「{{name}}」にも含まれています。両方使っても効果はほとんど増えません。",
+    "description": "Warning under a filter list when most of its filters are also in another enabled list. {{name}} is the other list, {{percent}} the share"
+  },
+  "listOverlapLarge": {
+    "message": "このリストには「{{name}}」の約 {{percent}}% が含まれています。両方使っても効果はほとんど増えません。",
+    "description": "Warning under a filter list when most of its filters are also in another enabled list. {{name}} is the other list, {{percent}} the share"
+  },
+  "listDesc_adguard_tracking_protection": {
+    "message": "トラッカーやアクセス解析を対象にします（AdGuard）。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_legitimate_url_shortener": {
+    "message": "アドレス（URL）に付いた追跡用のパラメーターを取り除きます。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_dandelion_annoyances": {
+    "message": "ポップアップやお知らせなどの迷惑な要素を対象にします。Dandelion Sprout さんが公開しています。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_durablenapkin_scam": {
+    "message": "詐欺とされるサイトを対象にします。",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listsNoMatch": {
+    "message": "「{{query}}」に一致するフィルターリストはありません。",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "検索を解除",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

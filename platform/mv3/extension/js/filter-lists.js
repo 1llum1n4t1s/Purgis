@@ -31,16 +31,18 @@ import {
 } from './shared/list-tree.js';
 import { hashFromIterable, nodeFromTemplate } from './dashboard.js';
 import { i18n, i18n$ } from './i18n.js';
+import { notesFromOverlaps, overlapText } from './shared/list-overlap.js';
 import { sendMessage } from './ext.js';
 import { sortTreeEntries } from './shared/list-order.js';
 
 /******************************************************************************/
 
-// The one-line description of a stock list in the language of the display, or
-// ''. The message is named after the id of the list ('ublock-filters' is
-// 'listDesc_ublock_filters').
-const descriptionOf = rulesetId =>
-    i18n$(`listDesc_${rulesetId.replace(/[^A-Za-z0-9]/g, '_')}`);
+// The one-line description of a list in the language of the display, or ''. The
+// message is named after the key of the list in lower case ('ublock-filters' is
+// 'listDesc_ublock_filters'). The lists which are downloaded have a URL for an
+// id, so they carry their key as `descKey`.
+const descriptionOf = ruleset =>
+    i18n$(`listDesc_${(ruleset.descKey ?? ruleset.id).replace(/[^A-Za-z0-9]/g, '_').toLowerCase()}`);
 
 const rulesetMap = new Map();
 const visuallyEnabledRulesets = new Set();
@@ -87,6 +89,86 @@ function renderTotalRuleCounts() {
         note.textContent = atLimit
             ? i18n$('rulesetLimitReached').replace('{{count}}', renderNumber(max))
             : '';
+    }
+
+    renderUpdateButton();
+}
+
+/******************************************************************************/
+
+// Lists that are downloaded (imported ones and the ones offered with the stock
+// lists) can be fetched again at once. The button is there only where they can
+// be compiled, and works while one of them is on.
+function renderUpdateButton() {
+    const button = qs$('#updateListsButton');
+    if ( self.cachedRulesetData.supportsCompiledFilters !== true ) { return; }
+    button.hidden = false;
+    if ( dom.body.dataset.updatingLists === 'true' ) { return; }
+    const hasDownloaded = qs$(
+        '#lists .listEntry[data-role="leaf"]:is([data-imported], [data-downloadable]) > .detailbar input[type="checkbox"]:checked'
+    ) !== null;
+    button.disabled = hasDownloaded === false;
+}
+
+// The notes about a failure. They are in the page before they have a text, so
+// that the text is announced when it comes.
+function createNote(className) {
+    const note = document.createElement('p');
+    note.className = `groupNote ${className}`;
+    note.setAttribute('role', 'status');
+    note.hidden = true;
+    return note;
+}
+
+const listsNote = createNote('info');
+const importNote = createNote('warn');
+
+function showNote(note, text = '') {
+    note.textContent = text;
+    note.hidden = text === '';
+}
+
+// What went wrong with the rules, and how many were left out
+function showRulesResult(result) {
+    const lines = [];
+    if ( result?.error ) {
+        lines.push(result.error);
+    }
+    if ( result?.dropped ) {
+        lines.push(i18n$('dnrRulesDropped')
+            .replace('{{count}}', renderNumber(result.dropped))
+        );
+    }
+    dom.text('#dnrError', lines.join('\n'));
+}
+
+async function updateDownloadedLists() {
+    const button = qs$('#updateListsButton');
+    if ( button.disabled ) { return; }
+    button.disabled = true;
+    dom.body.dataset.updatingLists = 'true';
+    dom.cl.add(dom.body, 'committing');
+    showNote(listsNote);
+    try {
+        const response = await sendMessage({ what: 'updateImportedLists', force: true });
+        await renderFilterLists(true);
+        showRulesResult(response);
+        // The lists which failed keep the data downloaded before
+        let failed = response?.failed?.length;
+        if ( failed === undefined ) {
+            // The update as a whole failed: none of the lists was updated
+            const lists = await sendMessage({ what: 'getImportedLists' });
+            failed = lists?.filter(a => a.enabled).length || 1;
+        }
+        if ( failed !== 0 ) {
+            showNote(listsNote, i18n$('listsUpdateFailed')
+                .replace('{{count}}', renderNumber(failed))
+            );
+        }
+    } finally {
+        delete dom.body.dataset.updatingLists;
+        dom.cl.remove(dom.body, 'committing');
+        renderUpdateButton();
     }
 }
 
@@ -193,10 +275,9 @@ export async function renderFilterLists(incremental = false) {
         if ( ruleset.homeURL ) {
             dom.attr(qs$(listEntry, 'a.support'), 'href', ruleset.homeURL);
         }
-        // A one-line description of the stock lists, when there is one. The
-        // message is named after the id of the list ('ublock-filters' is
-        // 'listDesc_ublock_filters'); an imported list has none.
-        dom.text(qs$(listEntry, '.listdesc'), descriptionOf(ruleset.id));
+        // A one-line description of what the list filters, when there is one
+        // (an imported list of the user has none)
+        dom.text(qs$(listEntry, '.listdesc'), descriptionOf(ruleset));
         const isImported = ruleset.group === 'imported';
         dom.cl.toggle(listEntry, 'isDefault',
             ruleset.enabled === true && isImported === false &&
@@ -225,28 +306,31 @@ export async function renderFilterLists(incremental = false) {
 
     const createListEntry = (entryid, listDetails, depth) => {
         if ( listDetails.lists === undefined ) {
-            const listEntry = qs$(`[data-role="leaf"][data-rulesetid="${entryid}"]`);
+            // The id of an imported list is its URL, which may hold quotes
+            const listEntry = qs$(`[data-role="leaf"][data-rulesetid="${CSS.escape(entryid)}"]`);
             if ( listEntry !== null ) { return listEntry; }
             return nodeFromTemplate('listEntryLeaf', '.listEntry');
         }
         if ( depth !== 0 ) {
-            const listEntry = qs$(`[data-role="node"][data-nodeid="${entryid}"]`);
+            const listEntry = qs$(`[data-role="node"][data-nodeid="${CSS.escape(entryid)}"]`);
             if ( listEntry !== null ) { return listEntry; }
             return nodeFromTemplate('listEntryNode', '.listEntry');
         }
-        const listEntry = qs$(`[data-role="rootnode"][data-nodeid="${entryid}"]`);
+        const listEntry = qs$(`[data-role="rootnode"][data-nodeid="${CSS.escape(entryid)}"]`);
         if ( listEntry !== null ) { return listEntry; }
         return nodeFromTemplate('listEntryRoot', '.listEntry');
     };
 
     const createListEntries = (parentkey, listTree, depth = 0) => {
         const treeEntries = Object.entries(listTree);
-        const listEntries = qs$(`#lists .listEntry[data-nodeid="${parentkey}"] > .listEntries`) ||
+        const listEntries = qs$(`#lists .listEntry[data-nodeid="${CSS.escape(parentkey)}"] > .listEntries`) ||
             qs$('#lists > .listEntries') ||
             nodeFromTemplate('listEntries', '.listEntries');
         sortTreeEntries(treeEntries, parentkey, depth);
+        const orderedEntries = [];
         for ( const [ listid, listDetails ] of treeEntries ) {
             const listEntry = createListEntry(listid, listDetails, depth);
+            orderedEntries.push(listEntry);
             beforeListEntries.delete(listEntry);
             const newEntry = listEntry.parentElement === null;
             if ( listDetails.lists === undefined ) {
@@ -271,6 +355,14 @@ export async function renderFilterLists(incremental = false) {
                 listEntries.append(listEntry);
             }
         }
+        // The entries of an earlier render stay where they are, so a list that
+        // appears later (an imported one, say) would end up last: put every
+        // entry in its sorted place, moving only the ones out of place
+        orderedEntries.forEach((listEntry, i) => {
+            const current = listEntries.children[i];
+            if ( current === listEntry ) { return; }
+            listEntries.insertBefore(listEntry, current ?? null);
+        });
         return listEntries;
     };
 
@@ -304,7 +396,7 @@ export async function renderFilterLists(incremental = false) {
         ], [
             'misc',
             rulesetDetails.filter(ruleset =>
-                ruleset.group === undefined &&
+                (ruleset.group === undefined || ruleset.group === 'multipurpose') &&
                 typeof ruleset.lang !== 'string'
             ),
         ], [
@@ -360,6 +452,25 @@ export async function renderFilterLists(incremental = false) {
     }
 
     renderTotalRuleCounts();
+    renderOverlaps();
+}
+
+/******************************************************************************/
+
+// Marks the enabled lists whose content mostly is in another enabled list. The
+// answer comes after the lists are shown, and only the last request counts.
+async function renderOverlaps() {
+    const token = renderOverlaps.token = (renderOverlaps.token ?? 0) + 1;
+    const overlaps = await sendMessage({ what: 'getListOverlaps' });
+    if ( token !== renderOverlaps.token ) { return; }
+    const notes = notesFromOverlaps(Array.isArray(overlaps) ? overlaps : []);
+    for ( const listEntry of qsa$('#lists [data-role="leaf"][data-rulesetid]') ) {
+        const note = notes.get(listEntry.dataset.rulesetid);
+        const other = note && rulesetMap.get(note.other);
+        const text = other ? overlapText(note, other.name, i18n$) : '';
+        dom.text(qs$(listEntry, '.listoverlap'), text);
+        dom.cl.toggle(listEntry, 'overlapping', text !== '');
+    }
 }
 
 /******************************************************************************/
@@ -385,7 +496,7 @@ const searchFilterLists = ( ) => {
                 listEntry.dataset.nodeid,
                 rulesetDetails.group || '',
                 rulesetDetails.tags || '',
-                descriptionOf(rulesetid),
+                descriptionOf(rulesetDetails),
             ].join(' ').trim();
             perListHaystack.set(rulesetDetails, haystack);
         }
@@ -448,11 +559,11 @@ const applyEnabledRulesets = (( ) => {
             if ( final ) {
                 msg.toRemove = toRemove;
             }
-            const result = await sendMessage(msg);
-            dom.text('#dnrError', result?.error || '');
+            showRulesResult(await sendMessage(msg));
         }
 
         dom.cl.remove(dom.body, 'committing');
+        if ( modified ) { renderOverlaps(); }
     };
 
     let timer;
@@ -491,20 +602,47 @@ function toggleImportForm(show) {
     if ( show ) {
         qs$(form, 'input[type="url"]').focus();
     } else {
+        showInvalidURL(false);
         // The focus was inside the form: bring it back to the button
         qs$('#addListButton').focus();
     }
 }
 
+function showInvalidURL(invalid) {
+    showNote(importNote, invalid ? i18n$('listImportInvalidURL') : '');
+    dom.attr('.importRulesetURL input[type="url"]', 'aria-invalid', invalid ? 'true' : null);
+}
+
+// The answer to the import says nothing of the download: a list which was never
+// downloaded has no update time
+async function isListLoaded(url) {
+    const lists = await sendMessage({ what: 'getImportedLists' });
+    const list = lists?.find(a => a.id === url);
+    if ( list === undefined ) { return false; }
+    if ( self.cachedRulesetData.supportsCompiledFilters !== true ) { return true; }
+    return list.time.updated !== 0;
+}
+
 async function importFromInput() {
     const input = qs$('.importRulesetURL input[type="url"]');
     const url = input.value;
-    if ( isListURL(url) === false ) { return; }
+    if ( isListURL(url) === false ) {
+        showInvalidURL(true);
+        input.focus();
+        return;
+    }
+    showInvalidURL(false);
+    showNote(listsNote);
     dom.cl.add(dom.body, 'committing');
-    await sendMessage({ what: 'importFilterList', url });
+    const response = await sendMessage({ what: 'importFilterList', url });
     toggleImportForm(false);
     input.value = '';
+    showRulesResult(response);
+    const loaded = await isListLoaded(url);
     dom.cl.remove(dom.body, 'committing');
+    if ( loaded === false ) {
+        showNote(listsNote, i18n$('listImportFailed'));
+    }
 }
 
 function removeImportedList(ev) {
@@ -536,6 +674,9 @@ function unremoveImportedList(ev) {
 async function start() {
     await renderFilterLists();
 
+    qs$('#lists').before(listsNote);
+    qs$('#importRulesetURL').append(importNote);
+
     dom.on('#findInLists', 'input', searchFilterLists);
     dom.on('#lists', 'change', '.listEntry input[type="checkbox"]', ev => {
         const input = ev.target;
@@ -560,6 +701,7 @@ async function start() {
     dom.on('section[data-pane="rulesets"] button:has([data-i18n="addButton"])', 'click',
         ( ) => { importFromInput(); }
     );
+    dom.on('#updateListsButton', 'click', ( ) => { updateDownloadedLists(); });
     dom.on('#addListButton', 'click',
         ( ) => { toggleImportForm(qs$('#importRulesetURL').hidden); }
     );
@@ -568,6 +710,17 @@ async function start() {
         if ( ev.key !== 'Escape' ) { return; }
         ev.preventDefault();
         toggleImportForm(false);
+    });
+    // The add button is not shown for what the browser holds to be no URL:
+    // Enter tells why
+    dom.on('#importRulesetURL input[type="url"]', 'keydown', ev => {
+        if ( ev.key !== 'Enter' || ev.repeat || ev.isComposing ) { return; }
+        ev.preventDefault();
+        if ( dom.cl.has(dom.body, 'committing') ) { return; }
+        importFromInput();
+    });
+    dom.on('#importRulesetURL input[type="url"]', 'input', ( ) => {
+        showInvalidURL(false);
     });
     dom.on('#lists', 'click', '[data-role="leaf"][data-imported] .doRemove',
         removeImportedList

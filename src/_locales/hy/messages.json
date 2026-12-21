@@ -1679,6 +1679,86 @@
     "message": "Վերականգնելիս սխալ տեղի ունեցավ, և կարգավորումները փոխարինվեցին միայն մասամբ։ Purgis-ը մի քանի վայրկյանից կվերագործարկվի։ Ստուգեք պահուստային նիշքը և կրկին փորձեք։",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "uBlock Origin-ի ստանդարտ ցանկը գովազդի, հետագծիչների և այլնի համար։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Գովազդն արգելափակելու լայնորեն կիրառվող ցանկ։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Հետագծիչների ցանկ՝ EasyList-ի հեղինակներից։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe-ի հրապարակած գովազդի և հետագծիչների հոսթերի անունների ցանկ։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin-ի զտիչներ վտանգավոր կայքերի համար, ինչպիսիք են չարամիտ ծրագրերն ու ֆիշինգը։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhaus-ի արգելափակման ցանկ՝ չարամիտ ծրագրեր տարածելու համար օգտագործվող URL-ների։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard-ի և uBlock Origin-ի զտիչներ շարժական սարքերի գովազդի համար։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Թիրախավորում է կայքերից ձեր տեղական ցանցի (LAN) սարքերին կատարվող միացումները։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard-ի և uBlock Origin-ի զտիչներ URL-ներում հետագծման պարամետրերի համար։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList-ի այն հատվածը, որը թիրախավորում է արհեստական բանականության վիջեթները։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Թիրախավորում է քուքիների համաձայնություն խնդրող ծանուցումները։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Թիրախավորում է էջը ծածկող ծանուցումները (վերադիր շերտեր)։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Թիրախավորում է վիջեթներ, օրինակ՝ սոցիալական ցանցերի կիսվելու կոճակները։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Թիրախավորում է վիջեթներ, օրինակ՝ զրույցի տուփերը։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Թիրախավորում է այլ նյարդայնացնող տարրեր, որոնք այլ կարգի չեն պատկանում։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Թիրախավորում է ծանուցումներ ուղարկելու թույլտվություն խնդրող ելնող լուսամուտները։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Արհեստական բանականության հետ կապված արգելափակման ցանկ, որը վարում է Stevo-ն։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Դեռ փորձարկվող զտիչների ցանկ։",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "«{{query}}» հարցմանը համապատասխանող զտիչների ցանկ չկա։",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Մաքրել որոնումը",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

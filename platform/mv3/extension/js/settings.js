@@ -99,6 +99,11 @@ function renderWidgets() {
         input.checked = data.popupBlockMode;
     }
 
+    {
+        const input = qs$('#notificationPromptDisabled input[type="checkbox"]');
+        input.checked = data.notificationPromptDisabled === true;
+    }
+
     renderAdminLockedSettings();
 
     {
@@ -236,10 +241,41 @@ function showBackupNote(text = '') {
     note.hidden = text === '';
 }
 
-// A backup made by backupToObject() always has the version of the extension
-const isBackupData = data =>
-    data instanceof Object && Array.isArray(data) === false &&
-    typeof data.version === 'string';
+const isPlainObject = a => a instanceof Object && Array.isArray(a) === false;
+const isBoolean = a => typeof a === 'boolean';
+const isString = a => typeof a === 'string';
+const isStringArray = a => Array.isArray(a) && a.every(isString);
+
+// The keys backupToObject() writes (and `cosmeticFilters`, found in older
+// backups of uBO Lite), each with the shape restoreFromObject() reads
+const backupShape = {
+    autoReload: isBoolean,
+    developerMode: isBoolean,
+    popupBlockMode: isBoolean,
+    notificationPromptDisabled: isBoolean,
+    showBlockedCount: isBoolean,
+    strictBlockMode: isBoolean,
+    rulesets: isStringArray,
+    filteringModes: a => isPlainObject(a) && Object.values(a).every(isStringArray),
+    customFilters: a => Array.isArray(a) && a.every(entry =>
+        Array.isArray(entry) && isString(entry[0]) && isStringArray(entry[1])
+    ),
+    cosmeticFilters: isStringArray,
+    sandboxFilters: isStringArray,
+    dnrRules: isStringArray,
+};
+
+// Restoring replaces the settings one after the other: the whole file is checked
+// first. A backup of Purgis (MV2) also has a version, but none of the above.
+const isBackupData = data => {
+    if ( isPlainObject(data) === false ) { return false; }
+    if ( isString(data.version) === false ) { return false; }
+    const mv2Keys = [ 'userSettings', 'selectedFilterLists', 'timeStamp' ];
+    if ( mv2Keys.some(key => Object.hasOwn(data, key)) ) { return false; }
+    return Object.entries(backupShape).every(([ key, isValid ]) =>
+        Object.hasOwn(data, key) === false || isValid(data[key])
+    );
+};
 
 async function restoreSettings(file) {
     showBackupNote();
@@ -269,8 +305,14 @@ async function restoreSettings(file) {
 }
 
 async function resetSettings() {
-    const api = await import('./backup-restore.js');
-    await api.restoreFromObject({});
+    showBackupNote();
+    try {
+        const api = await import('./backup-restore.js');
+        await api.restoreFromObject({});
+    } catch(reason) {
+        console.error(reason);
+        showBackupNote(i18n.getMessage('restoreFailed'));
+    }
 }
 
 bindBackupCard(qs$('section[data-pane="settings"] .backupCard'), {
@@ -289,6 +331,7 @@ const switchMessages = {
     '#showBlockedCount': 'setShowBlockedCount',
     '#strictBlockMode': 'setStrictBlockMode',
     '#popupBlockMode': 'setPopupBlockMode',
+    '#notificationPromptDisabled': 'setNotificationPromptDisabled',
 };
 for ( const [ selector, what ] of Object.entries(switchMessages) ) {
     dom.on(`${selector} input[type="checkbox"]`, 'change', ev => {
@@ -316,6 +359,7 @@ const widgetKeys = [
     'showBlockedCount',
     'strictBlockMode',
     'popupBlockMode',
+    'notificationPromptDisabled',
     'developerMode',
 ];
 

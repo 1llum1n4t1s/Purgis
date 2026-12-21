@@ -8,7 +8,8 @@
 //   bun tools/mv3-locales.mjs build <出力先の _locales フォルダー>
 //   bun tools/mv3-locales.mjs prune
 //
-// prune は MV3 側から共有キーを取り除く。tools/import-crowdin.sh が上流の全文言で上書きしたあとに使う。
+// prune は MV3 側から共有キーを取り除く。tools/import-crowdin.sh は上流にあって無いキーを足すので、
+// MV3 側に無い共有キーも足される。その後に使う。
 
 import fs from 'node:fs/promises';
 import path from 'node:path';

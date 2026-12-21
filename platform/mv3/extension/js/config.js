@@ -34,6 +34,7 @@ export const rulesetConfig = {
     showBlockedCount: true,
     strictBlockMode: webextFlavor !== 'safari',
     popupBlockMode: true,
+    notificationPromptDisabled: false,
     developerMode: false,
     hasBroadHostPermissions: true,
 };
@@ -74,12 +75,17 @@ async function _saveRulesetConfig() {
 
 /******************************************************************************/
 
+// A failure is reported to the caller only, the next operations still run
+function queueOp(op) {
+    const result = pendingOpPromise.then(op);
+    pendingOpPromise = result.catch(( ) => { });
+    return result;
+}
+
 export function loadRulesetConfig() {
-    pendingOpPromise = pendingOpPromise.then(_loadRulesetConfig);
-    return pendingOpPromise;
+    return queueOp(_loadRulesetConfig);
 }
 
 export function saveRulesetConfig() {
-    pendingOpPromise = pendingOpPromise.then(_saveRulesetConfig);
-    return pendingOpPromise;
+    return queueOp(_saveRulesetConfig);
 }

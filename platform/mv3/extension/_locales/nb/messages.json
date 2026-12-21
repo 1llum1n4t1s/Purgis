@@ -435,14 +435,6 @@
     "message": "La til {{count}} filtre.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Ingen filterlister samsvarer med «{{query}}».",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Tøm søket",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "ingen filtrering (ingenting blokkeres)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "komplett (skjuler også generelle annonseplasser)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "Standardlisten til uBlock Origin for annonser, sporere og mer.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "En mye brukt liste for å blokkere annonser.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "En liste for sporere, fra skaperne av EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "En liste over vertsnavn for annonser og sporere, utgitt av Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "uBlock Origin-filtre for farlige nettsteder, som skadevare og phishing.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "URLhaus sin blokkeringsliste over URL-er som brukes til å spre skadevare.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "AdGuard- og uBlock Origin-filtre for annonser på mobile enheter.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Retter seg mot tilkoblinger fra nettsteder til enheter på ditt lokale nettverk (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "AdGuard- og uBlock Origin-filtre for sporingsparametere i URL-er.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "Den delen av EasyList som retter seg mot KI-moduler.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Retter seg mot varsler som ber om samtykke til informasjonskapsler.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Retter seg mot varsler som dekker siden (overlegg).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Retter seg mot moduler som delingsknapper for sosiale medier.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Retter seg mot moduler som chatbokser.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Retter seg mot andre irriterende elementer som ikke passer i noen annen kategori.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Retter seg mot popup-vinduer som ber om tillatelse til å sende varsler.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "En blokkeringsliste knyttet til KI, vedlikeholdt av Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "En liste over filtre som fortsatt testes.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Slå kommentar av eller på",

@@ -435,14 +435,6 @@
     "message": "נוספו {{count}} מסננים.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "אין רשימות מסננים התואמות ל-“{{query}}”.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "נקה חיפוש",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "ללא סינון (שום דבר לא נחסם)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "מלא (מסתיר גם משבצות פרסום גנריות)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "הרשימה הרגילה של uBlock Origin לפרסומות, גורמי מעקב ועוד.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "רשימה בשימוש נרחב לחסימת פרסומות.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "רשימה לגורמי מעקב, מיוצרי EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "רשימת שמות מארחים של פרסומות וגורמי מעקב שמפרסם Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "מסנני uBlock Origin לאתרים מסוכנים כמו תוכנות זדוניות והונאות דיוג.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "רשימת חסימה של URLhaus לכתובות המשמשות להפצת תוכנות זדוניות.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "מסנני AdGuard ו-uBlock Origin לפרסומות במכשירים ניידים.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "מכוון לחיבורים מאתרים למכשירים ברשת המקומית שלך (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "מסנני AdGuard ו-uBlock Origin לפרמטרי מעקב בכתובות URL.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "החלק ב-EasyList שמכוון לווידג׳טים של בינה מלאכותית.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "מכוון להודעות המבקשות הסכמה לעוגיות.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "מכוון להודעות המכסות את הדף (שכבות-על).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "מכוון לווידג׳טים כמו כפתורי שיתוף ברשתות חברתיות.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "מכוון לווידג׳טים כמו תיבות צ׳אט.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "מכוון לאלמנטים מטרידים אחרים שאינם שייכים לקטגוריה אחרת.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "מכוון לחלונות קופצים המבקשים הרשאה לשלוח התראות.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "רשימת חסימה הקשורה לבינה מלאכותית, בתחזוקת Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "רשימת מסננים שעדיין נמצאים בבדיקה.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "הפעל או כבה הערה",

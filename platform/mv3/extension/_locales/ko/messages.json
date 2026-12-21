@@ -435,14 +435,6 @@
     "message": "필터 {{count}}개를 추가했습니다.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "“{{query}}”와(과) 일치하는 필터 목록이 없습니다.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "검색 지우기",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "필터링 없음 (아무것도 차단하지 않음)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "완전 (일반 광고 영역도 숨김)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "광고, 추적기 등을 위한 uBlock Origin 표준 목록입니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "광고 차단에 널리 쓰이는 목록입니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "EasyList 제작진이 만든 추적기 목록입니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Peter Lowe가 공개하는 광고 및 추적기 호스트 이름 목록입니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "멀웨어, 피싱 등 위험한 사이트를 위한 uBlock Origin 필터입니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "멀웨어 배포에 쓰이는 URL의 URLhaus 차단 목록입니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "모바일 기기의 광고를 위한 AdGuard 및 uBlock Origin 필터입니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "웹사이트에서 로컬 네트워크(LAN)의 기기로 향하는 연결을 대상으로 합니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "URL의 추적 매개변수를 위한 AdGuard 및 uBlock Origin 필터입니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "AI 위젯을 대상으로 하는 EasyList의 일부입니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "쿠키 동의를 요구하는 알림을 대상으로 합니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "페이지를 덮는 알림(오버레이)을 대상으로 합니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "소셜 미디어 공유 버튼 같은 위젯을 대상으로 합니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "채팅 상자 같은 위젯을 대상으로 합니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "다른 분류에 속하지 않는 기타 성가신 요소를 대상으로 합니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "알림 전송 권한을 요청하는 팝업을 대상으로 합니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Stevo가 관리하는 AI 관련 차단 목록입니다.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "아직 테스트 중인 필터 목록입니다.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "주석 전환",

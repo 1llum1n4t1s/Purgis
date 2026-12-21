@@ -53,6 +53,9 @@ export async function backupToObject(currentConfig) {
     if ( currentConfig.popupBlockMode !== defaultConfig.popupBlockMode ) {
         out.popupBlockMode = currentConfig.popupBlockMode;
     }
+    if ( currentConfig.notificationPromptDisabled !== defaultConfig.notificationPromptDisabled ) {
+        out.notificationPromptDisabled = currentConfig.notificationPromptDisabled;
+    }
     if ( currentConfig.showBlockedCount !== defaultConfig.showBlockedCount ) {
         out.showBlockedCount = currentConfig.showBlockedCount;
     }
@@ -90,31 +93,45 @@ export async function backupToObject(currentConfig) {
 /******************************************************************************/
 
 export async function restoreFromObject(targetConfig) {
+    // The background answers { error } when it failed: the other settings are
+    // still restored, then the failure is reported
+    const errors = [];
+    const send = async msg => {
+        const response = await sendMessage(msg);
+        if ( response?.error ) { errors.push(response.error); }
+    };
+
     const defaultConfig = await sendMessage({ what: 'getDefaultConfig' });
 
-    await sendMessage({
+    await send({
         what: 'setAutoReload',
         state: targetConfig.autoReload ?? defaultConfig.autoReload
     });
 
-    await sendMessage({
+    await send({
         what: 'setShowBlockedCount',
         state: targetConfig.showBlockedCount ?? defaultConfig.showBlockedCount
     });
 
-    await sendMessage({
+    await send({
         what: 'setDeveloperMode',
         state: targetConfig.developerMode ?? defaultConfig.developerMode
     });
 
-    await sendMessage({
+    await send({
         what: 'setStrictBlockMode',
         state: targetConfig.strictBlockMode ?? defaultConfig.strictBlockMode
     });
 
-    await sendMessage({
+    await send({
         what: 'setPopupBlockMode',
         state: targetConfig.popupBlockMode ?? defaultConfig.popupBlockMode
+    });
+
+    await send({
+        what: 'setNotificationPromptDisabled',
+        state: targetConfig.notificationPromptDisabled ??
+            defaultConfig.notificationPromptDisabled
     });
 
     const enabledRulesets = defaultConfig.rulesets;
@@ -144,17 +161,17 @@ export async function restoreFromObject(targetConfig) {
     if ( importedListsToAdd.length ) {
         await addImportedLists(importedListsToAdd);
     }
-    await sendMessage({
+    await send({
         what: 'applyRulesets',
         enabledRulesets: Array.from(enabledRulesets),
     });
 
-    await sendMessage({
+    await send({
         what: 'setFilteringModeDetails',
         modes: targetConfig.filteringModes ?? defaultConfig.filteringModes,
     });
 
-    await sendMessage({ what: 'removeAllCustomFilters', hostname: '*' });
+    await send({ what: 'removeAllCustomFilters', hostname: '*' });
     const cosmeticFilters = targetConfig.cosmeticFilters;
     if ( Array.isArray(cosmeticFilters) ) {
         const hostnameMap = new Map();
@@ -172,7 +189,7 @@ export async function restoreFromObject(targetConfig) {
             selectors.push(selector);
         }
         if ( hostnameMap.size !== 0 ) {
-            await sendMessage({ what: 'addManyCustomFilters',
+            await send({ what: 'addManyCustomFilters',
                 entries: Array.from(hostnameMap),
             });
         }
@@ -193,14 +210,14 @@ export async function restoreFromObject(targetConfig) {
         }
     }
     if ( customFilters.length ) {
-        await sendMessage({ what: 'addManyCustomFilters',
+        await send({ what: 'addManyCustomFilters',
             entries: customFilters,
         });
     }
     if ( targetConfig.sandboxFilters ) {
         sandboxFilters.push('', targetConfig.sandboxFilters.join('\n'));
     }
-    await sendMessage({ what: 'setSandboxFilters',
+    await send({ what: 'setSandboxFilters',
         text: sandboxFilters.join('\n'),
     });
 
@@ -210,6 +227,9 @@ export async function restoreFromObject(targetConfig) {
     } else {
         await localRemove('userDnrRules');
     }
-    await sendMessage({ what: 'updateUserDnrRules' });
+    await send({ what: 'updateUserDnrRules' });
 
+    if ( errors.length !== 0 ) {
+        throw new Error(errors.join('\n'));
+    }
 }

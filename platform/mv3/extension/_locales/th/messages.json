@@ -435,14 +435,6 @@
     "message": "เพิ่มตัวกรอง {{count}} รายการแล้ว",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "ไม่พบรายการตัวกรองที่ตรงกับ “{{query}}”",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "ล้างการค้นหา",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "ไม่มีการกรอง (ไม่บล็อกอะไรเลย)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "สมบูรณ์ (ซ่อนช่องโฆษณาทั่วไปด้วย)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "รายการมาตรฐานของ uBlock Origin สำหรับโฆษณา ตัวติดตาม และอื่น ๆ",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "รายการที่ใช้กันอย่างแพร่หลายสำหรับบล็อกโฆษณา",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "รายการสำหรับตัวติดตาม จากผู้จัดทำ EasyList",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "รายการชื่อโฮสต์ของโฆษณาและตัวติดตามที่เผยแพร่โดย Peter Lowe",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "ตัวกรองของ uBlock Origin สำหรับเว็บไซต์อันตราย เช่น มัลแวร์และฟิชชิง",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "รายการบล็อก URL ของ URLhaus ที่ใช้แพร่กระจายมัลแวร์",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "ตัวกรองของ AdGuard และ uBlock Origin สำหรับโฆษณาบนอุปกรณ์เคลื่อนที่",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "มุ่งเป้าไปที่การเชื่อมต่อจากเว็บไซต์ไปยังอุปกรณ์ในเครือข่ายภายในของคุณ (LAN)",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "ตัวกรองของ AdGuard และ uBlock Origin สำหรับพารามิเตอร์ติดตามใน URL",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "ส่วนของ EasyList ที่มุ่งเป้าไปที่วิดเจ็ต AI",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "มุ่งเป้าไปที่ประกาศที่ขอความยินยอมในการใช้คุกกี้",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "มุ่งเป้าไปที่ประกาศที่บดบังหน้าเว็บ (โอเวอร์เลย์)",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "มุ่งเป้าไปที่วิดเจ็ต เช่น ปุ่มแชร์โซเชียลมีเดีย",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "มุ่งเป้าไปที่วิดเจ็ต เช่น กล่องแชต",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "มุ่งเป้าไปที่องค์ประกอบที่น่ารำคาญอื่น ๆ ซึ่งไม่เข้าหมวดใดเลย",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "มุ่งเป้าไปที่ป๊อปอัปที่ขอสิทธิ์ส่งการแจ้งเตือน",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "รายการบล็อกที่เกี่ยวกับ AI ดูแลโดย Stevo",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "รายการตัวกรองที่ยังอยู่ระหว่างการทดสอบ",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "สลับความคิดเห็น",

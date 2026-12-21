@@ -435,14 +435,6 @@
     "message": "{{count}} ਫਿਲਟਰ ਜੋੜੇ ਗਏ।",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "“{{query}}” ਨਾਲ ਕੋਈ ਫਿਲਟਰ ਸੂਚੀ ਮੇਲ ਨਹੀਂ ਖਾਂਦੀ।",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "ਖੋਜ ਸਾਫ਼ ਕਰੋ",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "ਕੋਈ ਫਿਲਟਰ ਨਹੀਂ (ਕਿਸੇ ਉੱਤੇ ਪਾਬੰਦੀ ਨਹੀਂ)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "ਪੂਰਾ (ਆਮ ਇਸ਼ਤਿਹਾਰੀ ਥਾਵਾਂ ਵੀ ਲੁਕਾਉਂਦਾ ਹੈ)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "ਇਸ਼ਤਿਹਾਰਾਂ, ਟਰੈਕਰਾਂ ਅਤੇ ਹੋਰ ਚੀਜ਼ਾਂ ਲਈ uBlock Origin ਦੀ ਮਿਆਰੀ ਸੂਚੀ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "ਇਸ਼ਤਿਹਾਰਾਂ ਉੱਤੇ ਪਾਬੰਦੀ ਲਾਉਣ ਲਈ ਵਿਆਪਕ ਤੌਰ ਉੱਤੇ ਵਰਤੀ ਜਾਂਦੀ ਸੂਚੀ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "EasyList ਦੇ ਨਿਰਮਾਤਾਵਾਂ ਵੱਲੋਂ ਟਰੈਕਰਾਂ ਲਈ ਸੂਚੀ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Peter Lowe ਵੱਲੋਂ ਪ੍ਰਕਾਸ਼ਿਤ ਇਸ਼ਤਿਹਾਰ ਅਤੇ ਟਰੈਕਰ ਹੋਸਟ-ਨਾਵਾਂ ਦੀ ਸੂਚੀ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "ਮਾਲਵੇਅਰ ਅਤੇ ਫਿਸ਼ਿੰਗ ਵਰਗੀਆਂ ਖਤਰਨਾਕ ਸਾਈਟਾਂ ਲਈ uBlock Origin ਦੇ ਫਿਲਟਰ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "ਮਾਲਵੇਅਰ ਵੰਡਣ ਲਈ ਵਰਤੇ ਜਾਂਦੇ URL ਦੀ URLhaus ਪਾਬੰਦੀ ਸੂਚੀ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "ਮੋਬਾਈਲ ਡਿਵਾਈਸਾਂ ਉੱਤੇ ਇਸ਼ਤਿਹਾਰਾਂ ਲਈ AdGuard ਅਤੇ uBlock Origin ਦੇ ਫਿਲਟਰ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "ਵੈੱਬਸਾਈਟਾਂ ਤੋਂ ਤੁਹਾਡੇ ਲੋਕਲ ਨੈੱਟਵਰਕ (LAN) ਦੇ ਡਿਵਾਈਸਾਂ ਵੱਲ ਕਨੈਕਸ਼ਨਾਂ ਨੂੰ ਨਿਸ਼ਾਨਾ ਬਣਾਉਂਦੀ ਹੈ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "URL ਵਿਚਲੇ ਟਰੈਕਿੰਗ ਪੈਰਾਮੀਟਰਾਂ ਲਈ AdGuard ਅਤੇ uBlock Origin ਦੇ ਫਿਲਟਰ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "EasyList ਦਾ ਉਹ ਹਿੱਸਾ ਜੋ AI ਵਿਜੇਟਾਂ ਨੂੰ ਨਿਸ਼ਾਨਾ ਬਣਾਉਂਦਾ ਹੈ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "ਕੂਕੀਜ਼ ਲਈ ਸਹਿਮਤੀ ਮੰਗਣ ਵਾਲੀਆਂ ਸੂਚਨਾਵਾਂ ਨੂੰ ਨਿਸ਼ਾਨਾ ਬਣਾਉਂਦੀ ਹੈ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "ਸਫ਼ੇ ਨੂੰ ਢੱਕਣ ਵਾਲੀਆਂ ਸੂਚਨਾਵਾਂ (ਓਵਰਲੇ) ਨੂੰ ਨਿਸ਼ਾਨਾ ਬਣਾਉਂਦੀ ਹੈ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "ਸੋਸ਼ਲ ਮੀਡੀਆ ਸਾਂਝਾ ਕਰਨ ਵਾਲੇ ਬਟਨਾਂ ਵਰਗੇ ਵਿਜੇਟਾਂ ਨੂੰ ਨਿਸ਼ਾਨਾ ਬਣਾਉਂਦੀ ਹੈ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "ਚੈਟ ਬਾਕਸਾਂ ਵਰਗੇ ਵਿਜੇਟਾਂ ਨੂੰ ਨਿਸ਼ਾਨਾ ਬਣਾਉਂਦੀ ਹੈ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "ਹੋਰ ਤੰਗ ਕਰਨ ਵਾਲੇ ਤੱਤਾਂ ਨੂੰ ਨਿਸ਼ਾਨਾ ਬਣਾਉਂਦੀ ਹੈ ਜੋ ਕਿਸੇ ਹੋਰ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਨਹੀਂ ਬੈਠਦੇ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "ਸੂਚਨਾਵਾਂ ਭੇਜਣ ਦੀ ਇਜਾਜ਼ਤ ਮੰਗਣ ਵਾਲੇ ਪੌਪ-ਅੱਪ ਨੂੰ ਨਿਸ਼ਾਨਾ ਬਣਾਉਂਦੀ ਹੈ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Stevo ਵੱਲੋਂ ਸੰਭਾਲੀ ਜਾਂਦੀ AI ਨਾਲ ਸੰਬੰਧਿਤ ਪਾਬੰਦੀ ਸੂਚੀ।",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "ਫਿਲਟਰਾਂ ਦੀ ਸੂਚੀ ਜਿਨ੍ਹਾਂ ਨੂੰ ਹਾਲੇ ਪਰਖਿਆ ਜਾ ਰਿਹਾ ਹੈ।",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "ਟਿੱਪਣੀ ਚਾਲੂ/ਬੰਦ ਕਰੋ",

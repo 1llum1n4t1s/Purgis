@@ -1679,6 +1679,86 @@
     "message": "वापस लाते समय कुछ गड़बड़ हो गई और सेटिंग सिर्फ़ आंशिक रूप से बदली गईं। Purgis कुछ सेकंड में फिर से शुरू होगा। बैकअप फ़ाइल जाँचें और दोबारा कोशिश करें।",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "विज्ञापन, ट्रैकर और अन्य के लिए uBlock Origin की मानक सूची।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "विज्ञापन ब्लॉक करने के लिए व्यापक रूप से इस्तेमाल होने वाली सूची।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "ट्रैकर के लिए एक सूची, EasyList बनाने वालों की ओर से।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe द्वारा प्रकाशित विज्ञापन और ट्रैकर होस्ट नामों की सूची।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "मैलवेयर और फ़िशिंग जैसी खतरनाक साइटों के लिए uBlock Origin फ़िल्टर।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "मैलवेयर फैलाने में इस्तेमाल होने वाले URL की URLhaus ब्लॉकलिस्ट।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "मोबाइल डिवाइस पर विज्ञापनों के लिए AdGuard और uBlock Origin फ़िल्टर।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "वेबसाइटों से आपके लोकल नेटवर्क (LAN) के डिवाइसों तक होने वाले कनेक्शन को निशाना बनाती है।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL में ट्रैकिंग पैरामीटर के लिए AdGuard और uBlock Origin फ़िल्टर।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList का वह हिस्सा जो AI विजेट को निशाना बनाता है।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "कुकी की सहमति माँगने वाली सूचनाओं को निशाना बनाती है।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "पेज को ढकने वाली सूचनाओं (ओवरले) को निशाना बनाती है।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "सोशल मीडिया शेयर बटन जैसे विजेट को निशाना बनाती है।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "चैट बॉक्स जैसे विजेट को निशाना बनाती है।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "किसी अन्य श्रेणी में न आने वाले अन्य परेशान करने वाले एलिमेंट को निशाना बनाती है।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "नोटिफ़िकेशन भेजने की अनुमति माँगने वाले पॉप-अप को निशाना बनाती है।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "AI से जुड़ी एक ब्लॉकलिस्ट, जिसका रखरखाव Stevo करते हैं।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "ऐसे फ़िल्टरों की सूची जिनका परीक्षण अभी चल रहा है।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "“{{query}}” से मेल खाती कोई फ़िल्टर सूची नहीं है।",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "खोज साफ़ करें",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

@@ -435,14 +435,6 @@
     "message": "Aldonitaj filtriloj: {{count}}.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Neniu listo de filtriloj kongruas kun “{{query}}”.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Vakigi serĉon",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "sen filtrado (nenio estas blokata)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "plena (ankaŭ kaŝas ĝeneralajn reklamlokojn)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "La norma listo de uBlock Origin por reklamoj, spuriloj kaj pli.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Vaste uzata listo por bloki reklamojn.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Listo por spuriloj, de la kreintoj de EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Listo de gastignomoj de reklamoj kaj spuriloj, publikigita de Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "Filtriloj de uBlock Origin por danĝeraj retejoj, kiel fiprogramaro kaj ŝtelado de datumoj (phishing).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "Blokolisto de URLhaus kun URL-oj uzataj por distribui fiprogramaron.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "Filtriloj de AdGuard kaj uBlock Origin por reklamoj sur porteblaj aparatoj.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Celas konektojn de retejoj al aparatoj en via loka reto (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "Filtriloj de AdGuard kaj uBlock Origin por spuraj parametroj en URL-oj.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "La parto de EasyList, kiu celas AI-fenestraĵojn.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Celas sciigojn, kiuj petas konsenton pri kuketoj.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Celas sciigojn, kiuj kovras la paĝon (surmetaĵoj).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Celas fenestraĵojn kiel la butonojn por kunhavigo en sociaj retoj.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Celas fenestraĵojn kiel babilkestojn.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Celas aliajn ĝenajn elementojn, kiuj taŭgas en neniu alia kategorio.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Celas ŝprucfenestrojn, kiuj petas permeson sendi sciigojn.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Blokolisto rilata al AI, prizorgata de Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Listo de filtriloj ankoraŭ testataj.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Baskuli komenton",

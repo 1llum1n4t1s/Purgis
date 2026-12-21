@@ -37,6 +37,10 @@
         </div>
     </div>
     <div class="listEntries"></div>
+    <div id="listsNoMatch" class="settingCard noMatch" role="status" hidden>
+        <p id="listsNoMatchText"></p>
+        <button id="listsNoMatchClear" class="iconified dontshrink" type="button"><span class="fa-icon">times</span><span data-i18n="listsNoMatchClear">_</span><span class="hover"></span></button>
+    </div>
     <div class="li listEntry expandable" data-role="import">
         <span class="detailbar">
             <span class="listname" data-i18n="3pImport"></span>
@@ -71,8 +75,7 @@
     <div class="listEntries"></div>
     <div class="li listEntry" data-role="leaf">
         <span class="detailbar">
-            <label><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span><span class="listname forinput"></span>
-            </span></label>
+            <label><span class="input checkbox"><input type="checkbox"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span class="listtext"><span class="listname forinput"></span><span class="listdesc"></span><span class="listoverlap"></span></span></label>
             <span class="iconbar"><!--
              --><a class="fa-icon content" href="#" type="text/plain" target="_blank" data-i18n-title="3pViewContent" aria-label="3pViewContent">eye-open</a><!--
              --><a class="fa-icon support" href="#" target="_blank" data-i18n-title="listHomeLinkLabel" aria-label="listHomeLinkLabel">home</a><!--

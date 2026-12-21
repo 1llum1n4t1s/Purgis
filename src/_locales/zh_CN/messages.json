@@ -1679,6 +1679,86 @@
     "message": "还原时出错，设置只被部分替换。Purgis 将在几秒后重启。请检查备份文件后重试。",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "uBlock Origin 的标准列表，用于屏蔽广告、跟踪器等。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "广泛使用的广告屏蔽列表。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "由 EasyList 作者维护的跟踪器列表。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "由 Peter Lowe 发布的广告和跟踪器主机名列表。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin 针对恶意软件、网络钓鱼等危险网站的过滤规则。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhaus 的恶意软件分发网址屏蔽列表。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard 和 uBlock Origin 针对移动设备广告的过滤规则。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "针对网站对本地网络（LAN）内设备发起的连接。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard 和 uBlock Origin 针对网址中跟踪参数的过滤规则。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList 中针对 AI 小组件的部分。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "针对要求同意使用 Cookie 的提示。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "针对覆盖页面的提示（浮层）。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "针对社交媒体分享按钮等小组件。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "针对聊天框等小组件。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "针对不属于其他类别的烦人元素。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "针对请求发送通知权限的弹窗。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "由 Stevo 维护的 AI 相关屏蔽列表。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "仍在测试中的过滤规则列表。",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "没有与“{{query}}”匹配的过滤列表。",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "清除搜索",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "此条目必须是最后一个",
     "description": "so we dont need to deal with comma for last entry"

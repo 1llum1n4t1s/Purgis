@@ -435,14 +435,6 @@
     "message": "{{count}} ఫిల్టర్లు జోడించబడ్డాయి.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "“{{query}}”కు సరిపోలే వడపోత జాబితాలు లేవు.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "శోధనను తీసివేయి",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "వడపోత లేదు (ఏదీ నిరోధించబడదు)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "పూర్తి (సాధారణ ప్రకటన స్థలాలను కూడా దాచిపెడుతుంది)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "ప్రకటనలు, ట్రాకర్లు మరియు మరిన్నింటి కోసం ప్రామాణిక uBlock Origin జాబితా.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "ప్రకటనలను నిరోధించడానికి విస్తృతంగా ఉపయోగించే జాబితా.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "EasyList తయారీదారుల నుండి ట్రాకర్ల కోసం ఒక జాబితా.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Peter Lowe ప్రచురించిన ప్రకటన మరియు ట్రాకర్ హోస్ట్ పేర్ల జాబితా.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "మాల్వేర్ మరియు ఫిషింగ్ వంటి ప్రమాదకరమైన సైట్ల కోసం uBlock Origin ఫిల్టర్లు.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "మాల్వేర్‌ను పంపిణీ చేయడానికి ఉపయోగించే URLల URLhaus నిరోధక జాబితా.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "మొబైల్ పరికరాల్లోని ప్రకటనల కోసం AdGuard మరియు uBlock Origin ఫిల్టర్లు.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "వెబ్‌సైట్ల నుండి మీ స్థానిక నెట్‌వర్క్ (LAN)లోని పరికరాలకు వెళ్ళే అనుసంధానాలను లక్ష్యంగా చేసుకుంటుంది.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "URLలలోని ట్రాకింగ్ పారామితుల కోసం AdGuard మరియు uBlock Origin ఫిల్టర్లు.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "AI విడ్జెట్లను లక్ష్యంగా చేసుకునే EasyList భాగం.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "కుకీల సమ్మతిని అడిగే నోటీసులను లక్ష్యంగా చేసుకుంటుంది.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "పేజీని కప్పివేసే నోటీసులను (ఓవర్‌లేలు) లక్ష్యంగా చేసుకుంటుంది.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "సోషల్ మీడియా షేర్ బటన్‌ల వంటి విడ్జెట్లను లక్ష్యంగా చేసుకుంటుంది.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "చాట్ బాక్స్‌ల వంటి విడ్జెట్లను లక్ష్యంగా చేసుకుంటుంది.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "మరే వర్గానికీ చెందని ఇతర ఇబ్బందికరమైన అంశాలను లక్ష్యంగా చేసుకుంటుంది.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "నోటిఫికేషన్‌లు పంపడానికి అనుమతి అడిగే పాప్-అప్‌లను లక్ష్యంగా చేసుకుంటుంది.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Stevo నిర్వహించే, AIకి సంబంధించిన నిరోధక జాబితా.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "ఇంకా పరీక్షిస్తున్న ఫిల్టర్ల జాబితా.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "వ్యాఖ్యను టోగుల్ చేయండి",

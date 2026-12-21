@@ -1679,6 +1679,86 @@
     "message": "Дошло је до грешке при враћању и подешавања су замењена само делимично. Purgis ће се поново покренути за неколико секунди. Проверите датотеку резервне копије и покушајте поново.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "Стандардна uBlock Origin листа за рекламе, пратиоце и друго.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Широко коришћена листа за блокирање реклама.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Листа за пратиоце, од твораца EasyList-а.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Листа имена хостова реклама и пратилаца коју објављује Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin филтери за опасне сајтове као што су злонамерни софтвер и фишинг.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhaus листа за блокирање URL-ова који се користе за дистрибуцију злонамерног софтвера.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard и uBlock Origin филтери за рекламе на мобилним уређајима.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Циља везе са веб сајтова ка уређајима на вашој локалној мрежи (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard и uBlock Origin филтери за параметре праћења у URL-овима.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Део EasyList-а који циља AI виџете.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Циља обавештења која траже сагласност за колачиће.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Циља обавештења која прекривају страницу (оверлеји).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Циља виџете као што су дугмад за дељење на друштвеним мрежама.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Циља виџете као што су оквири за ћаскање.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Циља остале сметајуће елементе који не спадају ни у једну другу категорију.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Циља искачуће прозоре који траже дозволу за слање обавештења.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Листа за блокирање у вези са AI-јем, коју одржава Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Листа филтера који се још тестирају.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Ниједна листа филтера не одговара упиту „{{query}}“.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Обриши претрагу",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

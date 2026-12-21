@@ -435,14 +435,6 @@
     "message": "U shtuan {{count}} filtra.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Asnjë listë filtrash nuk përputhet me “{{query}}”.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Pastroj kërkimin",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "pa filtrim (nuk bllokohet asgjë)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "komplet (fsheh edhe vendet e përgjithshme të reklamave)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "Lista standarde e uBlock Origin për reklama, gjurmues e të tjera.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Një listë e përdorur gjerësisht për bllokimin e reklamave.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Një listë për gjurmuesit, nga krijuesit e EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Një listë me emra hostesh të reklamave dhe gjurmuesve, e publikuar nga Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "Filtrat e uBlock Origin për uebsajte të rrezikshme, si malware dhe phishing.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "Lista e URLhaus me URL-të që përdoren për shpërndarjen e malware.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "Filtrat e AdGuard dhe uBlock Origin për reklamat në pajisjet celulare.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Synon lidhjet nga uebsajtet te pajisjet në rrjetin tuaj lokal (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "Filtrat e AdGuard dhe uBlock Origin për parametrat e gjurmimit në URL.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "Pjesa e EasyList që synon widget-et e AI-së.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Synon njoftimet që kërkojnë pëlqim për cookie.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Synon njoftimet që mbulojnë faqen (overlay).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Synon widget-et si butonat e ndarjes në rrjetet sociale.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Synon widget-et si kutitë e bisedës.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Synon elementë të tjerë të bezdisshëm që nuk hyjnë në asnjë kategori tjetër.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Synon dritaret që kërkojnë leje për të dërguar njoftime.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Një listë bllokimi që lidhet me AI-në, e mirëmbajtur nga Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Një listë me filtra që ende po testohen.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Ndërroj komentin",

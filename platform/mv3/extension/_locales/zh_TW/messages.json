@@ -435,14 +435,6 @@
     "message": "已新增 {{count}} 條過濾規則。",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "沒有符合「{{query}}」的過濾清單。",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "清除搜尋",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "不過濾（不封鎖任何內容）",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "完整（同時隱藏通用廣告版位）",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "uBlock Origin 的標準清單，用於封鎖廣告、追蹤器等。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "廣泛使用的廣告封鎖清單。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "由 EasyList 作者維護的追蹤器清單。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "由 Peter Lowe 發布的廣告和追蹤器主機名稱清單。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "uBlock Origin 針對惡意軟體、網路釣魚等危險網站的過濾規則。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "URLhaus 的惡意軟體散布網址封鎖清單。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "AdGuard 和 uBlock Origin 針對行動裝置廣告的過濾規則。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "針對網站對區域網路（LAN）內裝置發起的連線。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "AdGuard 和 uBlock Origin 針對網址中追蹤參數的過濾規則。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "EasyList 中針對 AI 小工具的部分。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "針對要求同意使用 Cookie 的提示。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "針對覆蓋頁面的提示（浮層）。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "針對社群媒體分享按鈕等小工具。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "針對聊天框等小工具。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "針對不屬於其他類別的惱人元素。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "針對請求傳送通知權限的彈出視窗。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "由 Stevo 維護的 AI 相關封鎖清單。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "仍在測試中的過濾規則清單。",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "切換註解",

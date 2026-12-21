@@ -1679,6 +1679,86 @@
     "message": "Något gick fel vid återställningen och inställningarna ersattes bara delvis. Purgis startar om om några sekunder. Kontrollera säkerhetskopian och försök igen.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "Standardlistan från uBlock Origin för annonser, spårare med mera.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "En mycket använd lista för att blockera annonser.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "En lista för spårare, från skaparna av EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "En lista över värdnamn för annonser och spårare, publicerad av Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin-filter för farliga webbplatser, till exempel skadlig programvara och nätfiske.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhaus blockeringslista över webbadresser som används för att sprida skadlig programvara.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard- och uBlock Origin-filter för annonser på mobila enheter.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Riktar sig mot anslutningar från webbplatser till enheter i ditt lokala nätverk (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard- och uBlock Origin-filter för spårningsparametrar i webbadresser.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Den del av EasyList som riktar sig mot AI-widgetar.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Riktar sig mot meddelanden som ber om samtycke till cookies.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Riktar sig mot meddelanden som täcker sidan (överlägg).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Riktar sig mot widgetar som delningsknappar för sociala medier.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Riktar sig mot widgetar som chattrutor.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Riktar sig mot andra störande element som inte passar i någon annan kategori.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Riktar sig mot popup-fönster som ber om tillåtelse att skicka aviseringar.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "En blockeringslista relaterad till AI, underhållen av Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "En lista med filter som fortfarande testas.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Inga filterlistor matchar “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Rensa sökningen",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

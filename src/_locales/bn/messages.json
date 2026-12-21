@@ -1679,6 +1679,86 @@
     "message": "পুনরুদ্ধারের সময় কিছু ভুল হয়েছে এবং সেটিংস শুধু আংশিকভাবে বদলেছে। কয়েক সেকেন্ড পরে Purgis আবার চালু হবে। ব্যাকআপ ফাইলটি পরীক্ষা করে আবার চেষ্টা করুন।",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "বিজ্ঞাপন, ট্র্যাকার ও আরও অনেক কিছুর জন্য uBlock Origin-এর স্ট্যান্ডার্ড তালিকা।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "বিজ্ঞাপন অবরুদ্ধ করার বহুল ব্যবহৃত একটি তালিকা।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList-এর নির্মাতাদের তৈরি ট্র্যাকারের তালিকা।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe-এর প্রকাশিত বিজ্ঞাপন ও ট্র্যাকারের হোস্ট নামের তালিকা।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "ম্যালওয়্যার ও ফিশিংয়ের মতো বিপজ্জনক সাইটের জন্য uBlock Origin-এর ফিল্টার।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "ম্যালওয়্যার ছড়াতে ব্যবহৃত URL-এর URLhaus অবরোধ তালিকা।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "মোবাইল ডিভাইসের বিজ্ঞাপনের জন্য AdGuard ও uBlock Origin-এর ফিল্টার।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "ওয়েবসাইট থেকে আপনার লোকাল নেটওয়ার্কের (LAN) ডিভাইসে যাওয়া সংযোগকে লক্ষ্য করে।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL-এর ট্র্যাকিং প্যারামিটারের জন্য AdGuard ও uBlock Origin-এর ফিল্টার।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList-এর যে অংশ AI উইজেটকে লক্ষ্য করে।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "কুকিতে সম্মতি চাওয়া নোটিশকে লক্ষ্য করে।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "পেজ ঢেকে দেওয়া নোটিশ (ওভারলে) লক্ষ্য করে।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "সোশ্যাল মিডিয়ার শেয়ার বোতামের মতো উইজেটকে লক্ষ্য করে।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "চ্যাট বক্সের মতো উইজেটকে লক্ষ্য করে।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "অন্য কোনো বিভাগে না পড়া অন্যান্য বিরক্তিকর এলিমেন্টকে লক্ষ্য করে।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "নোটিফিকেশন পাঠানোর অনুমতি চাওয়া পপ-আপকে লক্ষ্য করে।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo-র রক্ষণাবেক্ষণ করা AI-সম্পর্কিত অবরোধ তালিকা।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "এখনও পরীক্ষাধীন ফিল্টারের একটি তালিকা।",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "“{{query}}”-এর সাথে মেলে এমন কোনো ফিল্টার তালিকা নেই।",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "অনুসন্ধান মুছুন",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

@@ -435,14 +435,6 @@
     "message": "{{count}} szűrő hozzáadva.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Nincs a(z) “{{query}}” kifejezésre illő szűrőlista.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Keresés törlése",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "nincs szűrés (semmi sem blokkolódik)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "teljes (az általános hirdetőhelyeket is elrejti)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "A uBlock Origin alapértelmezett listája hirdetésekhez, követőkhöz és egyebekhez.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Széles körben használt lista hirdetések blokkolására.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Lista követőkhöz, az EasyList készítőitől.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Peter Lowe által közzétett hirdetési és követő hostnevek listája.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "uBlock Origin szűrők veszélyes oldalakhoz, például kártevőkhöz és adathalászathoz.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "A URLhaus tiltólistája a kártevők terjesztésére használt URL-ekről.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "AdGuard és uBlock Origin szűrők mobileszközök hirdetéseihez.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "A weboldalaktól a helyi hálózatod (LAN) eszközei felé irányuló kapcsolatokat célozza.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "AdGuard és uBlock Origin szűrők az URL-ekben lévő követőparaméterekhez.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "Az EasyList azon része, amely az MI-widgeteket célozza.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "A sütik használatához hozzájárulást kérő értesítéseket célozza.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Az oldalt eltakaró értesítéseket (átfedéseket) célozza.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Olyan widgeteket céloz, mint a közösségimédia-megosztó gombok.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Olyan widgeteket céloz, mint a csevegőablakok.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Egyéb zavaró elemeket céloz, amelyek más kategóriába nem férnek bele.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Az értesítésküldési engedélyt kérő felugró ablakokat célozza.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Az MI-hez kapcsolódó tiltólista, amelyet Stevo kezel.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Még tesztelés alatt álló szűrők listája.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Megjegyzés ki-/bekapcsolása",

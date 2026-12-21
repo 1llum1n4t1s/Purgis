@@ -435,14 +435,6 @@
     "message": "Đã thêm {{count}} bộ lọc.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Không có danh sách bộ lọc nào khớp với “{{query}}”.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Xóa tìm kiếm",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "không lọc (không chặn gì)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "hoàn toàn (cũng ẩn các vị trí quảng cáo chung)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "Danh sách tiêu chuẩn của uBlock Origin cho quảng cáo, trình theo dõi và hơn thế nữa.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Danh sách được dùng rộng rãi để chặn quảng cáo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Danh sách về trình theo dõi, từ những người tạo ra EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Danh sách tên máy chủ quảng cáo và trình theo dõi do Peter Lowe công bố.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "Bộ lọc của uBlock Origin cho các trang web nguy hiểm như mã độc và lừa đảo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "Danh sách chặn của URLhaus gồm các URL dùng để phát tán mã độc.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "Bộ lọc của AdGuard và uBlock Origin cho quảng cáo trên thiết bị di động.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Nhắm vào các kết nối từ trang web tới thiết bị trong mạng cục bộ (LAN) của bạn.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "Bộ lọc của AdGuard và uBlock Origin cho các tham số theo dõi trong URL.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "Phần của EasyList nhắm vào các widget AI.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Nhắm vào các thông báo yêu cầu đồng ý dùng cookie.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Nhắm vào các thông báo che phủ trang (lớp phủ).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Nhắm vào các widget như nút chia sẻ mạng xã hội.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Nhắm vào các widget như khung trò chuyện.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Nhắm vào các phần tử gây phiền khác không thuộc nhóm nào.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Nhắm vào các cửa sổ bật lên xin quyền gửi thông báo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Danh sách chặn liên quan đến AI, do Stevo duy trì.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Danh sách các bộ lọc vẫn đang được thử nghiệm.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Bật/tắt chú thích",

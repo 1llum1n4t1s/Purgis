@@ -80,12 +80,14 @@ const isStrictBlockRule = rule => {
 // Lists offered with the stock ones, which are downloaded when selected: these
 // are imported lists, their id is their URL. They can't be compiled without an
 // offscreen document.
-const downloadableLists = new Map(Object.entries(supportsOffscreenDocument ? purgisAssets : {}).map(([ key, a ]) => [
+const downloadableLists = new Map(Object.entries(supportsOffscreenDocument ? purgisAssets : {}).filter(([ , a ]) => a.mv3 !== false).map(([ key, a ]) => [
     a.contentURL,
     {
         id: a.contentURL,
         // Same key as the stock lists, which the regions are sorted by
         langKey: key.split('-')[0],
+        // The description of the list is named after it
+        descKey: key,
         name: a.title,
         group: a.group,
         tags: a.tags,
@@ -117,9 +119,10 @@ export function getRulesetDetails() {
                 continue;
             }
             // Keep the data of the imported list, but show it in its group
-            const { name, group, tags, homeURL } = downloadable;
+            // langKey is what the regions are sorted by
+            const { name, group, tags, homeURL, langKey, descKey } = downloadable;
             out.set(entry.id, {
-                ...entry, name, group, tags, homeURL, downloadable: true,
+                ...entry, name, group, tags, homeURL, langKey, descKey, downloadable: true,
             });
         }
         return out;
@@ -236,13 +239,30 @@ function toSafeDynamicRules(addRules) {
 
 /******************************************************************************/
 
-export async function updateDynamicAndSessionRules() {
+// Dynamic and session rules share quotas: their updates must not interleave
+let pendingRulesUpdate = Promise.resolve();
+function queueRulesUpdate(update) {
+    const result = pendingRulesUpdate.then(update);
+    pendingRulesUpdate = result.catch(reason => {
+        ubolErr(`queueRulesUpdate/${reason}`);
+    });
+    return result;
+}
+
+export function updateDynamicAndSessionRules() {
+    return queueRulesUpdate(applyDynamicAndSessionRules);
+}
+
+async function applyDynamicAndSessionRules() {
     const currentRules = await dnr.getDynamicRules();
 
     // Remove potentially left-over rules from previous version
     const removeRuleIds = [];
+    let dynamicRegexCountBefore = 0;
     for ( const rule of currentRules ) {
         if ( rule.id >= SPECIAL_RULES_REALM ) { continue; }
+        // The rules of the user are not compared with those added here
+        if ( rule.condition.regexFilter ) { dynamicRegexCountBefore += 1; }
         removeRuleIds.push(rule.id);
         rule.id = 0;
     }
@@ -251,7 +271,6 @@ export async function updateDynamicAndSessionRules() {
     await updateRegexRules(currentRules, addRules, removeRuleIds);
     if ( addRules.length === 0 && removeRuleIds.length === 0 ) { return; }
 
-    const dynamicRegexCountBefore = await getDynamicRegexRuleCount();
     let dynamicRegexCountAfter = 0;
     let ruleId = 1;
     for ( const rule of addRules ) {
@@ -269,7 +288,17 @@ export async function updateDynamicAndSessionRules() {
 
     const response = {};
 
+    // The rules of the user only get what the stock rulesets leave: they are
+    // removed to make room, as the stock rules are added in one call which
+    // fails as a whole when over a limit, then those which fit are put back.
+    const userRuleIds = currentRules
+        .filter(a => a.id >= USER_RULES_BASE_RULE_ID)
+        .map(a => a.id);
+
     try {
+        if ( userRuleIds.length !== 0 ) {
+            await dnr.updateDynamicRules({ removeRuleIds: userRuleIds });
+        }
         await dnr.updateDynamicRules({
             addRules: toSafeDynamicRules(addRules),
             removeRuleIds,
@@ -285,7 +314,14 @@ export async function updateDynamicAndSessionRules() {
         response.error = `${reason}`;
     }
 
-    const result = await updateSessionRules();
+    // Already in the queue: not updateUserRules()
+    const userRules = await applyUserRules();
+    if ( userRules.error ) {
+        response.error ||= userRules.error;
+    }
+    response.dropped = userRules.dropped;
+
+    const result = await applySessionRules();
     if ( result?.error ) {
         response.error ||= result.error;
     }
@@ -396,7 +432,11 @@ async function setStrictBlockMode(state, force = false) {
 
 /******************************************************************************/
 
-async function updateSessionRules() {
+function updateSessionRules() {
+    return queueRulesUpdate(applySessionRules);
+}
+
+async function applySessionRules() {
     const addRulesUnfiltered = [];
     const removeRuleIds = [];
     const currentRules = await dnr.getSessionRules();
@@ -438,16 +478,19 @@ async function updateSessionRules() {
     return response;
 }
 
+// Only the rules which applySessionRules() puts back: the rule of the trusted
+// sites must stay
 async function clearSessionRules() {
     const currentRules = await dnr.getSessionRules();
-    if ( currentRules.length === 0 ) { return; }
-    const removeRuleIds = currentRules.map(a => a.id);
+    const removeRuleIds = currentRules.map(a => a.id)
+        .filter(id => id < TRUSTED_DIRECTIVE_BASE_RULE_ID);
+    if ( removeRuleIds.length === 0 ) { return; }
     return dnr.updateSessionRules({ removeRuleIds });
 }
 
 /******************************************************************************/
 
-async function filteringModesToDNR(modes) {
+function filteringModesToDNR(modes) {
     const noneHostnames = new Set([ ...modes.none ]);
     const notNoneHostnames = new Set([ ...modes.basic, ...modes.optimal, ...modes.complete ]);
     const requestDomains = [];
@@ -461,13 +504,17 @@ async function filteringModesToDNR(modes) {
     const noneCount = allowEverywhere
         ? notNoneHostnames.size
         : noneHostnames.size;
-    return dnr.setAllowAllRules(
+    requestDomains.sort();
+    excludedRequestDomains.sort();
+    // In the queue: this rule counts against the limits which the other updates
+    // measure before adding their own
+    return queueRulesUpdate(( ) => dnr.setAllowAllRules(
         TRUSTED_DIRECTIVE_BASE_RULE_ID,
-        requestDomains.sort(),
-        excludedRequestDomains.sort(),
+        requestDomains,
+        excludedRequestDomains,
         allowEverywhere,
         TRUSTED_DIRECTIVE_PRIORITY
-    ).then(modified => {
+    )).then(modified => {
         if ( modified === false ) { return; }
         ubolLog(`${allowEverywhere ? 'Enabled' : 'Disabled'} DNR filtering for ${noneCount} sites`);
     });
@@ -708,7 +755,9 @@ async function enableRulesets(ids) {
         disableRulesetSet.delete(id);
     }
 
+    // Callers store `enabledRulesets`: it must be there on every path
     if ( enableRulesetSet.size === 0 && disableRulesetSet.size === 0 ) {
+        response.enabledRulesets = Array.from(beforeIds);
         return response;
     }
 
@@ -732,13 +781,17 @@ async function enableRulesets(ids) {
         if ( result?.error ) {
             response.error ||= result.error;
         }
+        if ( result?.dropped ) {
+            response.dropped = result.dropped;
+        }
         response.changed = true;
     }
 
-    response.importedUpdated ||= await updateEnabledImportedLists(
+    // Must be called even when `importedUpdated` is already set
+    response.importedUpdated = await updateEnabledImportedLists(
         enableRulesetIds,
         disableRulesetIds
-    );
+    ) || response.importedUpdated;
     if ( response.importedUpdated ) {
         response.changed = true;
     }
@@ -797,14 +850,49 @@ async function getEffectiveUserRules() {
     return userRules;
 }
 
-async function updateUserRules() {
+function updateUserRules() {
+    return queueRulesUpdate(applyUserRules);
+}
+
+// The rules are added in one call, which fails as a whole when over a limit:
+// keep those which fit, the first ones having priority.
+function rulesWithinDynamicQuota(rules, otherRules) {
+    const isUnsafe = a => a.action.type === 'redirect' ||
+        a.action.type === 'modifyHeaders';
+    const isRegex = a => a.condition?.regexFilter !== undefined;
+    let count = (dnr.MAX_NUMBER_OF_DYNAMIC_RULES ??
+        dnr.MAX_NUMBER_OF_DYNAMIC_AND_SESSION_RULES ??
+        Infinity) - otherRules.length;
+    // Keep room for the rule of the trusted sites, added with the first one.
+    // It is neither an unsafe nor a regex-based rule.
+    if ( otherRules.some(a => a.id === TRUSTED_DIRECTIVE_BASE_RULE_ID) === false ) {
+        count -= 1;
+    }
+    let unsafeCount = (dnr.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES ?? Infinity) -
+        otherRules.filter(isUnsafe).length;
+    let regexCount = (dnr.MAX_NUMBER_OF_REGEX_RULES ?? Infinity) -
+        otherRules.filter(isRegex).length;
+    return rules.filter(rule => {
+        const unsafe = isUnsafe(rule);
+        const regex = isRegex(rule);
+        if ( count <= 0 ) { return false; }
+        if ( unsafe && unsafeCount <= 0 ) { return false; }
+        if ( regex && regexCount <= 0 ) { return false; }
+        count -= 1;
+        if ( unsafe ) { unsafeCount -= 1; }
+        if ( regex ) { regexCount -= 1; }
+        return true;
+    });
+}
+
+async function applyUserRules() {
     const [
-        userRules,
+        dynamicRules,
         userRulesText = '',
         sandboxRules,
         importedRules,
     ] = await Promise.all([
-        getEffectiveUserRules(),
+        dnr.getDynamicRules(),
         localRead('userDnrRules'),
         localRead('sandboxFilters.dnrRules'),
         localRead('importedFilters.dnrRules'),
@@ -826,15 +914,26 @@ async function updateUserRules() {
     if ( Array.isArray(importedRules) ) {
         importedRules.forEach(a => rules.push(a));
     }
-    const removeRuleIds = [ ...userRules.map(a => a.id) ];
+    const userRules = dynamicRules.filter(a => a.id >= USER_RULES_BASE_RULE_ID);
+    const removeRuleIds = userRules.map(a => a.id);
     const rejectedRegexes = [];
-    const addRules = await pruneInvalidRegexRules('user', rules, rejectedRegexes);
+    const validRules = await pruneInvalidRegexRules('user', rules, rejectedRegexes);
+    const safeRules = toSafeDynamicRules(validRules);
+    const addRules = rulesWithinDynamicQuota(safeRules,
+        dynamicRules.filter(a => a.id < USER_RULES_BASE_RULE_ID)
+    );
     const out = { added: 0, removed: 0, errors: [] };
 
     if ( rejectedRegexes.length !== 0 ) {
         rejectedRegexes.forEach(e =>
             out.errors.push(`regexFilter: ${e.regex} → ${e.reason}`)
         );
+    }
+    // Not a failure: the count is reported apart from the errors
+    const droppedCount = safeRules.length - addRules.length;
+    if ( droppedCount !== 0 ) {
+        ubolLog(`updateUserRules() / ${droppedCount} rules dropped: over the limit of dynamic DNR rules`);
+        out.dropped = droppedCount;
     }
 
     if ( removeRuleIds.length === 0 && addRules.length === 0 ) {
@@ -851,9 +950,16 @@ async function updateUserRules() {
     // user rules text. A bad rule in user rules text would prevent the
     // rules from being removed if the removal was done at the same time as
     // adding rules.
+    // Regex-based rules share one quota with session rules: make room for
+    // ours, applySessionRules() then uses what is left
+    const hasRegex = rules => rules.some(a => a.condition?.regexFilter);
+    const addsRegex = hasRegex(addRules);
+    const changesRegex = addsRegex || hasRegex(userRules);
+
     try {
         await dnr.updateDynamicRules({ removeRuleIds });
-        await dnr.updateDynamicRules({ addRules: toSafeDynamicRules(addRules) });
+        if ( addsRegex ) { await clearSessionRules(); }
+        await dnr.updateDynamicRules({ addRules });
         if ( removeRuleIds.length !== 0 ) {
             ubolLog(`updateUserRules() / Removed ${removeRuleIds.length} dynamic DNR rules`);
         }
@@ -865,6 +971,7 @@ async function updateUserRules() {
     } catch(reason) {
         ubolErr(`updateUserRules/${reason}`);
         out.errors.push(`${reason}`);
+        out.error = `${reason}`;
     } finally {
         const userRules = await getEffectiveUserRules();
         if ( userRules.length === 0 ) {
@@ -872,6 +979,7 @@ async function updateUserRules() {
         } else {
             await localWrite('userDnrRuleCount', addRules.length);
         }
+        if ( changesRegex ) { await applySessionRules(); }
     }
     return out;
 }

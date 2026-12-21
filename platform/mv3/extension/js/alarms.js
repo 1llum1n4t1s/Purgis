@@ -52,7 +52,7 @@ export async function registerJob(name, time) {
 }
 
 export async function removeJob(name) {
-    const before = await localRead('deferredJobs');
+    const before = await localRead('deferredJobs') || [];
     const after = before.filter(a => a.name !== name);
     if ( after.length === before.length ) { return; }
     setupJobsAlarm(after);

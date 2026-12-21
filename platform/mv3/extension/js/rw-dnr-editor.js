@@ -316,6 +316,13 @@ export class ReadWriteDNREditor extends DNREditor {
         const errors = [];
         if ( Array.isArray(details.errors) ) {
             details.errors.forEach(e => errors.push(e));
+        } else if ( details.error ) {
+            errors.push(details.error);
+        }
+        if ( details.dropped ) {
+            errors.push(i18n$('dnrRulesDropped')
+                .replace('{{count}}', details.dropped.toLocaleString())
+            );
         }
         const text = errors.join('\n');
         const config = (( ) => {

@@ -1679,6 +1679,86 @@
     "message": "Er ging iets mis tijdens het terugzetten en de instellingen zijn maar gedeeltelijk vervangen. Purgis start over een paar seconden opnieuw op. Controleer het back-upbestand en probeer het opnieuw.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "De standaardlijst van uBlock Origin voor advertenties, trackers en meer.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Een veelgebruikte lijst voor het blokkeren van advertenties.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Een lijst voor trackers, van de makers van EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Een lijst met hostnamen van advertenties en trackers, uitgegeven door Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin-filters voor gevaarlijke websites, zoals malware en phishing.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "De URLhaus-blokkeerlijst met URL's die malware verspreiden.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard- en uBlock Origin-filters voor advertenties op mobiele apparaten.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Richt zich op verbindingen van websites naar apparaten op je lokale netwerk (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard- en uBlock Origin-filters voor trackingparameters in URL's.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Het deel van EasyList dat zich richt op AI-widgets.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Richt zich op meldingen die om toestemming voor cookies vragen.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Richt zich op meldingen die de pagina bedekken (overlays).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Richt zich op widgets zoals deelknoppen van sociale media.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Richt zich op widgets zoals chatvensters.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Richt zich op andere storende elementen die in geen enkele andere categorie passen.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Richt zich op pop-ups die om toestemming vragen om meldingen te sturen.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Een blokkeerlijst rond AI, onderhouden door Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Een lijst met filters die nog worden getest.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Geen filterlijsten gevonden voor “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Zoekopdracht wissen",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

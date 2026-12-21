@@ -1679,6 +1679,86 @@
     "message": "Каялла тавнӑ чухне ҫӑмха пулчӗ, ҫавӑнпа Ӗнерлев пайӗпе ҫеҫ улшӑнчӗ. Purgis темиҫе ҫеккунтран каллех пуҫланӗ. Резерв файла тӗрӗслӗр те каллех пӑхӑр.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "uBlock Origin-ӑн рекламӑшӑн, сӑнавҫӑшӑн тата ытти валли стандартлӑ йышӗ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Рекламӑна чарма нумай усӑ куракан йыш.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList авторӗсенчен сӑнавҫӑсен йышӗ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe кӑларакан реклама тата сӑнавҫӑ хостӗсен йышӗ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Хӑрушӑ сайтсем (вирус, фишинг) валли uBlock Origin фильтрӗсем.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Вирус сарма усӑ курнӑ URL-сен URLhaus чарнӑ йышӗ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Мобильлӗ ҫаврӑмсенчи реклама валли AdGuard тата uBlock Origin фильтрӗсем.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Сайтсенчен вырӑнти тетелти (LAN) ҫаврӑмсем патне пыракан ҫыхӑнусене тӗллет.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL-сенчи сӑнав параметрӗсем валли AdGuard тата uBlock Origin фильтрӗсем.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList пайӗ, ИИ виджечӗсене тӗллет.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Cookie-сене килӗшме ыйтакан пӗлтерӳсене тӗллет.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Страницӑна ҫуракан пӗлтерӳсене (оверлейсене) тӗллет.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Социаллӑ тетел валли пайлашу тӗкӗнӗсем пек виджетсене тӗллет.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Чат чӳречисем пек виджетсене тӗллет.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Урӑх ушкӑна кӗмен, кичемлетекен ытти элементсене тӗллет.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Пӗлтерӳсем яма ирӗк ыйтакан pop-up-сене тӗллет.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo тытса пыракан ИИ ҫинчен чарнӑ йыш.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Малалла та тӗрӗсленекен фильтрсен йышӗ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "«{{query}}» валли фильтр йышӗ тупӑнмарӗ.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Шырава тасат",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "Ку ҫыру юлашки пулмалла",
     "description": "so we dont need to deal with comma for last entry"

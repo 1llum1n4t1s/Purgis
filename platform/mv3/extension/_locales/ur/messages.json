@@ -435,14 +435,6 @@
     "message": "{{count}} فلٹرز شامل کیے گئے۔",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "“{{query}}” سے مطابقت رکھنے والی کوئی فلٹر فہرست نہیں ملی۔",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "تلاش صاف کریں",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "کوئی فلٹرنگ نہیں (کچھ بلاک نہیں ہوتا)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "مکمل (عمومی اشتہاری جگہیں بھی چھپاتا ہے)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "اشتہارات، ٹریکرز اور مزید کے لیے uBlock Origin کی معیاری فہرست۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "اشتہارات بلاک کرنے کے لیے وسیع پیمانے پر استعمال ہونے والی فہرست۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "ٹریکرز کی فہرست، EasyList بنانے والوں کی طرف سے۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Peter Lowe کی شائع کردہ اشتہاری اور ٹریکر ہوسٹ ناموں کی فہرست۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "مالویئر اور فشنگ جیسی خطرناک سائٹس کے لیے uBlock Origin کے فلٹرز۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "مالویئر پھیلانے کے لیے استعمال ہونے والے URLs کی URLhaus بلاک لسٹ۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "موبائل آلات پر اشتہارات کے لیے AdGuard اور uBlock Origin کے فلٹرز۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "ویب سائٹس سے آپ کے مقامی نیٹ ورک (LAN) کے آلات تک کنکشنز کو ہدف بناتی ہے۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "URLs میں ٹریکنگ پیرامیٹرز کے لیے AdGuard اور uBlock Origin کے فلٹرز۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "EasyList کا وہ حصہ جو AI ویجٹس کو ہدف بناتا ہے۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "کوکیز کی رضامندی مانگنے والے نوٹسز کو ہدف بناتی ہے۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "صفحے کو ڈھانپنے والے نوٹسز (اوورلیز) کو ہدف بناتی ہے۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "سوشل میڈیا شیئر بٹن جیسے ویجٹس کو ہدف بناتی ہے۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "چیٹ باکس جیسے ویجٹس کو ہدف بناتی ہے۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "کسی اور زمرے میں نہ آنے والے دیگر پریشان کن عناصر کو ہدف بناتی ہے۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "اطلاعات بھیجنے کی اجازت مانگنے والے پاپ اپس کو ہدف بناتی ہے۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "AI سے متعلق بلاک لسٹ، جسے Stevo برقرار رکھتا ہے۔",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "ایسے فلٹرز کی فہرست جن کی ابھی جانچ جاری ہے۔",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "تبصرہ آن/آف کریں",

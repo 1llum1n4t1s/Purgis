@@ -43,10 +43,12 @@ const [
     templateBegin,
     templateCore,
     templateEnd,
+    notificationPromptCode,
 ] = await Promise.all([
     fetch('/js/scriptlet-begin.template.js').then(response => response.text()),
     fetch('/js/scriptlet.template.js').then(response => response.text()),
     fetch('/js/scriptlet-end.template.js').then(response => response.text()),
+    fetch('/js/shared/prevent-notification-prompt.js').then(response => response.text()),
 ]);
 
 /******************************************************************************/
@@ -228,6 +230,14 @@ export class ScriptletFilteringEngineEx extends ScriptletFilteringEngine {
         if ( result.MAIN ) {
             out.debug = µb.hiddenSettings.debugMainScriptlets;
             out.mainCode = assembleMainWorldWrapper(result.MAIN.code, out);
+        }
+        // Purgis: stop sites from opening the notification permission prompt.
+        // Appended to the main-world code, so trusted sites and sites under
+        // an `allow` rule are skipped by the same early bailout.
+        if ( µb.userSettings.notificationPromptDisabled ) {
+            out.mainCode = out.mainCode
+                ? `${out.mainCode}\n${notificationPromptCode}`
+                : notificationPromptCode;
         }
         const trustedSiteMatcher = µb.trustedSites.getMatcher();
         const earlyBailoutCode = [

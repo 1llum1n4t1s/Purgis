@@ -75,7 +75,7 @@ export function toggleToolbarIcon(tabId) {
 
 export async function registerToolbarIconToggler(context) {
     const { none, basic, optimal, complete } = context.filteringModeDetails;
-    const reverseModeAfter = none.delete('all-urls');
+    const reverseModeAfter = none.has('all-urls');
     const toToggle = reverseModeAfter ?
         new Set([ ...basic, ...optimal, ...complete ])
         : none;

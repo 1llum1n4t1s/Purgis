@@ -435,14 +435,6 @@
     "message": "{{count}} iragazki gehitu dira.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Ez dago “{{query}}” bilaketarekin bat datorren iragazki-zerrendarik.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Garbitu bilaketa",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "iragazkirik gabe (ez da ezer blokeatzen)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "osoa (iragarki-toki generikoak ere ezkutatzen ditu)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "uBlock Origin-en iragarkietarako, jarraitzaileetarako eta gehiagorako zerrenda estandarra.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Iragarkiak blokeatzeko asko erabiltzen den zerrenda.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Jarraitzaileentzako zerrenda, EasyList-en egileen eskutik.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Peter Lowek argitaratutako iragarki- eta jarraitzaile-ostalarien izenen zerrenda.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "uBlock Origin-en iragazkiak gune arriskutsuentzat, hala nola malwarea eta phishinga.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "URLhaus-en blokeo-zerrenda, malwarea banatzeko erabiltzen diren URLekin.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "AdGuard eta uBlock Origin-en iragazkiak gailu mugikorretako iragarkietarako.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Webguneetatik zure tokiko sareko (LAN) gailuetara egindako konexioak jomuga hartzen ditu.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "AdGuard eta uBlock Origin-en iragazkiak URLetako jarraipen-parametroetarako.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "EasyList-en zatia, IA widgetak jomuga dituena.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Cookieen baimena eskatzen duten oharrak jomuga hartzen ditu.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Orria estaltzen duten oharrak (gainjarpenak) jomuga hartzen ditu.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Widgetak jomuga hartzen ditu, hala nola sare sozialetako partekatze-botoiak.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Widgetak jomuga hartzen ditu, hala nola txat-koadroak.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Beste kategoriarik ez duten bestelako elementu gogaikarriak jomuga hartzen ditu.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Jakinarazpenak bidaltzeko baimena eskatzen duten leihoak jomuga hartzen ditu.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "IArekin lotutako blokeo-zerrenda, Stevok mantendua.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Oraindik probatzen ari diren iragazkien zerrenda.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Txandakatu iruzkina",

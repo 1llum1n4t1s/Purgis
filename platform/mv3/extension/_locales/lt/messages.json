@@ -435,14 +435,6 @@
     "message": "Pridėta filtrų: {{count}}.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Nėra filtrų sąrašų, atitinkančių „{{query}}“.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Išvalyti paiešką",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "be filtravimo (nieko neblokuojama)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "pilnas (taip pat slepia bendrines reklamos vietas)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "Standartinis uBlock Origin sąrašas reklamoms, sekliklių ir kt.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Plačiai naudojamas reklamų blokavimo sąrašas.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Sekliklių sąrašas, kurį sukūrė EasyList autoriai.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Reklamų ir sekliklių domenų vardų sąrašas, kurį skelbia Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "uBlock Origin filtrai pavojingoms svetainėms, pvz., su kenkėjiškomis programomis ir sukčiavimu (phishing).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "URLhaus blokavimo sąrašas URL, naudojamų kenkėjiškoms programoms platinti.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "AdGuard ir uBlock Origin filtrai reklamoms mobiliuosiuose įrenginiuose.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Nukreiptas į svetainių ryšius su įrenginiais jūsų vietiniame tinkle (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "AdGuard ir uBlock Origin filtrai URL sekimo parametrams.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "EasyList dalis, nukreipta į dirbtinio intelekto valdiklius.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Nukreiptas į pranešimus, prašančius sutikimo naudoti slapukus.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Nukreiptas į pranešimus, dengiančius puslapį (uždangas).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Nukreiptas į valdiklius, pvz., socialinių tinklų dalijimosi mygtukus.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Nukreiptas į valdiklius, pvz., pokalbių langus.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Nukreiptas į kitus erzinančius elementus, nepriklausančius jokiai kitai kategorijai.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Nukreiptas į iškylančiuosius langus, prašančius leidimo siųsti pranešimus.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Su dirbtiniu intelektu susijęs blokavimo sąrašas, kurį prižiūri Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Dar bandomų filtrų sąrašas.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Perjungti komentarą",

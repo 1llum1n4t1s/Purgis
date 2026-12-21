@@ -179,6 +179,7 @@ cp "$UBO_DIR"/src/js/scriptlet-end.template.js "$UBOL_BUILD_DIR"/js/offscreen/
 # offscreen/fetch-list.js が読む、Purgis の共有部品
 mkdir -p "$UBOL_BUILD_DIR"/js/shared
 cp src/js/shared/list-syntax.js "$UBOL_BUILD_DIR"/js/shared/
+cp src/js/shared/list-overlap.js "$UBOL_BUILD_DIR"/js/shared/
 mkdir -p "$UBOL_BUILD_DIR"/web_accessible_resources
 cp "$UBO_DIR"/src/web_accessible_resources/* "$UBOL_BUILD_DIR"/web_accessible_resources/
 cp -R platform/mv3/"$PLATFORM" "$UBOL_BUILD_DIR"/

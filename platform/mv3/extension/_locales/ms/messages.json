@@ -435,14 +435,6 @@
     "message": "{{count}} penapis ditambah.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Tiada senarai penapis sepadan dengan “{{query}}”.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Kosongkan carian",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "tiada penapisan (tiada apa disekat)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "lengkap (turut menyembunyikan slot iklan umum)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "Senarai standard uBlock Origin untuk iklan, penjejak dan banyak lagi.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Senarai yang digunakan secara meluas untuk menyekat iklan.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Senarai untuk penjejak, daripada pembuat EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Senarai nama hos iklan dan penjejak yang diterbitkan oleh Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "Penapis uBlock Origin untuk laman web berbahaya seperti perisian hasad dan pancingan data.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "Senarai sekatan URLhaus bagi URL yang digunakan untuk menyebarkan perisian hasad.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "Penapis AdGuard dan uBlock Origin untuk iklan pada peranti mudah alih.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Menyasarkan sambungan daripada laman web ke peranti pada rangkaian setempat (LAN) anda.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "Penapis AdGuard dan uBlock Origin untuk parameter penjejakan dalam URL.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "Bahagian EasyList yang menyasarkan widget AI.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Menyasarkan notis yang meminta persetujuan untuk kuki.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Menyasarkan notis yang menutup halaman (tindanan).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Menyasarkan widget seperti butang kongsi media sosial.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Menyasarkan widget seperti kotak sembang.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Menyasarkan elemen mengganggu lain yang tidak sesuai dalam kategori lain.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Menyasarkan pop timbul yang meminta kebenaran untuk menghantar pemberitahuan.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Senarai sekatan berkaitan AI, diselenggara oleh Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Senarai penapis yang masih diuji.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Togol ulasan",

@@ -1679,6 +1679,86 @@
     "message": "هنگام بازیابی مشکلی پیش آمد و تنظیمات فقط تا حدی جایگزین شدند. Purgis چند ثانیه دیگر دوباره راه‌اندازی می‌شود. فایل پشتیبان را بررسی کنید و دوباره تلاش کنید.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "لیست استاندارد uBlock Origin برای تبلیغات، ردیاب‌ها و موارد دیگر.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "یک لیست پرکاربرد برای مسدود کردن تبلیغات.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "لیستی برای ردیاب‌ها، از سازندگان EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "لیستی از نام میزبان تبلیغات و ردیاب‌ها که Peter Lowe منتشر کرده است.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "فیلترهای uBlock Origin برای سایت‌های خطرناک مانند بدافزار و فیشینگ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "لیست مسدودسازی URLhaus از نشانی‌هایی که برای پخش بدافزار استفاده می‌شوند.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "فیلترهای AdGuard و uBlock Origin برای تبلیغات در دستگاه‌های همراه.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "اتصال‌های وب‌سایت‌ها به دستگاه‌های شبکه محلی (LAN) شما را هدف می‌گیرد.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "فیلترهای AdGuard و uBlock Origin برای پارامترهای ردیابی در نشانی‌ها.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "بخشی از EasyList که ابزارک‌های هوش مصنوعی را هدف می‌گیرد.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "اعلان‌هایی را که برای کوکی‌ها رضایت می‌خواهند هدف می‌گیرد.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "اعلان‌هایی را که صفحه را می‌پوشانند (پوشش‌ها) هدف می‌گیرد.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "ابزارک‌هایی مانند دکمه‌های اشتراک‌گذاری شبکه‌های اجتماعی را هدف می‌گیرد.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "ابزارک‌هایی مانند کادرهای گفتگو را هدف می‌گیرد.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "سایر عناصر مزاحمی را که در هیچ دسته دیگری نمی‌گنجند هدف می‌گیرد.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "پنجره‌های بازشویی را که اجازه ارسال اعلان می‌خواهند هدف می‌گیرد.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "یک لیست مسدودسازی مربوط به هوش مصنوعی که Stevo نگهداری می‌کند.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "لیستی از فیلترهایی که هنوز در حال آزمایش هستند.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "هیچ لیست فیلتری با «{{query}}» مطابقت ندارد.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "پاک کردن جستجو",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "این باید آخرین مطلب باشد",
     "description": "so we dont need to deal with comma for last entry"

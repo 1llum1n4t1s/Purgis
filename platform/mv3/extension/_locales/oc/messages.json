@@ -435,14 +435,6 @@
     "message": "{{count}} filtres aponduts.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Cap de lista de filtre correspond pas a « {{query}} ».",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Escafar la recèrca",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "pas de filtratge (res es pas blocat)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "complet (amaga tanben los emplaçaments publicitaris generics)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "La lista estandard d’uBlock Origin per las publicitats, los traçadors e mai.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Una lista fòrça utilizada per blocar las publicitats.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Una lista per los traçadors, dels creators d’EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Una lista de noms d’òste de publicitats e de traçadors publicada per Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "Filtres uBlock Origin per los sites perilhoses coma los malwares e lo phishing.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "Lista de blocatge URLhaus d’URL utilizadas per distribuir de malwares.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "Filtres AdGuard e uBlock Origin per las publicitats suls periferics mobils.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Vira las connexions dels sites web cap als periferics de vòstre malhum local (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "Filtres AdGuard e uBlock Origin per los paramètres de seguiment dins las URL.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "La part d’EasyList que vira los ginhs IA.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Vira los avisses que demandan lo consentiment per los cookies.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Vira los avisses que cobrisson la pagina (superposicions).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Vira los ginhs coma los botons de partatge dels malhums socials.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Vira los ginhs coma las bóstias de dialòg.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Vira los autres elements agaçants que rintran dins cap d’autra categoria.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Vira las fenèstras sorgissentas que demandan l’autorizacion d’enviar de notificacions.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Una lista de blocatge ligada a l’IA, mantenguda per Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Una lista de filtres encara en tèst.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Comutar lo comentari",

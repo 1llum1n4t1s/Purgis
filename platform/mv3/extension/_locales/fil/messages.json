@@ -435,14 +435,6 @@
     "message": "Nagdagdag ng {{count}} filter.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Walang listahan ng filter na tumutugma sa \"{{query}}\".",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "I-clear ang paghahanap",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "walang pagfi-filter (walang hinaharang)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "kumpleto (itinatago rin ang mga pangkalahatang puwesto ng ad)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "Ang karaniwang listahan ng uBlock Origin para sa mga ad, tracker at iba pa.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Malawakang ginagamit na listahan sa pagharang ng mga ad.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Listahan para sa mga tracker, mula sa mga gumawa ng EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Listahan ng mga host name ng ad at tracker na inilathala ni Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "Mga filter ng uBlock Origin para sa mga mapanganib na site tulad ng malware at phishing.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "Blocklist ng URLhaus ng mga URL na ginagamit sa pagpapakalat ng malware.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "Mga filter ng AdGuard at uBlock Origin para sa mga ad sa mga mobile device.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Tinutugunan ang mga koneksyon mula sa mga website papunta sa mga device sa iyong lokal na network (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "Mga filter ng AdGuard at uBlock Origin para sa mga tracking parameter sa mga URL.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "Ang bahagi ng EasyList na tumutugon sa mga AI widget.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Tinutugunan ang mga paalala na humihingi ng pahintulot sa cookies.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Tinutugunan ang mga paalala na tumatakip sa pahina (mga overlay).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Tinutugunan ang mga widget tulad ng mga share button ng social media.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Tinutugunan ang mga widget tulad ng mga chat box.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Tinutugunan ang iba pang nakakaabalang elemento na walang ibang kategorya.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Tinutugunan ang mga popup na humihingi ng pahintulot na magpadala ng mga notification.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Blocklist na may kaugnayan sa AI, pinapanatili ni Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Listahan ng mga filter na sinusubukan pa.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "I-toggle ang komento",

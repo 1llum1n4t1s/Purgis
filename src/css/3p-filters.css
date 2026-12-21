@@ -195,3 +195,7 @@ body.working #lists .listEntry.checked.obsolete:not(.cached) > .detailbar .iconb
     resize: vertical;
     white-space: pre;
     }
+/* A list which is turned off, pending the apply button, tells nothing */
+#lists .listEntry:not(.checked) > .detailbar .listoverlap {
+    display: none;
+    }

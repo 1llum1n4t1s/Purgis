@@ -1679,6 +1679,86 @@
     "message": "Ceva nu a mers bine la restabilire și setările au fost înlocuite doar parțial. Purgis va reporni în câteva secunde. Verifică fișierul de copie de rezervă și încearcă din nou.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "Lista standard uBlock Origin pentru reclame, elemente de urmărire și altele.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "O listă folosită pe scară largă pentru blocarea reclamelor.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "O listă pentru elemente de urmărire, de la creatorii EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "O listă cu nume de gazdă pentru reclame și urmărire, publicată de Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Filtre uBlock Origin pentru site-uri periculoase, precum malware și phishing.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Lista de blocare URLhaus cu adrese URL folosite pentru distribuirea de malware.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Filtre AdGuard și uBlock Origin pentru reclame pe dispozitive mobile.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Vizează conexiunile de la site-uri web către dispozitivele din rețeaua ta locală (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Filtre AdGuard și uBlock Origin pentru parametrii de urmărire din adrese URL.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Partea din EasyList care vizează widgeturile AI.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Vizează notificările care cer consimțământul pentru cookie-uri.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Vizează notificările care acoperă pagina (suprapuneri).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Vizează widgeturi precum butoanele de distribuire pe rețelele sociale.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Vizează widgeturi precum casetele de chat.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Vizează alte elemente deranjante care nu se încadrează în nicio altă categorie.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Vizează ferestrele care cer permisiunea de a trimite notificări.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "O listă de blocare legată de AI, întreținută de Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "O listă de filtre aflate încă în testare.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Nicio listă de filtre nu se potrivește cu „{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Șterge căutarea",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "Aceasta intrare trebuie sa fie ultima",
     "description": "so we dont need to deal with comma for last entry"

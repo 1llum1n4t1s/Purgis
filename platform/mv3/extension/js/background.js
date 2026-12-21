@@ -51,6 +51,7 @@ import {
 import {
     addImportedLists,
     getEnabledImportedLists,
+    getFailedImportedLists,
     getImportedLists,
     removeImportedLists,
     updateImportedLists,
@@ -61,6 +62,7 @@ import {
     getAdminLockedSettings,
     getAdminRulesets,
     loadAdminConfig,
+    setRulesetsApplier,
 } from './admin.js';
 
 import {
@@ -135,6 +137,8 @@ import {
 
 import { deferredTasks } from './deferred-tasks.js';
 import { dnr } from './ext-compat.js';
+import { getListOverlaps } from './list-overlaps.js';
+import { setNotificationPromptDisabled } from './prevent-notification-prompt.js';
 import { setPopupBlockMode } from './prevent-popup.js';
 import { supportsOffscreenDocument } from './ext-offscreen.js';
 import { toggleToolbarIcon } from './action.js';
@@ -245,42 +249,88 @@ onPermissionsChanged.pending = Promise.resolve();
 
 /******************************************************************************/
 
+// `error`: the rules could not be updated. `dropped`: how many rules were left
+// out as over the limits of the browser, which is not a failure.
 async function applyRulesets(rulesets) {
     const result = await enableRulesets(rulesets);
     const stockUpdated = result.stockUpdated ?? false;
     const importedUpdated = result.importedUpdated ?? false;
-    if ( stockUpdated || importedUpdated ) {
+    const errors = result.error ? [ result.error ] : [];
+    let { dropped } = result;
+    // Even without a difference: the configuration may still name lists which
+    // were removed from storage beforehand
+    if ( Array.isArray(result.enabledRulesets) ) {
         rulesetConfig.enabledRulesets = result.enabledRulesets;
         await saveRulesetConfig();
-        const promises = [];
-        // The specific cosmetic filters of imported lists are registered
-        // along with those of the stock rulesets.
-        if ( importedUpdated ) {
-            promises.push(
-                // A failure to compile must not prevent the registration
-                updateCompiledFilters().catch(( ) => { }).then(( ) =>
-                    Promise.all([
-                        registerContentScripts(),
-                        registerUserScripts(),
-                        updateUserRules(),
-                    ])
-                )
-            );
-        } else if ( stockUpdated ) {
-            promises.push(registerContentScripts());
+    }
+    // The specific cosmetic filters of imported lists are registered along
+    // with those of the stock rulesets.
+    if ( importedUpdated ) {
+        // A failure to compile must not prevent the registration
+        await updateCompiledFilters().catch(reason => {
+            ubolErr(`applyRulesets/${reason}`);
+            errors.push(`${reason}`);
+        });
+        const [ , , userRules ] = await Promise.all([
+            registerContentScripts(),
+            registerUserScripts(),
+            updateUserRules(),
+        ]);
+        // Unsupported regexes are reported where the rules are edited
+        if ( userRules.error ) {
+            errors.push(userRules.error);
         }
-        await Promise.all(promises);
+        dropped = userRules.dropped;
+    } else if ( stockUpdated ) {
+        await registerContentScripts();
     }
     broadcastMessage({ enabledRulesets: rulesetConfig.enabledRulesets });
+    const response = {};
+    if ( errors.length !== 0 ) {
+        response.error = errors.join('\n');
+    }
+    if ( dropped ) {
+        response.dropped = dropped;
+    }
+    return response;
+}
+
+setRulesetsApplier(applyRulesets);
+
+/******************************************************************************/
+
+// `force` downloads all the enabled lists, not only those due for an update
+async function refreshImportedLists(force = false) {
+    const nothing = { failed: [], dropped: 0 };
+    if ( supportsOffscreenDocument !== true ) { return nothing; }
+    const time = Date.now();
+    const toUpdate = await updateImportedLists(force);
+    if ( toUpdate.length === 0 ) { return nothing; }
+    // The lists which fail keep filtering with the data downloaded before
+    await updateCompiledFilters().catch(reason => {
+        ubolErr(`refreshImportedLists/${reason}`);
+    });
+    const failed = await getFailedImportedLists(toUpdate, time);
+    const [ , , userRules ] = await Promise.all([
+        registerContentScripts(),
+        registerUserScripts(),
+        updateUserRules(),
+    ]);
+    return { failed, dropped: userRules.dropped ?? 0 };
 }
 
 /******************************************************************************/
 
 async function setDeveloperMode(state) {
+    const before = rulesetConfig.developerMode;
     rulesetConfig.developerMode = state === true;
     toggleDeveloperMode(rulesetConfig.developerMode);
     broadcastMessage({ developerMode: rulesetConfig.developerMode });
     await saveRulesetConfig();
+    // The rules of the developer only apply in developer mode
+    if ( rulesetConfig.developerMode !== before ) {
+        await updateUserRules();
+    }
     return rulesetConfig.developerMode;
 }
 
@@ -437,11 +487,11 @@ async function onMessage(request, sender) {
     switch ( request.what ) {
 
     case 'applyRulesets': {
-        await applyRulesets(request.enabledRulesets);
+        const response = await applyRulesets(request.enabledRulesets);
         if ( request.toRemove ) {
             await removeImportedLists(request.toRemove);
         }
-        return;
+        return response;
     }
 
     case 'getDefaultConfig': {
@@ -452,6 +502,7 @@ async function onMessage(request, sender) {
             showBlockedCount: defaultConfig.showBlockedCount,
             strictBlockMode: defaultConfig.strictBlockMode,
             popupBlockMode: defaultConfig.popupBlockMode,
+            notificationPromptDisabled: defaultConfig.notificationPromptDisabled,
             rulesets,
             filteringModes: Object.assign(defaultFilteringModes),
         };
@@ -491,6 +542,7 @@ async function onMessage(request, sender) {
             canShowBlockedCount,
             strictBlockMode: rulesetConfig.strictBlockMode,
             popupBlockMode: rulesetConfig.popupBlockMode,
+            notificationPromptDisabled: rulesetConfig.notificationPromptDisabled,
             firstRun: process.firstRun,
             isSideloaded,
             developerMode: rulesetConfig.developerMode,
@@ -503,6 +555,9 @@ async function onMessage(request, sender) {
 
     case 'getEnabledRulesets':
         return getEnabledRulesets();
+
+    case 'getListOverlaps':
+        return getListOverlaps();
 
     case 'getRulesetDetails': {
         const rulesetDetails = await getRulesetDetails();
@@ -556,6 +611,14 @@ async function onMessage(request, sender) {
         await setPopupBlockMode(request.state);
         await registerContentScripts();
         broadcastMessage({ popupBlockMode: rulesetConfig.popupBlockMode });
+        return;
+
+    case 'setNotificationPromptDisabled':
+        await setNotificationPromptDisabled(request.state);
+        await registerContentScripts();
+        broadcastMessage({
+            notificationPromptDisabled: rulesetConfig.notificationPromptDisabled,
+        });
         return;
 
     case 'setDeveloperMode':
@@ -684,10 +747,15 @@ async function onMessage(request, sender) {
     case 'removeAllCustomFilters': {
         const modified = await removeAllCustomFilters(request.hostname);
         if ( modified !== true ) { return; }
-        await Promise.all([
-            registerContentScripts(),
-            updateCompiledFilters().then(( ) => registerUserScripts()),
-        ]);
+        // Registration reads what the compilation stores
+        try {
+            await updateCompiledFilters();
+        } finally {
+            await Promise.all([
+                registerContentScripts(),
+                registerUserScripts(),
+            ]);
+        }
         return;
     }
 
@@ -696,8 +764,17 @@ async function onMessage(request, sender) {
 
     case 'setSandboxFilters': {
         await setSandboxFilters(request.text);
-        await updateCompiledFilters();
-        await Promise.all([ registerUserScripts(), updateUserRules() ]);
+        // The compilation also covers imported lists, which may have been
+        // removed: the content scripts have their cosmetic filters
+        try {
+            await updateCompiledFilters();
+        } finally {
+            await Promise.all([
+                registerContentScripts(),
+                registerUserScripts(),
+                updateUserRules(),
+            ]);
+        }
         return;
     }
 
@@ -715,25 +792,15 @@ async function onMessage(request, sender) {
         if ( modified !== true ) { break; }
         const rulesets = await getEnabledRulesets();
         rulesets.push(request.url);
-        await applyRulesets(rulesets);
-        return;
+        return applyRulesets(rulesets);
     }
 
     case 'getImportedLists': {
         return getImportedLists();
     }
 
-    case 'updateImportedLists': {
-        const count = await updateImportedLists();
-        if ( count === 0 ) { break; }
-        await updateCompiledFilters();
-        await Promise.all([
-            registerContentScripts(),
-            registerUserScripts(),
-            updateUserRules(),
-        ]);
-        return;
-    }
+    case 'updateImportedLists':
+        return refreshImportedLists(request.force === true);
 
     case 'pruneCSSCache': {
         return pruneCSSCache();
@@ -807,7 +874,7 @@ async function startSession() {
         importedUpdated,
         enabledRulesets,
     } = await enableRulesets(rulesetConfig.enabledRulesets);
-    if ( stockUpdated || importedUpdated ) {
+    if ( (stockUpdated || importedUpdated) && Array.isArray(enabledRulesets) ) {
         rulesetConfig.enabledRulesets = enabledRulesets;
         saveRulesetConfig();
     }
@@ -885,6 +952,14 @@ async function startSession() {
 
     await processDeferredTasks();
 
+    // Lists compiled by another version are downloaded again, without delaying
+    // the start
+    if ( hasImportedLists ) {
+        refreshImportedLists().catch(reason => {
+            ubolErr(`refreshImportedLists/${reason}`);
+        });
+    }
+
     // Required to ensure up to date properties are available when needed
     adminReadEx('disabledFeatures').then(items => {
         if ( Array.isArray(items) === false ) { return; }
@@ -936,10 +1011,25 @@ const isFullyInitialized = start().then(( ) => {
     runtime.reload();
 });
 
+// The messages whose callers use the response as a value
+const reDataRequest = /^(?:get|has)[A-Z]|^(?:popupPanelData|customFiltersFromHostname|setFilteringMode|setDefaultFilteringMode)$/;
+
+// A failure is answered too, so that the sender is not left waiting: { error }
+// to an operation, nothing to a request for a value.
+function answerMessage(request, sender, callback) {
+    onMessage(request, sender).then(callback, reason => {
+        ubolErr(`onMessage/${request.what}/${reason}`);
+        callback(reDataRequest.test(request.what)
+            ? undefined
+            : { error: `${reason}` }
+        );
+    });
+    return true;
+}
+
 runtime.onMessage.addListener((request, sender, callback) => {
     if ( request.what.includes(':') ) { return; }
-    onMessage(request, sender).then(callback);
-    return true;
+    return answerMessage(request, sender, callback);
 });
 
 // The listener must be added even when user scripts are not yet allowed:
@@ -948,10 +1038,7 @@ if ( runtime.onUserScriptMessage ) {
     if ( supportsUserScripts() ) {
         browser.userScripts.configureWorld({ messaging: true });
     }
-    runtime.onUserScriptMessage.addListener((request, sender, callback) => {
-        onMessage(request, sender).then(callback);
-        return true;
-    });
+    runtime.onUserScriptMessage.addListener(answerMessage);
 }
 
 browser.permissions.onRemoved.addListener((...args) => {

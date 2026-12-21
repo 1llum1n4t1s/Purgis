@@ -157,22 +157,6 @@ body.committing #commit-spinner {
         fill: var(--info0-ink);
     font-size: 120%;
     }
-.listEntry .listtext {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    }
-.listEntry .listdesc {
-    color: var(--p-ink-2);
-    font-size: var(--p-text-sm);
-    line-height: 1.5;
-    }
-.listEntry .listdesc:empty {
-    display: none;
-    }
-.listEntry[data-role="leaf"] > .detailbar > label:has(.listdesc:not(:empty)) {
-    align-items: flex-start;
-    }
 .listEntry[data-role="leaf"] .iconbar {
     display: inline-flex;
     gap: 0.25em;
@@ -248,23 +232,6 @@ body:not([data-develop="true"]) section[data-pane="rulesets"] .listTools {
     font-size: var(--p-text-sm);
     margin: 0 0 var(--p-space-3);
     padding: var(--p-space-2) var(--p-space-3);
-    }
-/* 検索に一致するリストが無いとき */
-#listsNoMatch {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--p-space-2) var(--p-space-4);
-    justify-content: space-between;
-    padding: var(--p-space-4);
-    }
-#listsNoMatch[hidden] {
-    display: none;
-    }
-#listsNoMatch > p {
-    color: var(--p-ink-2);
-    margin: 0;
-    overflow-wrap: anywhere;
     }
 
 body section[data-pane="filters"] .hostnames {

@@ -1679,6 +1679,86 @@
     "message": "აღდგენისას რაღაც არასწორად წავიდა და პარამეტრები მხოლოდ ნაწილობრივ შეიცვალა. Purgis რამდენიმე წამში გადაიტვირთება. შეამოწმეთ მარქაფის ფაილი და სცადეთ ხელახლა.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "uBlock Origin-ის სტანდარტული სია რეკლამების, მეთვალყურეებისა და სხვისთვის.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "რეკლამების შესაზღუდად ფართოდ გამოყენებული სია.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "მეთვალყურეებისთვის განკუთვნილი სია EasyList-ის შემქმნელებისგან.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe-ს მიერ გამოქვეყნებული რეკლამისა და მეთვალყურეების ჰოსტების სახელების სია.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin-ის ფილტრები სახიფათო საიტებისთვის, როგორიცაა მავნე პროგრამები და ფიშინგი.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhaus-ის შემზღუდავი სია იმ URL-ებისა, რომლებიც მავნე პროგრამების გასავრცელებლად გამოიყენება.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard-ისა და uBlock Origin-ის ფილტრები მობილურ მოწყობილობებზე რეკლამებისთვის.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "მიზანში იღებს ვებსაიტებიდან თქვენი ლოკალური ქსელის (LAN) მოწყობილობებთან კავშირებს.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard-ისა და uBlock Origin-ის ფილტრები URL-ებში თვალთვალის პარამეტრებისთვის.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList-ის ნაწილი, რომელიც AI ვიჯეტებს მიზანში იღებს.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "მიზანში იღებს ცნობებს, რომლებიც ფუნთუშებზე თანხმობას ითხოვს.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "მიზანში იღებს ცნობებს, რომლებიც გვერდს ფარავს (გადაფარვები).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "მიზანში იღებს ვიჯეტებს, როგორიცაა სოციალური ქსელების გაზიარების ღილაკები.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "მიზანში იღებს ვიჯეტებს, როგორიცაა ჩატის ფანჯრები.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "მიზანში იღებს სხვა შემაწუხებელ ნაწილებს, რომლებიც სხვა კატეგორიაში არ ჯდება.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "მიზანში იღებს ამომხტომებს, რომლებიც შეტყობინებების გაგზავნის ნებართვას ითხოვს.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "AI-სთან დაკავშირებული შემზღუდავი სია, რომელსაც Stevo წარმართავს.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "ფილტრების სია, რომელიც ჯერ გამოცდის პროცესშია.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "„{{query}}“-ს ფილტრის არც ერთი სია არ ემთხვევა.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "ძიების გასუფთავება",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

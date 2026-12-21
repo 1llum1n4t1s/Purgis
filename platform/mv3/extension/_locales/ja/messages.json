@@ -307,6 +307,10 @@
     "message": "登録されたルールの数: {count}",
     "description": "Short sentence to report the number of currently registered DNR rules"
   },
+  "dnrRulesDropped": {
+    "message": "ブラウザーの上限を超えたため適用しなかったルール: {{count}}件",
+    "description": "Shown when some DNR rules were left out, {{count}} is a number of rules"
+  },
   "pickerSliderLabel": {
     "message": "スライダーを動かして最適なものを選ぶ",
     "description": "Label to describe the purpose of the slider"
@@ -403,6 +407,18 @@
     "message": "ブラウザーの制限で、同時に有効にできるフィルターリストは {{count}} 個までです。上限に達しているため、ほかのリストをオフにすると、別のリストを選べます。",
     "description": "Purgis dashboard"
   },
+  "listImportInvalidURL": {
+    "message": "フィルターリストの URL を最後まで入力してください（例: https://example.com/list.txt）。",
+    "description": "Purgis dashboard: note under the field to add a list, when what was entered is not an address of a list"
+  },
+  "listImportFailed": {
+    "message": "リストを読み込めませんでした。URL を確かめるか、「今すぐ更新」で再試行してください。",
+    "description": "Purgis dashboard: note shown when a list just added could not be downloaded"
+  },
+  "listsUpdateFailed": {
+    "message": "{{count}}件のリストを更新できませんでした。前に取得した内容で遮断を続けます。",
+    "description": "Purgis dashboard: note shown after Update now, {{count}} is a number of filter lists"
+  },
   "restoreConfirm": {
     "message": "ファイルの内容で、現在の設定（フィルタリングモード、フィルターリスト、カスタムフィルターなど）をすべて置き換えます。元に戻せません。続けますか？",
     "description": "Purgis dashboard"
@@ -435,14 +451,6 @@
     "message": "{{count}} 件のフィルターを追加しました。",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "「{{query}}」に一致するフィルターリストはありません。",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "検索を解除",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "フィルタリングなし（ブロックしません）",
     "description": "Purgis dashboard"
@@ -450,78 +458,6 @@
   "siteModeNote3": {
     "message": "完全（一般的な広告枠も消します）",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "広告やトラッカーなどに対応する、uBlock Origin 標準のフィルターリストです。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "広告のブロック向けに広く使われているフィルターリストです。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "EasyList と同じ開発元の、トラッカー向けフィルターリストです。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Peter Lowe さんが公開している、広告やトラッカーのホスト名のリストです。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "マルウェアやフィッシングなど、危険なサイトを対象にした uBlock Origin のフィルターです。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "マルウェアの配布に使われた URL をまとめた、URLhaus のブロックリストです。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "モバイル向けの広告を対象にした、AdGuard と uBlock Origin のフィルターです。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "ウェブサイトからローカルネットワーク（LAN）内の機器へ接続しようとする通信を対象にします。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "URL に付いた追跡用のパラメーターを対象にした、AdGuard と uBlock Origin のフィルターです。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "EasyList のうち、AI 関連のウィジェットを対象にした部分です。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Cookie の利用に同意を求めるバナーなどの通知を対象にします。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "ページの上に重なって表示される通知（オーバーレイ）を対象にします。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "SNS の共有ボタンなどのウィジェットを対象にします。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "チャットなどのウィジェットを対象にします。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "ほかの分類に入らない、ページ上の邪魔な要素を対象にします。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "通知の許可を求めるポップアップなどを対象にします。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Stevo さんが管理する、AI 関連のブロックリストです。",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "試験中のフィルターを集めたリストです。",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "コメントの切り替え",

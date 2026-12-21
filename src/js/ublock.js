@@ -131,6 +131,10 @@ import µb from './background.js';
             vAPI.browserSettings.set({ 'hyperlinkAuditing': !value });
         }
         break;
+    case 'notificationPromptDisabled':
+        // The script is part of the code injected into pages
+        filteringBehaviorChanged();
+        break;
     case 'noCosmeticFiltering':
     case 'noLargeMedia':
     case 'noRemoteFonts':

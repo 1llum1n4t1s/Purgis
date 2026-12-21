@@ -94,6 +94,9 @@ export async function getTroubleshootingInfo(details) {
     if ( currentConfig.popupBlockMode !== defaultConfig.popupBlockMode ) {
         config.popupblock = currentConfig.popupBlockMode;
     }
+    if ( currentConfig.notificationPromptDisabled !== defaultConfig.notificationPromptDisabled ) {
+        config.notificationpromptdisabled = currentConfig.notificationPromptDisabled;
+    }
     if ( details?.tabId ) {
         let badge = '?';
         if ( currentConfig.showBlockedCount ) {

@@ -435,14 +435,6 @@
     "message": "{{count}} ಶೋಧಕಗಳನ್ನು ಸೇರಿಸಲಾಗಿದೆ.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "\"{{query}}\" ಗೆ ಹೊಂದುವ ಶೋಧಕ ಪಟ್ಟಿಗಳಿಲ್ಲ.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "ಶೋಧನೆ ಇಲ್ಲ (ಯಾವುದನ್ನೂ ನಿರ್ಬಂಧಿಸುವುದಿಲ್ಲ)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "ಪೂರ್ಣ (ಸಾಮಾನ್ಯ ಜಾಹೀರಾತು ಸ್ಥಳಗಳನ್ನೂ ಮರೆಮಾಡುತ್ತದೆ)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "ಜಾಹೀರಾತುಗಳು, ಟ್ರ್ಯಾಕರ್‌ಗಳು ಮತ್ತು ಇನ್ನಷ್ಟಕ್ಕಾಗಿ ಪ್ರಮಾಣಿತ uBlock Origin ಪಟ್ಟಿ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "ಜಾಹೀರಾತುಗಳನ್ನು ನಿರ್ಬಂಧಿಸಲು ವ್ಯಾಪಕವಾಗಿ ಬಳಸುವ ಪಟ್ಟಿ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "EasyList ರಚನೆಕಾರರಿಂದ, ಟ್ರ್ಯಾಕರ್‌ಗಳಿಗಾಗಿ ಒಂದು ಪಟ್ಟಿ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Peter Lowe ಪ್ರಕಟಿಸಿದ ಜಾಹೀರಾತು ಮತ್ತು ಟ್ರ್ಯಾಕರ್ ಹೋಸ್ಟ್ ಹೆಸರುಗಳ ಪಟ್ಟಿ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "ಮಾಲ್‌ವೇರ್ ಮತ್ತು ಫಿಶಿಂಗ್‌ನಂತಹ ಅಪಾಯಕಾರಿ ಸೈಟ್‌ಗಳಿಗಾಗಿ uBlock Origin ಶೋಧಕಗಳು.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "ಮಾಲ್‌ವೇರ್ ಹಂಚಲು ಬಳಸುವ URL ಗಳ URLhaus ನಿರ್ಬಂಧ ಪಟ್ಟಿ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "ಮೊಬೈಲ್ ಸಾಧನಗಳಲ್ಲಿನ ಜಾಹೀರಾತುಗಳಿಗಾಗಿ AdGuard ಮತ್ತು uBlock Origin ಶೋಧಕಗಳು.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "ವೆಬ್‌ಸೈಟ್‌ಗಳಿಂದ ನಿಮ್ಮ ಸ್ಥಳೀಯ ಜಾಲದ (LAN) ಸಾಧನಗಳಿಗೆ ಆಗುವ ಸಂಪರ್ಕಗಳನ್ನು ಗುರಿಯಾಗಿಸುತ್ತದೆ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "URL ಗಳಲ್ಲಿನ ಟ್ರ್ಯಾಕಿಂಗ್ ನಿಯತಾಂಕಗಳಿಗಾಗಿ AdGuard ಮತ್ತು uBlock Origin ಶೋಧಕಗಳು.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "AI ವಿಜೆಟ್‌ಗಳನ್ನು ಗುರಿಯಾಗಿಸುವ EasyList ನ ಭಾಗ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "ಕುಕೀಗಳಿಗೆ ಒಪ್ಪಿಗೆ ಕೇಳುವ ಸೂಚನೆಗಳನ್ನು ಗುರಿಯಾಗಿಸುತ್ತದೆ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "ಪುಟವನ್ನು ಮುಚ್ಚುವ ಸೂಚನೆಗಳನ್ನು (ಓವರ್‌ಲೇ) ಗುರಿಯಾಗಿಸುತ್ತದೆ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "ಸಾಮಾಜಿಕ ಮಾಧ್ಯಮ ಹಂಚಿಕೆ ಬಟನ್‌ಗಳಂತಹ ವಿಜೆಟ್‌ಗಳನ್ನು ಗುರಿಯಾಗಿಸುತ್ತದೆ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "ಚಾಟ್ ಬಾಕ್ಸ್‌ಗಳಂತಹ ವಿಜೆಟ್‌ಗಳನ್ನು ಗುರಿಯಾಗಿಸುತ್ತದೆ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "ಬೇರೆ ಯಾವ ವರ್ಗಕ್ಕೂ ಹೊಂದದ ಇತರ ಕಿರಿಕಿರಿ ಅಂಶಗಳನ್ನು ಗುರಿಯಾಗಿಸುತ್ತದೆ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "ಅಧಿಸೂಚನೆಗಳನ್ನು ಕಳುಹಿಸಲು ಅನುಮತಿ ಕೇಳುವ ಪಾಪ್-ಅಪ್‌ಗಳನ್ನು ಗುರಿಯಾಗಿಸುತ್ತದೆ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Stevo ನಿರ್ವಹಿಸುವ, AI ಗೆ ಸಂಬಂಧಿಸಿದ ನಿರ್ಬಂಧ ಪಟ್ಟಿ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "ಇನ್ನೂ ಪರೀಕ್ಷಿಸಲಾಗುತ್ತಿರುವ ಶೋಧಕಗಳ ಪಟ್ಟಿ.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "ಕಾಮೆಂಟ್ ಟಾಗಲ್ ಮಾಡಿ",

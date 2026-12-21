@@ -1679,6 +1679,86 @@
     "message": "Wax khalad ah ayaa dhacay markii la soo celinayay, dejinta waxaa la beddelay qayb ahaan oo keliya. Purgis wuxuu dib u bilaaban doonaa dhawr ilbiriqsi gudahood. Hubi faylka kaydka oo mar kale isku day.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "Liiska caadiga ah ee uBlock Origin ee xayeysiisyada, raadraacayaasha iyo wax kale.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Liis si ballaaran loo isticmaalo oo lagu xannibo xayeysiisyada.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "Liis loogu talagalay raadraacayaasha, oo ka timid sameeyayaasha EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Liis magacyada martigeliyaasha xayeysiisyada iyo raadraacayaasha oo uu daabacay Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Shaandhooyinka uBlock Origin ee goobaha khatarta ah sida malware iyo phishing.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Liiska xannibaadda URLhaus ee URL-yada loo isticmaalo qaybinta malware.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Shaandhooyinka AdGuard iyo uBlock Origin ee xayeysiisyada aaladaha mobilka.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Waxay bartilmaameedsataa isku xirka goobaha shabakadda iyo aaladaha shabakadda gudaha ah (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "Shaandhooyinka AdGuard iyo uBlock Origin ee halbeegyada raadraaca ee URL-yada.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "Qaybta EasyList ee bartilmaameedsata widgets-ka AI.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Waxay bartilmaameedsataa ogeysiisyada weydiista oggolaansho cookies.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Waxay bartilmaameedsataa ogeysiisyada daboola bogga (overlays).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Waxay bartilmaameedsataa widgets-ka sida badhamada wadaagista warbaahinta bulshada.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Waxay bartilmaameedsataa widgets-ka sida sanduuqyada sheekaysiga.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Waxay bartilmaameedsataa walxaha kale ee dhib leh ee aan ku habboonayn qayb kale.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Waxay bartilmaameedsataa soo-bandhigyada weydiista oggolaansho ogeysiis diris.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Liis xannibaad oo la xiriira AI, oo uu maamulo Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Liis shaandhooyin weli la tijaabinayo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "Wax liis shaandhe ah kuma habboona “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Nadiifi raadinta",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

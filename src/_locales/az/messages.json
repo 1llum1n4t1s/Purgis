@@ -1679,6 +1679,86 @@
     "message": "Bərpa zamanı xəta baş verdi və tənzimləmələr yalnız qismən dəyişdirildi. Purgis bir neçə saniyədən sonra yenidən başlayacaq. Ehtiyat nüsxə faylını yoxlayın və yenidən cəhd edin.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "Reklamlar, izləyicilər və daha çoxu üçün standart uBlock Origin siyahısı.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "Reklamları əngəlləmək üçün geniş istifadə olunan siyahı.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList yaradıcılarından izləyicilər üçün siyahı.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe tərəfindən dərc olunan reklam və izləyici host adları siyahısı.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "Zərərli proqram və fişinq kimi təhlükəli saytlar üçün uBlock Origin filtrləri.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "Zərərli proqram yaymaq üçün istifadə olunan URL-lərin URLhaus əngəl siyahısı.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "Mobil cihazlardakı reklamlar üçün AdGuard və uBlock Origin filtrləri.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Veb-saytlardan lokal şəbəkənizdəki (LAN) cihazlara bağlantıları hədəfləyir.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL-lərdəki izləmə parametrləri üçün AdGuard və uBlock Origin filtrləri.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "EasyList-in süni intellekt vidjetlərini hədəfləyən hissəsi.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Kuki-lərə razılıq istəyən bildirişləri hədəfləyir.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Səhifəni örtən bildirişləri (üst-üstə düşən pəncərələri) hədəfləyir.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Sosial şəbəkə paylaşma düymələri kimi vidjetləri hədəfləyir.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Çat qutuları kimi vidjetləri hədəfləyir.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Başqa kateqoriyaya aid olmayan digər narahatedici elementləri hədəfləyir.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Bildiriş göndərmək icazəsi istəyən pop-up-ları hədəfləyir.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo tərəfindən saxlanılan süni intellektlə bağlı əngəl siyahısı.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "Hələ sınaqdan keçirilən filtrlər siyahısı.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "“{{query}}” ilə uyğun gələn filtr siyahısı yoxdur.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Axtarışı təmizlə",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

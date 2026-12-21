@@ -435,14 +435,6 @@
     "message": "Προστέθηκαν φίλτρα: {{count}}.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Καμία λίστα φίλτρων δεν ταιριάζει με “{{query}}”.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Εκκαθάριση αναζήτησης",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "χωρίς φιλτράρισμα (δεν αποκλείεται τίποτα)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "πλήρες (κρύβει και γενικές θέσεις διαφημίσεων)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "Η βασική λίστα του uBlock Origin για διαφημίσεις, ιχνηλάτες και άλλα.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Μια ευρέως χρησιμοποιούμενη λίστα για φραγή διαφημίσεων.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Μια λίστα για ιχνηλάτες, από τους δημιουργούς του EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Μια λίστα ονομάτων κόμβων διαφημίσεων και ιχνηλατών, που δημοσιεύεται από τον Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "Φίλτρα uBlock Origin για επικίνδυνους ιστότοπους, όπως κακόβουλο λογισμικό και ηλεκτρονικό ψάρεμα.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "Λίστα φραγής URLhaus με διευθύνσεις URL που χρησιμοποιούνται για διανομή κακόβουλου λογισμικού.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "Φίλτρα AdGuard και uBlock Origin για διαφημίσεις σε φορητές συσκευές.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Στοχεύει συνδέσεις από ιστότοπους προς συσκευές στο τοπικό σας δίκτυο (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "Φίλτρα AdGuard και uBlock Origin για παραμέτρους παρακολούθησης σε διευθύνσεις URL.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "Το τμήμα του EasyList που στοχεύει γραφικά στοιχεία (widgets) AI.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Στοχεύει ειδοποιήσεις που ζητούν συναίνεση για cookies.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Στοχεύει ειδοποιήσεις που καλύπτουν τη σελίδα (επικαλύψεις).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Στοχεύει widgets όπως τα κουμπιά κοινοποίησης κοινωνικών μέσων.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Στοχεύει widgets όπως τα πλαίσια συνομιλίας (chat).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Στοχεύει άλλα ενοχλητικά στοιχεία που δεν ταιριάζουν σε καμία άλλη κατηγορία.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Στοχεύει αναδυόμενα παράθυρα που ζητούν άδεια για αποστολή ειδοποιήσεων.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Μια λίστα φραγής σχετική με την τεχνητή νοημοσύνη (AI), που συντηρείται από τον Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Μια λίστα φίλτρων που βρίσκονται ακόμη σε δοκιμή.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Εναλλαγή σχολίου",

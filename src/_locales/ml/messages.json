@@ -1679,6 +1679,86 @@
     "message": "പുനഃസ്ഥാപിക്കുമ്പോൾ എന്തോ പിഴവ് സംഭവിച്ചു, ക്രമീകരണങ്ങൾ ഭാഗികമായി മാത്രമേ മാറിയിട്ടുള്ളൂ. Purgis ഏതാനും സെക്കൻഡുകൾക്കുള്ളിൽ വീണ്ടും ആരംഭിക്കും. ബാക്കപ്പ് ഫയൽ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "പരസ്യങ്ങൾ, ട്രാക്കറുകൾ എന്നിവയ്ക്കും മറ്റുമുള്ള സ്റ്റാൻഡേർഡ് uBlock Origin ലിസ്റ്റ്.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "പരസ്യങ്ങൾ ബ്ലോക്ക് ചെയ്യാൻ വ്യാപകമായി ഉപയോഗിക്കുന്ന ലിസ്റ്റ്.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList നിർമ്മാതാക്കളുടെ ട്രാക്കർ ലിസ്റ്റ്.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe പ്രസിദ്ധീകരിക്കുന്ന പരസ്യ, ട്രാക്കർ ഹോസ്റ്റ് നെയിമുകളുടെ ലിസ്റ്റ്.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "മാൽവെയർ, ഫിഷിംഗ് പോലുള്ള അപകടകരമായ സൈറ്റുകൾക്കുള്ള uBlock Origin ഫിൽട്ടറുകൾ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "മാൽവെയർ വിതരണം ചെയ്യാൻ ഉപയോഗിക്കുന്ന URL-കളുടെ URLhaus ബ്ലോക്ക്ലിസ്റ്റ്.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "മൊബൈൽ ഉപകരണങ്ങളിലെ പരസ്യങ്ങൾക്കുള്ള AdGuard, uBlock Origin ഫിൽട്ടറുകൾ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "വെബ്സൈറ്റുകളിൽ നിന്ന് നിങ്ങളുടെ ലോക്കൽ നെറ്റ്‌വർക്കിലെ (LAN) ഉപകരണങ്ങളിലേക്കുള്ള കണക്ഷനുകളെ ലക്ഷ്യമിടുന്നു.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL-കളിലെ ട്രാക്കിംഗ് പാരാമീറ്ററുകൾക്കുള്ള AdGuard, uBlock Origin ഫിൽട്ടറുകൾ.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "AI വിജറ്റുകളെ ലക്ഷ്യമിടുന്ന EasyList-ന്റെ ഭാഗം.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "കുക്കികൾക്ക് സമ്മതം ചോദിക്കുന്ന അറിയിപ്പുകളെ ലക്ഷ്യമിടുന്നു.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "പേജിനെ മൂടുന്ന അറിയിപ്പുകളെ (ഓവർലേകൾ) ലക്ഷ്യമിടുന്നു.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "സോഷ്യൽ മീഡിയ ഷെയർ ബട്ടണുകൾ പോലുള്ള വിജറ്റുകളെ ലക്ഷ്യമിടുന്നു.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "ചാറ്റ് ബോക്സുകൾ പോലുള്ള വിജറ്റുകളെ ലക്ഷ്യമിടുന്നു.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "മറ്റൊരു വിഭാഗത്തിലും പെടാത്ത മറ്റ് ശല്യപ്പെടുത്തുന്ന ഘടകങ്ങളെ ലക്ഷ്യമിടുന്നു.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "അറിയിപ്പുകൾ അയയ്ക്കാൻ അനുമതി ചോദിക്കുന്ന പോപ്പ്അപ്പുകളെ ലക്ഷ്യമിടുന്നു.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo പരിപാലിക്കുന്ന, AI-യുമായി ബന്ധപ്പെട്ട ബ്ലോക്ക്ലിസ്റ്റ്.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "ഇപ്പോഴും പരീക്ഷിച്ചുകൊണ്ടിരിക്കുന്ന ഫിൽട്ടറുകളുടെ ലിസ്റ്റ്.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "“{{query}}” എന്നതുമായി പൊരുത്തപ്പെടുന്ന ഫിൽട്ടർ ലിസ്റ്റുകളില്ല.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "തിരയൽ മായ്ക്കുക",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

@@ -225,6 +225,11 @@ async function commitFilteringMode(beforeLevel, afterLevel) {
         hostname: targetHostname,
         level: afterLevel,
     });
+    // 応答が無い（背景で失敗した）ときは、直前の表示に戻す
+    if ( typeof actualLevel !== 'number' ) {
+        setFilteringMode(beforeLevel);
+        return;
+    }
     if ( actualLevel !== afterLevel ) {
         setFilteringMode(actualLevel);
     }
@@ -443,6 +448,8 @@ async function tryInit() {
         const status = await init();
         if ( status === false ) {
             dom.cl.add(dom.body, 'nodata');
+            // 電源のボタンは隠さず、押せない状態にして状態の行で伝える（MV2 版と同じ）
+            renderPowerState(false, false);
             // 1つ目の span に入れる。長いときはここが省略される
             dom.text(qs$('#hostname').firstElementChild, i18n$('popupNoWebsite'));
         }

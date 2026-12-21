@@ -41,6 +41,7 @@ import { adminReadEx } from './admin.js';
 import { deferredTasks } from './deferred-tasks.js';
 import { filteringModesToDNR } from './ruleset-manager.js';
 import { hasBroadHostPermissions } from './ext-utils.js';
+import { ubolErr } from './debug.js';
 
 
 /******************************************************************************/
@@ -293,7 +294,10 @@ export async function readFilteringModeDetails(bypassCache = false) {
         }
         userModes = fixFilteringModeDetails(userModes);
     }
-    filteringModesToDNR(userModes);
+    // Not awaited: the callers only need the modes
+    filteringModesToDNR(userModes).catch(reason => {
+        ubolErr(`filteringModesToDNR/${reason}`);
+    });
     sessionWrite('filteringModeDetails', serializeModeDetails(userModes));
     readFilteringModeDetails.cache = userModes;
     return userModes;

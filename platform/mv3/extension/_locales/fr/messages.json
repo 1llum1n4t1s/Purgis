@@ -435,14 +435,6 @@
     "message": "{{count}} filtres ajoutés.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Aucune liste de filtres ne correspond à « {{query}} ».",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Effacer la recherche",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "aucun filtrage (rien n'est bloqué)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "complet (masque aussi les emplacements publicitaires génériques)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "La liste standard d'uBlock Origin pour les publicités, les traceurs et plus encore.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Une liste très utilisée pour bloquer les publicités.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Une liste pour les traceurs, par les créateurs d'EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Une liste de noms d'hôtes de publicité et de traceurs publiée par Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "Filtres uBlock Origin pour les sites dangereux comme les logiciels malveillants et l'hameçonnage.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "Liste de blocage URLhaus des URL servant à distribuer des logiciels malveillants.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "Filtres AdGuard et uBlock Origin pour les publicités sur appareils mobiles.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Cible les connexions de sites Web vers des appareils de votre réseau local (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "Filtres AdGuard et uBlock Origin pour les paramètres de pistage dans les URL.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "La partie d'EasyList qui cible les widgets d'IA.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Cible les avis demandant le consentement aux cookies.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Cible les avis qui recouvrent la page (superpositions).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Cible les widgets comme les boutons de partage des réseaux sociaux.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Cible les widgets comme les fenêtres de discussion.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Cible d'autres éléments gênants qui n'entrent dans aucune autre catégorie.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Cible les fenêtres qui demandent l'autorisation d'envoyer des notifications.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Une liste de blocage liée à l'IA, maintenue par Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Une liste de filtres encore en phase de test.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Commenter/décommenter",

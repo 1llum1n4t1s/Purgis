@@ -30,6 +30,7 @@ import {
     selectionOfNode,
 } from './shared/list-tree.js';
 import { i18n, i18n$ } from './i18n.js';
+import { notesFromOverlaps, overlapText } from './shared/list-overlap.js';
 import { onBroadcast } from './broadcast.js';
 import { sortTreeEntries } from './shared/list-order.js';
 import { watchListExpanders } from './shared/list-expander.js';
@@ -81,6 +82,15 @@ const renderLeafStats = (used, total) => {
 
 const i18nGroupName = name => groupNameOf(name, i18n$);
 
+// What the list filters, in one line (the message is named after the key of the
+// list in lower case: 'ublock-filters' is 'listDesc_ublock_filters'). The lists
+// the user adds have none.
+const descriptionOf = listkey =>
+    i18n$(`listDesc_${listkey.replace(/[^A-Za-z0-9]/g, '_').toLowerCase()}`);
+
+// The key of a list the user adds is its URL, which may hold quotes
+const keySelector = key => `[data-key="${CSS.escape(key)}"]`;
+
 /******************************************************************************/
 
 const renderFilterLists = ( ) => {
@@ -96,7 +106,7 @@ const renderFilterLists = ( ) => {
         const listkey = listEntry.dataset.key;
         const groupkey = listDetails.group2 || listDetails.group;
         const listEntryPrevious =
-            qs$(`[data-key="${groupkey}"] [data-key="${listkey}"]`);
+            qs$(`${keySelector(groupkey)} ${keySelector(listkey)}`);
         if ( listEntryPrevious !== null ) {
             if ( dom.cl.has(listEntryPrevious, 'checked') ) {
                 dom.cl.add(listEntry, 'checked');
@@ -115,6 +125,10 @@ const renderFilterLists = ( ) => {
         }
         const on = dom.cl.has(listEntry, 'checked');
         dom.prop(qs$(listEntry, ':scope > .detailbar input'), 'checked', on);
+        dom.text(
+            qs$(listEntry, ':scope > .detailbar .listdesc'),
+            descriptionOf(listkey)
+        );
         let elem = qs$(listEntry, ':scope > .detailbar a.content');
         dom.attr(elem, 'href', 'asset-viewer.html?url=' + encodeURIComponent(listkey));
         dom.attr(elem, 'type', 'text/html');
@@ -309,7 +323,30 @@ const renderFilterLists = ( ) => {
         what: 'getLists',
     }).then(response => {
         onListsReceived(response);
+        renderOverlaps();
     });
+};
+
+/******************************************************************************/
+
+// Marks the selected lists whose content mostly is in another selected list.
+// The answer comes after the lists are shown, and only the last request counts.
+const renderOverlaps = async ( ) => {
+    const token = renderOverlaps.token = (renderOverlaps.token ?? 0) + 1;
+    const overlaps = await vAPI.messaging.send('dashboard', {
+        what: 'getListOverlaps',
+    });
+    if ( token !== renderOverlaps.token ) { return; }
+    const notes = notesFromOverlaps(Array.isArray(overlaps) ? overlaps : []);
+    const entryOf = key => qs$(`#lists .listEntry[data-role="leaf"]${keySelector(key)}`);
+    for ( const listEntry of qsa$('#lists .listEntry[data-role="leaf"]') ) {
+        const note = notes.get(listEntry.dataset.key);
+        const other = note && entryOf(note.other);
+        const name = other && qs$(other, ':scope > .detailbar .listname').textContent;
+        const text = name ? overlapText(note, name, i18n$) : '';
+        dom.text(qs$(listEntry, ':scope > .detailbar .listoverlap'), text);
+        dom.cl.toggle(listEntry, 'overlapping', text !== '');
+    }
 };
 
 /******************************************************************************/
@@ -329,7 +366,7 @@ const renderWidgets = ( ) => {
 /******************************************************************************/
 
 const updateAssetStatus = details => {
-    const listEntry = qs$(`#lists .listEntry[data-key="${details.key}"]`);
+    const listEntry = qs$(`#lists .listEntry${keySelector(details.key)}`);
     if ( listEntry === null ) { return; }
     dom.cl.toggle(listEntry, 'failed', !!details.failed);
     dom.cl.toggle(listEntry, 'obsolete', !details.cached);
@@ -503,7 +540,7 @@ const updateListNode = listNode => {
 const updateAncestorListNodes = (listEntry, fn) => {
     while ( listEntry !== null ) {
         fn(listEntry);
-        listEntry = qs$(`.listEntry[data-key="${listEntry.dataset.parent}"]`);
+        listEntry = qs$(`.listEntry${keySelector(listEntry.dataset.parent)}`);
     }
 };
 
@@ -585,7 +622,7 @@ const selectFilterLists = async ( ) => {
                 if ( list.contentURL === undefined ) { continue; }
                 if ( list.contentURL.includes(line) === false ) { continue; }
                 const groupkey = list.group2 || list.group;
-                const listEntry = qs$(`[data-key="${groupkey}"] [data-key="${listkey}"]`);
+                const listEntry = qs$(`${keySelector(groupkey)} ${keySelector(listkey)}`);
                 if ( listEntry === null ) { break; }
                 toggleFilterList(listEntry, true);
                 after.pop();
@@ -691,7 +728,11 @@ dom.on('#suspendUntilListsAreLoaded', 'change', userSettingCheckboxChanged);
 const searchFilterLists = ( ) => {
     const pattern = dom.prop('.searchfield input', 'value') || '';
     dom.cl.toggle('#lists', 'searchMode', pattern !== '');
-    if ( pattern === '' ) { return; }
+    const noMatch = qs$('#listsNoMatch');
+    if ( pattern === '' ) {
+        noMatch.hidden = true;
+        return;
+    }
     const reflectSearchMatches = listEntry => {
         if ( listEntry.dataset.role !== 'node' ) { return; }
         dom.cl.toggle(listEntry, 'searchMatch',
@@ -723,17 +764,33 @@ const searchFilterLists = ( ) => {
                 i18nGroupName(groupkey),
                 listDetails.tags || '',
                 toI18n(listDetails.tags || ''),
+                descriptionOf(listkey),
             ].join(' ').trim();
             perListHaystack.set(listDetails, haystack);
         }
         dom.cl.toggle(listEntry, 'searchMatch', re.test(haystack));
         updateAncestorListNodes(listEntry, reflectSearchMatches);
     }
+    // Nothing found: say so, and offer to clear the search
+    const found = qs$('#lists [data-role="leaf"].searchMatch') !== null;
+    noMatch.hidden = found;
+    if ( found === false ) {
+        dom.text('#listsNoMatchText',
+            i18n$('listsNoMatch').replace('{{query}}', ( ) => pattern)
+        );
+    }
+};
+
+const clearSearch = ( ) => {
+    dom.prop('.searchfield input', 'value', '');
+    searchFilterLists();
+    qs$('.searchfield input').focus();
 };
 
 const perListHaystack = new WeakMap();
 
 dom.on('.searchfield input', 'input', searchFilterLists);
+dom.on('#listsNoMatchClear', 'click', clearSearch);
 
 /******************************************************************************/
 

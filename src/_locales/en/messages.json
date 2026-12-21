@@ -1679,6 +1679,398 @@
     "message": "Something went wrong while restoring, and the settings were only partly replaced. Purgis restarts in a few seconds. Check the backup file and try again.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "settingsNotificationPromptDisabledPrompt": {
+    "message": "Hide notification permission prompts",
+    "description": "Label of the setting that hides the notification permission prompt sites open"
+  },
+  "settingsNotificationPromptDisabledNote": {
+    "message": "Stops sites from asking to show notifications. The site gets no answer, as if you had dismissed the prompt. Sites you already allowed keep sending notifications.",
+    "description": "Note under the setting that hides the notification permission prompt"
+  },
+  "listDesc_ublock_filters": {
+    "message": "The standard uBlock Origin list for ads, trackers and more.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "A widely used list for blocking ads.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "A list for trackers, from the makers of EasyList.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "A list of ad and tracker host names published by Peter Lowe.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "uBlock Origin filters for dangerous sites such as malware and phishing.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "URLhaus blocklist of URLs used to distribute malware.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "AdGuard and uBlock Origin filters for ads on mobile devices.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "Targets connections from websites to devices on your local network (LAN).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "AdGuard and uBlock Origin filters for tracking parameters in URLs.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "The part of EasyList that targets AI widgets.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "Targets notices asking for consent to cookies.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "Targets notices that cover the page (overlays).",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "Targets widgets such as social media share buttons.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "Targets widgets such as chat boxes.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "Targets other annoying elements that fit no other category.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "Targets pop-ups that ask for permission to send notifications.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "A blocklist related to AI, maintained by Stevo.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "A list of filters still being tested.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_alb_0": {
+    "message": "Ads and other unwanted elements on Albanian websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ara_0": {
+    "message": "Ads and other unwanted elements on Arabic-language websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_bgr_0": {
+    "message": "Ads and other unwanted elements on Bulgarian websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_chn_0": {
+    "message": "Ads and other unwanted elements on Chinese-language websites. Made by AdGuard.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_cze_0": {
+    "message": "Ads and other unwanted elements on Czech and Slovak websites. Based on EasyList.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_deu_0": {
+    "message": "Ads and other unwanted elements on German-language websites. Based on EasyList.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_est_0": {
+    "message": "Ads and other unwanted elements on Estonian websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_fin_0": {
+    "message": "Ads and other unwanted elements on Finnish websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_fra_0": {
+    "message": "Ads and other unwanted elements on French-language websites. Made by AdGuard.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_grc_0": {
+    "message": "Ads and other unwanted elements on Greek websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_hrv_0": {
+    "message": "Ads and other unwanted elements on Croatian and Serbian websites. Made by Dandelion Sprout.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_hun_0": {
+    "message": "Ads and other unwanted elements on Hungarian websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_idn_0": {
+    "message": "Ads and other unwanted elements on Indonesian and Malaysian websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ind_0": {
+    "message": "Ads and other unwanted elements on Indian, Sri Lankan and Nepali websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_irn_0": {
+    "message": "Ads and other unwanted elements on Persian-language websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_isl_0": {
+    "message": "Ads and other unwanted elements on Icelandic websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_isr_0": {
+    "message": "Ads and other unwanted elements on Hebrew-language websites. Based on EasyList.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ita_0": {
+    "message": "Ads and other unwanted elements on Italian-language websites. Based on EasyList.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_jpn_1": {
+    "message": "Ads and other unwanted elements on Japanese-language websites. Made by AdGuard.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_kor_1": {
+    "message": "Ads and other unwanted elements on Korean-language websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ltu_0": {
+    "message": "Ads and other unwanted elements on Lithuanian websites. Based on EasyList.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_lva_0": {
+    "message": "Ads and other unwanted elements on Latvian websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_mkd_0": {
+    "message": "Ads and other unwanted elements on Macedonian websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_nld_0": {
+    "message": "Ads and other unwanted elements on Dutch-language websites. Made by AdGuard.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_nor_0": {
+    "message": "Ads and other unwanted elements on Norwegian, Danish and Icelandic websites. Made by Dandelion Sprout.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_pol_0": {
+    "message": "Ads and other unwanted elements on Polish websites. The official Polish filters, made for uBlock Origin.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_pol_3": {
+    "message": "Addresses of dangerous sites (such as phishing and fraud) in the warning list of CERT Polska.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_rou_1": {
+    "message": "Ads and other unwanted elements on Romanian and Moldovan websites. The light edition of the Romanian Ad Block List.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_rus_0": {
+    "message": "Ads and other unwanted elements on Russian-language websites. Also covers the sites of Ukraine, Uzbekistan and Kazakhstan.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_rus_1": {
+    "message": "Web counters (visitor statistics scripts) on Russian-language websites. An addition to RU AdList.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_spa_0": {
+    "message": "Ads and other unwanted elements on Spanish-language websites. Based on EasyList.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_spa_1": {
+    "message": "Ads and other unwanted elements on Spanish and Portuguese websites. Made by AdGuard.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_svn_0": {
+    "message": "Ads and other unwanted elements on Slovenian websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_swe_1": {
+    "message": "Ads and other unwanted elements on Swedish websites. Made by Frellwit.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_tha_0": {
+    "message": "Ads and other unwanted elements on Thai websites. Based on EasyList.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_tur_0": {
+    "message": "Ads and other unwanted elements on Turkish websites. Made by AdGuard.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ukr_0": {
+    "message": "Ads and other unwanted elements on Ukrainian websites. Made by AdGuard.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_vie_1": {
+    "message": "Ads and other unwanted elements on Vietnamese websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_adguard_generic": {
+    "message": "AdGuard's own ad filters, without the part taken from EasyList.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_adguard_search_ads": {
+    "message": "Ads in search results, and sites promoting their own services.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_jpn_jpf_plus": {
+    "message": "Additional filters for Japanese websites, to use together with AdGuard Japanese.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_jpn_mochi": {
+    "message": "Ads and other unwanted elements on Japanese websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_jpn_tamago": {
+    "message": "Ads and other unwanted elements on Japanese websites, for mobile browsers.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_jpn_tofukko": {
+    "message": "Ads and other unwanted elements on Japanese websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_jpn_kdroidwin": {
+    "message": "Ads and other unwanted elements on Japanese websites, made for uBlock Origin.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ublock_privacy": {
+    "message": "uBlock Origin's own filters for trackers and privacy leaks.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ublock_unbreak": {
+    "message": "Fixes for sites that other filter lists break.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ublock_quick_fixes": {
+    "message": "Filters for recent problems with ads and broken pages, released ahead of the regular updates.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ublock_annoyances": {
+    "message": "uBlock Origin's own filters for annoyances such as cookie notices and overlays.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ublock_cookies_adguard": {
+    "message": "uBlock Origin's own filters for cookie notices, added to the AdGuard list.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ublock_cookies_easylist": {
+    "message": "uBlock Origin's own filters for cookie notices, added to the EasyList list.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_adguard_cookies": {
+    "message": "Targets notices asking for consent to cookies (AdGuard).",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_fanboy_cookiemonster": {
+    "message": "Targets notices asking for consent to cookies (EasyList).",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_fanboy_thirdparty_social": {
+    "message": "Facebook buttons, widgets and trackers embedded in other websites.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_adguard_popup_overlays": {
+    "message": "Targets pop-ups and overlays that cover the page (AdGuard).",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_adguard_mobile_app_banners": {
+    "message": "Targets banners that urge you to install a mobile app.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_adguard_other_annoyances": {
+    "message": "Targets other annoying elements that fit no other category (AdGuard).",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_adguard_widgets": {
+    "message": "Targets widgets of other services, such as chat boxes (AdGuard).",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_easylist_annoyances": {
+    "message": "Targets other annoying elements that fit no other category.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_easylist_chat": {
+    "message": "Targets widgets such as chat boxes.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_fanboy_ai_suggestions": {
+    "message": "The part of EasyList that targets AI widgets.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_easylist_newsletters": {
+    "message": "Targets notices asking you to subscribe to newsletters.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_easylist_notifications": {
+    "message": "Targets pop-ups that ask for permission to send notifications.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_dpollock_0": {
+    "message": "Dan Pollock's list of host names of ad, tracker and malware servers.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_plowe_0": {
+    "message": "A list of ad and tracker host names published by Peter Lowe.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_urlhaus_1": {
+    "message": "URLhaus blocklist of URLs used to distribute malware.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_curben_phishing": {
+    "message": "A blocklist of addresses of phishing sites, made by curben.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_ubol_tests": {
+    "message": "Test filters for the developers of Purgis Lite.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_adguard_social": {
+    "message": "Targets widgets such as social media share buttons (AdGuard).",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_fanboy_social": {
+    "message": "Targets widgets such as social media share buttons (EasyList).",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listOverlapSmall": {
+    "message": "About {{percent}}% of this list is already in \"{{name}}\". Using both adds little.",
+    "description": "Warning under a filter list when most of its filters are also in another enabled list. {{name}} is the other list, {{percent}} the share"
+  },
+  "listOverlapLarge": {
+    "message": "This list already contains about {{percent}}% of \"{{name}}\". Using both adds little.",
+    "description": "Warning under a filter list when most of its filters are also in another enabled list. {{name}} is the other list, {{percent}} the share"
+  },
+  "listDesc_adguard_tracking_protection": {
+    "message": "Targets trackers and web analytics (AdGuard).",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_legitimate_url_shortener": {
+    "message": "Removes tracking parameters from web addresses.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_dandelion_annoyances": {
+    "message": "Targets annoyances such as pop-ups and notices, maintained by Dandelion Sprout.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listDesc_durablenapkin_scam": {
+    "message": "Targets sites reported as scams.",
+    "description": "One-line description under the name of a filter list: what it filters"
+  },
+  "listsNoMatch": {
+    "message": "No filter lists match “{{query}}”.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "Clear search",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

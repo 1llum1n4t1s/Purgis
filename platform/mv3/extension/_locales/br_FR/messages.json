@@ -435,14 +435,6 @@
     "message": "{{count}} sil ouzhpennet.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Roll sil ebet ne glot gant « {{query}} ».",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Riñsañ ar c'hlask",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "hep silañ (netra ne vez stanket)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "klok (kuzhat a ra ivez ar plasoù bruderezh hollek)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "Roll standard uBlock Origin evit ar bruderezh, an heulierien ha muioc'h c'hoazh.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Ur roll implijet kalz evit stankañ ar bruderezh.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Ur roll evit an heulierien, gant krouerien EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Ur roll anvioù ostiz bruderezh hag heulierien embannet gant Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "Siloù uBlock Origin evit lec'hiennoù arvarus evel ar malware hag ar phishing.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "Roll stankañ URLhaus evit an URLoù implijet evit skignañ malware.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "Siloù AdGuard hag uBlock Origin evit ar bruderezh war ar benvegoù hezoug.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Evit ar c'hennaskadurioù eus al lec'hiennoù war-zu an trevnadoù en ho rouedad lec'hel (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "Siloù AdGuard hag uBlock Origin evit arventennoù heuliañ an URLoù.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "Ar rann eus EasyList evit ar widgetoù AI.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Evit ar c'hemennadennoù a c'houlenn an asant evit an toupinoù (cookies).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Evit ar c'hemennadennoù a golo ar bajenn (overlays).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Evit ar widgetoù evel ar bouton rannañ rouedadoù sokial.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Evit ar widgetoù evel ar boestoù flapañ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Evit an elfennoù jenus all n'int ket e rummad ebet all.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Evit ar prenestroù pop-up a c'houlenn an aotre evit kas kemennadennoù.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Ur roll stankañ a denn d'an IA, kempennet gant Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Ur roll siloù a zo c'hoazh o vezañ amprouet.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Trokañ an evezhiadenn",

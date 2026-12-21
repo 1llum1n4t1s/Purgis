@@ -435,14 +435,6 @@
     "message": "Lisati {{count}} filtrit.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Ükski filtriloend ei vasta otsingule “{{query}}”.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Tühjenda otsing",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "filtreerimine puudub (midagi ei blokeerita)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "põhjalik (peidab ka üldised reklaamikohad)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "uBlock Origini standardloend reklaamide, jälgijate ja muu jaoks.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Laialdaselt kasutatav loend reklaamide blokeerimiseks.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Jälgijate loend EasyListi tegijatelt.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Peter Lowe'i avaldatud reklaamide ja jälgijate hostinimede loend.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "uBlock Origini filtrid ohtlike saitide, näiteks pahavara ja andmepüügi vastu.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "URLhausi blokeerimisloend pahavara levitamiseks kasutatavatest URL-idest.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "AdGuardi ja uBlock Origini filtrid mobiilseadmete reklaamide vastu.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Sihib veebisaitide ühendusi sinu kohtvõrgu (LAN) seadmetega.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "AdGuardi ja uBlock Origini filtrid URL-ides olevate jälgimisparameetrite vastu.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "EasyListi osa, mis sihib tehisintellekti vidinaid.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Sihib teateid, mis küsivad nõusolekut küpsistele.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Sihib lehte katvaid teateid (ülekatteid).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Sihib vidinaid, näiteks sotsiaalmeedia jagamisnuppe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Sihib vidinaid, näiteks vestlusaknaid.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Sihib muid tüütuid elemente, mis ei sobi ühtegi teise kategooriasse.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Sihib hüpikuid, mis küsivad luba teavituste saatmiseks.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Tehisintellektiga seotud blokeerimisloend, mida haldab Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Veel testimisel olevate filtrite loend.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Lülita kommentaar sisse/välja",

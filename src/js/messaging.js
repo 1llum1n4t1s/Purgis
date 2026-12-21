@@ -30,6 +30,8 @@ import {
     isNetworkURI,
 } from './uri-utils.js';
 
+import { findOverlaps, signatureOf } from './shared/list-overlap.js';
+
 import {
     permanentFirewall,
     permanentSwitches,
@@ -1003,10 +1005,10 @@ async function restoreUserDataAfterWipe(request, userData) {
     ]);
 
     // Restore block stats
-    µb.saveLocalSettings();
+    await µb.saveLocalSettings();
 
     // Restore user data
-    vAPI.storage.set(userData.userSettings);
+    await vAPI.storage.set(userData.userSettings);
 
     // Restore advanced settings.
     let hiddenSettings = userData.hiddenSettings;
@@ -1035,7 +1037,7 @@ async function restoreUserDataAfterWipe(request, userData) {
     ) {
         whitelist = userData.netWhitelist.split('\n');
     }
-    vAPI.storage.set({
+    await vAPI.storage.set({
         hiddenSettings,
         netWhitelist: whitelist || [],
         dynamicFilteringString: userData.dynamicFilteringString || '',
@@ -1049,7 +1051,7 @@ async function restoreUserDataAfterWipe(request, userData) {
     const userFilters = Array.isArray(userData.userFilters)
         ? userData.userFilters.join('\n')
         : userData.userFilters;
-    µb.saveUserFilters(userFilters);
+    await µb.saveUserFilters(userFilters);
     if ( Array.isArray(userData.selectedFilterLists) ) {
         await µb.saveSelectedFilterLists(userData.selectedFilterLists);
     }
@@ -1081,6 +1083,31 @@ function prepListEntries(entries) {
             entry.supportName = domainFromHostname(hn);
         }
     }
+}
+
+// The lists, among the selected ones, whose content mostly is in another
+// selected list. The signature of a list is kept until the list is downloaded
+// again.
+const listSignatures = new Map();
+
+async function getListOverlaps() {
+    const metadata = await io.metadata();
+    const signatures = new Map();
+    await Promise.all(µb.selectedFilterLists.map(async assetKey => {
+        const entry = metadata[assetKey];
+        if ( entry?.content !== 'filters' || entry.cached !== true ) { return; }
+        const kept = listSignatures.get(assetKey);
+        if ( kept?.writeTime === entry.writeTime ) {
+            signatures.set(assetKey, kept.signature);
+            return;
+        }
+        const content = await io.fromCache(assetKey);
+        if ( typeof content !== 'string' ) { return; }
+        const signature = signatureOf(content);
+        listSignatures.set(assetKey, { writeTime: entry.writeTime, signature });
+        signatures.set(assetKey, signature);
+    }));
+    return findOverlaps(signatures);
 }
 
 async function getLists() {
@@ -1358,6 +1385,10 @@ async function onMessage(request) {
     case 'getLists':
         await µb.isReadyPromise;
         return getLists();
+
+    case 'getListOverlaps':
+        await µb.isReadyPromise;
+        return getListOverlaps();
 
     case 'getLocalData':
         return getLocalData();

@@ -435,14 +435,6 @@
     "message": "{{count}} फिल्टर जोडले.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "“{{query}}” शी जुळणारी कोणतीही फिल्टर सूची नाही.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "शोध साफ करा",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "फिल्टरिंग नाही (काहीही अवरोधित होत नाही)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "पूर्ण (सर्वसाधारण जाहिरात जागाही लपवतो)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "जाहिराती, ट्रॅकर आणि बरेच काही यासाठी uBlock Origin ची मानक सूची.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "जाहिराती अवरोधित करण्यासाठी मोठ्या प्रमाणावर वापरली जाणारी सूची.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "ट्रॅकरसाठीची सूची, EasyList च्या निर्मात्यांकडून.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Peter Lowe ने प्रकाशित केलेली जाहिरात आणि ट्रॅकर होस्ट नावांची सूची.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "मालवेअर आणि फिशिंगसारख्या धोकादायक साइटसाठी uBlock Origin फिल्टर.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "मालवेअर वितरित करण्यासाठी वापरल्या जाणाऱ्या URL ची URLhaus अवरोध सूची.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "मोबाइल डिव्हाइसवरील जाहिरातींसाठी AdGuard आणि uBlock Origin फिल्टर.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "वेबसाइटवरून तुमच्या स्थानिक नेटवर्कवरील (LAN) डिव्हाइसकडे जाणारी कनेक्शन लक्ष्य करते.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "URL मधील ट्रॅकिंग पॅरामीटरसाठी AdGuard आणि uBlock Origin फिल्टर.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "AI विजेट लक्ष्य करणारा EasyList चा भाग.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "कुकीसाठी संमती मागणाऱ्या सूचना लक्ष्य करते.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "पृष्ठ झाकणाऱ्या सूचना (ओव्हरले) लक्ष्य करते.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "सोशल मीडिया शेअर बटणांसारखे विजेट लक्ष्य करते.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "चॅट बॉक्ससारखे विजेट लक्ष्य करते.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "इतर कोणत्याही वर्गात न बसणारे इतर त्रासदायक घटक लक्ष्य करते.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "सूचना पाठवण्याची परवानगी मागणारे पॉप-अप लक्ष्य करते.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "AI शी संबंधित अवरोध सूची, Stevo ने सांभाळलेली.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "अजून चाचणीत असलेल्या फिल्टरची सूची.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "टिप्पणी चालू/बंद करा",

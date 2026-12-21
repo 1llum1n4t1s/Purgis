@@ -435,14 +435,6 @@
     "message": "Добавени филтри: {{count}}.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Няма списъци с филтри, отговарящи на “{{query}}”.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Изчистване на търсенето",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "без филтриране (нищо не се блокира)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "пълен (скрива и общите рекламни места)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "Стандартният списък на uBlock Origin за реклами, тракери и други.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Широко използван списък за блокиране на реклами.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Списък за тракери от създателите на EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Списък с имена на хостове на реклами и тракери, публикуван от Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "Филтри на uBlock Origin за опасни сайтове, като зловреден софтуер и фишинг.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "Списък за блокиране на URLhaus с адреси, използвани за разпространение на зловреден софтуер.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "Филтри на AdGuard и uBlock Origin за реклами на мобилни устройства.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Насочен към връзки от уебсайтове към устройства във вашата локална мрежа (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "Филтри на AdGuard и uBlock Origin за проследяващи параметри в URL адреси.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "Частта от EasyList, насочена към AI джаджи.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Насочен към известия, искащи съгласие за бисквитки.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Насочен към известия, които покриват страницата (наслагвания).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Насочен към джаджи, като бутони за споделяне в социални мрежи.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Насочен към джаджи, като чат кутии.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Насочен към други досадни елементи, които не попадат в друга категория.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Насочен към изскачащи прозорци, които искат разрешение за изпращане на известия.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Списък за блокиране, свързан с изкуствения интелект, поддържан от Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Списък с филтри, които все още се тестват.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Превключване на коментар",

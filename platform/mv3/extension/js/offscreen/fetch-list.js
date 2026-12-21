@@ -95,7 +95,8 @@ export async function fetchList(context, asset, progressFn) {
                     const { url, error } = details;
                     if ( error !== undefined ) { return details; }
                     const content = details.content.trim();
-                    if ( /^<.*>$/.test(content) ) {
+                    // Such as an HTML page, which usually spans many lines
+                    if ( content.startsWith('<') && content.endsWith('>') ) {
                         return { url, error: `Bad content: ${url}` };
                     }
                     return { url, content };

@@ -444,6 +444,10 @@ async function getCompiledListData(list) {
     if ( Boolean(result?.serialized) === false ) {
         return updateList(list);
     }
+    if ( result.refetch ) {
+        const compiled = await updateList(list);
+        if ( compiled ) { return compiled; }
+    }
     return s14e.deserialize(result.serialized);
 }
 

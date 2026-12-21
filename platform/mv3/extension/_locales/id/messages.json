@@ -435,14 +435,6 @@
     "message": "{{count}} filter ditambahkan.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Tidak ada daftar filter yang cocok dengan “{{query}}”.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Hapus pencarian",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "tanpa pemfilteran (tidak ada yang diblokir)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "lengkap (juga menyembunyikan slot iklan umum)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "Daftar standar uBlock Origin untuk iklan, pelacak, dan lainnya.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "Daftar yang banyak digunakan untuk memblokir iklan.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "Daftar untuk pelacak, dari pembuat EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Daftar nama host iklan dan pelacak yang diterbitkan oleh Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "Filter uBlock Origin untuk situs berbahaya seperti malware dan phishing.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "Daftar blokir URLhaus berisi URL yang digunakan untuk menyebarkan malware.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "Filter AdGuard dan uBlock Origin untuk iklan di perangkat seluler.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Menargetkan koneksi dari situs web ke perangkat di jaringan lokal (LAN) Anda.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "Filter AdGuard dan uBlock Origin untuk parameter pelacakan di URL.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "Bagian EasyList yang menargetkan widget AI.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Menargetkan pemberitahuan yang meminta persetujuan cookie.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Menargetkan pemberitahuan yang menutupi laman (overlay).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Menargetkan widget seperti tombol bagikan media sosial.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Menargetkan widget seperti kotak obrolan.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Menargetkan elemen mengganggu lainnya yang tidak masuk kategori lain.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Menargetkan pop-up yang meminta izin untuk mengirim notifikasi.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Daftar blokir terkait AI, dikelola oleh Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "Daftar filter yang masih diuji.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Alihkan komentar",

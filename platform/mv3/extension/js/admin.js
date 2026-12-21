@@ -26,16 +26,15 @@ import {
 } from './ext.js';
 
 import {
-    enableRulesets,
+    getDefaultFilteringMode,
+    readFilteringModeDetails,
+} from './mode-manager.js';
+
+import {
     getEnabledRulesets,
     getRulesetDetails,
     setStrictBlockMode,
 } from './ruleset-manager.js';
-
-import {
-    getDefaultFilteringMode,
-    readFilteringModeDetails,
-} from './mode-manager.js';
 
 import {
     rulesetConfig,
@@ -110,6 +109,14 @@ function applyAdminConfig(config, apply = false) {
 
 /******************************************************************************/
 
+// Provided by the background script, so that a change of rulesets is applied
+// the same way whether it comes from the user or from the administrator.
+let applyRulesets;
+
+export function setRulesetsApplier(fn) {
+    applyRulesets = fn;
+}
+
 const adminSettings = {
     keys: new Map(),
     timer: undefined,
@@ -124,8 +131,7 @@ const adminSettings = {
     async process() {
         if ( this.keys.has('rulesets') ) {
             ubolLog('admin setting "rulesets" changed');
-            await enableRulesets(rulesetConfig.enabledRulesets);
-            await registerContentScripts();
+            await applyRulesets(rulesetConfig.enabledRulesets);
             const results = await Promise.all([
                 getAdminRulesets(),
                 getEnabledRulesets(),

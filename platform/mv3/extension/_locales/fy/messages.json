@@ -435,14 +435,6 @@
     "message": "{{count}} filters tafoege.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "Gjin filterlisten dy't oerienkomme mei \"{{query}}\".",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "Sykopdracht wiskje",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "gjin filtering (der wurdt neat blokkearre)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "folslein (ferstoppet ek algemiene advertinsjeplakken)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "De standertlist fan uBlock Origin foar advertinsjes, trackers en mear.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "In breed brûkte list foar it blokkearjen fan advertinsjes.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "In list foar trackers, fan de makkers fan EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "In list mei hostnammen fan advertinsjes en trackers, publisearre troch Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "uBlock Origin-filters foar gefaarlike websites lykas malware en phishing.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "URLhaus-blokkearlist fan URL's dy't brûkt wurde om malware te fersprieden.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "AdGuard- en uBlock Origin-filters foar advertinsjes op mobile apparaten.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "Rjochtet him op ferbinings fan websites nei apparaten op jo lokale netwurk (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "AdGuard- en uBlock Origin-filters foar folchparameters yn URL's.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "It part fan EasyList dat him rjochtet op AI-widgets.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "Rjochtet him op meldingen dy't om tastimming foar cookies freegje.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "Rjochtet him op meldingen dy't de side bedekke (overlays).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "Rjochtet him op widgets lykas dielknoppen fan sosjale media.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "Rjochtet him op widgets lykas chatfinsters.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "Rjochtet him op oare ungeriifelike eleminten dy't yn gjin oare kategory passe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "Rjochtet him op pop-ups dy't om tastimming freegje om meldingen te stjoeren.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "In blokkearlist oer AI, ûnderhâlden troch Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "In list mei filters dy't noch test wurde.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "Kommentaar oan/út",

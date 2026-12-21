@@ -1679,6 +1679,86 @@
     "message": "மீட்டெடுக்கும்போது ஏதோ தவறு நடந்தது, அமைப்புகள் பகுதியளவு மட்டுமே மாற்றப்பட்டன. Purgis சில விநாடிகளில் மீண்டும் தொடங்கும். காப்புப் பிரதிக் கோப்பைச் சரிபார்த்து மீண்டும் முயலவும்.",
     "description": "Shown under the backup card when restoring failed after the stored settings were already replaced and the extension is about to restart"
   },
+  "listDesc_ublock_filters": {
+    "message": "விளம்பரங்கள், கண்காணிப்பிகள் மற்றும் பலவற்றுக்கான நிலையான uBlock Origin பட்டியல்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easylist": {
+    "message": "விளம்பரங்களைத் தடுக்க பரவலாகப் பயன்படுத்தப்படும் பட்டியல்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_easyprivacy": {
+    "message": "EasyList உருவாக்குநர்களின் கண்காணிப்பிகளுக்கான பட்டியல்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_pgl": {
+    "message": "Peter Lowe வெளியிடும் விளம்பர மற்றும் கண்காணிப்பி ஹோஸ்ட் பெயர்களின் பட்டியல்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_badware": {
+    "message": "தீம்பொருள், ஃபிஷிங் போன்ற ஆபத்தான தளங்களுக்கான uBlock Origin வடிப்பான்கள்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_urlhaus_full": {
+    "message": "தீம்பொருளைப் பரப்பப் பயன்படுத்தப்படும் URL களின் URLhaus தடுப்புப் பட்டியல்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_mobile": {
+    "message": "மொபைல் சாதனங்களில் உள்ள விளம்பரங்களுக்கான AdGuard மற்றும் uBlock Origin வடிப்பான்கள்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_block_lan": {
+    "message": "இணையதளங்களிலிருந்து உங்கள் உள்ளூர் பிணையத்தில் (LAN) உள்ள சாதனங்களுக்கான இணைப்புகளை இலக்காகக் கொள்கிறது.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_adguard_spyware_url": {
+    "message": "URL களில் உள்ள கண்காணிப்பு அளவுருக்களுக்கான AdGuard மற்றும் uBlock Origin வடிப்பான்கள்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_ai": {
+    "message": "AI விட்ஜெட்களை இலக்காகக் கொள்ளும் EasyList இன் பகுதி.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_cookies": {
+    "message": "குக்கீகளுக்கு ஒப்புதல் கேட்கும் அறிவிப்புகளை இலக்காகக் கொள்கிறது.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_overlays": {
+    "message": "பக்கத்தை மறைக்கும் அறிவிப்புகளை (ஓவர்லேக்கள்) இலக்காகக் கொள்கிறது.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_social": {
+    "message": "சமூக ஊடகப் பகிர்வு பொத்தான்கள் போன்ற விட்ஜெட்களை இலக்காகக் கொள்கிறது.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_widgets": {
+    "message": "அரட்டைப் பெட்டிகள் போன்ற விட்ஜெட்களை இலக்காகக் கொள்கிறது.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_others": {
+    "message": "வேறு எந்த வகைக்கும் பொருந்தாத பிற தொந்தரவான உறுப்புகளை இலக்காகக் கொள்கிறது.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_annoyances_notifications": {
+    "message": "அறிவிப்புகளை அனுப்ப அனுமதி கேட்கும் பாப்-அப்களை இலக்காகக் கொள்கிறது.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_stevoisiak_ai": {
+    "message": "Stevo பராமரிக்கும், AI தொடர்பான தடுப்புப் பட்டியல்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listDesc_ublock_experimental": {
+    "message": "இன்னும் சோதிக்கப்பட்டு வரும் வடிப்பான்களின் பட்டியல்.",
+    "description": "One-line description of a filter list in the dashboard"
+  },
+  "listsNoMatch": {
+    "message": "“{{query}}” உடன் பொருந்தும் வடிப்பான் பட்டியல்கள் எதுவும் இல்லை.",
+    "description": "Purgis dashboard"
+  },
+  "listsNoMatchClear": {
+    "message": "தேடலை அழி",
+    "description": "Purgis dashboard"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

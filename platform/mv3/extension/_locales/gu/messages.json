@@ -435,14 +435,6 @@
     "message": "{{count}} ફિલ્ટર્સ ઉમેર્યા.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "“{{query}}” સાથે મેળ ખાતી કોઈ ફિલ્ટર યાદી નથી.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "શોધ સાફ કરો",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "કોઈ ફિલ્ટરિંગ નથી (કશું અવરોધિત નથી)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "સંપૂર્ણ (સામાન્ય જાહેરાત જગ્યાઓ પણ છુપાવે છે)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "જાહેરાતો, ટ્રેકર્સ અને વધુ માટેની પ્રમાણભૂત uBlock Origin યાદી.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "જાહેરાતો અવરોધિત કરવા માટેની વ્યાપકપણે વપરાતી યાદી.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "EasyList બનાવનારાઓ તરફથી ટ્રેકર્સ માટેની યાદી.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "Peter Lowe દ્વારા પ્રકાશિત જાહેરાત અને ટ્રેકર હોસ્ટ નામોની યાદી.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "માલવેર અને ફિશિંગ જેવી જોખમી સાઇટ્સ માટેના uBlock Origin ફિલ્ટર્સ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "માલવેર ફેલાવવા માટે વપરાતા URL ની URLhaus બ્લોકલિસ્ટ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "મોબાઇલ ઉપકરણો પરની જાહેરાતો માટેના AdGuard અને uBlock Origin ફિલ્ટર્સ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "વેબસાઇટ્સથી તમારા સ્થાનિક નેટવર્ક (LAN) પરના ઉપકરણો સુધીના કનેક્શનને લક્ષ્ય બનાવે છે.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "URL માંના ટ્રેકિંગ પેરામીટર્સ માટેના AdGuard અને uBlock Origin ફિલ્ટર્સ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "EasyList નો AI વિજેટ્સને લક્ષ્ય બનાવતો ભાગ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "કૂકીઝની સંમતિ માંગતી સૂચનાઓને લક્ષ્ય બનાવે છે.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "પેજને ઢાંકી દેતી સૂચનાઓ (ઓવરલે) ને લક્ષ્ય બનાવે છે.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "સોશિયલ મીડિયા શેર બટન જેવા વિજેટ્સને લક્ષ્ય બનાવે છે.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "ચેટ બૉક્સ જેવા વિજેટ્સને લક્ષ્ય બનાવે છે.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "અન્ય કોઈ શ્રેણીમાં ન બેસતા અન્ય હેરાન કરતા તત્વોને લક્ષ્ય બનાવે છે.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "સૂચનાઓ મોકલવાની પરવાનગી માંગતા પૉપઅપ્સને લક્ષ્ય બનાવે છે.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "Stevo દ્વારા જાળવવામાં આવતી AI સંબંધિત બ્લોકલિસ્ટ.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "હજી પરીક્ષણ હેઠળ હોય તેવા ફિલ્ટર્સની યાદી.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "ટિપ્પણી ટૉગલ કરો",

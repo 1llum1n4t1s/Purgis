@@ -24,6 +24,7 @@ import {
     localRead,
     localRemove,
     localWrite,
+    runtime,
 } from './ext.js';
 
 import {
@@ -31,11 +32,35 @@ import {
     removeJob,
 } from './alarms.js';
 
-import { ubolLog } from './debug.js';
+import {
+    ubolErr,
+    ubolLog,
+} from './debug.js';
 
 /******************************************************************************/
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
+const RETRY_DELAY = 60 * 60 * 1000;
+
+/******************************************************************************/
+
+// When to download a list next: a failed download is tried again later, and
+// data compiled by another version of the extension is outdated.
+function getUpdateTime(list) {
+    if ( list.time.retry !== undefined ) { return list.time.retry; }
+    if ( list.compiledVersion !== runtime.getManifest().version ) { return 0; }
+    return list.time.updated + list.expires * MS_PER_DAY;
+}
+
+// The lists are downloaded concurrently: their updates must not interleave
+let pendingListsUpdate = Promise.resolve();
+function queueListsUpdate(update) {
+    const result = pendingListsUpdate.then(update);
+    pendingListsUpdate = result.catch(reason => {
+        ubolErr(`queueListsUpdate/${reason}`);
+    });
+    return result;
+}
 
 /******************************************************************************/
 
@@ -53,14 +78,12 @@ async function getCompiledListIds() {
 /******************************************************************************/
 
 async function scheduleImportedListsUpdate(lists) {
-    let earlierTime = 0;
+    let earlierTime = Infinity;
     for ( const list of lists ) {
         if ( list.enabled !== true ) { continue; }
-        const updateTime = list.time.updated + list.expires * MS_PER_DAY;
-        if ( earlierTime !== 0 && earlierTime < updateTime ) { continue; }
-        earlierTime = updateTime;
+        earlierTime = Math.min(earlierTime, getUpdateTime(list));
     }
-    if ( earlierTime ) {
+    if ( earlierTime !== Infinity ) {
         return registerJob('updateImportedLists', earlierTime);
     }
     return removeJob('updateImportedLists');
@@ -150,16 +173,25 @@ export async function enableImportedRulesets(rulesets) {
 
 /******************************************************************************/
 
+// The lists to download again. Their compiled data is kept until the download
+// succeeds, so that they keep filtering when it fails.
+const toRefetch = new Set();
+
 export async function getImportedListCompiledData(listid) {
     return {
         listid,
+        refetch: toRefetch.delete(listid),
         serialized: await localRead(`rulesets.imported.compiled.${listid}`),
     };
 }
 
 /******************************************************************************/
 
-export async function updateImportedListData(listid, details) {
+export function updateImportedListData(listid, details) {
+    return queueListsUpdate(( ) => saveImportedListData(listid, details));
+}
+
+async function saveImportedListData(listid, details) {
     if ( details.compiled ) {
         await localWrite(`rulesets.imported.compiled.${listid}`, details.compiled);
     } else {
@@ -169,6 +201,8 @@ export async function updateImportedListData(listid, details) {
     const list = lists.find(a => listid === a.id);
     if ( list === undefined ) { return; }
     list.time.updated = Date.now();
+    delete list.time.retry;
+    list.compiledVersion = runtime.getManifest().version;
     if ( details.title ) { list.name = details.title; }
     if ( details.homeURL ) { list.homeURL = details.homeURL; }
     if ( details.expires ) { list.expires = details.expires; }
@@ -228,22 +262,42 @@ export async function removeImportedLists(ids) {
     const afterLists = beforeLists.filter(a => setOfIds.has(a.id) === false);
     if ( afterLists.length === beforeLists.length ) { return false; }
     await saveImportedLists(afterLists);
+    // What was kept to compare the lists with one another
+    await localRemove(Array.from(setOfIds, a => `rulesets.imported.signature.${a}`));
     return true;
 }
 
 /******************************************************************************/
 
-export async function updateImportedLists() {
+// `force` updates every enabled list, not only the ones due for it. Returns the
+// ids of the lists to download.
+export function updateImportedLists(force = false) {
+    return queueListsUpdate(async ( ) => {
+        const lists = await getImportedLists();
+        if ( lists.length === 0 ) { return []; }
+        const now = Date.now();
+        const toUpdate = [];
+        for ( const list of lists ) {
+            if ( list.enabled !== true ) { continue; }
+            if ( force === false && getUpdateTime(list) > now ) { continue; }
+            toUpdate.push(list.id);
+            // Tried again later unless the download succeeds, even if we are
+            // interrupted
+            list.time.retry = now + RETRY_DELAY;
+        }
+        // This also registers the job again: running it removed it
+        await saveImportedLists(lists);
+        if ( toUpdate.length !== 0 ) {
+            toUpdate.forEach(a => toRefetch.add(a));
+            ubolLog(`Will update imported filter lists: ${toUpdate.join()}`);
+        }
+        return toUpdate;
+    });
+}
+
+// The lists among `ids` which were not downloaded since `time`
+export async function getFailedImportedLists(ids, time) {
     const lists = await getEnabledImportedLists();
-    const now = Date.now();
-    const toUpdate = [];
-    for ( const list of lists ) {
-        const updateTime = list.time.updated + list.expires * MS_PER_DAY;
-        if ( updateTime > now ) { continue; }
-        toUpdate.push(list.id);
-    }
-    if ( toUpdate.length === 0 ) { return 0; }
-    await localRemove(toUpdate.map(a => `rulesets.imported.compiled.${a}`));
-    ubolLog(`Will update imported filter lists: ${toUpdate.join()}`);
-    return toUpdate.length;
+    return lists.filter(a => ids.includes(a.id) && a.time.updated < time)
+        .map(a => a.id);
 }

@@ -435,14 +435,6 @@
     "message": "تمت إضافة {{count}} من خيارات التصفية.",
     "description": "Purgis dashboard"
   },
-  "listsNoMatch": {
-    "message": "لا توجد قوائم تصفية تطابق “{{query}}”.",
-    "description": "Purgis dashboard"
-  },
-  "listsNoMatchClear": {
-    "message": "مسح البحث",
-    "description": "Purgis dashboard"
-  },
   "siteModeNote0": {
     "message": "بلا تصفية (لا يُحجب شيء)",
     "description": "Purgis dashboard"
@@ -450,78 +442,6 @@
   "siteModeNote3": {
     "message": "كامل (يخفي أيضًا مواضع الإعلانات العامة)",
     "description": "Purgis dashboard"
-  },
-  "listDesc_ublock_filters": {
-    "message": "قائمة uBlock Origin القياسية للإعلانات وأدوات التتبع وغيرها.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easylist": {
-    "message": "قائمة واسعة الاستخدام لحجب الإعلانات.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_easyprivacy": {
-    "message": "قائمة لأدوات التتبع، من صانعي EasyList.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_pgl": {
-    "message": "قائمة بأسماء مضيفي الإعلانات وأدوات التتبع، ينشرها Peter Lowe.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_badware": {
-    "message": "خيارات تصفية uBlock Origin للمواقع الخطرة مثل البرمجيات الخبيثة والتصيد.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_urlhaus_full": {
-    "message": "قائمة حجب URLhaus للروابط المستخدمة في نشر البرمجيات الخبيثة.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_mobile": {
-    "message": "خيارات تصفية AdGuard وuBlock Origin للإعلانات على الأجهزة المحمولة.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_block_lan": {
-    "message": "تستهدف الاتصالات من مواقع الويب إلى الأجهزة في شبكتك المحلية (LAN).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_adguard_spyware_url": {
-    "message": "خيارات تصفية AdGuard وuBlock Origin لمعلمات التتبع في الروابط.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_ai": {
-    "message": "جزء من EasyList يستهدف عناصر الذكاء الاصطناعي.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_cookies": {
-    "message": "تستهدف إشعارات طلب الموافقة على ملفات تعريف الارتباط.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_overlays": {
-    "message": "تستهدف الإشعارات التي تغطي الصفحة (النوافذ المتراكبة).",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_social": {
-    "message": "تستهدف عناصر مثل أزرار المشاركة على وسائل التواصل الاجتماعي.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_widgets": {
-    "message": "تستهدف عناصر مثل مربعات الدردشة.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_others": {
-    "message": "تستهدف عناصر مزعجة أخرى لا تندرج تحت فئة أخرى.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_annoyances_notifications": {
-    "message": "تستهدف النوافذ المنبثقة التي تطلب إذنًا لإرسال الإشعارات.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_stevoisiak_ai": {
-    "message": "قائمة حجب متعلقة بالذكاء الاصطناعي، يشرف عليها Stevo.",
-    "description": "One-line description of a filter list in the dashboard"
-  },
-  "listDesc_ublock_experimental": {
-    "message": "قائمة خيارات تصفية لا تزال قيد الاختبار.",
-    "description": "One-line description of a filter list in the dashboard"
   },
   "sandboxToggleCommentLabel": {
     "message": "تبديل التعليق",

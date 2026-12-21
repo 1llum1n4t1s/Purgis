@@ -313,8 +313,29 @@ button.danger:not([disabled]) {
 #lists.searchMode > .listEntries .listEntry {
     display: none;
     }
+/* 検索に一致するリストが無いとき */
+#listsNoMatch {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--p-space-2) var(--p-space-4);
+    justify-content: space-between;
+    padding: var(--p-space-4);
+    }
+#listsNoMatch[hidden] {
+    display: none;
+    }
+#listsNoMatch > p {
+    color: var(--p-ink-2);
+    margin: 0;
+    overflow-wrap: anywhere;
+    }
 #lists .fa-icon:not(.listExpander):hover {
     transform: scale(1.25);
+    }
+/* MV2 版は「一致なし」のカードが #lists の中にある。ボタンの印は拡大しない */
+#lists #listsNoMatch .fa-icon:hover {
+    transform: none;
     }
 #lists .listEntry > .detailbar .iconbar a.support[href="#"] {
     display: none;
@@ -359,6 +380,42 @@ button.danger:not([disabled]) {
 #lists .listname {
     margin: 0;
     overflow-wrap: anywhere;
+    }
+/* One line under a list name saying what the list filters (both editions) */
+.listEntry .listtext {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    }
+.listEntry .listdesc {
+    color: var(--p-ink-2);
+    font-size: var(--p-text-sm);
+    line-height: 1.5;
+    }
+.listEntry .listdesc:empty {
+    display: none;
+    }
+/* Two enabled lists which mostly hold the same filters: a warning colour and a
+   mark on the row, and a sentence under the description */
+.listEntry .listoverlap {
+    color: var(--p-warn);
+    font-size: var(--p-text-sm);
+    line-height: 1.5;
+    margin-top: 2px;
+    }
+.listEntry .listoverlap::before {
+    content: '\26A0\FE0E';
+    display: inline-block;
+    margin-inline-end: 0.35em;
+    }
+.listEntry .listoverlap:empty {
+    display: none;
+    }
+.listEntry[data-role="leaf"].overlapping > .detailbar {
+    box-shadow: inset 3px 0 0 var(--p-warn);
+    }
+.listEntry[data-role="leaf"] > .detailbar > label:has(.listdesc:not(:empty)) {
+    align-items: flex-start;
     }
 #lists > .listEntries > .listEntry > .detailbar,
 #lists > .listEntry > .detailbar {
