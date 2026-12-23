@@ -20,6 +20,7 @@ The order is set in `src/js/shared/list-order.js`.
 - Downloaded lists (imported ones and Purgis's own additions) do not count toward the limit and stay selectable.
 
 ## Around the Lists
+The search, the list descriptions and the overlap notes are drawn by `src/js/shared/list-view.js` in both editions; each edition only says which text of a list is searched and how its rows name their list.
 - The search field sits in the sticky page head. When a search matches nothing, a card says so and offers a "Clear search" button.
 - The engine settings (auto-update, suspending network activity, cosmetic filter parsing) sit in an "Advanced" section after the lists.
 - Every list that comes with the extension (the stock ones and the ones Purgis adds) carries a one-line muted description under its name in both editions, saying what it filters: the message `listDesc_<key>` in `src/_locales` (shared with Purgis Lite through `shared-locale-keys.json`), the key of the list in lower case with every character outside letters and digits written as `_` (`JPN-1` is `listDesc_jpn_1`). The lists Purgis adds are downloaded under their URL in Purgis Lite, so they carry their key as `descKey`. Facts only, in one sentence; a new list needs its message in the same change. The lists the user adds have none.
