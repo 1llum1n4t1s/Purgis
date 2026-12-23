@@ -19,21 +19,13 @@
     Home: https://github.com/gorhill/uBlock
 */
 
-import { bindBackupCard, confirmThen } from './shared/backup-card.js';
+import { bindBackupCard, confirmThen, showBackupNote } from './shared/backup-card.js';
 import { dom, qs$, qsa$ } from './dom.js';
 import { downloadText, readFileAsText } from './shared/file-io.js';
 import { i18n, i18n$ } from './i18n.js';
 import { setAccentColor, setTheme } from './theme.js';
 
 /******************************************************************************/
-
-// What went wrong with a restore is told under the card, in a sentence for each
-// cause, instead of in a dialog
-function showBackupNote(text = '') {
-    const note = qs$('#backupNote');
-    note.textContent = text;
-    note.hidden = text === '';
-}
 
 async function restoreFromFile(file) {
     showBackupNote();

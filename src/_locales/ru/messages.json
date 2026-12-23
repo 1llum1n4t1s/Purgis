@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Резервное копирование в файл…",
+    "message": "Создать рез. копию…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Восстановить из файла...",
+    "message": "Восстановить…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Восстановить настройки по умолчанию...",
+    "message": "Сброс до настроек по умолчанию…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Сохраните свои настройки в файл или восстановите их из файла.",
+    "message": "Создайте резервную копию пользовательских настроек в файле, или восстановите настройки из файла.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

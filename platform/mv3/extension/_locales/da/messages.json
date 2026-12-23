@@ -35,14 +35,6 @@
     "message": "På dette websted",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Flere",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Færre",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Standard",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[kun værtsnavne]\neksempel.dk\nspil.eksempel\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Adfærd",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Automatisk sidegenindlæsning ved skift af filtreringstilstand",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Aktiverer adgang til funktioner egnede for tekniske brugere.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Sikkerhedskopiér",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Sikkerhedskopiér tilpassede indstillinger til en fil, eller gendan tilpassede indstillinger fra en fil.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Gendannelse overskriver alle nuværende tilpassede indstillinger.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Side blokeret",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite har forhindret flg. side i at blive indlæst:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Siden blev blokeret grundet et matchende filter i {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Den blokerede side ønsker at omdirigere til et andet websted. Vælger man at fortsætte, navigeres direkte til: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "uden parametre",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Gå tilbage",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Luk dette vindue",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Advar ikke igen om dette websted",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Fortsæt",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Fjern et element",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Sessionsregelsæt",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Gem",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Tilbagefør",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Tilføj",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Importér og tilføj…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Eksportér…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Sikkerhedskopiér…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Gendan…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Nulstil til standardstillinger…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Alle tilpassede indstillinger fjernes. Fortsæt nulstilling til standardindstillinger?",

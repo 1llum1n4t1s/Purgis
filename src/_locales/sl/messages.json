@@ -548,7 +548,7 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "Uvozi in dodaj …",
+    "message": "Uvozi in dodaj…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Naredi varnostno kopijo v datoteko",
+    "message": "Varnostno kopiraj…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Obnovi iz datoteke...",
+    "message": "Obnovi…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Ponastavi na privzete nastavitve...",
+    "message": "Ponastavi na privzete nastavitve…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Varnostno kopirajte svoje nastavitve v datoteko ali jih obnovite iz datoteke.",
+    "message": "Varnostno kopirajte svoje nastavitve po meri v datoteko ali jih obnovite iz datoteke.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

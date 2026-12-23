@@ -35,14 +35,6 @@
     "message": "På denne nettsiden",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Mer",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Mindre",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Standard",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[kun vertsnavn]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Virkemåte",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Automatisk last side på nytt ved endring av filtreringsmodus",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Aktiverer tilgang til funksjoner som er egnet for tekniske brukere.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Sikkerhetskopi",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Sikkerhetskopier dine egendefinerte innstillinger til en fil, eller gjenopprett dine egendefinerte innstillinger fra en fil.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Gjenoppretting vil overskrive dine nåværende egendefinerte innstillinger.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Side blokkert",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite har forhindret innlasting av følgende side:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Siden ble blokkert på grunn av et matchende filter i {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Den blokkerte siden ønsker å omdirigere til et annet nettsted. Hvis du velger å fortsette, vil du navigere direkte til: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "uten parametere",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Gå tilbake",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Lukk dette vinduet",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Ikke varsle igjen om dette nettstedet",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Fortsett",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Fjern et element",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Regelsett for økter",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Lagre",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Tilbakestill",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Legg til",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Importer og legg til…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Eksporter…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Sikkerhetskopier…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Gjenopprett…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Tilbakestill til standardinnstillinger…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Alle dine egendefinerte innstillinger vil bli fjernet. Vil du virkelig tilbakestille til standardinnstillingene?",

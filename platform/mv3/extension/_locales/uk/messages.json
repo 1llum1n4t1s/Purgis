@@ -35,14 +35,6 @@
     "message": "На цьому вебсайті",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Більше",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Менше",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Типово",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[тільки імена хостів]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Поведінка",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Автоматично оновити сторінку при зміні режиму фільтрування",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Відкрити доступ до можливостей, які актуальні для технічних користувачів",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Резервне копіювання",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Створіть резервну копію власних налаштувань у файлі або відновіть власні налаштування з файлу.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Відновлення призведе до перезапису всіх ваших поточних налаштувань.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Сторінку заблоковано",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite заблокував завантаження таких сторінок:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Сторінку заблоковано, бо вона відповідає фільтру в {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Заблокована сторінка хоче переадресувати на інший сайт. Якщо ви вирішите продовжити, ви перейдете безпосередньо на: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "без параметрів",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Повернутися",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Закрити це вікно",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Більше не попереджати мене про цей сайт",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Продовжити",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Видалити елемент",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Набір правил для сесії",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Зберегти",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Повернути",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Додати",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Імпортувати та додати…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Експортувати…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Створити…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Відновити…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Скинути до усталених налаштувань…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Усі користувацькі налаштування буде вилучено. Хочете скинути налаштування до типових?",

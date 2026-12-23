@@ -95,5 +95,6 @@ dnr.setAllowAllRules = async function(id, allowed, notAllowed, reverse, priority
             })
         );
     }
-    return Promise.all(promises).then(( ) => modified).catch(( ) => false);
+    // A failure is up to the caller: the sites would not be as the user set them
+    return Promise.all(promises).then(( ) => modified);
 };

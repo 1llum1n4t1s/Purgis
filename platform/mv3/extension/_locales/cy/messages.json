@@ -35,14 +35,6 @@
     "message": "Ar y wefan hon",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Mwy",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Llai",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Diofyn",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[enwau gwesteiwyr yn unig]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Ymddygiad",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Ail-lwytho tudalen ar ôl newid y modd hidlo",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Yn galluogi mynediad i nodweddion sy'n addas ar gyfer defnyddwyr technegol.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Copia wrth gefn",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Copïwch eich gosodiadau arferol i ffeil, neu adferwch eich gosodiadau arferol o ffeil.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Bydd adfer yn trosysgrifo holl gosodiadau arferol presennol.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Tudalen wedi'i blocio",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Mae Purgis Lite wedi atal y dudalen ganlynol rhag llwytho:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Cafodd y dudalen ei rhwystro oherwydd hidl sy'n cyfateb yn {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Mae'r dudalen rwystredig am ailgyfeirio i safle arall. Os dewiswch fwrw ymlaen, byddwch yn llywio'n uniongyrchol i: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "heb baramedrau",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Yn ôl",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Cau'r ffenestr hon",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Peidio â'm rhybuddio eto am y wefan hon",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Parhau",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Tynnu elfen",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Set rheolau sesiwn",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Cadw",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Dychwelwch",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Ychwanegwch",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Mewnforio ac atodi…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Allforio",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Copïo wrth gefn…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Adfer…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Ailosod i osodiadau diofyn…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Bydd eich holl osodiadau arferol yn cael eu tynnu. Ydych chi wir eisiau ailosod i osodiadau diofyn?",

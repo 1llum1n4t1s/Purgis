@@ -35,14 +35,6 @@
     "message": "Na ovoj web stranici",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Više",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Manje",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Zadano",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[samo imena hostova]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Ponašanje",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Automatski ponovo učitajte stranicu prilikom promjene načina filtriranja",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Omogućava pristup funkcijama pogodnim za tehničke korisnike.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Napravite rezervnu kopiju",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Napravite sigurnosnu kopiju prilagođenih postavki u datoteku ili ih vratite iz datoteke.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Vraćanje će prepisati sve vaše trenutne prilagođene postavke.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Stranica je blokirana",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite je spriječio učitavanje sljedeće stranice:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Stranica je blokirana zbog odgovarajućeg filtera u {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Blokirana stranica želi preusmjeriti na drugu stranicu. Ako odlučite nastaviti, bit ćete direktno na: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "bez parametara",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Nazad",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Zatvori ovaj prozor",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Ne upozoravaj me više o ovoj stranici",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Nastavite",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Ukloni element",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Skup pravila sesije",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Sačuvaj",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Vrati",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Dodajte",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Uvezi i dodaj…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Izvoz…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Napravite rezervnu kopiju…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Vratite rezervnu kopiju…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Reset to default settings…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "All your custom settings will be removed. Do you really want to reset to default settings?",

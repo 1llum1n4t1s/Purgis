@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "備份至檔案…",
+    "message": "備份…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "從檔案還原…",
+    "message": "還原…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "重設為預設設定…",
+    "message": "重設為預設設定……",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "將您的自訂設定備份到檔案，或從檔案還原自訂設定。",
+    "message": "將你的自訂設定備份到檔案，或從檔案還原你的自訂設定。",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

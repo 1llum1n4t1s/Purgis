@@ -35,14 +35,6 @@
     "message": "Šajā tīmekļvietnē",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Vairāk",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Mazāk",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Noklusējums",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[tikai resursdatoru nosaukumi]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Uzvedība",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Pārlādēt lapu pēc aizturēšanas veida nomaiņas.",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Iespējot piekļuvi iespējām, kas piemērotas tehniskiem lietotājiem.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Rezerves kopija",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Pielāgoto iestatījumu rezerves kopēšana datnē vai to atjaunošana no datnes.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Atjaunošana pārrakstīs visus pašreizējos pielāgotos iestatījumus.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Lapa aizturēta",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite novērsa šīs lapas ielādēšanu:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Lapa tika aizturēta, jo atbilst aizturētājam sarakstā {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Aizturētā lapa veic pārvirzīšanu uz citu vietni. Ja izvēlēsies turpināt, nonāksi uzreiz šeit: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "bez parametriem",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Doties atpakaļ",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Aizvērt šo logu",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Nebrīdināt vairs par šo vietni",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Turpināt",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Noņemt elementu",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Sesijas kārtulu kopa",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Saglabāt",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Atjaunot",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Pievienot",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Ievietot un pievienot…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Izgūt…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Veikt rezerves kopēšanu…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Atjaunot…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Atiestatīt uz noklusējuma iestatījumiem…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Visi pielāgotie iestatījumi tiks noņemti. Vai tiešām atiestatīt uz noklusējuma iestatījumiem?",

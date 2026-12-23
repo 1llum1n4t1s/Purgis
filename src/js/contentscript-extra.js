@@ -19,6 +19,8 @@
     Home: https://github.com/gorhill/uBlock
 */
 
+/* globals PSelectorRoot, applyRemoveAction, runProceduralSelectors */
+
 if (
     typeof vAPI === 'object' &&
     typeof vAPI.DOMProceduralFilterer !== 'object'
@@ -27,507 +29,9 @@ if (
 
 /******************************************************************************/
 
-const nonVisualElements = {
-    head: true,
-    link: true,
-    meta: true,
-    script: true,
-    style: true,
-};
+// @include procedural-selectors.js
 
-const regexFromString = (s, exact = false) => {
-    if ( s === '' ) { return /^/; }
-    const match = /^\/(.+)\/([imu]*)$/.exec(s);
-    if ( match !== null ) {
-        return new RegExp(match[1], match[2] || undefined);
-    }
-    const reStr = s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return new RegExp(exact ? `^${reStr}$` : reStr);
-};
-
-const triggerDOMChange = ( ) => {
-    if ( typeof vAPI !== 'object' ) { return; }
-    if ( vAPI === null ) { return; }
-    const filterer = vAPI.domFilterer && vAPI.domFilterer.proceduralFilterer;
-    filterer?.onDOMChanged([ null ]);
-};
-
-// 'P' stands for 'Procedural'
-
-class PSelectorTask {
-    begin() {
-    }
-    end() {
-    }
-}
-
-class PSelectorVoidTask extends PSelectorTask {
-    constructor(task) {
-        super();
-        console.info(`uBO: :${task[0]}() operator does not exist`);
-    }
-    transpose() {
-    }
-}
-
-class PSelectorContentTask extends PSelectorTask {
-    constructor(task) {
-        super();
-        this.selector = task[1];
-    }
-    transpose(node, output) {
-        const root = node.content;
-        if ( typeof root?.querySelectorAll !== 'function' ) { return; }
-        const nodes = root.querySelectorAll(this.selector);
-        output.push(...nodes);
-    }
-}
-
-class PSelectorHasTextTask extends PSelectorTask {
-    constructor(task) {
-        super();
-        this.needle = regexFromString(task[1]);
-    }
-    transpose(node, output) {
-        if ( this.needle.test(node.textContent) ) {
-            output.push(node);
-        }
-    }
-}
-
-class PSelectorIfTask extends PSelectorTask {
-    constructor(task) {
-        super();
-        this.pselector = new PSelector(task[1]);
-    }
-    transpose(node, output) {
-        if ( this.pselector.test(node) === this.target ) {
-            output.push(node);
-        }
-    }
-}
-PSelectorIfTask.prototype.target = true;
-
-class PSelectorIfNotTask extends PSelectorIfTask {
-}
-PSelectorIfNotTask.prototype.target = false;
-
-class PSelectorMatchesAttrTask extends PSelectorTask {
-    constructor(task) {
-        super();
-        this.reAttr = regexFromString(task[1].attr, true);
-        this.reValue = regexFromString(task[1].value, true);
-    }
-    transpose(node, output) {
-        if ( typeof node.getAttributeNames !== 'function' ) { return; }
-        const attrs = node.getAttributeNames();
-        for ( const attr of attrs ) {
-            if ( this.reAttr.test(attr) === false ) { continue; }
-            if ( this.reValue.test(node.getAttribute(attr)) === false ) { continue; }
-            output.push(node);
-        }
-    }
-}
-
-class PSelectorMatchesCSSTask extends PSelectorTask {
-    constructor(task) {
-        super();
-        this.name = task[1].name;
-        this.pseudo = task[1].pseudo ? `::${task[1].pseudo}` : null;
-        let arg0 = task[1].value, arg1;
-        if ( Array.isArray(arg0) ) {
-            arg1 = arg0[1]; arg0 = arg0[0];
-        }
-        this.value = new RegExp(arg0, arg1);
-    }
-    transpose(node, output) {
-        const style = window.getComputedStyle(node, this.pseudo);
-        if ( style !== null && this.value.test(style[this.name]) ) {
-            output.push(node);
-        }
-    }
-}
-class PSelectorMatchesCSSAfterTask extends PSelectorMatchesCSSTask {
-    constructor(task) {
-        super(task);
-        this.pseudo = '::after';
-    }
-}
-
-class PSelectorMatchesCSSBeforeTask extends PSelectorMatchesCSSTask {
-    constructor(task) {
-        super(task);
-        this.pseudo = '::before';
-    }
-}
-
-class PSelectorMatchesMediaTask extends PSelectorTask {
-    constructor(task) {
-        super();
-        this.mql = window.matchMedia(task[1]);
-        if ( this.mql.media === 'not all' ) { return; }
-        this.mql.addEventListener('change', triggerDOMChange);
-    }
-    transpose(node, output) {
-        if ( this.mql.matches === false ) { return; }
-        output.push(node);
-    }
-}
-
-class PSelectorMatchesPathTask extends PSelectorTask {
-    constructor(task) {
-        super();
-        this.needle = regexFromString(
-            task[1].replace(/\P{ASCII}/gu, s => encodeURIComponent(s))
-        );
-        if ( PSelectorMatchesPathTask.#listener ) { return; }
-        PSelectorMatchesPathTask.#listener = true;
-        if ( Boolean(self.navigation) === false ) { return; }
-        self.navigation.addEventListener('navigate', triggerDOMChange);
-    }
-    transpose(node, output) {
-        if ( this.needle.test(self.location.pathname + self.location.search) ) {
-            output.push(node);
-        }
-    }
-    static #listener;
-}
-
-class PSelectorMatchesPropTask extends PSelectorTask {
-    constructor(task) {
-        super();
-        this.props = task[1].attr.split('.');
-        this.reValue = task[1].value !== ''
-            ? regexFromString(task[1].value, true)
-            : null;
-    }
-    transpose(node, output) {
-        let value = node;
-        for ( const prop of this.props ) {
-            if ( value === undefined ) { return; }
-            if ( value === null ) { return; }
-            value = value[prop];
-        }
-        if ( this.reValue === null ) {
-            if ( value === undefined ) { return; }
-        } else if ( this.reValue.test(value) === false ) {
-            return;
-        }
-        output.push(node);
-    }
-}
-
-class PSelectorMinTextLengthTask extends PSelectorTask {
-    constructor(task) {
-        super();
-        this.min = task[1];
-    }
-    transpose(node, output) {
-        if ( node.textContent.length >= this.min ) {
-            output.push(node);
-        }
-    }
-}
-
-class PSelectorOthersTask extends PSelectorTask {
-    constructor() {
-        super();
-        this.targets = new Set();
-    }
-    begin() {
-        this.targets.clear();
-    }
-    end(output) {
-        const toKeep = new Set(this.targets);
-        const toDiscard = new Set();
-        const body = document.body;
-        const head = document.head;
-        let discard = null;
-        for ( let keep of this.targets ) {
-            while ( keep !== null && keep !== body && keep !== head ) {
-                toKeep.add(keep);
-                toDiscard.delete(keep);
-                discard = keep.previousElementSibling;
-                while ( discard !== null ) {
-                    if ( nonVisualElements[discard.localName] !== true ) {
-                        if ( toKeep.has(discard) === false ) {
-                            toDiscard.add(discard);
-                        }
-                    }
-                    discard = discard.previousElementSibling;
-                }
-                discard = keep.nextElementSibling;
-                while ( discard !== null ) {
-                    if ( nonVisualElements[discard.localName] !== true ) {
-                        if ( toKeep.has(discard) === false ) {
-                            toDiscard.add(discard);
-                        }
-                    }
-                    discard = discard.nextElementSibling;
-                }
-                keep = keep.parentElement;
-            }
-        }
-        for ( discard of toDiscard ) {
-            output.push(discard);
-        }
-        this.targets.clear();
-    }
-    transpose(candidate) {
-        for ( const target of this.targets ) {
-            if ( target.contains(candidate) ) { return; }
-            if ( candidate.contains(target) ) {
-                this.targets.delete(target);
-            }
-        }
-        this.targets.add(candidate);
-    }
-}
-
-class PSelectorShadowTask extends PSelectorTask {
-    constructor(task) {
-        super();
-        this.selector = task[1];
-    }
-    transpose(node, output) {
-        const root = this.openOrClosedShadowRoot(node);
-        if ( root === null ) { return; }
-        const nodes = root.querySelectorAll(this.selector);
-        output.push(...nodes);
-    }
-    get openOrClosedShadowRoot() {
-        if ( PSelectorShadowTask.openOrClosedShadowRoot !== undefined ) {
-            return PSelectorShadowTask.openOrClosedShadowRoot;
-        }
-        const { chrome }  = self;
-        if ( typeof chrome === 'object' && chrome !== null ) {
-            if ( chrome.dom instanceof Object ) {
-                if ( typeof chrome.dom.openOrClosedShadowRoot === 'function' ) {
-                    PSelectorShadowTask.openOrClosedShadowRoot =
-                        chrome.dom.openOrClosedShadowRoot;
-                    return PSelectorShadowTask.openOrClosedShadowRoot;
-                }
-            }
-        }
-        PSelectorShadowTask.openOrClosedShadowRoot = node =>
-            node.openOrClosedShadowRoot || null;
-        return PSelectorShadowTask.openOrClosedShadowRoot;
-    }
-}
-
-// https://github.com/AdguardTeam/ExtendedCss/issues/31#issuecomment-302391277
-//   Prepend `:scope ` if needed.
-class PSelectorSpathTask extends PSelectorTask {
-    constructor(task) {
-        super();
-        this.spath = task[1];
-        this.nth = /^(?:\s*[+~]|:)/.test(this.spath);
-        if ( this.nth ) { return; }
-        if ( /^\s*>/.test(this.spath) ) {
-            this.spath = `:scope ${this.spath.trim()}`;
-        }
-    }
-    transpose(node, output) {
-        const nodes = this.nth
-            ? PSelectorSpathTask.qsa(node, this.spath)
-            : node.querySelectorAll(this.spath);
-        for ( const node of nodes ) {
-            output.push(node);
-        }
-    }
-    // Helper method for other operators.
-    static qsa(node, selector) {
-        const parent = node.parentElement;
-        if ( parent === null ) { return []; }
-        let pos = 1;
-        for (;;) {
-            node = node.previousElementSibling;
-            if ( node === null ) { break; }
-            pos += 1;
-        }
-        return parent.querySelectorAll(
-            `:scope > :nth-child(${pos})${selector}`
-        );
-    }
-}
-
-class PSelectorUpwardTask extends PSelectorTask {
-    constructor(task) {
-        super();
-        const arg = task[1];
-        if ( typeof arg === 'number' ) {
-            this.i = arg;
-        } else {
-            this.s = arg;
-        }
-    }
-    transpose(node, output) {
-        if ( this.s !== '' ) {
-            const parent = node.parentElement;
-            if ( parent === null ) { return; }
-            node = parent.closest(this.s);
-            if ( node === null ) { return; }
-        } else {
-            let nth = this.i;
-            for (;;) {
-                node = node.parentElement;
-                if ( node === null ) { return; }
-                nth -= 1;
-                if ( nth === 0 ) { break; }
-            }
-        }
-        output.push(node);
-    }
-}
-PSelectorUpwardTask.prototype.i = 0;
-PSelectorUpwardTask.prototype.s = '';
-
-class PSelectorWatchAttrs extends PSelectorTask {
-    constructor(task) {
-        super();
-        this.observed = new WeakSet();
-        this.observerOptions = {
-            attributes: true,
-            subtree: true,
-        };
-        const attrs = task[1];
-        if ( Array.isArray(attrs) && attrs.length !== 0 ) {
-            this.observerOptions.attributeFilter = task[1];
-        }
-    }
-    transpose(node, output) {
-        output.push(node);
-        if ( this.observed.has(node) ) { return; }
-        if ( PSelectorWatchAttrs.#observer === undefined ) {
-            PSelectorWatchAttrs.#observer = new MutationObserver(triggerDOMChange);
-        }
-        PSelectorWatchAttrs.#observer.observe(node, this.observerOptions);
-        this.observed.add(node);
-    }
-    static #observer;
-}
-
-class PSelectorXpathTask extends PSelectorTask {
-    constructor(task) {
-        super();
-        this.xpe = document.createExpression(task[1], null);
-        this.xpr = null;
-    }
-    transpose(node, output) {
-        this.xpr = this.xpe.evaluate(
-            node,
-            XPathResult.UNORDERED_NODE_SNAPSHOT_TYPE,
-            this.xpr
-        );
-        let j = this.xpr.snapshotLength;
-        while ( j-- ) {
-            const node = this.xpr.snapshotItem(j);
-            if ( node.nodeType === 1 ) {
-                output.push(node);
-            }
-        }
-    }
-}
-
-class PSelector {
-    constructor(o) {
-        this.selector = o.selector;
-        this.tasks = [];
-        const tasks = [];
-        if ( Array.isArray(o.tasks) === false ) { return; }
-        for ( const task of o.tasks ) {
-            const ctor = this.operatorToTaskMap.get(task[0]) || PSelectorVoidTask;
-            tasks.push(new ctor(task));
-        }
-        this.tasks = tasks;
-    }
-    prime(input) {
-        const root = input || document;
-        if ( this.selector === '' ) { return [ root ]; }
-        if ( input !== document ) {
-            const c0 = this.selector.charCodeAt(0);
-            if ( c0 === 0x2B /* + */ || c0 === 0x7E /* ~ */ ) {
-                return Array.from(PSelectorSpathTask.qsa(input, this.selector));
-            } else if ( c0 === 0x3E /* > */ ) {
-                return Array.from(input.querySelectorAll(`:scope ${this.selector}`));
-            }
-        }
-        return Array.from(root.querySelectorAll(this.selector));
-    }
-    exec(input) {
-        let nodes = this.prime(input);
-        for ( const task of this.tasks ) {
-            if ( nodes.length === 0 ) { break; }
-            const transposed = [];
-            task.begin();
-            for ( const node of nodes ) {
-                task.transpose(node, transposed);
-            }
-            task.end(transposed);
-            nodes = transposed;
-        }
-        return nodes;
-    }
-    test(input) {
-        const nodes = this.prime(input);
-        for ( const node of nodes ) {
-            let output = [ node ];
-            for ( const task of this.tasks ) {
-                const transposed = [];
-                task.begin();
-                for ( const node of output ) {
-                    task.transpose(node, transposed);
-                }
-                task.end(transposed);
-                output = transposed;
-                if ( output.length === 0 ) { break; }
-            }
-            if ( output.length !== 0 ) { return true; }
-        }
-        return false;
-    }
-}
-PSelector.prototype.operatorToTaskMap = new Map([
-    [ 'content', PSelectorContentTask ],
-    [ 'has', PSelectorIfTask ],
-    [ 'has-text', PSelectorHasTextTask ],
-    [ 'if', PSelectorIfTask ],
-    [ 'if-not', PSelectorIfNotTask ],
-    [ 'matches-attr', PSelectorMatchesAttrTask ],
-    [ 'matches-css', PSelectorMatchesCSSTask ],
-    [ 'matches-css-after', PSelectorMatchesCSSAfterTask ],
-    [ 'matches-css-before', PSelectorMatchesCSSBeforeTask ],
-    [ 'matches-media', PSelectorMatchesMediaTask ],
-    [ 'matches-path', PSelectorMatchesPathTask ],
-    [ 'matches-prop', PSelectorMatchesPropTask ],
-    [ 'min-text-length', PSelectorMinTextLengthTask ],
-    [ 'not', PSelectorIfNotTask ],
-    [ 'others', PSelectorOthersTask ],
-    [ 'shadow', PSelectorShadowTask ],
-    [ 'spath', PSelectorSpathTask ],
-    [ 'upward', PSelectorUpwardTask ],
-    [ 'watch-attr', PSelectorWatchAttrs ],
-    [ 'xpath', PSelectorXpathTask ],
-]);
-
-class PSelectorRoot extends PSelector {
-    constructor(o) {
-        super(o);
-        this.budget = 200; // I arbitrary picked a 1/5 second
-        this.raw = o.raw;
-        this.cost = 0;
-        this.lastAllowanceTime = 0;
-        this.action = o.action;
-    }
-    prime(input) {
-        try {
-            return super.prime(input);
-        } catch {
-        }
-        return [];
-    }
-}
-PSelectorRoot.prototype.hit = false;
+/******************************************************************************/
 
 class ProceduralFilterer {
     constructor(domFilterer) {
@@ -547,7 +51,7 @@ class ProceduralFilterer {
         let mustCommit = false;
         for ( const selector of selectors ) {
             if ( this.selectors.has(selector.raw) ) { continue; }
-            const pselector = new PSelectorRoot(selector);
+            const pselector = new PSelectorRoot(this, selector);
             this.primeProceduralSelector(pselector);
             this.selectors.set(selector.raw, pselector);
             addedSelectors.push(pselector);
@@ -585,28 +89,9 @@ class ProceduralFilterer {
         const toUnstyle = this.styledNodes;
         this.styledNodes = new Set();
 
-        let t0 = Date.now();
-
-        for ( const pselector of this.selectors.values() ) {
-            const allowance = Math.floor((t0 - pselector.lastAllowanceTime) / 2000);
-            if ( allowance >= 1 ) {
-                pselector.budget += allowance * 50;
-                if ( pselector.budget > 200 ) { pselector.budget = 200; }
-                pselector.lastAllowanceTime = t0;
-            }
-            if ( pselector.budget <= 0 ) { continue; }
-            const nodes = pselector.exec();
-            const t1 = Date.now();
-            pselector.budget += t0 - t1;
-            if ( pselector.budget < -500 ) {
-                console.info('uBO: disabling %s', pselector.raw);
-                pselector.budget = -0x7FFFFFFF;
-            }
-            t0 = t1;
-            if ( nodes.length === 0 ) { continue; }
-            pselector.hit = true;
+        runProceduralSelectors(this.selectors.values(), (nodes, pselector) => {
             this.processNodes(nodes, pselector.action);
-        }
+        });
 
         this.unprocessNodes(toUnstyle);
     }
@@ -635,41 +120,19 @@ class ProceduralFilterer {
                 arg === '' ? vAPI.hideStyle : arg
             );
             for ( const node of nodes ) {
-                node.setAttribute(this.masterToken, '');
-                node.setAttribute(styleToken, '');
+                // 同じ値でも書くと変更として扱われ、:watch-attr() が再評価を繰り返す
+                if ( node.hasAttribute(this.masterToken) === false ) {
+                    node.setAttribute(this.masterToken, '');
+                }
+                if ( node.hasAttribute(styleToken) === false ) {
+                    node.setAttribute(styleToken, '');
+                }
                 this.styledNodes.add(node);
             }
             break;
         }
-        case 'remove': {
-            for ( const node of nodes ) {
-                node.remove();
-                node.textContent = '';
-            }
-            break;
-        }
-        case 'remove-attr': {
-            const reAttr = regexFromString(arg, true);
-            for ( const node of nodes ) {
-                for ( const name of node.getAttributeNames() ) {
-                    if ( reAttr.test(name) === false ) { continue; }
-                    node.removeAttribute(name);
-                }
-            }
-            break;
-        }
-        case 'remove-class': {
-            const reClass = regexFromString(arg, true);
-            for ( const node of nodes ) {
-                const cl = node.classList;
-                for ( const name of cl.values() ) {
-                    if ( reClass.test(name) === false ) { continue; }
-                    cl.remove(name);
-                }
-            }
-            break;
-        }
         default:
+            applyRemoveAction(nodes, op, arg);
             break;
         }
     }
@@ -686,8 +149,14 @@ class ProceduralFilterer {
 
     createProceduralFilter(o) {
         return this.primeProceduralSelector(
-            new PSelectorRoot(typeof o === 'string' ? JSON.parse(o) : o)
+            new PSelectorRoot(null, typeof o === 'string' ? JSON.parse(o) : o)
         );
+    }
+
+    onSelectorStateChanged() {
+        // The page can outlive the extension
+        if ( typeof vAPI !== 'object' || vAPI === null ) { return; }
+        this.onDOMChanged([ null ]);
     }
 
     onDOMCreated() {

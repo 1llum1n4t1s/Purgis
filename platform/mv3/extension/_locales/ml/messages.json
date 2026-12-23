@@ -35,14 +35,6 @@
     "message": "ഈ വെബ്സൈറ്റിൽ",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "കൂടുതൽ",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "കുറവ്",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "സ്ഥിരസ്ഥിതി",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[ഹോസ്റ്റ്നെയിമുകൾ മാത്രം]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "പെരുമാറ്റം",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "ഫിൽട്ടറിംഗ് മോഡ് മാറ്റുമ്പോൾ പേജ് സ്വയമേവ റീലോഡ് ചെയ്യുക",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "സാങ്കേതിക ഉപയോക്താക്കൾക്ക് അനുയോജ്യമായ സവിശേഷതകളിലേക്കുള്ള ആക്സസ് പ്രാപ്തമാക്കുന്നു.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "ബാക്കപ്പ്",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "നിങ്ങളുടെ ഇഷ്ടാനുസൃത ക്രമീകരണങ്ങൾ ഒരു ഫയലിലേക്ക് ബാക്കപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ ഒരു ഫയലിൽ നിന്ന് നിങ്ങളുടെ ഇഷ്ടാനുസൃത ക്രമീകരണങ്ങൾ പുനഃസ്ഥാപിക്കുക.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "പുനഃസ്ഥാപിക്കുന്നത് നിങ്ങളുടെ എല്ലാ നിലവിലെ ഇഷ്ടാനുസൃത ക്രമീകരണങ്ങളും മറികടക്കും.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "പേജ് തടഞ്ഞു",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "ഇനിപ്പറയുന്ന പേജ് ലോഡാകുന്നതിൽ നിന്ന് Purgis Lite തടഞ്ഞു:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "{{listname}} എന്നതിലെ പൊരുത്തപ്പെടുന്ന ഒരു ഫിൽറ്റർ കാരണം പേജ് തടഞ്ഞു.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "തടഞ്ഞ പേജ് മറ്റൊരു സൈറ്റിലേക്ക് റീഡയറക്ട് ചെയ്യാൻ ആഗ്രഹിക്കുന്നു. നിങ്ങൾ മുന്നോട്ട് പോകാൻ തിരഞ്ഞെടുക്കുകയാണെങ്കിൽ, നിങ്ങൾ നേരിട്ട് ഇങ്ങോട്ട് നാവിഗേറ്റ് ചെയ്യും: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "പാരാമീറ്ററുകൾ ഇല്ലാതെ",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "തിരികെ പോകുക",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "ഈ വിൻഡോ അടയ്ക്കുക",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "ഈ സൈറ്റിനെക്കുറിച്ച് വീണ്ടും എന്നെ മുന്നറിയിപ്പ് നൽകരുത്",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "മുന്നോട്ട് പോകുക",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "ഒരു മൂലകം നീക്കം ചെയ്യുക",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "സെഷൻ റൂൾസെറ്റ്",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "സംരക്ഷിക്കുക",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "പഴയപടിയാക്കുക",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "ചേർക്കുക",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "ഇറക്കുമതി ചെയ്ത് കൂട്ടിച്ചേർക്കുക…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "കയറ്റുമതി…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "ബാക്കപ്പ്…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "പുനഃസ്ഥാപിക്കുക…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "സ്ഥിരസ്ഥിതി ക്രമീകരണങ്ങളിലേക്ക് പുനഃസജ്ജമാക്കുക…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "നിങ്ങളുടെ എല്ലാ ഇഷ്ടാനുസൃത ക്രമീകരണങ്ങളും നീക്കം ചെയ്യപ്പെടും. സ്ഥിരസ്ഥിതി ക്രമീകരണങ്ങളിലേക്ക് പുനഃസജ്ജമാക്കാൻ നിങ്ങൾക്ക് ശരിക്കും ആഗ്രഹമുണ്ടോ?",

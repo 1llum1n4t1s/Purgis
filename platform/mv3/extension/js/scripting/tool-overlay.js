@@ -19,14 +19,18 @@
     Home: https://github.com/gorhill/uBlock
 */
 
-/* globals browser, chrome */
+/* globals browser, chrome, createElementFromPoint, svgPathsFromElements, toolFrameCSS */
 
 (function uBOLOverlay() {
 
 /******************************************************************************/
 
+// @include tool-overlay-page.js
+
+/******************************************************************************/
+
 if ( self.ubolOverlay ) {
-    self.ubolOverlay.stop();
+    self.ubolOverlay.onMessage({ what: 'quitTool' });
     self.ubolOverlay = undefined;
 }
 
@@ -39,40 +43,7 @@ self.ubolOverlay = {
     secretAttr: `z${(Math.PI * Math.random()).toString(36).slice(2)}`,
 
     start() {
-        const cssStyle = [
-            'background: transparent',
-            'border: 0',
-            'border-radius: 0',
-            'box-shadow: none',
-            'color-scheme: light dark',
-            'cursor: crosshair',
-            'display: block',
-            'filter: none',
-            'height: 100vh',
-            '  height: 100svh',
-            'left: 0',
-            'margin: 0',
-            'max-height: none',
-            'max-width: none',
-            'min-height: unset',
-            'min-width: unset',
-            'opacity: 1',
-            'outline: 0',
-            'padding: 0',
-            'pointer-events: auto',
-            'position: fixed',
-            'top: 0',
-            'transform: none',
-            'visibility: hidden',
-            'width: 100%',
-            'z-index: 2147483647',
-            ''
-        ].join(' !important;\n');
-        this.pickerCSS = [
-            `[${this.secretAttr}] { ${cssStyle} }`,
-            `[${this.secretAttr}][loaded] { visibility: visible !important; }`,
-            `[${this.secretAttr}][clicked] { cursor: crosshair !important; pointer-events: none !important; }`,
-        ].join('\n');
+        this.pickerCSS = toolFrameCSS(this.secretAttr);
         self.addEventListener('scroll', this.onViewportChanged, { passive: true });
         self.addEventListener('resize', this.onViewportChanged, { passive: true });
         self.addEventListener('keydown', this.onKeyPressed, true);
@@ -113,9 +84,7 @@ self.ubolOverlay = {
         if ( ev.key !== 'Escape' && ev.which !== 27 ) { return; }
         ev.stopPropagation();
         ev.preventDefault();
-        if ( self.ubolOverlay.onmessage ) {
-            self.ubolOverlay.onmessage({ what: 'quitTool' });
-        }
+        self.ubolOverlay.onMessage({ what: 'quitTool' });
     },
 
     async sendMessage(msg) {
@@ -192,59 +161,8 @@ self.ubolOverlay = {
     messageId: 1,
     pendingMessages: new Map(),
 
-    getElementBoundingClientRect(elem) {
-        let rect = typeof elem.getBoundingClientRect === 'function'
-            ? elem.getBoundingClientRect()
-            : { height: 0, left: 0, top: 0, width: 0 };
-
-        // https://github.com/gorhill/uBlock/issues/1024
-        // Try not returning an empty bounding rect.
-        if ( rect.width !== 0 && rect.height !== 0 ) {
-            return rect;
-        }
-        if ( elem.shadowRoot instanceof DocumentFragment ) {
-            return this.getElementBoundingClientRect(elem.shadowRoot);
-        }
-        let left = rect.left,
-            right = left + rect.width,
-            top = rect.top,
-            bottom = top + rect.height;
-        for ( const child of elem.children ) {
-            rect = this.getElementBoundingClientRect(child);
-            if ( rect.width === 0 || rect.height === 0 ) { continue; }
-            if ( rect.left < left ) { left = rect.left; }
-            if ( rect.right > right ) { right = rect.right; }
-            if ( rect.top < top ) { top = rect.top; }
-            if ( rect.bottom > bottom ) { bottom = rect.bottom; }
-        }
-        return {
-            left, right,
-            top, bottom,
-            width: right - left,
-            height: bottom - top,
-        };
-    },
-
     highlightUpdate() {
-        const ow = self.innerWidth;
-        const oh = self.innerHeight;
-        const islands = [];
-        for ( const elem of this.highlightedElements ) {
-            const rect = this.getElementBoundingClientRect(elem);
-            // Ignore offscreen areas
-            if ( rect.left > ow ) { continue; }
-            if ( rect.top > oh ) { continue; }
-            if ( rect.left + rect.width < 0 ) { continue; }
-            if ( rect.top + rect.height < 0 ) { continue; }
-            islands.push(
-                `M${rect.left} ${rect.top}h${rect.width}v${rect.height}h-${rect.width}z`
-            );
-        }
-        this.port.postMessage({
-            what: 'svgPaths',
-            ocean: `M0 0h${ow}v${oh}h-${ow}z`,
-            islands: islands.join(''),
-        });
+        this.port.postMessage(svgPathsFromElements(this.highlightedElements));
     },
 
     highlightElements(iter = []) {
@@ -275,23 +193,7 @@ self.ubolOverlay = {
         return [];
     },
 
-    elementFromPoint(x, y) {
-        if ( x !== undefined ) {
-            this.lastX = x; this.lastY = y;
-        } else if ( this.lastX !== undefined ) {
-            x = this.lastX; y = this.lastY;
-        } else {
-            return null;
-        }
-        this.frame.setAttribute('clicked', '');
-        let elem = document.elementFromPoint(x, y);
-        if ( elem === document.body || elem === document.documentElement ) {
-            elem = null;
-        }
-        // https://github.com/uBlockOrigin/uBlock-issues/issues/380
-        this.frame.removeAttribute('clicked');
-        return elem;
-    },
+    elementFromPoint: createElementFromPoint(( ) => self.ubolOverlay?.frame),
 
     elementsFromSelector(selector) {
         const elems = this.qsa(document, selector);

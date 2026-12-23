@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Sigurnosno kopiranje u datoteku...",
+    "message": "Sigurnosno kopiranje…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Vraćanje iz datoteke…",
+    "message": "Vraćanje…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Vraćanje izvornih zadanih postavki…",
+    "message": "Resetiraj na zadane postavke…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "Vratiti",
+    "message": "Poništi",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Spremi svoje prilagođene postavke u datoteku ili ih vrati iz datoteke.",
+    "message": "Napravite sigurnosnu kopiju prilagođenih postavki u datoteku ili ih vratite iz datoteke.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

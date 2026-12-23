@@ -35,14 +35,6 @@
     "message": "या वेबसाइटवर",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "अधिक",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "कमी",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "डीफॉल्ट",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[फक्त होस्टनेम]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "वर्तन",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "फिल्टरिंग मोड बदलताना पृष्ठ स्वयंचलितपणे पुन्हा लोड करा",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "तांत्रिक वापरकर्त्यांसाठी योग्य वैशिष्ट्यांमध्ये प्रवेश सक्षम करते.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "बॅकअप",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "तुमच्या सानुकूल सेटिंग्ज फाइलमध्ये बॅकअप करा, किंवा फाइलमधून तुमच्या सानुकूल सेटिंग्ज पुनर्संचयित करा.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "पुनर्संचयित केल्याने तुमच्या सर्व सध्याच्या सानुकूल सेटिंग्ज अधिलिखित होतील.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "पृष्ठ अवरोधित",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite ने खालील पृष्ठ लोड होण्यापासून रोखले आहे:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "{{listname}} मधील जुळणाऱ्या फिल्टरमुळे पृष्ठ अवरोधित केले गेले.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "अवरोधित पृष्ठ दुसऱ्या साइटवर पुनर्निर्देशित करू इच्छित आहे. तुम्ही पुढे जाण्याचे निवडल्यास, तुम्ही थेट येथे नेव्हिगेट कराल: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "पॅरामीटर्सशिवाय",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "मागे जा",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "ही विंडो बंद करा",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "या साइटबद्दल मला पुन्हा इशारा देऊ नका",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "पुढे जा",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "एलिमेंट काढा",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "सत्र नियमसंच",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "जतन करा",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "पूर्ववत करा",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "जोडा",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "आयात करा आणि जोडा…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "निर्यात करा…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "बॅकअप करा…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "पुनर्संचयित करा…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "डीफॉल्ट सेटिंग्जमध्ये रीसेट करा…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "तुमच्या सर्व सानुकूल सेटिंग्ज काढून टाकल्या जातील. तुम्हाला खरोखर डीफॉल्ट सेटिंग्जमध्ये रीसेट करायचे आहे का?",

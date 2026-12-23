@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "ફાઇલમાં બેકઅપ લો…",
+    "message": "બેકઅપ લો…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,7 +1064,7 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "ફાઇલમાંથી પુનઃસ્થાપિત કરો…",
+    "message": "પુનઃસ્થાપિત કરો…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "તમારા કસ્ટમ સેટિંગ્સનો ફાઇલમાં બેકઅપ લો, અથવા ફાઇલમાંથી તમારા કસ્ટમ સેટિંગ્સ પુનઃસ્થાપિત કરો.",
+    "message": "તમારા કસ્ટમ સેટિંગ્સને ફાઇલમાં બેકઅપ લો, અથવા ફાઇલમાંથી તમારા કસ્ટમ સેટિંગ્સ પુનઃસ્થાપિત કરો.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Sao lưu vào tệp…",
+    "message": "Sao lưu…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Khôi phục từ tệp…",
+    "message": "Khôi phục…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Đặt lại cài đặt mặc định…",
+    "message": "Đặt lại về cài đặt mặc định…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "Phục hồi",
+    "message": "Đặt lại",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Sao lưu các cài đặt tùy chỉnh của bạn vào một tệp, hoặc khôi phục chúng từ một tệp.",
+    "message": "Sao lưu cài đặt tùy chỉnh của bạn vào một tệp hoặc khôi phục cài đặt tùy chỉnh từ một tệp.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

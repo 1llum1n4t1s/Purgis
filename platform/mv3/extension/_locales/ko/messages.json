@@ -35,14 +35,6 @@
     "message": "이 웹사이트에서",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "더 보기",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "간단히",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "기본",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[호스트 이름만 작성]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "동작",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "필터링 모드 변경 시 페이지 자동 새로고침",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "기술적 사용자를 위한 기능에 접근할 수 있도록 합니다.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "백업",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "사용자 지정 설정을 파일에 백업하거나 파일에서 사용자 지정 설정을 복원합니다.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "복원 시 현재의 모든 설정이 덮어쓰여집니다.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "페이지 차단됨",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite가 다음 페이지를 불러오지 못하도록 차단했습니다:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "이 페이지가 {{listname}} 내 필터링 항목에 해당하여 차단되었습니다.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "차단된 페이지가 다른 사이트로 리다이렉션하려 합니다. 계속 진행하기로 선택하면 다음 주소로 바로 이동합니다: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "매개변수 없음",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "뒤로 이동",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "창 닫기",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "이 사이트에 대해 다시 경고하지 않기",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "계속",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "요소 제거하기",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "세션 규칙 목록",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "저장",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "되돌리기",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "추가",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "가져오기 및 추가하기…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "내보내기…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "백업…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "복원…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "기본 설정으로 초기화하기…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "모든 커스텀 설정이 삭제됩니다. 정말 진행하시겠습니까?",

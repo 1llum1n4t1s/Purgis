@@ -35,14 +35,6 @@
     "message": "ఈ వెబ్‌సైట్‌లో",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "మరిన్ని",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "తక్కువ",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "డిఫాల్ట్",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[హోస్ట్‌నేమ్లు మాత్రమే]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "ప్రవర్తన",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "ఫిల్టరింగ్ మోడ్‌ను మార్చేటప్పుడు పేజీని స్వయంచాలకంగా రీలోడ్ చేయండి",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "సాంకేతిక వినియోగదారులకు అనువైన ఫీచర్లకు ప్రాప్యతను ప్రారంభిస్తుంది.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "బ్యాకప్",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "మీ అనుకూల సెట్టింగ్‌లను ఫైల్‌కు బ్యాకప్ చేయండి, లేదా ఫైల్ నుండి మీ అనుకూల సెట్టింగ్‌లను పునరుద్ధరించండి.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "పునరుద్ధరించడం మీ ప్రస్తుత అనుకూల సెట్టింగ్‌లన్నింటినీ ఓవర్‌రైట్ చేస్తుంది.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "పేజీ నిరోధించబడింది",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite కింది పేజీని లోడ్ కాకుండా నిరోధించింది:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "{{listname}}లో సరిపోలే ఫిల్టర్ కారణంగా పేజీ నిరోధించబడింది.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "నిరోధించబడిన పేజీ మరొక సైట్‌కు దారి మళ్ళించాలనుకుంటుంది. మీరు కొనసాగించాలని ఎంచుకుంటే, మీరు నేరుగా ఇక్కడికి నావిగేట్ చేస్తారు: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "పారామితులు లేకుండా",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "వెనుకకు వెళ్ళు",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "ఈ విండోను మూసివేయి",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "ఈ సైట్ గురించి మళ్ళీ నాకు హెచ్చరించవద్దు",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "కొనసాగించండి",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "ఒక మూలకాన్ని తొలగించండి",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "సెషన్ రూల్‌సెట్",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "సేవ్ చేయండి",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "రివర్ట్ చేయండి",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "జోడించు",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "దిగుమతి చేసి జోడించు…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "ఎగుమతి…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "బ్యాకప్…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "పునరుద్ధరించు…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "డిఫాల్ట్ సెట్టింగ్‌లకు రీసెట్ చేయి…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "మీ అనుకూల సెట్టింగ్‌లన్నీ తొలగించబడతాయి. మీరు నిజంగా డిఫాల్ట్ సెట్టింగ్‌లకు రీసెట్ చేయాలనుకుంటున్నారా?",

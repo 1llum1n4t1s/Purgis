@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "Importa e aggiungi",
+    "message": "Importa e accoda…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "Esporta",
+    "message": "Esporta…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Crea file di backup...",
+    "message": "Copia…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Ripristina dal file...",
+    "message": "Ripristina…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Ripristina le impostazioni predefinite…",
+    "message": "Reimposta configurazione predefinita…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {

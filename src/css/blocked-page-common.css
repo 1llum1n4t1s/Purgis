@@ -21,6 +21,10 @@
 /* Purgis: 配色と部品の見た目を設定画面と同じにする */
 @import url("purgis-theme.css");
 
+body.loading {
+    visibility: hidden;
+    }
+
 body {
     display: flex;
     padding: var(--default-gap-xxlarge) var(--default-gap-small);
@@ -136,6 +140,7 @@ body[dir="rtl"] #toggleParse {
     width: 100%;
     }
 .code {
+    font-size: var(--font-size-smaller);
     word-break: break-all;
     }
 #theURL > p > span:first-of-type {

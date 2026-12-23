@@ -1064,7 +1064,7 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Przywróć kopię z pliku…",
+    "message": "Przywróć kopię zapasową…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {

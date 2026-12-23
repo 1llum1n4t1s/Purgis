@@ -25,6 +25,13 @@ import './codemirror/ubo-static-filtering.js';
 
 import * as sfp from './static-filtering-parser.js';
 
+import {
+    createHoverTracker,
+    createOverlayPainter,
+    makeMovable,
+} from './shared/tool-overlay-frame.js';
+
+import { createTouchHandler } from './shared/touch-tap.js';
 import { dom } from './dom.js';
 import { hostnameFromURI } from './uri-utils.js';
 import punycode from '../lib/punycode.js';
@@ -46,10 +53,7 @@ const pickerRoot = document.documentElement;
 const dialog = $stor('aside');
 let staticFilteringParser;
 
-const svgRoot = $stor('svg#sea');
-const svgOcean = svgRoot.children[0];
-const svgIslands = svgRoot.children[1];
-const NoPaths = 'M0 0';
+const overlayPainter = createOverlayPainter($stor('svg#overlay'));
 
 const reCosmeticAnchor = /^#(\$|\?|\$\?)?#/;
 
@@ -340,7 +344,7 @@ const onSvgClicked = function(ev) {
             my: ev.clientY,
             options: {
                 stay: true,
-                highlight: ev.target !== svgIslands,
+                highlight: ev.target !== overlayPainter.islands,
             },
         });
         return;
@@ -379,39 +383,11 @@ const onSvgClicked = function(ev) {
 
 */
 
-const onSvgTouch = (( ) => {
-    let startX = 0, startY = 0;
-    let t0 = 0;
-    return ev => {
-        if ( ev.type === 'touchstart' ) {
-            startX = ev.touches[0].screenX;
-            startY = ev.touches[0].screenY;
-            t0 = ev.timeStamp;
-            return;
-        }
-        if ( startX === undefined ) { return; }
-        const stopX = ev.changedTouches[0].screenX;
-        const stopY = ev.changedTouches[0].screenY;
-        const angle = Math.abs(Math.atan2(stopY - startY, stopX - startX));
-        const distance = Math.sqrt(
-            Math.pow(stopX - startX, 2) +
-            Math.pow(stopY - startY, 2)
-        );
-        // Interpret touch events as a tap if:
-        // - Swipe is not valid; and
-        // - The time between start and stop was less than 200ms.
-        const duration = ev.timeStamp - t0;
-        if ( distance < 32 && duration < 200 ) {
-            onSvgClicked({
-                type: 'touch',
-                target: ev.target,
-                clientX: ev.changedTouches[0].pageX,
-                clientY: ev.changedTouches[0].pageY,
-            });
-            ev.preventDefault();
-            return;
-        }
+const onSvgTouch = createTouchHandler({
+    onTap: onSvgClicked,
+    onSwipe: (ev, { dx, dy, distance }) => {
         if ( distance < 64 ) { return; }
+        const angle = Math.abs(Math.atan2(dy, dx));
         const angleUpperBound = Math.PI * 0.25 * 0.5;
         const swipeRight = angle < angleUpperBound;
         if ( swipeRight === false && angle < Math.PI - angleUpperBound ) {
@@ -431,7 +407,7 @@ const onSvgTouch = (( ) => {
         // Swipe right.
         if (
             pickerRoot.classList.contains('zap') &&
-            svgIslands.getAttribute('d') !== NoPaths
+            overlayPainter.hasIslands()
         ) {
             pickerContentPort.postMessage({
                 what: 'unhighlight'
@@ -447,8 +423,8 @@ const onSvgTouch = (( ) => {
             return;
         }
         quitPicker();
-    };
-})();
+    },
+});
 
 /******************************************************************************/
 
@@ -593,134 +569,10 @@ const onKeyPressed = function(ev) {
 
 /******************************************************************************/
 
-const onStartMoving = (( ) => {
-    let isTouch = false;
-    let mx0 = 0, my0 = 0;
-    let mx1 = 0, my1 = 0;
-    let pw = 0, ph = 0;
-    let dw = 0, dh = 0;
-    let cx0 = 0, cy0 = 0;
-    let timer;
-
-    const eatEvent = function(ev) {
-        ev.stopPropagation();
-        ev.preventDefault();
-    };
-
-    const move = ( ) => {
-        timer = undefined;
-        const cx1 = cx0 + mx1 - mx0;
-        const cy1 = cy0 + my1 - my0;
-        if ( cx1 < pw / 2 ) {
-            dialog.style.setProperty('left', `${Math.max(cx1-dw/2,2)}px`);
-            dialog.style.removeProperty('right');
-        } else {
-            dialog.style.removeProperty('left');
-            dialog.style.setProperty('right', `${Math.max(pw-cx1-dw/2,2)}px`);
-        }
-        if ( cy1 < ph / 2 ) {
-            dialog.style.setProperty('top', `${Math.max(cy1-dh/2,2)}px`);
-            dialog.style.removeProperty('bottom');
-        } else {
-            dialog.style.removeProperty('top');
-            dialog.style.setProperty('bottom', `${Math.max(ph-cy1-dh/2,2)}px`);
-        }
-    };
-
-    const moveAsync = ev => {
-        if ( timer !== undefined ) { return; }
-        if ( isTouch ) {
-            const touch = ev.touches[0];
-            mx1 = touch.pageX;
-            my1 = touch.pageY;
-        } else {
-            mx1 = ev.pageX;
-            my1 = ev.pageY;
-        }
-        timer = self.requestAnimationFrame(move);
-    };
-
-    const stop = ev => {
-        if ( dialog.classList.contains('moving') === false ) { return; }
-        dialog.classList.remove('moving');
-        if ( isTouch ) {
-            self.removeEventListener('touchmove', moveAsync, { capture: true });
-        } else {
-            self.removeEventListener('mousemove', moveAsync, { capture: true });
-        }
-        eatEvent(ev);
-    };
-
-    return ev => {
-        const target = dialog.querySelector('#move');
-        if ( ev.target !== target ) { return; }
-        if ( dialog.classList.contains('moving') ) { return; }
-        isTouch = ev.type.startsWith('touch');
-        if ( isTouch ) {
-            const touch = ev.touches[0];
-            mx0 = touch.pageX;
-            my0 = touch.pageY;
-        } else {
-            mx0 = ev.pageX;
-            my0 = ev.pageY;
-        }
-        const rect = dialog.getBoundingClientRect();
-        dw = rect.width;
-        dh = rect.height;
-        cx0 = rect.x + dw / 2;
-        cy0 = rect.y + dh / 2;
-        pw = pickerRoot.clientWidth;
-        ph = pickerRoot.clientHeight;
-        dialog.classList.add('moving');
-        if ( isTouch ) {
-            self.addEventListener('touchmove', moveAsync, { capture: true });
-            self.addEventListener('touchend', stop, { capture: true, once: true });
-        } else {
-            self.addEventListener('mousemove', moveAsync, { capture: true });
-            self.addEventListener('mouseup', stop, { capture: true, once: true });
-        }
-        eatEvent(ev);
-    };
-})();
-
-/******************************************************************************/
-
-const svgListening = (( ) => {
-    let on = false;
-    let timer;
-    let mx = 0, my = 0;
-
-    const onTimer = ( ) => {
-        timer = undefined;
-        pickerContentPort.postMessage({
-            what: 'highlightElementAtPoint',
-            mx,
-            my,
-        });
-    };
-
-    const onHover = ev => {
-        mx = ev.clientX;
-        my = ev.clientY;
-        if ( timer === undefined ) {
-            timer = self.requestAnimationFrame(onTimer);
-        }
-    };
-
-    return state => {
-        if ( state === on ) { return; }
-        on = state;
-        if ( on ) {
-            document.addEventListener('mousemove', onHover, { passive: true });
-            return;
-        }
-        document.removeEventListener('mousemove', onHover, { passive: true });
-        if ( timer !== undefined ) {
-            self.cancelAnimationFrame(timer);
-            timer = undefined;
-        }
-    };
-})();
+const svgListening = createHoverTracker((mx, my) => {
+    if ( pickerContentPort === undefined ) { return; }
+    pickerContentPort.postMessage({ what: 'highlightElementAtPoint', mx, my });
+});
 
 /******************************************************************************/
 
@@ -822,7 +674,7 @@ const unpausePicker = function() {
 
 const startPicker = function() {
     self.addEventListener('keydown', onKeyPressed, true);
-    const svg = $stor('svg#sea');
+    const svg = $stor('svg#overlay');
     svg.addEventListener('click', onSvgClicked);
     svg.addEventListener('touchstart', onSvgTouch);
     svg.addEventListener('touchend', onSvgTouch);
@@ -846,8 +698,7 @@ const startPicker = function() {
             dom.cl.toggle(pickerRoot, 'minimized');
         }
     });
-    $id('move').addEventListener('mousedown', onStartMoving);
-    $id('move').addEventListener('touchstart', onStartMoving);
+    makeMovable(dialog, $id('move'));
     $id('candidateFilters').addEventListener('click', onCandidateClicked);
     $stor('#resultsetDepth input').addEventListener('input', onDepthChanged);
     $stor('#resultsetSpecificity input').addEventListener('input', onSpecificityChanged);
@@ -885,13 +736,9 @@ const onPickerMessage = function(msg) {
         }
         break;
     }
-    case 'svgPaths': {
-        let { ocean, islands } = msg;
-        ocean += islands;
-        svgOcean.setAttribute('d', ocean);
-        svgIslands.setAttribute('d', islands || NoPaths);
+    case 'svgPaths':
+        overlayPainter.paint(msg);
         break;
-    }
     default:
         break;
     }

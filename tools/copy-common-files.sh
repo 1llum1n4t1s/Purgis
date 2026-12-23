@@ -24,3 +24,6 @@ cp src/*.html                      $DES/
 cp platform/common/*.js            $DES/js/
 cp platform/common/*.json          $DES/
 cp LICENSE.txt                     $DES/
+
+# 両版で共有する断片（src/partials）を、注入スクリプトと HTML に埋め込む
+bun tools/expand-includes.mjs $DES/js $DES/web_accessible_resources $DES/*.html

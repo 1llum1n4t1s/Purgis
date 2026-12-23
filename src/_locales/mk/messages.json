@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "Внеси и додај",
+    "message": "Увези и додади…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "Ескпортирај",
+    "message": "Извоз…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Направи резервна копија во датотека…",
+    "message": "Бекап…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Врати од датотека…",
+    "message": "Врати…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Врати на подразбирање…",
+    "message": "Ресетирај на стандардните поставки…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1320,7 +1320,7 @@
     "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
   },
   "settingsBehavior": {
-    "message": "Однесување",
+    "message": "Понашање",
     "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
   },
   "settingsBackup": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Направете резервна копија на вашите поставки во датотека или вратете ги поставките од датотека.",
+    "message": "Направете резервна копија на вашите сопствени поставки во датотека или вратете ги вашите сопствени поставки од датотека.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

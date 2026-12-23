@@ -35,14 +35,6 @@
     "message": "في هذا الموقع",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "المزيد",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "أقل",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "افتراضي",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[أسماء النطاقات الرئيسية فقط]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "السلوك",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "إعادة تحميل الصفحة تلقائيًا عند تغيير وضع التصفية",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "يتيح الوصول إلى الميزات المناسبة للمستخدمين التقنيين.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "النسخ الاحتياطي",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "قم بنسخ الإعدادات المخصصة احتياطيًا إلى ملف، أو استعادة الإعدادات المخصصة من ملف.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "ستؤدي عملية الاستعادة إلى استبدال جميع إعداداتك المخصصة الحالية.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "الصفحة محجوبة",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "لقد منع Purgis Lite تحميل الصفحة التالية:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "تم حجب الصفحة بسبب خيار تصفية مطابق في{{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "الصفحة المحظورة تريد إعادة التوجيه إلى موقع آخر. إذا اخترت المتابعة، فسوف تنتقل مباشرة إلى: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "دون معلمات",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "رجوع",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "إغلاق هذه النافذة",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "لا تحذرني مجددا بشأن هذا الموقع",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "متابعة",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "إزالة عنصر",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "مجموعة قواعد الجلسة",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "حفظ",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "تراجع",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "أضف",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "استيراد وإلحاق…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "تصدير…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "نسخ احتياطي…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "استعادة…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "إعادة تعيين إلى الإعدادات الافتراضية…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "سيتم حذف جميع إعداداتك المخصصة. هل تريد حقاً إعادة ضبط الإعدادات إلى الوضع الافتراضي؟",

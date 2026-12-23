@@ -35,14 +35,6 @@
     "message": "Այս կայքում",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Ավելին",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Պակաս",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Լռելյայն",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[միայն հոսթի անուններ]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Վարք",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Զտման ռեժիմը փոխելիս ինքնաշխատորեն վերաբեռնել էջը",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Միացնում է մուտքը տեխնիկական օգտատերերի համար հարմար գործառույթներին։",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Պահուստավորում",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Պահուստավորեք ձեր անհատական կարգավորումները ֆայլում, կամ վերականգնեք ձեր անհատական կարգավորումները ֆայլից։",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Վերականգնումը կվերագրի ձեր բոլոր ընթացիկ անհատական կարգավորումները։",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Էջն արգելափակված է",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite-ը կանխել է հետևյալ էջի բեռնումը՝",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Էջն արգելափակվել է {{listname}}-ում համապատասխան զտիչի պատճառով։",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Արգելափակված էջը ցանկանում է վերահղվել մեկ այլ կայք։ Եթե ընտրեք շարունակել, դուք ուղղակիորեն կտեղափոխվեք՝ {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "առանց պարամետրերի",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Հետ գնալ",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Փակել այս պատուհանը",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Այլևս չզգուշացնել այս կայքի մասին",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Շարունակել",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Հեռացնել տարրը",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Սեսիայի կանոնների հավաքածու",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Պահպանել",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Վերադարձնել",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Ավելացնել",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Ներմուծել և կցել…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Արտահանել…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Պահուստավորել…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Վերականգնել…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Վերակայել լռելյայն կարգավորումներին…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Ձեր բոլոր անհատական կարգավորումները կհեռացվեն։ Դուք իսկապե՞ս ցանկանում եք վերակայել լռելյայն կարգավորումներին։",

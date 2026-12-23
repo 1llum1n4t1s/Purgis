@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "…ආයාත කර එකතු කරන්න",
+    "message": "ආයාත කර අමුණන්න…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "නිර්යාත කරන්න...",
+    "message": "නිර්යාත කරන්න…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "ගොනුවකට උපස්ථ කරන්න",
+    "message": "උපස්ථ කරන්න…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "ගොනුවකින් ප්‍රත්‍යර්පණය කරන්න",
+    "message": "ප්‍රතිසාධනය කරන්න…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "සැකසුම් පෙරනිමියට සකසන්න",
+    "message": "පෙරනිමි සැකසුම් වලට නැවත සකසන්න…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "ප්‍රතිවර්තනය",
+    "message": "නැවත පෙර තත්වයට",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "ඔබගේ අභිරුචි සැකසුම් ගොනුවකට උපස්ථ කරන්න, නැතහොත් ගොනුවකින් ප්‍රතිසාධනය කරන්න.",
+    "message": "ඔබගේ අභිරුචි සැකසුම් ගොනුවකට උපස්ථ කරන්න, හෝ ගොනුවකින් ඔබගේ අභිරුචි සැකසුම් ප්‍රතිසාධනය කරන්න.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

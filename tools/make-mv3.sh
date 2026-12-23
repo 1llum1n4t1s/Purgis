@@ -111,6 +111,7 @@ cp src/css/purgis-theme.css "$UBOL_DIR"/css/
 cp src/css/purgis-dashboard.css "$UBOL_DIR"/css/
 cp src/css/popup-common.css "$UBOL_DIR"/css/
 cp src/css/blocked-page-common.css "$UBOL_DIR"/css/
+cp src/css/tool-overlay-common.css "$UBOL_DIR"/css/
 cp -R src/js/shared "$UBOL_DIR"/js/
 # アイコンは MV2 版（src/img）と同じ画像を使う。MV3 側では _off の表記が異なる。
 for size in 16 32 64 128; do
@@ -134,6 +135,8 @@ cp platform/mv3/"$PLATFORM"/css-api.js "$UBOL_DIR"/js/scripting/ 2>/dev/null || 
 cp platform/mv3/"$PLATFORM"/css-user.js "$UBOL_DIR"/js/scripting/ 2>/dev/null || :
 cp platform/mv3/extension/img/* "$UBOL_DIR"/img/
 cp platform/mv3/"$PLATFORM"/img/* "$UBOL_DIR"/img/ 2>/dev/null || :
+# Purgis: 両版で共有する断片（src/partials）を、注入スクリプトと HTML に埋め込む
+bun tools/expand-includes.mjs "$UBOL_DIR"/js "$UBOL_DIR"/*.html
 # Purgis: 両版で使う文言は src/_locales が正本。MV3 版だけの文言と合わせて組み立てる
 bun tools/mv3-locales.mjs build "$UBOL_DIR"/_locales
 cp platform/mv3/README.md "$UBOL_DIR/"
@@ -160,6 +163,7 @@ mkdir -p "$UBOL_BUILD_DIR"
 cp platform/mv3/*.json "$UBOL_BUILD_DIR"/
 cp platform/mv3/*.js "$UBOL_BUILD_DIR"/
 cp platform/mv3/*.mjs "$UBOL_BUILD_DIR"/
+bun tools/expand-includes.mjs "$UBOL_BUILD_DIR"/make-rulesets.js
 cp platform/mv3/extension/js/ubo-parser.js "$UBOL_BUILD_DIR"/js/
 cp platform/mv3/extension/js/stringify-sorted.js "$UBOL_BUILD_DIR"/js/
 cp platform/mv3/extension/js/utils.js "$UBOL_BUILD_DIR"/js/

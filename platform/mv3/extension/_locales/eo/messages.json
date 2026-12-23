@@ -35,14 +35,6 @@
     "message": "En tiu ĉi retejo",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Pli",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Malpli",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Defaŭlta",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[nur domajnoj]\nekzemple.com\nludoj.ekzemple\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Agmaniero",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Aŭtomate reŝargi la paĝon ŝanĝinte reĝimon de filtrado",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Permesas atingi funkciojn taŭgajn por spertuloj.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Savkopiado",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Savkopii viajn proprajn agordojn en dosieron, aŭ restaŭri viajn proprajn agordojn el dosiero.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Restaŭrado anstataŭigas viajn nunajn proprajn agordojn.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Paĝon blokis",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite blokas la ŝargadon de la sekva paĝo:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "La paĝon blokis ĉar estas kongrua filtrilo en {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "La blokita paĝo volas fordirekti al alia retejo. Se vi daŭras, vi navigos senpere al {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "sen parametroj",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Reen",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Fermi tiun ĉi fenestron",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Ne plu avertu min pri tiu ĉi retejo",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Procedi",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Forigi elementon",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Regularo de seanco",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Konservi",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Malfari",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Aldoni",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Importi kaj postaldoni…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Eksporti…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Savkopii…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Restaŭri…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Remeti normajn agordojn…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Ĉiuj viaj propraj agordoj foriĝos. Ĉu vi vere volas remeti normajn agordojn?",

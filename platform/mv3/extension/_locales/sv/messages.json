@@ -35,14 +35,6 @@
     "message": "På denna webbplats",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Mer",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Mindre",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Standard",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[endast värdnamn]\nexempel.se\nspel.exempel\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Beteende",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Ladda automatiskt om sidan när du byter filtreringsläge",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Aktivera åtkomst till funktioner som är lämpliga för tekniska användare.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Säkerhetskopiering",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Säkerhetskopiera dina anpassade inställningar till en fil, eller återställ dina anpassade inställningar från en fil.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Återställningen kommer att skriva över alla dina nuvarande anpassade inställningar.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Sidan blockerad",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite har förhindrat följande sida från att läsas in:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Sidan har blockerats på grund av ett matchande filter i {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Den blockerade sidan vill omdirigera till en annan webbplats. Om du väljer att fortsätta skickas du direkt till: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "utan parametrar",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Gå tillbaka",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Stäng det här fönstret",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Varna mig inte igen om den här sidan",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Fortsätt",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Ta bort ett element",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Sessionsregeluppsättning",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Spara",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Ångra",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Lägg till",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Importera och lägg till…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Exportera…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Säkerhetskopiera…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Återställ…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Återställ till standardinställningarna…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Alla dina anpassade inställningar kommer att tas bort. Vill du verkligen återställa till standardinställningarna?",

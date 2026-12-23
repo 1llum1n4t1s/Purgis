@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "نسخ احتياطي إلى ملف…",
+    "message": "نسخ احتياطي…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "استعادة من ملف…",
+    "message": "استعادة…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "إعادة الضبط للوضع الافتراضي...",
+    "message": "إعادة تعيين إلى الإعدادات الافتراضية…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "إلغاء",
+    "message": "تراجع",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "انسخ إعداداتك المخصصة احتياطيًا إلى ملف، أو استعدها من ملف.",
+    "message": "قم بنسخ الإعدادات المخصصة احتياطيًا إلى ملف، أو استعادة الإعدادات المخصصة من ملف.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

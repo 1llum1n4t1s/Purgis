@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "आयात आणि समावेश करा",
+    "message": "आयात करा आणि जोडा…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "निर्यात करा",
+    "message": "निर्यात करा…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "फाइल वर बॅकअप करा...",
+    "message": "बॅकअप करा…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "फाइल पासून पुनर्संचयित करा...",
+    "message": "पुनर्संचयित करा…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "मुळापासून सुरू करा...",
+    "message": "डीफॉल्ट सेटिंग्जमध्ये रीसेट करा…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "तुमच्या सानुकूल सेटिंग्जचा फाइलमध्ये बॅकअप घ्या, किंवा फाइलमधून सानुकूल सेटिंग्ज पुनर्संचयित करा.",
+    "message": "तुमच्या सानुकूल सेटिंग्ज फाइलमध्ये बॅकअप करा, किंवा फाइलमधून तुमच्या सानुकूल सेटिंग्ज पुनर्संचयित करा.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

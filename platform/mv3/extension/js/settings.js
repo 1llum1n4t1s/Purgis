@@ -19,10 +19,10 @@
     Home: https://github.com/gorhill/uBlock
 */
 
+import { bindBackupCard, showBackupNote } from './shared/backup-card.js';
 import { browser, i18n, sendMessage } from './ext.js';
 import { dom, qs$, qsa$ } from './dom.js';
 import { downloadText, readFileAsText } from './shared/file-io.js';
-import { bindBackupCard } from './shared/backup-card.js';
 import { hashFromIterable } from './dashboard.js';
 import { renderEntryRows } from './shared/entry-list.js';
 import { renderFilterLists } from './filter-lists.js';
@@ -149,10 +149,22 @@ async function renderSiteModes() {
     dom.cl.toggle('#siteModes', 'isEmpty', count === 0);
 }
 
-function showModePermissionNote(show) {
-    const note = qs$('#modePermissionNote');
-    note.hidden = show === false;
-    note.textContent = show ? i18n.getMessage('modePermissionDenied') : '';
+// `key` is the text to show, nothing hides the note
+function showModeNote(key, selector = '#modePermissionNote') {
+    const note = qs$(selector);
+    note.hidden = key === undefined;
+    note.textContent = key ? i18n.getMessage(key) : '';
+}
+
+// There is no level in the answer when the background failed: the level is then
+// as it was
+async function setDefaultMode(level) {
+    const actualLevel = await sendMessage({ what: 'setDefaultFilteringMode', level });
+    if ( typeof actualLevel !== 'number' ) {
+        showModeNote('settingApplyFailed');
+        return;
+    }
+    self.cachedRulesetData.defaultFilteringMode = actualLevel;
 }
 
 function renderDefaultMode() {
@@ -172,30 +184,21 @@ async function onFilteringModeChange(ev) {
     const input = ev.target;
     const newLevel = parseInt(input.value, 10);
     const data = self.cachedRulesetData;
-    showModePermissionNote(false);
+    showModeNote();
 
     switch ( newLevel ) {
-    case 1: {
-        const actualLevel = await sendMessage({
-            what: 'setDefaultFilteringMode',
-            level: newLevel,
-        });
-        data.defaultFilteringMode = actualLevel;
+    case 1:
+        await setDefaultMode(newLevel);
         break;
-    }
     case 2: {
         const granted = await browser.permissions.request({
             origins: [ '<all_urls>' ],
         });
         if ( granted ) {
-            const actualLevel = await sendMessage({
-                what: 'setDefaultFilteringMode',
-                level: newLevel,
-            });
-            data.defaultFilteringMode = actualLevel;
             data.hasOmnipotence = true;
+            await setDefaultMode(newLevel);
         } else {
-            showModePermissionNote(true);
+            showModeNote('modePermissionDenied');
         }
         break;
     }
@@ -208,11 +211,15 @@ async function onFilteringModeChange(ev) {
 dom.on('#siteModes .siteModeList', 'click', 'button', async ev => {
     const hostname = ev.target.closest('li')?.dataset.hostname;
     if ( hostname === undefined ) { return; }
-    await sendMessage({
+    showModeNote(undefined, '#siteModeNote');
+    const level = await sendMessage({
         what: 'setFilteringMode',
         hostname,
         level: self.cachedRulesetData.defaultFilteringMode,
     });
+    if ( typeof level !== 'number' ) {
+        showModeNote('settingApplyFailed', '#siteModeNote');
+    }
     renderSiteModes();
 });
 
@@ -233,12 +240,6 @@ async function backupSettings() {
         filename: 'my-ubol-settings.json',
         type: 'application/json',
     });
-}
-
-function showBackupNote(text = '') {
-    const note = qs$('#backupNote');
-    note.textContent = text;
-    note.hidden = text === '';
 }
 
 const isPlainObject = a => a instanceof Object && Array.isArray(a) === false;
@@ -311,7 +312,7 @@ async function resetSettings() {
         await api.restoreFromObject({});
     } catch(reason) {
         console.error(reason);
-        showBackupNote(i18n.getMessage('restoreFailed'));
+        showBackupNote(i18n.getMessage('resetFailed'));
     }
 }
 
@@ -325,6 +326,27 @@ bindBackupCard(qs$('section[data-pane="settings"] .backupCard'), {
 
 /******************************************************************************/
 
+const switchNote = document.createElement('p');
+switchNote.className = 'groupNote warn';
+switchNote.setAttribute('role', 'alert');
+
+// When the background failed, the switches are drawn again as the settings are
+// now, and a note tells it under the card of the switch
+async function sendSwitchState(input, what) {
+    switchNote.remove();
+    const response = await sendMessage({ what, state: input.checked });
+    if ( Boolean(response?.error) === false ) { return; }
+    const data = await sendMessage({ what: 'getOptionsPageData' });
+    if ( data ) {
+        for ( const key of widgetKeys ) {
+            self.cachedRulesetData[key] = data[key];
+        }
+        renderWidgets();
+    }
+    switchNote.textContent = i18n.getMessage('settingApplyFailed');
+    input.closest('.settingCard').after(switchNote);
+}
+
 // Each switch sends its state to the background as one message
 const switchMessages = {
     '#autoReload': 'setAutoReload',
@@ -335,13 +357,13 @@ const switchMessages = {
 };
 for ( const [ selector, what ] of Object.entries(switchMessages) ) {
     dom.on(`${selector} input[type="checkbox"]`, 'change', ev => {
-        sendMessage({ what, state: ev.target.checked });
+        sendSwitchState(ev.target, what);
     });
 }
 
 dom.on('#developerMode input[type="checkbox"]', 'change', ev => {
     const state = ev.target.checked;
-    sendMessage({ what: 'setDeveloperMode', state });
+    sendSwitchState(ev.target, 'setDeveloperMode');
     self.cachedRulesetData.developerMode = state;
     dom.body.dataset.develop = `${state}`;
     // Some lists are only shown in developer mode

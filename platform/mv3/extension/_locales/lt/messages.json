@@ -35,14 +35,6 @@
     "message": "Šioje svetainėje",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Daugiau",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Mažiau",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Numatytasis",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[tik kompiuterių vardai]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Elgsena",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Automatiškai perkrauti sveitane keičiant filtro rėžimą",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Suteikia prieigą prie funkcijų, tinkamų techniniams vartotojams.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Atsarginė kopija",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Sukurkite atsarginę pasirinktinių nustatymų kopiją faile arba atkurkite pasirinktinius nustatymus iš failo.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Atkūrimas perrašys visus jūsų dabartinius pasirinktinius nustatymus.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Puslapis užblokuotas",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite neleido įkelti šio puslapio:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Puslapis buvo užblokuotas dėl atitinkančio filtro sąraše {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Užblokuotas puslapis nori nukreipti į kitą svetainę. Jei nuspręsite tęsti, būsite tiesiogiai nukreipti į: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "be parametrų",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Grįžti atgal",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Uždaryti šį langą",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Daugiau neįspėti manęs apie šią svetainę",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Tęsti",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Pašalinti elementą",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Sesijos taisyklių rinkinys",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Išsaugoti",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Atšaukti",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Pridėti",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Importuoti ir pridėti…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Eksportuoti…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Kurti atsarginę kopiją…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Atkurti…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Atkurti numatytuosius nustatymus…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Visi jūsų pasirinktiniai nustatymai bus pašalinti. Ar tikrai norite atkurti numatytuosius nustatymus?",

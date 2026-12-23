@@ -22,6 +22,7 @@
 import { dom, qs$, qsa$ } from './dom.js';
 import { localRead, localWrite } from './ext.js';
 import { ExtSelectorCompiler } from './static-filtering-parser.js';
+import { createTouchHandler } from './shared/touch-tap.js';
 import { toolOverlay } from './tool-overlay-ui.js';
 
 /******************************************************************************/
@@ -46,35 +47,7 @@ function validateSelector(selector) {
 
 /******************************************************************************/
 
-function onSvgTouch(ev) {
-    if ( ev.type === 'touchstart' ) {
-        onSvgTouch.x0 = ev.touches[0].screenX;
-        onSvgTouch.y0 = ev.touches[0].screenY;
-        onSvgTouch.t0 = ev.timeStamp;
-        return;
-    }
-    if ( onSvgTouch.x0 === undefined ) { return; }
-    const stopX = ev.changedTouches[0].screenX;
-    const stopY = ev.changedTouches[0].screenY;
-    const distance = Math.sqrt(
-        Math.pow(stopX - onSvgTouch.x0, 2) +
-        Math.pow(stopY - onSvgTouch.y0, 2)
-    );
-    // Interpret touch events as a tap if:
-    // - Swipe is not valid; and
-    // - The time between start and stop was less than 200ms.
-    const duration = ev.timeStamp - onSvgTouch.t0;
-    if ( distance >= 32 || duration >= 200 ) { return; }
-    onSvgClicked({
-        type: 'touch',
-        target: ev.target,
-        clientX: ev.changedTouches[0].pageX,
-        clientY: ev.changedTouches[0].pageY,
-    });
-    ev.preventDefault();
-}
-onSvgTouch.x0 = onSvgTouch.y0 = 0;
-onSvgTouch.t0 = 0;
+const onSvgTouch = createTouchHandler({ onTap: onSvgClicked });
 
 /******************************************************************************/
 

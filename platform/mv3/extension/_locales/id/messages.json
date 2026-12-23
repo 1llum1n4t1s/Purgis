@@ -35,14 +35,6 @@
     "message": "Di situs ini",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Lainnya",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Lebih sedikit",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Bawaan",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[hanya nama host]\ncontoh.com\npermainan.contoh\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Perilaku",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Otomatis memuat ulang halaman web saat mengubah mode filter",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Mengaktifkan akses ke fitur yang sesuai untuk pengguna teknis.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Cadangan",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Cadangkan settingan khusus ke berkas, atau pulihkan settingan khusus dari berkas.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Pemulihan akan menimpa semua settingan khusus saat ini.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Halaman diblokir",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite telah mencegah pemuatan halaman berikut:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Halaman diblokir karena cocok dengan filter yang ada di dalam {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Halaman yang diblokir ingin beralih ke situs yang lain. Jika Anda memilih untuk melanjutkan, Anda akan langsung diarahkan ke: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "tanpa parameter",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Kembali",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Tutup jendela ini",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Jangan peringatkan saya lagi tentang situs ini",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Lanjutkan",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Menghapus elemen",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Aturan sesi",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Simpan",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Kembalikan",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Tambah",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Impor dan tambahkan…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Ekspor…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Cadangkan…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Pulihkan…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Kembalikan ke pengaturan bawaan…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Semua pengaturan kustom kamu akan dihapus. Apakah kamu benar ingin kembali ke pengaturan bawaan?",

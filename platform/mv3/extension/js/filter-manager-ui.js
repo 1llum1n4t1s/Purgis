@@ -631,8 +631,27 @@ async function startsSandboxEditor() {
     const SandboxFilterEditor = class extends FilterEditor {
         async saveContent() {
             if ( this.contentChanged() === false ) { return; }
-            await sendMessage({ what: 'setSandboxFilters', text:  this.getContent() });
+            const note = qs$('#sandboxNote');
+            note.hidden = true;
+            const text = this.getContent();
+            const response = await sendMessage({ what: 'setSandboxFilters', text });
+            // On failure, what is in the editor is still to be saved
+            if ( response?.error ) {
+                const saved = response.saved === true;
+                note.textContent = i18n.getMessage(saved
+                    ? 'filtersSavedNotApplied'
+                    : 'settingApplyFailed'
+                );
+                note.hidden = false;
+                if ( saved === false ) { return; }
+            }
             await super.saveContent();
+        }
+        revertContent() {
+            if ( this.contentChanged() ) {
+                qs$('#sandboxNote').hidden = true;
+            }
+            super.revertContent();
         }
         async loadContent() {
             const text = await sendMessage({ what: 'getSandboxFilters' });

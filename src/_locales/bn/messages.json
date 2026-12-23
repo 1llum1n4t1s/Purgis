@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "আমদানি করে পরিশেষে যোগ করুন",
+    "message": "আমদানি ও সংযোজন…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "রপ্তানি করুন",
+    "message": "রপ্তানি…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "ফাইলে ব্যাকআপ",
+    "message": "ব্যাক আপ…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "ফাইল থেকে পুনরুদ্ধার...",
+    "message": "পুনরুদ্ধার…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "ডিফল্ট সেটিংসে পুন:স্থাপন করুন...",
+    "message": "ডিফল্ট সেটিংসে রিসেট…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "প্রত্যাবর্তন",
+    "message": "পূর্বাবস্থায় ফেরান",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "আপনার কাস্টম সেটিংস একটি ফাইলে ব্যাকআপ করুন, অথবা একটি ফাইল থেকে পুনরুদ্ধার করুন।",
+    "message": "আপনার কাস্টম সেটিংস একটি ফাইলে ব্যাক আপ করুন, অথবা একটি ফাইল থেকে আপনার কাস্টম সেটিংস পুনরুদ্ধার করুন।",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

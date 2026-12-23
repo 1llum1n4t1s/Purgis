@@ -35,14 +35,6 @@
     "message": "இந்த இணையதளத்தில்",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "மேலும்",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "குறைவு",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "இயல்புநிலை",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[ஹோஸ்ட்பெயர்கள் மட்டும்]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "நடத்தை",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "வடிகட்டல் முறையை மாற்றும்போது பக்கத்தை தானாக மீண்டும் ஏற்றவும்",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "தொழில்நுட்ப பயனர்களுக்கு ஏற்ற அம்சங்களுக்கான அணுகலை இயக்குகிறது.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "காப்பு",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "உங்கள் தனிப்பயன் அமைப்புகளை ஒரு கோப்பில் காப்புப் பிரதி எடுக்கவும், அல்லது ஒரு கோப்பில் இருந்து உங்கள் தனிப்பயன் அமைப்புகளை மீட்டெடுக்கவும்.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "மீட்டமைப்பது உங்கள் தற்போதைய அனைத்து தனிப்பயன் அமைப்புகளையும் மேலெழுதும்.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "பக்கம் தடுக்கப்பட்டது",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite பின்வரும் பக்கம் ஏற்றப்படுவதைத் தடுத்துள்ளது:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "{{listname}} இல் பொருந்திய வடிப்பான் காரணமாக பக்கம் தடுக்கப்பட்டது.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "தடுக்கப்பட்ட பக்கம் வேறொரு தளத்திற்கு திருப்பிவிட முயல்கிறது. நீங்கள் தொடர்ந்து செல்ல தேர்வுசெய்தால், நீங்கள் நேரடியாக இங்கு செல்லுவீர்கள்: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "அளவுருக்கள் இல்லாமல்",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "திரும்பிச் செல்",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "இந்த சாளரத்தை மூடு",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "இந்த தளத்தைப் பற்றி மீண்டும் என்னை எச்சரிக்க வேண்டாம்",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "தொடரவும்",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "ஒரு உறுப்பை அகற்று",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "அமர்வு விதித் தொகுப்பு",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "சேமி",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "மீட்டமை",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "சேர்",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "இறக்குமதி செய்து இணை…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "ஏற்றுமதி…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "காப்புப் பிரதி எடு…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "மீட்டமை…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "இயல்புநிலை அமைப்புகளுக்கு மீட்டமை…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "உங்கள் அனைத்து தனிப்பயன் அமைப்புகளும் அகற்றப்படும். இயல்புநிலை அமைப்புகளுக்கு மீட்டமைக்க உண்மையில் விரும்புகிறீர்களா?",

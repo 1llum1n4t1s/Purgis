@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "Εισαγωγή και προσάρτηση",
+    "message": "Εισαγωγή και προσθήκη…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "Εξαγωγή",
+    "message": "Εξαγωγή…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Δημιουργία αντιγράφου ασφαλείας σε αρχείο...",
+    "message": "Δημιουργία αντιγράφου ασφαλείας…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,7 +1064,7 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Επαναφορά από αρχείο…",
+    "message": "Επαναφορά ρυθμίσεων…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Δημιουργήστε αντίγραφο ασφαλείας των προσαρμοσμένων ρυθμίσεών σας σε αρχείο ή επαναφέρετέ τες από αρχείο.",
+    "message": "Δημιουργήστε ένα αντίγραφο ασφαλείας των προσαρμοσμένων ρυθμίσεών σας ή επαναφέρετε τις προσαρμοσμένες ρυθμίσεις από ένα αρχείο αντιγράφου ασφαλείας.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

@@ -191,6 +191,29 @@ export function renderBlockReason({ listNames = [], listSentence = '', genericSe
 
 /******************************************************************************/
 
+// ブロックしたページの転送先を #urlskip に出す。template は {{url}} を含む文言で、
+// その位置に転送先へのリンクを入れる（訳に {{url}} が無ければ、文の後ろに付ける）。
+export function renderRedirectNotice(template, url) {
+    const placeholder = '{{url}}';
+    const pos = template.indexOf(placeholder);
+    const link = document.createElement('a');
+    link.href = url;
+    link.className = 'code';
+    link.append(urlToFragment(url));
+    if ( pos === -1 ) {
+        qs$('#urlskip').append(template, ' ', link);
+    } else {
+        qs$('#urlskip').append(
+            template.slice(0, pos),
+            link,
+            template.slice(pos + placeholder.length)
+        );
+    }
+    dom.attr('#urlskip', 'hidden', null);
+}
+
+/******************************************************************************/
+
 // https://www.reddit.com/r/uBlockOrigin/comments/breeux/close_this_window_doesnt_work_on_firefox/
 //   履歴があれば「戻る」、無ければ「閉じる」だけを見せる。閉じ方は版ごとに違う。
 

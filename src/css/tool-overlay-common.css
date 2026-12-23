@@ -1,0 +1,84 @@
+/* Purgis: 要素を選ぶ・消す道具の画面（ページに重ねた iframe の中）の、両版で共通の見た目。
+   MV2 版は epicker-ui.css、MV3 版は tool-overlay-ui.css と各道具の CSS を、この後に読み込む。
+   覆いと枠の色は --tool-overlay-* で道具ごとに変える。 */
+
+:root {
+    --tool-overlay-canvas: rgba(128,128,128,0.3);
+    --tool-overlay-fill: rgba(255,255,255,0.2);
+    --tool-overlay-border: #FFF;
+    --tool-overlay-border-width: 1.5px;
+    }
+
+:root,
+:root > body {
+    background: transparent;
+    height: 100vh;
+        height: 100svh;
+    margin: 0;
+    overflow: hidden;
+    width: 100vw;
+    }
+:root :focus {
+    outline: none;
+    }
+
+/* 覆いと、選んだ要素の枠 */
+svg#overlay {
+    box-sizing: border-box;
+    cursor: crosshair;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    }
+svg#overlay > path:first-child {
+    fill: var(--tool-overlay-canvas);
+    fill-rule: evenodd;
+    }
+svg#overlay > path + path {
+    fill: var(--tool-overlay-fill);
+    stroke: var(--tool-overlay-border);
+    stroke-width: var(--tool-overlay-border-width);
+    }
+
+/* 操作パネルと、その上端のバー */
+aside {
+    box-sizing: border-box;
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    z-index: 100;
+    }
+#windowbar {
+    display: flex;
+    }
+#windowbar > div {
+    fill: none;
+    height: 2em;
+    stroke: var(--ink-1);
+    stroke-width: 2px;
+    width: 2em;
+    }
+#windowbar > div:hover {
+    background-color: var(--surface-2);
+    }
+#windowbar svg {
+    pointer-events: none;
+    }
+#windowbar > #move {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAECAYAAACtBE5DAAAAFElEQVQI12NgwAfKy8v/M5ANYLoBshgEyQo6H9UAAAAASUVORK5CYII=');
+    cursor: grab;
+    flex-grow: 1;
+    }
+aside.moving #windowbar > #move {
+    cursor: grabbing;
+    }
+:root.minimized #windowbar > #minimize svg > path,
+#windowbar > #minimize svg > rect {
+    display: none;
+    }
+:root.minimized #windowbar > #minimize svg > rect {
+    display: initial;
+    }

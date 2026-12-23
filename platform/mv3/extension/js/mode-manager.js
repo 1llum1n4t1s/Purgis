@@ -305,8 +305,20 @@ export async function readFilteringModeDetails(bypassCache = false) {
 
 /******************************************************************************/
 
-async function writeFilteringModeDetails(afterDetails) {
-    await filteringModesToDNR(afterDetails);
+// With `mustApply`, nothing is saved when the rules of the trusted sites can't be
+// updated. Otherwise the modes are saved nonetheless: they follow a change which
+// already took place, such as a permission removed.
+async function writeFilteringModeDetails(afterDetails, mustApply = false) {
+    try {
+        await filteringModesToDNR(afterDetails);
+    } catch(reason) {
+        ubolErr(`filteringModesToDNR/${reason}`);
+        if ( mustApply ) {
+            // One of the two rules may have been updated
+            await filteringModesToDNR(await getFilteringModeDetails()).catch(( ) => { });
+            throw reason;
+        }
+    }
     const data = serializeModeDetails(afterDetails);
     localWrite('filteringModeDetails', data);
     sessionWrite('filteringModeDetails', data);
@@ -339,10 +351,21 @@ export async function getFilteringModeDetails(serializable = false) {
 }
 
 export async function setFilteringModeDetails(details) {
+    const before = await localRead('filteringModeDetails');
     await localWrite('filteringModeDetails',
         serializeModeDetails(fixFilteringModeDetails(details))
     );
-    await readFilteringModeDetails(true);
+    // Reading applies the modes without waiting: wait here, to report a failure
+    try {
+        await filteringModesToDNR(await readFilteringModeDetails(true));
+    } catch(reason) {
+        await (before !== undefined
+            ? localWrite('filteringModeDetails', before)
+            : localRemove('filteringModeDetails')
+        );
+        await readFilteringModeDetails(true);
+        throw reason;
+    }
 }
 
 /******************************************************************************/
@@ -352,10 +375,10 @@ export async function getFilteringMode(hostname) {
     return lookupFilteringMode(filteringModes, hostname);
 }
 
-export async function setFilteringMode(hostname, afterLevel) {
+export async function setFilteringMode(hostname, afterLevel, mustApply = false) {
     const filteringModes = await getFilteringModeDetails();
     const level = applyFilteringMode(filteringModes, hostname, afterLevel);
-    await writeFilteringModeDetails(filteringModes);
+    await writeFilteringModeDetails(filteringModes, mustApply);
     return level;
 }
 
@@ -365,8 +388,8 @@ export function getDefaultFilteringMode() {
     return getFilteringMode('all-urls');
 }
 
-export function setDefaultFilteringMode(afterLevel) {
-    return setFilteringMode('all-urls', afterLevel);
+export function setDefaultFilteringMode(afterLevel, mustApply = false) {
+    return setFilteringMode('all-urls', afterLevel, mustApply);
 }
 
 /******************************************************************************/

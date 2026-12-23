@@ -552,7 +552,7 @@
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "İxrac et",
+    "message": "İxrac et…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Fayla yaz…",
+    "message": "Nüsxələ…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Fayldan bərpa et…",
+    "message": "Bərpa et…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Standart parametrləri yüklə…",
+    "message": "Standart tənzimləmələrə sıfırla…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "Geri qaytar",
+    "message": "Qaytar",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Fərdi tənzimləmələrinizi fayla nüsxələyin və ya fayldan bərpa edin.",
+    "message": "Fərdi tənzimləmələrinizi bir fayla nüsxələyin, yaxud fayldan bərpa edin.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

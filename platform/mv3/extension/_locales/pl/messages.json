@@ -35,14 +35,6 @@
     "message": "Na tej stronie internetowej",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Więcej",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Mniej",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Domyślne",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[tylko nazwy hostów]\nexample.com\ngry.przykład\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Zachowanie",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Automatycznie wczytaj ponownie stronę po zmianie trybu filtrowania",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Włącz dostęp do odpowiednich funkcji dla użytkowników technicznych.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Tworzenie i przywracanie kopii zapasowej",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Utwórz kopię zapasową własnych ustawień w pliku lub przywróć je z pliku.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Przywrócenie kopii zapasowej spowoduje nadpisanie wszystkich bieżących ustawień własnych.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Strona zablokowana",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite nie pozwolił załadować się następującej stronie:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Strona została zablokowana z powodu pasującego filtra na liście {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Zablokowana strona chce przekierować na inną witrynę. Jeśli zdecydujesz się kontynuować, przejdziesz bezpośrednio do: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "bez parametrów",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Wstecz",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Zamknij to okno",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Nie ostrzegaj mnie ponownie o tej witrynie",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Kontynuuj",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Usuń element",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Sesyjny zestaw reguł",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Zapisz",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Przywróć",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Dodaj",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Importuj i dołącz…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Eksportuj…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Utwórz kopię zapasową…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Przywróć kopię zapasową…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Przywróć ustawienia domyślne…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Wszystkie ustawienia niestandardowe zostaną usunięte. Czy na pewno chcesz przywrócić ustawienia domyślne?",

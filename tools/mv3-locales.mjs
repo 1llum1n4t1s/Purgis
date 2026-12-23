@@ -4,6 +4,9 @@
 // - platform/mv3/extension/_locales/<lang>/messages.json: MV3 版だけが使う文言と、
 //   同じキー名でも MV3 版で言い回しが違う文言（extName の「Purgis Lite」など）。
 //
+// 上流で両版のキー名が違うだけの同じ文言は、[ MV3 版のキー, src/_locales のキー ] の組で挙げる。
+// 画面側のキー名を変えずに済むので、上流の変更を取り込みやすい。
+//
 // 使い方:
 //   bun tools/mv3-locales.mjs build <出力先の _locales フォルダー>
 //   bun tools/mv3-locales.mjs prune
@@ -34,7 +37,10 @@ const loadSharedKeys = async ( ) => {
     if ( Array.isArray(keys) === false || keys.length === 0 ) {
         throw new Error(`${KEYS_FILE}: expected a non-empty array of keys`);
     }
-    return keys;
+    return keys.map(a => Array.isArray(a)
+        ? { key: a[0], source: a[1] }
+        : { key: a, source: a }
+    );
 };
 
 const build = async outDir => {
@@ -43,14 +49,14 @@ const build = async outDir => {
     }
     const sharedKeys = await loadSharedKeys();
     const sharedEn = await readJSON(path.join(SHARED_DIR, 'en', 'messages.json'));
-    const missing = sharedKeys.filter(k => sharedEn[k] === undefined);
+    const missing = sharedKeys.map(a => a.source).filter(k => sharedEn[k] === undefined);
     if ( missing.length !== 0 ) {
         throw new Error(`src/_locales/en lacks shared keys: ${missing.join(', ')}`);
     }
     const languages = await listLanguages(MV3_DIR);
     for ( const lang of languages ) {
         const mv3 = await readJSON(path.join(MV3_DIR, lang, 'messages.json'));
-        const clashes = sharedKeys.filter(k => mv3[k] !== undefined);
+        const clashes = sharedKeys.map(a => a.key).filter(k => mv3[k] !== undefined);
         if ( clashes.length !== 0 ) {
             throw new Error(
                 `platform/mv3/extension/_locales/${lang} redefines shared keys` +
@@ -64,9 +70,9 @@ const build = async outDir => {
             throw e;
         });
         const out = {};
-        for ( const key of sharedKeys ) {
-            if ( shared[key] === undefined ) { continue; }
-            out[key] = shared[key];
+        for ( const { key, source } of sharedKeys ) {
+            if ( shared[source] === undefined ) { continue; }
+            out[key] = shared[source];
         }
         Object.assign(out, mv3);
         await fs.mkdir(path.join(outDir, lang), { recursive: true });
@@ -76,7 +82,7 @@ const build = async outDir => {
 };
 
 const prune = async ( ) => {
-    const sharedKeys = new Set(await loadSharedKeys());
+    const sharedKeys = new Set((await loadSharedKeys()).map(a => a.key));
     let removed = 0;
     for ( const lang of await listLanguages(MV3_DIR) ) {
         const file = path.join(MV3_DIR, lang, 'messages.json');

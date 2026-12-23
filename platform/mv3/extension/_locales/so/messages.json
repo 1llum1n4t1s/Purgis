@@ -35,14 +35,6 @@
     "message": "Websaydhkan",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Dheeri ah",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Ka yar",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Goobjoog",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[magacyo martigaliyayaal oo keliya]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Dabeecad",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Si toos ah dib u soo deji bogga marka la beddelo habka shaandhaynta",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Waxay u oggolaanaysaa helitaanka astaamooyinka ku habboon isticmaaleyaasha farsamada yaqaaniin.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Kayd",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Ku kaydso dejintaada habaysan fayl, ama soo celi dejintaada habaysan fayl.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Soo celintu waxay ku qori doontaa dhammaan dejintaada habaysan ee hadda jirta.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Bog la xannibay",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite ayaa ka hor istaagtay in boggan soo dego:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Bogga waa la xannibay sababtoo ah shaandho u dhigma oo ku jirta {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Bogga la xannibay wuxuu rabaa inuu u wareego bog kale. Haddii aad doorato inaad sii waddo, waxaad si toos ah ugu dhaadhacdaa: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "iyadoo aan lahayn cabbirro",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Dib u noqo",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Xidh daaqaddan",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Ha igu digin mar labaad oo ku saabsan boggan",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Sii wad",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Ka saar qayb",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Xeerar kalfadhi",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Kaydi",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Noqo",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Ku dar",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Soo dejiso oo ku dar…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Dhoofin…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Kaydso…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Soo celi…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Ku celi dejinta goobjoogga ah…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Dhammaan dejintaada habaysan waa la saari doonaa. Runtii ma waxaad rabtaa inaad ku celiso dejinta goobjoogga ah?",

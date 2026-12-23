@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Facer copia de seguridade nun arquivo",
+    "message": "Gardar axustes…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,7 +1064,7 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Recuperar desde arquivo...",
+    "message": "Restablecer…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Fai unha copia de seguridade da túa configuración personalizada nun arquivo, ou recupérala desde un arquivo.",
+    "message": "Garda nun ficheiro a túa configuración ou restablece os axustes desde un ficheiro.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

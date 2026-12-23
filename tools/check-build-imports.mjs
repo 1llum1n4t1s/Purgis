@@ -38,6 +38,11 @@ for ( const root of roots ) {
     for ( const file of walk(root) ) {
         const text = fs.readFileSync(file, 'utf8');
         const refs = [];
+        // 断片（src/partials）の埋め込み漏れ
+        if ( /\.(?:js|html)$/.test(file) && /^\s*(?:\/\/|<!--) @include \S+\.(?:js|html)\b/m.test(text) ) {
+            missing += 1;
+            console.error(`埋め込まれていない断片: ${path.relative('.', file)}`);
+        }
         if ( file.endsWith('.js') ) {
             for ( const m of text.matchAll(reImport) ) {
                 refs.push(path.resolve(path.dirname(file), m[1] || m[2]));

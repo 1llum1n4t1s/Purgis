@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "Importuoti ir papildyti",
+    "message": "Importuoti ir pridėti…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "Eksportuoti",
+    "message": "Eksportuoti…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Padaryti atsarginę kopiją į failą",
+    "message": "Kurti atsarginę kopiją…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Atkurti iš failo...",
+    "message": "Atkurti…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Atkurti numatytuosius nustatymus...",
+    "message": "Atkurti numatytuosius nustatymus…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "Atstatyti",
+    "message": "Atšaukti",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Sukurkite savo nustatymų atsarginę kopiją faile arba atkurkite nustatymus iš failo.",
+    "message": "Sukurkite atsarginę pasirinktinių nustatymų kopiją faile arba atkurkite pasirinktinius nustatymus iš failo.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

@@ -13,6 +13,7 @@ platform := $(wildcard platform/*/*)
 assets := dist/build/uAssets
 mv3-sources := \
 	tools/mv3-locales.mjs \
+	tools/expand-includes.mjs \
 	tools/make-meta.mjs \
 	$(shell find ./src -type f) \
 	$(wildcard platform/mv3/*) \

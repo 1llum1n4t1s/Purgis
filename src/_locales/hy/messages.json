@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "Ներմուծել և հավելել",
+    "message": "Ներմուծել և կցել…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "Արտահանել",
+    "message": "Արտահանել…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Պահուստավորել նիշքում...",
+    "message": "Պահուստավորել…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Վերականգնել նիշքից...",
+    "message": "Վերականգնել…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Վերականգնել լռելյայն կարգավորումները...",
+    "message": "Վերակայել լռելյայն կարգավորումներին…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1128,7 +1128,7 @@
     "description": "Firefox-specific: appears as 'Purgis (off)'"
   },
   "docblockedTitle": {
-    "message": "Էջն արգելաբացվեց",
+    "message": "Էջն արգելափակված է",
     "description": "Used as a title for the document-blocked page"
   },
   "docblockedPrompt1": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "Հետադարձել",
+    "message": "Վերադարձնել",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Պահուստավորեք ձեր անհատական կարգավորումները նիշքում կամ վերականգնեք դրանք նիշքից։",
+    "message": "Պահուստավորեք ձեր անհատական կարգավորումները ֆայլում, կամ վերականգնեք ձեր անհատական կարգավորումները ֆայլից։",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "ਫ਼ਾਈਲ ਤੋਂ ਬੈਕਅੱਪ ਲਵੋ…",
+    "message": "ਬੈਕ ਅੱਪ…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "…ਫ਼ਾਈਲ ਤੋਂ ਬਹਾਲ ਕਰੋ",
+    "message": "ਬਹਾਲ ਕਰੋ…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "…ਮੂਲ ਸੈਟਿੰਗਾਂ ਬਹਾਲ ਕਰੋ",
+    "message": "ਡਿਫੌਲਟ ਸੈਟਿੰਗਾਂ 'ਤੇ ਰੀਸੈਟ ਕਰੋ…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1324,7 +1324,7 @@
     "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
   },
   "settingsBehavior": {
-    "message": "ਵਿਹਾਰ",
+    "message": "ਰਵੱਈਆ",
     "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
   },
   "settingsBackup": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "ਆਪਣੀਆਂ ਕਸਟਮ ਸੈਟਿੰਗਾਂ ਦਾ ਫ਼ਾਈਲ ਵਿੱਚ ਬੈਕਅੱਪ ਲਵੋ, ਜਾਂ ਫ਼ਾਈਲ ਤੋਂ ਆਪਣੀਆਂ ਕਸਟਮ ਸੈਟਿੰਗਾਂ ਬਹਾਲ ਕਰੋ।",
+    "message": "ਆਪਣੀਆਂ ਕਸਟਮ ਸੈਟਿੰਗਾਂ ਨੂੰ ਇੱਕ ਫਾਈਲ ਵਿੱਚ ਬੈਕਅੱਪ ਕਰੋ, ਜਾਂ ਆਪਣੀਆਂ ਕਸਟਮ ਸੈਟਿੰਗਾਂ ਨੂੰ ਇੱਕ ਫਾਈਲ ਤੋਂ ਰੀਸਟੋਰ ਕਰੋ।",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

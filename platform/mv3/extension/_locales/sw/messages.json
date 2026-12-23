@@ -35,14 +35,6 @@
     "message": "Kwenye tovuti hii",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Zaidi",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Pungua",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Chaguo-msingi",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[majina ya seva pekee]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Tabia",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Pakia upya ukurasa kiotomatiki wakati wa kubadilisha hali ya uchujaji",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Huwezesha ufikiaji wa vipengele vinavyofaa watumiaji wa kiufundi.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Hifadhi nakala",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Hifadhi nakala ya mipangilio yako maalum kwenye faili, au rejesha mipangilio yako maalum kutoka kwa faili.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Kurejesha kutaandika juu ya mipangilio yako yote ya sasa maalum.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Ukurasa umezuiwa",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite imezuia ukurasa ufuatao kupakia:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Ukurasa ulizuiwa kwa sababu ya kichujio kinacholingana katika {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Ukurasa uliozuiwa unataka kuelekeza kwenye tovuti nyingine. Ukichagua kuendelea, utaelekezwa moja kwa moja kwenye: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "bila vigezo",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Rudi nyuma",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Funga dirisha hili",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Usinionye tena kuhusu tovuti hii",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Endelea",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Ondoa kipengele",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Seti ya sheria ya kipindi",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Hifadhi",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Rejesha",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Ongeza",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Ingiza na ongeza…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Hamisha…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Hifadhi nakala…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Rejesha…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Weka upya kwa mipangilio chaguo-msingi…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Mipangilio yako yote maalum itaondolewa. Je, kweli unataka kuweka upya kwa mipangilio chaguo-msingi?",

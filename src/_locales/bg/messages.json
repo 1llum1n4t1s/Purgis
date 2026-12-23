@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "Внасяне и добавяне...",
+    "message": "Импортиране и добавяне…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "Изнасяне...",
+    "message": "Експортиране…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Изнасяне във файл...",
+    "message": "Архивиране…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Възстановяване от файл...",
+    "message": "Възстановяване…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Възстановяване на първоначалните настройки...",
+    "message": "Възстановяване на първоначалните настройки…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {

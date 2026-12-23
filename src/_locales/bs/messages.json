@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Sačuvaj rezervnu kopiju u datoteku…",
+    "message": "Napravite rezervnu kopiju…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,7 +1064,7 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Vrati iz datoteke…",
+    "message": "Vratite rezervnu kopiju…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {

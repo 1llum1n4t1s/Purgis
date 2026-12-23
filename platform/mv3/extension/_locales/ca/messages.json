@@ -35,14 +35,6 @@
     "message": "En aquest lloc web",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Més",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Menys",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Per defecte",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[només noms d'amfitrió]\nexemple.com\njocs.exemple\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Comportament",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Recarrega automàticament la pàgina quan canvieu el mode de filtratge",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Habilita l'accés a funcions adequades per a usuaris tècnics.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Còpia de seguretat",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Feu una còpia de seguretat de la vostra configuració personalitzada a un fitxer o restaureu la vostra configuració personalitzada des d'un fitxer.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "La restauració sobreescriurà tots els paràmetres personalitzats actuals.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Pàgina blocada",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "L'Purgis Lite ha evitat la càrrega d'aquesta pàgina:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "La pàgina s'ha blocat a causa d'un filtre coincident a {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "La pàgina blocada vol redirigir-vos a un altre web diferent. Si continueu, si us reenviarà a: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "sense paràmetres",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Enrere",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Tanca aquesta finestra",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "No em tornis a avisar sobre aquest lloc",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Continua",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Suprimeix un element",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Conjunt de regles de sessió",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Desa",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Restaura",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Afegeix",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Importa i annexa…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Exporta…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Còpia de seguretat…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Restaura…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Restaura a la configuració per defecte…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Tots els paràmetres personalitzats seran suprimits. Voleu restablir la configuració per defecte?",

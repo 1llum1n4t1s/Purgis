@@ -109,6 +109,16 @@ export async function restoreFromObject(targetConfig) {
         state: targetConfig.showBlockedCount ?? defaultConfig.showBlockedCount
     });
 
+    // First, so that no setting below is applied along with the former rules
+    const dnrRules = targetConfig.dnrRules ?? [];
+    // The registered rules no longer match, until they are updated
+    await localRemove('userDnrRuleDroppedCount');
+    if ( dnrRules.length !== 0 ) {
+        await localWrite('userDnrRules', dnrRules.join('\n'));
+    } else {
+        await localRemove('userDnrRules');
+    }
+
     await send({
         what: 'setDeveloperMode',
         state: targetConfig.developerMode ?? defaultConfig.developerMode
@@ -223,14 +233,6 @@ export async function restoreFromObject(targetConfig) {
         text: sandboxFilters.join('\n'),
     });
 
-    const dnrRules = targetConfig.dnrRules ?? [];
-    // The registered rules no longer match, until they are updated
-    await localRemove('userDnrRuleDroppedCount');
-    if ( dnrRules.length !== 0 ) {
-        await localWrite('userDnrRules', dnrRules.join('\n'));
-    } else {
-        await localRemove('userDnrRules');
-    }
     await send({ what: 'updateUserDnrRules' });
 
     if ( errors.length !== 0 ) {

@@ -22,10 +22,9 @@
 /* global CodeMirror, uBlockDashboard */
 
 import {
-    configToMarkdown,
+    bindReportButtons,
+    bindURLElements,
     fillReportedURLs,
-    makeFindReportsURL,
-    makeSpecificReportURL,
     renderData,
 } from './shared/report-form.js';
 import { dom, qs$ } from './dom.js';
@@ -173,17 +172,12 @@ const reportedPage = (( ) => {
     return null;
 })();
 
-function reportSpecificFilterIssue() {
-    const githubURL = makeSpecificReportURL({
-        template: 'specific_report_from_ubo.yml',
-        hostname: reportedPage.hostname,
-        configuration: configToMarkdown(cmEditor.getValue(), true),
-    });
+const gotoURL = (url, details = {}) => {
     vAPI.messaging.send('default', {
         what: 'gotoURL',
-        details: { url: githubURL.href, select: true, index: -1 },
+        details: { url, select: true, index: -1, ...details },
     });
-}
+};
 
 async function updateFilterLists() {
     if ( dom.body.dataset.shouldUpdateLists === undefined ) { return false; }
@@ -207,15 +201,8 @@ uBlockDashboard.patchCodeMirrorEditor(cmEditor);
 (async ( ) => {
     await showSupportData();
 
-    dom.on('[data-url]', 'click', ev => {
-        const elem = ev.target.closest('[data-url]');
-        const url = dom.attr(elem, 'data-url');
-        if ( typeof url !== 'string' || url === '' ) { return; }
-        vAPI.messaging.send('default', {
-            what: 'gotoURL',
-            details: { url, select: true, index: -1, shiftKey: ev.shiftKey },
-        });
-        ev.preventDefault();
+    bindURLElements((url, ev) => {
+        gotoURL(url, { shiftKey: ev.shiftKey });
     });
 
     if ( reportedPage !== null ) {
@@ -226,18 +213,11 @@ uBlockDashboard.patchCodeMirrorEditor(cmEditor);
             });
         }
 
-        dom.on('[data-i18n="supportReportSpecificButton"]', 'click', ev => {
-            reportSpecificFilterIssue();
-            ev.preventDefault();
-        });
-
-        dom.on('[data-i18n="supportFindSpecificButton"]', 'click', ev => {
-            const url = makeFindReportsURL(reportedPage.hostname);
-            vAPI.messaging.send('default', {
-                what: 'gotoURL',
-                details: { url: url.href, select: true, index: -1 },
-            });
-            ev.preventDefault();
+        bindReportButtons({
+            template: 'specific_report_from_ubo.yml',
+            hostname: reportedPage.hostname,
+            configuration: ( ) => cmEditor.getValue(),
+            gotoURL: url => { gotoURL(url); },
         });
 
         dom.on('#showSupportInfo', 'click', ev => {

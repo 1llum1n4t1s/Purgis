@@ -35,14 +35,6 @@
     "message": "Na tomto webu",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Více",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Méně",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Výchozí",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[jen názvy hostitelů]\nexample.com\ngames.example\n…",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Chování",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Automaticky znovu načíst stránku při změně filtrovacího režimu",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Umožňuje přístup k funkcím vhodným pro technicky zdatné uživatele.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Záloha",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Zálohování vlastních nastavení do souboru nebo obnovení vlastních nastavení ze souboru.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Obnovení přepíše všechna Vaše aktuální vlastní nastavení.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Stránka byla zablokována",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite zabránil načtení následující stránky:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Stránka byla zablokována z důvodu shodného filtru v {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Zablokovaná stránka Vás chce přesměrovat na jiný web. Pokud se rozhodnete pokračovat, přejdete přímo na: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "bez parametrů",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Zpět",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Zavřít toto okno",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Příště na tuto stránku neupozorňovat",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Pokračovat",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Odebrat prvek",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Seznam pravidel relace",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Uložit",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Vrátit",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Přidat",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Importovat a připojit…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Exportovat…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Zálohovat…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Obnovit…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Resetovat do výchozího nastavení…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Všechna Vaše vlastní nastavení budou odebrána. Opravdu chcete resetovat do výchozího nastavení?",

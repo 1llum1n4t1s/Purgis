@@ -289,6 +289,7 @@ const previewProceduralFiltererAPI = new self.ProceduralFiltererAPI();
 function onMessage(msg) {
     switch ( msg.what ) {
     case 'quitTool':
+        previewSelector('');
         previewProceduralFiltererAPI.reset();
         break;
     case 'startCustomFilters':

@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "I-import at idagdag",
+    "message": "I-import at idagdag...",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "I-export",
+    "message": "I-export...",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1320,7 +1320,7 @@
     "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
   },
   "settingsBehavior": {
-    "message": "Pag-uugali",
+    "message": "Ugali",
     "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
   },
   "settingsBackup": {

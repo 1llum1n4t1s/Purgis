@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "Ymportearje en tafoegje",
+    "message": "Ymportearje en tafoegje…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "Eksportearje",
+    "message": "Eksportearje…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Reservekopy nei bestân meitsje…",
+    "message": "Reservekopy meitsje…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Ut bestân werstelle…",
+    "message": "Weromsette…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Nei de standertynstellingen weromsette…",
+    "message": "Standertynstellingen weromsette…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "Tebeksette",
+    "message": "Ungedien meitsje",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {

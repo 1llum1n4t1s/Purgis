@@ -142,6 +142,7 @@ export function normalizeDNRRules(rules, ruleIds) {
 export const dnr = {
     DYNAMIC_RULESET_ID: '_dynamic',
     MAX_NUMBER_OF_ENABLED_STATIC_RULESETS: nativeDNR.MAX_NUMBER_OF_ENABLED_STATIC_RULESETS,
+    MAX_NUMBER_OF_DYNAMIC_AND_SESSION_RULES: nativeDNR.MAX_NUMBER_OF_DYNAMIC_AND_SESSION_RULES,
     MAX_NUMBER_OF_REGEX_RULES: nativeDNR.MAX_NUMBER_OF_DYNAMIC_AND_SESSION_RULES,
     async getAvailableStaticRuleCount() {
         return 150000;
@@ -207,11 +208,7 @@ export const dnr = {
         return this.updateDynamicRules({
             addRules,
             removeRuleIds: beforeRules.map(r => r.id),
-        }).then(( ) =>
-            true
-        ).catch(( ) =>
-            false
-        );
+        }).then(( ) => true);
     },
     setExtensionActionOptions(...args) {
         return nativeDNR.setExtensionActionOptions(...args);

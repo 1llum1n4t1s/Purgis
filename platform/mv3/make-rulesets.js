@@ -19,6 +19,8 @@
     Home: https://github.com/gorhill/uBlock
 */
 
+/* globals hashFromStr */
+
 import './lib/regexanalyzer/regex.js';
 
 import * as makeScriptlets from './js/offscreen/make-scriptlets.js';
@@ -811,15 +813,9 @@ async function processGenericCosmeticFilters(
     return lowlyGenericMap.size + highlyGenericList.length + exceptionMap.size;
 }
 
-const hashFromStr = (type, s) => {
-    const len = s.length;
-    const step = len + 7 >>> 3;
-    let hash = (type << 5) + type ^ len;
-    for ( let i = 0; i < len; i += step ) {
-        hash = (hash << 5) + hash ^ s.charCodeAt(i);
-    }
-    return hash & 0xFFFF;
-};
+// eslint-disable-next-line no-unused-vars -- 埋め込む hash-from-str.js が使う
+const hashMask = 0xFFFF;
+// @include hash-from-str.js
 
 /******************************************************************************/
 

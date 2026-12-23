@@ -35,14 +35,6 @@
     "message": "Pe acest site web",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Mai mult",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Mai puțin",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Implicit",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[doar hostnames]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Comportament",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Reîncărcare automată a paginii la schimbarea modului de filtrare",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Permite accesul la funcții adecvate pentru utilizatorii tehnici.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Backup",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Copiați setările personalizate într-un fișier sau restaurați setările personalizate dintr-un fișier.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Restaurarea va suprascrie toate setările personalizate actuale.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Pagină blocată",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite a împiedicat încărcarea următoarei pagini:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Pagina a fost blocată din cauza unui filtru din {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Pagina blocată dorește să redirecționeze către un alt site. Dacă alegeți să continuați, veți naviga direct către: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "fără parametri",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Înapoi",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Închide fereastra",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Nu mă avertiza din nou despre acest site",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Continuă",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Elimina unui element",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Set de reguli pentru sesiune",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Salvați",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Reveniţi",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Adaugă",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Importați și adăugați…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Exportă…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Back up…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Restaurați…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Restabilește setările implicite…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Toate setările personalizate vor fi eliminate. Doriți cu siguranță să resetați la setările implicite?",

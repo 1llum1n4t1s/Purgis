@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Säkerhetskopiera till fil…",
+    "message": "Säkerhetskopiera…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,7 +1064,7 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Återställ från fil…",
+    "message": "Återställ…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Säkerhetskopiera dina anpassade inställningar till en fil, eller återställ dem från en fil.",
+    "message": "Säkerhetskopiera dina anpassade inställningar till en fil, eller återställ dina anpassade inställningar från en fil.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Back-up maken naar bestand…",
+    "message": "Back-up maken…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,7 +1064,7 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Terugzetten uit bestand…",
+    "message": "Terugzetten…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Maak een back-up van je aangepaste instellingen in een bestand, of zet ze terug vanuit een bestand.",
+    "message": "Maak een back-up van uw aangepaste instellingen naar een bestand, of zet uw aangepaste instellingen terug vanuit een bestand.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

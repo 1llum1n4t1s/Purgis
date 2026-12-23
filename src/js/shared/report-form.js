@@ -54,7 +54,7 @@ export function fillReportedURLs(pageURL) {
 }
 
 // Wraps the configuration text for a GitHub issue field
-export function configToMarkdown(text, collapse = false) {
+function configToMarkdown(text, collapse = false) {
     text = text.trim();
     return collapse
         ? '<details>\n\n```yaml\n' + text + '\n```\n</details>'
@@ -64,7 +64,7 @@ export function configToMarkdown(text, collapse = false) {
 // The issue template of the edition is an identifier on the uAssets side,
 // `specific_report_from_ubo.yml` for Purgis and `specific_report_from_ubol.yml` for
 // Purgis Lite.
-export function makeSpecificReportURL({ template, hostname, configuration }) {
+function makeSpecificReportURL({ template, hostname, configuration }) {
     const githubURL = new URL(`${uAssetsIssuesURL}/new?template=${template}`);
     const issueType = qs$('select[name="type"]').value;
     let title = `${hostname}: ${issueType}`;
@@ -82,10 +82,39 @@ export function makeSpecificReportURL({ template, hostname, configuration }) {
 }
 
 // The search for the issues already reported for the hostname
-export function makeFindReportsURL(hostname) {
+function makeFindReportsURL(hostname) {
     const url = new URL(uAssetsIssuesURL);
     url.searchParams.set('q', `is:issue sort:updated-desc "${hostname}" in:title`);
     return url;
+}
+
+// Wires the elements which open a page. `gotoURL(url, ev)` opens it.
+export function bindURLElements(gotoURL) {
+    dom.on('[data-url]', 'click', ev => {
+        const elem = ev.target.closest('[data-url]');
+        const url = dom.attr(elem, 'data-url');
+        if ( typeof url !== 'string' || url === '' ) { return; }
+        gotoURL(url, ev);
+        ev.preventDefault();
+    });
+}
+
+// Wires the two buttons of the form. `configuration()` returns the text of the
+// configuration as shown in the page; see makeSpecificReportURL for `template`.
+export function bindReportButtons({ template, hostname, configuration, gotoURL }) {
+    dom.on('[data-i18n="supportReportSpecificButton"]', 'click', ev => {
+        const url = makeSpecificReportURL({
+            template,
+            hostname,
+            configuration: configToMarkdown(configuration(), true),
+        });
+        gotoURL(url.href, ev);
+        ev.preventDefault();
+    });
+    dom.on('[data-i18n="supportFindSpecificButton"]', 'click', ev => {
+        gotoURL(makeFindReportsURL(hostname).href, ev);
+        ev.preventDefault();
+    });
 }
 
 // The YAML-like text of the configuration

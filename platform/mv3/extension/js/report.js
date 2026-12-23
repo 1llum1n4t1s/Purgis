@@ -20,13 +20,12 @@
 */
 
 import {
-    configToMarkdown,
+    bindReportButtons,
+    bindURLElements,
     fillReportedURLs,
-    makeFindReportsURL,
-    makeSpecificReportURL,
 } from './shared/report-form.js';
-import { dom, qs$ } from './dom.js';
 import { getTroubleshootingInfo } from './troubleshooting.js';
+import { qs$ } from './dom.js';
 import { sendMessage } from './ext.js';
 
 /******************************************************************************/
@@ -48,41 +47,24 @@ const reportedPage = (( ) => {
 
 /******************************************************************************/
 
-async function reportSpecificFilterIssue() {
-    const githubURL = makeSpecificReportURL({
-        template: 'specific_report_from_ubol.yml',
-        hostname: reportedPage.hostname,
-        configuration: configToMarkdown(
-            qs$('[data-i18n="supportS5H"] + pre').textContent,
-            true
-        ),
-    });
-    sendMessage({ what: 'gotoURL', url: githubURL.href });
-}
+const gotoURL = url => {
+    sendMessage({ what: 'gotoURL', url });
+};
 
 /******************************************************************************/
 
 getTroubleshootingInfo(reportedPage).then(config => {
-    qs$('[data-i18n="supportS5H"] + pre').textContent = config;
+    const configNode = qs$('[data-i18n="supportS5H"] + pre');
+    configNode.textContent = config;
 
-    dom.on('[data-url]', 'click', ev => {
-        const elem = ev.target.closest('[data-url]');
-        const url = dom.attr(elem, 'data-url');
-        if ( typeof url !== 'string' || url === '' ) { return; }
-        sendMessage({ what: 'gotoURL', url });
-        ev.preventDefault();
-    });
+    bindURLElements(gotoURL);
 
     if ( reportedPage !== null ) {
-        dom.on('[data-i18n="supportReportSpecificButton"]', 'click', ev => {
-            reportSpecificFilterIssue();
-            ev.preventDefault();
-        });
-
-        dom.on('[data-i18n="supportFindSpecificButton"]', 'click', ev => {
-            const url = makeFindReportsURL(reportedPage.hostname);
-            sendMessage({ what: 'gotoURL', url: url.href });
-            ev.preventDefault();
+        bindReportButtons({
+            template: 'specific_report_from_ubol.yml',
+            hostname: reportedPage.hostname,
+            configuration: ( ) => configNode.textContent,
+            gotoURL,
         });
     }
 });

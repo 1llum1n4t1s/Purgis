@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Sikkerhetskopier til fil…",
+    "message": "Sikkerhetskopier…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,7 +1064,7 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Gjenopprett fra fil…",
+    "message": "Gjenopprett…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
@@ -1324,7 +1324,7 @@
     "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
   },
   "settingsBehavior": {
-    "message": "Oppførsel",
+    "message": "Virkemåte",
     "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
   },
   "settingsBackup": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Ta sikkerhetskopi av dine egendefinerte innstillinger til en fil, eller gjenopprett dem fra en fil.",
+    "message": "Sikkerhetskopier dine egendefinerte innstillinger til en fil, eller gjenopprett dine egendefinerte innstillinger fra en fil.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

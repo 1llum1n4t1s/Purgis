@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Varunda faili…",
+    "message": "Varunda…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Taasta failist...",
+    "message": "Taasta…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Alusta nullist...",
+    "message": "Lähtesta tavaseadetele…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "Ennista",
+    "message": "Taasta",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Varunda oma eriseaded faili või taasta need failist.",
+    "message": "Varunda eriseadistused faili või taasta need failist.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

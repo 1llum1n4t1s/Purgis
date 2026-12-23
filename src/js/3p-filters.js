@@ -19,6 +19,7 @@
     Home: https://github.com/gorhill/uBlock
 */
 
+import { bindListSearch, listDescriptionOf, renderListOverlaps } from './shared/list-view.js';
 import { dom, qs$, qsa$ } from './dom.js';
 import {
     groupNameOf,
@@ -26,11 +27,9 @@ import {
     placeInTree,
     renderNodeStats,
     renderNumber,
-    searchRegExpOf,
     selectionOfNode,
 } from './shared/list-tree.js';
 import { i18n, i18n$ } from './i18n.js';
-import { notesFromOverlaps, overlapText } from './shared/list-overlap.js';
 import { onBroadcast } from './broadcast.js';
 import { sortTreeEntries } from './shared/list-order.js';
 import { watchListExpanders } from './shared/list-expander.js';
@@ -82,11 +81,7 @@ const renderLeafStats = (used, total) => {
 
 const i18nGroupName = name => groupNameOf(name, i18n$);
 
-// What the list filters, in one line (the message is named after the key of the
-// list in lower case: 'ublock-filters' is 'listDesc_ublock_filters'). The lists
-// the user adds have none.
-const descriptionOf = listkey =>
-    i18n$(`listDesc_${listkey.replace(/[^A-Za-z0-9]/g, '_').toLowerCase()}`);
+const descriptionOf = listkey => listDescriptionOf(listkey, i18n$);
 
 // The key of a list the user adds is its URL, which may hold quotes
 const keySelector = key => `[data-key="${CSS.escape(key)}"]`;
@@ -329,25 +324,14 @@ const renderFilterLists = ( ) => {
 
 /******************************************************************************/
 
-// Marks the selected lists whose content mostly is in another selected list.
-// The answer comes after the lists are shown, and only the last request counts.
-const renderOverlaps = async ( ) => {
-    const token = renderOverlaps.token = (renderOverlaps.token ?? 0) + 1;
-    const overlaps = await vAPI.messaging.send('dashboard', {
-        what: 'getListOverlaps',
-    });
-    if ( token !== renderOverlaps.token ) { return; }
-    const notes = notesFromOverlaps(Array.isArray(overlaps) ? overlaps : []);
-    const entryOf = key => qs$(`#lists .listEntry[data-role="leaf"]${keySelector(key)}`);
-    for ( const listEntry of qsa$('#lists .listEntry[data-role="leaf"]') ) {
-        const note = notes.get(listEntry.dataset.key);
-        const other = note && entryOf(note.other);
-        const name = other && qs$(other, ':scope > .detailbar .listname').textContent;
-        const text = name ? overlapText(note, name, i18n$) : '';
-        dom.text(qs$(listEntry, ':scope > .detailbar .listoverlap'), text);
-        dom.cl.toggle(listEntry, 'overlapping', text !== '');
-    }
-};
+const renderOverlaps = ( ) => renderListOverlaps({
+    load: ( ) => vAPI.messaging.send('dashboard', { what: 'getListOverlaps' }),
+    keyOf: listEntry => listEntry.dataset.key,
+    nameOf: key => qs$(
+        `#lists .listEntry[data-role="leaf"]${keySelector(key)} > .detailbar .listname`
+    )?.textContent,
+    translate: i18n$,
+});
 
 /******************************************************************************/
 
@@ -725,72 +709,42 @@ dom.on('#suspendUntilListsAreLoaded', 'change', userSettingCheckboxChanged);
 
 /******************************************************************************/
 
-const searchFilterLists = ( ) => {
-    const pattern = dom.prop('.searchfield input', 'value') || '';
-    dom.cl.toggle('#lists', 'searchMode', pattern !== '');
-    const noMatch = qs$('#listsNoMatch');
-    if ( pattern === '' ) {
-        noMatch.hidden = true;
-        return;
-    }
-    const reflectSearchMatches = listEntry => {
-        if ( listEntry.dataset.role !== 'node' ) { return; }
-        dom.cl.toggle(listEntry, 'searchMatch',
-            qs$(listEntry, ':scope > .listEntries > .listEntry.searchMatch') !== null
-        );
-    };
-    const toI18n = tags => {
-        if ( tags === '' ) { return ''; }
-        return tags.toLowerCase().split(/\s+/).reduce((a, v) => {
-            let s = i18n$(v);
-            if ( s === '' ) {
-                s = i18nGroupName(v);
-                if ( s === '' ) { return a; }
-            }
-            return `${a} ${s}`.trim();
-        }, '');
-    };
-    const re = searchRegExpOf(pattern);
-    for ( const listEntry of qsa$('#lists [data-role="leaf"]') ) {
-        const listkey = listEntry.dataset.key;
-        const listDetails = listsetDetails.available[listkey];
-        if ( listDetails === undefined ) { continue; }
-        let haystack = perListHaystack.get(listDetails);
-        if ( haystack === undefined ) {
-            const groupkey = listDetails.group2 || listDetails.group || '';
-            haystack = [
-                listDetails.title,
-                groupkey,
-                i18nGroupName(groupkey),
-                listDetails.tags || '',
-                toI18n(listDetails.tags || ''),
-                descriptionOf(listkey),
-            ].join(' ').trim();
-            perListHaystack.set(listDetails, haystack);
+const namesOfTags = tags => {
+    if ( tags === '' ) { return ''; }
+    return tags.toLowerCase().split(/\s+/).reduce((a, v) => {
+        let s = i18n$(v);
+        if ( s === '' ) {
+            s = i18nGroupName(v);
+            if ( s === '' ) { return a; }
         }
-        dom.cl.toggle(listEntry, 'searchMatch', re.test(haystack));
-        updateAncestorListNodes(listEntry, reflectSearchMatches);
-    }
-    // Nothing found: say so, and offer to clear the search
-    const found = qs$('#lists [data-role="leaf"].searchMatch') !== null;
-    noMatch.hidden = found;
-    if ( found === false ) {
-        dom.text('#listsNoMatchText',
-            i18n$('listsNoMatch').replace('{{query}}', ( ) => pattern)
-        );
-    }
-};
-
-const clearSearch = ( ) => {
-    dom.prop('.searchfield input', 'value', '');
-    searchFilterLists();
-    qs$('.searchfield input').focus();
+        return `${a} ${s}`.trim();
+    }, '');
 };
 
 const perListHaystack = new WeakMap();
 
-dom.on('.searchfield input', 'input', searchFilterLists);
-dom.on('#listsNoMatchClear', 'click', clearSearch);
+// The text to search for a list, undefined to leave the list out of the search
+const haystackOf = listEntry => {
+    const listkey = listEntry.dataset.key;
+    const listDetails = listsetDetails.available[listkey];
+    if ( listDetails === undefined ) { return; }
+    let haystack = perListHaystack.get(listDetails);
+    if ( haystack === undefined ) {
+        const groupkey = listDetails.group2 || listDetails.group || '';
+        haystack = [
+            listDetails.title,
+            groupkey,
+            i18nGroupName(groupkey),
+            listDetails.tags || '',
+            namesOfTags(listDetails.tags || ''),
+            descriptionOf(listkey),
+        ].join(' ').trim();
+        perListHaystack.set(listDetails, haystack);
+    }
+    return haystack;
+};
+
+bindListSearch(qs$('.searchfield input'), { haystackOf, translate: i18n$ });
 
 /******************************************************************************/
 

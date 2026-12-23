@@ -127,6 +127,7 @@ body.committing #commit-spinner {
 #dnrError {
     color: var(--p-danger);
     margin: 0 0 var(--p-space-3);
+    white-space: pre-line;
     }
 #dnrError:empty {
     display: none;

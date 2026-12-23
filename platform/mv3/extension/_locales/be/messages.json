@@ -35,14 +35,6 @@
     "message": "На гэтым сайце",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Больш",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Менш",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Прадвызначана",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[толькі назвы вузлоў]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Паводзіны",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Аўтаматычна абнаўляць старонку пры змене рэжыму фільтравання",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Забяспечвае доступ да функцый, прыдатным для тэхнічных карыстальнікаў.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Рэзервовая копія",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Стварыць рэзервовую копію ўласных налад у файл або аднавіць уласныя налады з файла.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Аднаўленне перазапіша ўсе вашыя бягучыя ўласныя налады.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Старонка заблакаваная",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite  папярэдзіў чытанне наступнай старонкі:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Старонка была заблакаваная, бо трапіла ў фільтр праз {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Заблакаваная старонка мае намер перанакіраваць на іншы сайт. Калі вырашыце працягнуць, вы пяройдзеце непасрэдна на: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "без параметраў",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Вярнуцца",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Закрыць гэтае акно",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Не папярэджваць больш пра гэты сайт",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Працягнуць",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Выдаліць элемент",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Набор правілаў сеансу",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Захаваць",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Вярнуць",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Дадаць",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Імпартаваць ды дадаць…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Экспартаваць…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Стварыць копію…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Аднавіць…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Скінуць да прадвызначаных налад…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Усе карыстальніцкія налады будуць выдалены. Вы сапраўды хочаце скінуць налады да прадвызначаных?",

@@ -35,14 +35,6 @@
     "message": "באתר זה",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "עוד",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "פחות",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "ברירת מחדל",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[שמות אתרים בלבד]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "התנהגות",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "טעינת עמוד באופן אוטומטי עם שינוי מצב סינון",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "מאפשר גישה ליכולות עבור משתמשים טכניים.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "גיבוי / שחזור",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "גיבוי של ההגדרות האישיות לקובץ, או שחזור של ההגדרות האישיות מקובץ.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "השחזור יחליף את כל ההגדרות האישיות הנוכחיות.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "הדף נחסם",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite מנע טעינה של הדפים הבאים:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "הדף נחסם בגלל התאמה למסנן מהרשימה {{listname}}",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "הדף החסום רוצה להעביר אותך לאתר אחר. בחירה להמשיך תעבור ישירות ל {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "ללא פרמטרים",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "חזור",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "סגור חלון זה",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "אל תתריע לי שוב על אתר זה",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "המשך",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "הסר אלמנט",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "קבוצת חוקי מפגש (session)",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "שמירה",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "ביטול שינויים",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "הוספה",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "ייבא וצרף…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "ייצוא…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "גיבוי…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "שחזור…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "אפס להגדרות ברירת מחדל…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "כל ההגדרות האישיות שלך ימחקו. האם באמת לאפס להגדרות ברירת מחדל?",

@@ -35,14 +35,6 @@
     "message": "Bu veb-saytda",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Daha çox",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Daha az",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Standart",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[yalnız host adları]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Davranış",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Filtr rejimi dəyişdirildikdə səhifəni avtomatik yenidən yüklə",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Texniki istifadəçilər üçün uyğun funksiyalara girişi aktivləşdirir.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Nüsxələmə",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Fərdi tənzimləmələrinizi bir fayla nüsxələyin, yaxud fayldan bərpa edin.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Bərpa etmə bütün cari fərdi parametrlərinizin üzərinə yazacaq.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Səhifə əngəlləndi",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite aşağıdakı səhifənin yüklənməsinin qarşısını aldı:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Səhifə {{listname}} siyahısındakı uyğun filtrə görə bloklandı.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Bloklanmış səhifə başqa sayta yönləndirmək istəyir. Davam etməyi seçsəniz, birbaşa bu ünvana keçəcəksiniz:",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "parametrlərsiz",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Geriyə qayıt",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Bu pəncərəni bağla",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Bu sayt barədə məni xəbərdar etmə",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Davam et",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Elementi sil",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Sessiya qaydalar dəsti",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Saxla",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Qaytar",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Əlavə et",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "İdxal və əlavə et…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "İxrac et…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Nüsxələ…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Bərpa et…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Standart tənzimləmələrə sıfırla…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Bütün fərdi tənzimləmələriniz silinəcək. Həqiqətən standart tənzimləmələrə sıfırlamaq istəyirsiniz?",

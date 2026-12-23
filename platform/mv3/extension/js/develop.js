@@ -143,6 +143,7 @@ class Editor {
 
     async selectEditor(mode) {
         if ( mode === this.mode ) { return; }
+        qs$('#developNote').hidden = true;
         this.editorFromMode(mode);
         const text = await this.editor.getText(this.mode);
         this.setEditorText(text);
@@ -414,7 +415,14 @@ class Editor {
     async saveEditorText() {
         if ( typeof this.editor.saveEditorText !== 'function' ) { return; }
         if ( this.editorTextChanged() === false ) { return; }
+        const note = qs$('#developNote');
+        note.hidden = true;
         const saved = await this.editor.saveEditorText(this);
+        // `false` when the background failed
+        if ( saved === false ) {
+            note.textContent = i18n.getMessage('settingApplyFailed');
+            note.hidden = false;
+        }
         if ( saved !== true ) { return; }
         this.lastSavedText = this.normalizeEditorText(this.getEditorText());
         this.updateView();
@@ -422,6 +430,7 @@ class Editor {
 
     revertEditorText() {
         if ( this.editorTextChanged() === false ) { return; }
+        qs$('#developNote').hidden = true;
         this.setEditorText(this.lastSavedText);
     }
 

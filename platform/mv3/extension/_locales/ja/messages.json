@@ -35,14 +35,6 @@
     "message": "このサイト上で",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "さらに表示",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "折りたたむ",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "uBlock Origin 標準",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[ホスト名のみ]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "動作",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "フィルタリングモード変更時にページを自動再読み込みする",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "「開発」タブなど、技術者向けの項目を表示します。",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "バックアップ",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "カスタムした設定をファイルとしてバックアップしたり、ファイルから復元したりできます。",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "リストアすると現在のカスタムした設定がすべて上書きされます。",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "ブロックしたページ",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite はこのページの読み込みをブロックしています：",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "このページは、{{listname}} のフィルターに一致したためブロックされました。",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "ブロックしたページは別のサイトへリダイレクトしようとしています。続行すると次の URL へ移動します: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "パラメータを除いた URL",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "戻る",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "このウィンドウを閉じる",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "今後このサイトに関する警告を表示しない",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "続行する",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "要素を削除する",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "セッションルールセット",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "保存",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "元に戻す",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "追加",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "インポートと追加",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "エクスポート…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "バックアップ…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "復元…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "初期設定に戻す…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "初期設定に戻すと、次の内容がすべて失われます。\n\n・フィルタリングモード（既定のモードと、サイトごとの設定）\n・オンにしたフィルターリストと、インポートしたリスト\n・カスタムフィルターと、フィルター作成サンドボックスの内容\n・独自の DNR ルール\n・このページの各スイッチの設定\n\nこの操作は元に戻せません。必要なら、先に「バックアップ…」で保存できます。続けますか？",
@@ -374,6 +294,18 @@
   "customFiltersAddSite": {
     "message": "サイトを追加（例: example.com）",
     "description": "Purgis dashboard"
+  },
+  "settingApplyFailed": {
+    "message": "変更を反映できませんでした。もう一度お試しください。",
+    "description": "Shown in the dashboard when a setting or the custom filters could not be applied"
+  },
+  "filtersSavedNotApplied": {
+    "message": "保存しましたが、一部のルールを適用できませんでした。",
+    "description": "Shown in the dashboard when the custom filters were saved, but the browser refused some of the rules"
+  },
+  "resetFailed": {
+    "message": "初期設定に戻す途中でエラーが起き、一部の設定が戻っていない可能性があります。もう一度お試しください。",
+    "description": "Shown under the backup card when resetting to the default settings failed"
   },
   "modePermissionDenied": {
     "message": "このモードには、ウェブサイトのデータを読み書きする権限が必要です。権限が許可されなかったので、モードは変わっていません。もう一度選ぶと、やり直せます。",

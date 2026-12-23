@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "შემოტანა და დამატება",
+    "message": "შეტანა და დამატება…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "შენახვა",
+    "message": "გატანა…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "ფაილში დამარქაფება",
+    "message": "დამარქაფება…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "აღდგენა ფაილიდან...",
+    "message": "აღდგენა…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "ნაგულისხმევ პარამეტრებზე დაბრუნება...",
+    "message": "ჩამოყრა ნაგულისხმევ პარამეტრებზე…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "დაამარქაფეთ თქვენი მორგებული პარამეტრები ფაილში ან აღადგინეთ ისინი ფაილიდან.",
+    "message": "დაამარქაფეთ მითითებული პარამეტრები ფაილში ან აღადგინეთ ფაილიდან.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

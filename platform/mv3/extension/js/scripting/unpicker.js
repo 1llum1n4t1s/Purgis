@@ -31,6 +31,8 @@ if ( ubolOverlay.file === '/unpicker-ui.html' ) { return; }
 
 function onMessage(msg) {
     switch ( msg.what ) {
+    // 起動時に外したフィルターを戻す。ページ側の Esc で閉じるときもここを通る
+    case 'quitTool':
     case 'startCustomFilters':
         return ubolOverlay.sendMessage({ what: 'startCustomFilters' });
     case 'terminateCustomFilters':

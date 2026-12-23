@@ -1,33 +1,25 @@
 :root {
     --quit-button-size: max(4em, min(6em, calc(100vw / 8), calc(100vh / 8)));
 }
-
-html#ublock0-epicker,
-#ublock0-epicker body {
-    background: transparent;
+/* 覆いと枠の色（共通の見た目は tool-overlay-common.css） */
+#ublock0-epicker {
+    --tool-overlay-canvas: rgba(0,0,0,0.5);
+    --tool-overlay-fill: rgba(255,63,63,0.20);
+    --tool-overlay-border: #F00;
+    --tool-overlay-border-width: 0.5px;
     cursor: not-allowed;
-    height: 100vh;
-        height: 100svh;
-    margin: 0;
-    overflow: hidden;
-    width: 100vw;
 }
-#ublock0-epicker :focus {
-    outline: none;
+#ublock0-epicker.zap {
+    --tool-overlay-fill: rgba(255,255,63,0.20);
+    --tool-overlay-border: #FF0;
 }
 #ublock0-epicker aside {
     background-color: var(--surface-1);
     border: 1px solid var(--border-2);
-    box-sizing: border-box;
-    cursor: default;
-    display: flex;
-    flex-direction: column;
     max-width: min(32rem, 100vw - 4px);
     min-width: min(24rem, 100vw - 4px);
     overflow-y: auto;
-    position: fixed;
     width: min(32rem, 100vw - 4px);
-    z-index: 100;
 }
 #ublock0-epicker.zap aside {
     bottom: unset !important;
@@ -227,71 +219,22 @@ html#ublock0-epicker,
     background-color: var(--surface-2);
 }
 
-#ublock0-epicker svg#sea {
-    cursor: crosshair;
-    box-sizing: border-box;
-    height: 100%;
-    left: 0;
-    position: absolute;
-    top: 0;
-    width: 100%;
-}
-#ublock0-epicker.paused svg#sea {
+#ublock0-epicker.paused svg#overlay {
     cursor: not-allowed;
 }
-#ublock0-epicker svg#sea > path:first-child {
-    fill: rgba(0,0,0,0.5);
-    fill-rule: evenodd;
-}
-#ublock0-epicker svg#sea > path + path {
-    stroke: #F00;
-    stroke-width: 0.5px;
-    fill: rgba(255,63,63,0.20);
-}
-#ublock0-epicker.zap svg#sea > path + path {
-    stroke: #FF0;
-    stroke-width: 0.5px;
-    fill: rgba(255,255,63,0.20);
-}
-#ublock0-epicker.preview svg#sea > path {
+#ublock0-epicker.preview svg#overlay > path {
     fill: rgba(0,0,0,0.10);
 }
-#ublock0-epicker.preview svg#sea > path + path {
+#ublock0-epicker.preview svg#overlay > path + path {
     stroke: none;
 }
 
-
-#ublock0-epicker #windowbar {
-    display: flex;
-}
-#ublock0-epicker #windowbar svg {
-    fill: none;
-    pointer-events: none;
-    stroke: var(--ink-1);
+#windowbar > div {
     stroke-width: 3px;
 }
-#ublock0-epicker #windowbar #move {
-    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAECAYAAACtBE5DAAAAFElEQVQI12NgwAfKy8v/M5ANYLoBshgEyQo6H9UAAAAASUVORK5CYII=');
-    cursor: grab;
-    flex-grow: 1;
+#windowbar > #move {
     opacity: 0.8;
 }
-#ublock0-epicker aside.moving #windowbar #move {
-    cursor: grabbing;
-}
-#windowbar #quit,
-#windowbar #minimize {
-    height: 2em;
-    width: 2em;
-}
-#windowbar #quit:hover,
-#windowbar #minimize:hover {
-    background-color: var(--surface-2)
-}
-#ublock0-epicker.minimized #windowbar #minimize svg > path,
-#windowbar #minimize svg > rect {
-    display: none;
-}
-#ublock0-epicker.minimized #windowbar #minimize svg > rect {
-    display: initial;
+#windowbar > #move:hover {
+    background-color: transparent;
 }

@@ -1,6 +1,6 @@
 :root#ubol-unpicker {
-    --ubol-overlay-fill: rgba(64,255,64,0.10);
-    --ubol-overlay-border: #0F0;
+    --tool-overlay-fill: rgba(64,255,64,0.10);
+    --tool-overlay-border: #0F0;
 }
 
 #ubol-unpicker svg#overlay {

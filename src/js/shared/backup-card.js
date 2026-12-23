@@ -57,6 +57,13 @@ export async function withBusy(task) {
     }
 }
 
+// What went wrong with a restore, under the card. No text hides the note.
+export function showBackupNote(text = '') {
+    const note = document.querySelector('#backupNote');
+    note.textContent = text;
+    note.hidden = text === '';
+}
+
 // Run the task only if the user agrees to the question.
 export async function confirmThen(message, task) {
     if ( window.confirm(message) !== true ) { return; }

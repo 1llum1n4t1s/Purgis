@@ -192,6 +192,7 @@ async function commitFilteringMode(beforeLevel, afterLevel) {
     if ( tabURL.hostname === '' ) { return; }
     const targetHostname = tabURL.hostname;
     permissionDenied = false;
+    qs$('#modeFailNote').hidden = true;
     renderModeNote(beforeLevel);
     if ( afterLevel > 1 ) {
         if ( beforeLevel <= 1 ) {
@@ -225,8 +226,9 @@ async function commitFilteringMode(beforeLevel, afterLevel) {
         hostname: targetHostname,
         level: afterLevel,
     });
-    // 応答が無い（背景で失敗した）ときは、直前の表示に戻す
+    // 応答が無い（背景で失敗した）ときは、直前の表示に戻して知らせる
     if ( typeof actualLevel !== 'number' ) {
+        qs$('#modeFailNote').hidden = false;
         setFilteringMode(beforeLevel);
         return;
     }

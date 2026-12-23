@@ -35,14 +35,6 @@
     "message": "On this website",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Higit pa",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Mas konti",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Default",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[hostnames lamang]\nexample.com\ngames.example \n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Ugali",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Awtomatikong i-reload ang pahina kapag binago ang mode sa pagfi-filter",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Nagbibigay ng mga katangian para sa mga teknikal na gumagamit.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Backup",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Back up your custom settings to a file, or restore your custom settings from a file.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Restoring will overwrite all your current custom settings.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Nakaharang na page",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Hindi pinayagan ng Purgis Lite ang pagpunta sa page dahil:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Hinarang ang page na ito dahil sa isang filter sa {{listname}}",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Nais magpatuloy ng page na ito sa isa pang site. Kung magpapatuloy ka, dadalhin ka sa: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "walang mga parameter",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Bumalik",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Isara ang window na ito",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Huwag mo na akong balaan tungkol sa site na ito",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Magpatuloy",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Mag-alis ng elemento",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Session ruleset",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "I-save",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Ibalik",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Add",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "I-import at idagdag...",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "I-export...",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Back up…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Restore…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Reset to default settings…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "All your custom settings will be removed. Do you really want to reset to default settings?",

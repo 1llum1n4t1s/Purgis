@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Varmuuskopioi tiedostoon…",
+    "message": "Varmuuskopioi…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,7 +1064,7 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Palauta tiedostosta…",
+    "message": "Palauta…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Varmuuskopioi omat asetuksesi tiedostoon tai palauta ne tiedostosta.",
+    "message": "Varmuuskopioi asetuksesi tiedostoon, tai palauta aiempi varmuuskopio.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

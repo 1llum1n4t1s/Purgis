@@ -35,14 +35,6 @@
     "message": "Webgune honetan",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Gehiago",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Gutxiago",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Defektuzkoa",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[zerbitzari izenak bakarrik]\nadibidea.eus\nexample.com\ngames.example",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "portaera or jokaera",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Orria automatikoki kargatuko da iragazteko modua aldatuko denean",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Erabiltzaile teknikoentzako egokiak diren funtzioetarako sarbidea gaitzen du.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Babeskopia",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Egin babeskopia zure ezarpen pertsonalizatuen fitxategi batean, edo leheneratu zure ezarpen pertsonalizatuak fitxategi batetik.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Leheneratzeak zure egungo ezarpen pertsonalizatu guztiak gainidatziko ditu.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Blokeatutako orrialdea",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite-k hurrengo orria kargatzea eragotzi du:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Orria blokeatu da {{listname}} zerrendan bat datorren iragazki bat dagoelako.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Blokeatutako orriak beste gune batera berbideratu nahi du. Jarraitzea erabakitzen baduzu, zuzenean nabigatuko duzu hona: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "parametrorik gabe",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Joan atzera",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Itxi leiho hau",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Ez esan ezer berriz ere orrialde honi buruz",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Aurrera",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Elementu bat kendu",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Saioaren arau-multzoa",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Gorde",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Desegin",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Gehitu",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Inportatu eta erantsi…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Esportatu…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Egin babeskopia…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Leheneratu…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Berrezarri ezarpen lehenetsietara…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Zure ezarpen pertsonalizatu guztiak kenduko dira. Benetan lehenetsitako ezarpenetara berrezarri nahi duzu?",

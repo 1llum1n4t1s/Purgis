@@ -548,7 +548,7 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "Імпартаваць і дадаць…",
+    "message": "Імпартаваць ды дадаць…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Стварыць рэзервовую копію…",
+    "message": "Стварыць копію…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Аднавіць з файла…",
+    "message": "Аднавіць…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Скінуць на пачатковыя налады…",
+    "message": "Скінуць да прадвызначаных налад…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Стварыце рэзервовую копію ўласных налад у файл або аднавіце ўласныя налады з файла.",
+    "message": "Стварыць рэзервовую копію ўласных налад у файл або аднавіць уласныя налады з файла.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

@@ -548,7 +548,7 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "Importēt un pievienot",
+    "message": "Ievietot un pievienot…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Saglabāt iestatījumus failā",
+    "message": "Veikt rezerves kopēšanu…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Atjaunot iestatījumus no faila...",
+    "message": "Atjaunot…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Atgriezt noklusējuma iestatījumus…",
+    "message": "Atiestatīt uz noklusējuma iestatījumiem…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "Atgriezt",
+    "message": "Atjaunot",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {
@@ -1320,7 +1320,7 @@
     "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
   },
   "settingsBehavior": {
-    "message": "Darbība",
+    "message": "Uzvedība",
     "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
   },
   "settingsBackup": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Saglabājiet savus iestatījumus failā vai atjaunojiet tos no faila.",
+    "message": "Pielāgoto iestatījumu rezerves kopēšana datnē vai to atjaunošana no datnes.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

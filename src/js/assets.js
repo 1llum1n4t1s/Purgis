@@ -23,6 +23,7 @@ import * as sfp from './static-filtering-parser.js';
 
 import { broadcast } from './broadcast.js';
 import cacheStorage from './cachestorage.js';
+import { extractMetadataFromList as extractMetadata } from './shared/list-metadata.js';
 import { i18n$ } from './i18n.js';
 import logger from './logger.js';
 import { orphanizeString } from './text-utils.js';
@@ -50,49 +51,8 @@ let remoteServerFriendly = false;
 
 const stringIsNotEmpty = s => typeof s === 'string' && s !== '';
 
-const parseExpires = s => {
-    const matches = s.match(/(\d+)\s*([wdhm]?)/i);
-    if ( matches === null ) { return; }
-    let updateAfter = parseInt(matches[1], 10);
-    if ( updateAfter === 0 ) { return; }
-    if ( matches[2] === 'w' ) {
-        updateAfter *= 7 * 24;
-    } else if ( matches[2] === 'h' ) {
-        updateAfter = Math.max(updateAfter, 4) / 24;
-    } else if ( matches[2] === 'm' ) {
-        updateAfter = Math.max(updateAfter, 240) / 1440;
-    }
-    return updateAfter;
-};
-
-const extractMetadataFromList = (content, fields) => {
-    const out = {};
-    const head = content.slice(0, 1024);
-    for ( let field of fields ) {
-        field = field.replace(/\s+/g, '-');
-        const re = new RegExp(`^(?:! *|# +)${field.replace(/-/g, '(?: +|-)')}: *(.+)$`, 'im');
-        const match = re.exec(head);
-        let value = match && match[1].trim() || undefined;
-        if ( value !== undefined && value.startsWith('%') ) {
-            value = undefined;
-        }
-        field = field.toLowerCase().replace(
-            /-[a-z]/g, s => s.charAt(1).toUpperCase()
-        );
-        out[field] = value && orphanizeString(value);
-    }
-    // Pre-process known fields
-    if ( out.lastModified ) {
-        out.lastModified = (new Date(out.lastModified)).getTime() || 0;
-    }
-    if ( out.expires ) {
-        out.expires = parseExpires(out.expires);
-    }
-    if ( out.diffExpires ) {
-        out.diffExpires = parseExpires(out.diffExpires);
-    }
-    return out;
-};
+const extractMetadataFromList = (content, fields) =>
+    extractMetadata(content, fields, orphanizeString);
 assets.extractMetadataFromList = extractMetadataFromList;
 
 const resourceTimeFromXhr = xhr => {

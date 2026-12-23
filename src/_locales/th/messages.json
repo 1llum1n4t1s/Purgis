@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "นำเข้าและเพิ่มต่อท้าย…",
+    "message": "นำเข้าและต่อท้าย…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "ส่งออก",
+    "message": "ส่งออก…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "คืนค่ากลับ",
+    "message": "ย้อนกลับ",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {

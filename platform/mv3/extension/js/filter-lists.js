@@ -19,6 +19,7 @@
     Home: https://github.com/gorhill/uBlock
 */
 
+import { bindListSearch, listDescriptionOf, renderListOverlaps } from './shared/list-view.js';
 import { dom, qs$, qsa$ } from './dom.js';
 import {
     groupNameOf,
@@ -26,23 +27,19 @@ import {
     placeInTree,
     renderNodeStats,
     renderNumber,
-    searchRegExpOf,
     selectionOfNode,
 } from './shared/list-tree.js';
 import { hashFromIterable, nodeFromTemplate } from './dashboard.js';
 import { i18n, i18n$ } from './i18n.js';
-import { notesFromOverlaps, overlapText } from './shared/list-overlap.js';
 import { sendMessage } from './ext.js';
 import { sortTreeEntries } from './shared/list-order.js';
 
 /******************************************************************************/
 
-// The one-line description of a list in the language of the display, or ''. The
-// message is named after the key of the list in lower case ('ublock-filters' is
-// 'listDesc_ublock_filters'). The lists which are downloaded have a URL for an
-// id, so they carry their key as `descKey`.
+// The lists which are downloaded have a URL for an id, so they carry their key
+// as `descKey`
 const descriptionOf = ruleset =>
-    i18n$(`listDesc_${(ruleset.descKey ?? ruleset.id).replace(/[^A-Za-z0-9]/g, '_').toLowerCase()}`);
+    listDescriptionOf(ruleset.descKey ?? ruleset.id, i18n$);
 
 const rulesetMap = new Map();
 const visuallyEnabledRulesets = new Set();
@@ -467,73 +464,34 @@ export async function renderFilterLists(incremental = false) {
 
 /******************************************************************************/
 
-// Marks the enabled lists whose content mostly is in another enabled list. The
-// answer comes after the lists are shown, and only the last request counts.
-async function renderOverlaps() {
-    const token = renderOverlaps.token = (renderOverlaps.token ?? 0) + 1;
-    const overlaps = await sendMessage({ what: 'getListOverlaps' });
-    if ( token !== renderOverlaps.token ) { return; }
-    const notes = notesFromOverlaps(Array.isArray(overlaps) ? overlaps : []);
-    for ( const listEntry of qsa$('#lists [data-role="leaf"][data-rulesetid]') ) {
-        const note = notes.get(listEntry.dataset.rulesetid);
-        const other = note && rulesetMap.get(note.other);
-        const text = other ? overlapText(note, other.name, i18n$) : '';
-        dom.text(qs$(listEntry, '.listoverlap'), text);
-        dom.cl.toggle(listEntry, 'overlapping', text !== '');
-    }
-}
+const renderOverlaps = ( ) => renderListOverlaps({
+    load: ( ) => sendMessage({ what: 'getListOverlaps' }),
+    keyOf: listEntry => listEntry.dataset.rulesetid,
+    nameOf: id => rulesetMap.get(id)?.name,
+    translate: i18n$,
+});
 
 /******************************************************************************/
 
-const searchFilterLists = ( ) => {
-    const pattern = dom.prop('#findInLists', 'value') || '';
-    dom.cl.toggle('#lists', 'searchMode', pattern !== '');
-    const noMatch = qs$('#listsNoMatch');
-    if ( pattern === '' ) {
-        noMatch.hidden = true;
-        return;
-    }
-    const re = searchRegExpOf(pattern);
-    for ( const listEntry of qsa$('#lists [data-role="leaf"]') ) {
-        if ( dom.cl.has(listEntry, 'fromAdmin') ) { continue; }
-        const rulesetid = listEntry.dataset.rulesetid;
-        const rulesetDetails = rulesetMap.get(rulesetid);
-        if ( rulesetDetails === undefined ) { continue; }
-        let haystack = perListHaystack.get(rulesetDetails);
-        if ( haystack === undefined ) {
-            haystack = [
-                rulesetDetails.name,
-                listEntry.dataset.nodeid,
-                rulesetDetails.group || '',
-                rulesetDetails.tags || '',
-                descriptionOf(rulesetDetails),
-            ].join(' ').trim();
-            perListHaystack.set(rulesetDetails, haystack);
-        }
-        dom.cl.toggle(listEntry, 'searchMatch', re.test(haystack));
-    }
-    for ( const listEntry of qsa$('#lists .listEntry:not([data-role="leaf"])') ) {
-        dom.cl.toggle(listEntry, 'searchMatch',
-            qs$(listEntry, '.listEntries .listEntry.searchMatch') !== null
-        );
-    }
-    // Nothing found: say so, and offer to clear the search
-    const found = qs$('#lists [data-role="leaf"].searchMatch') !== null;
-    noMatch.hidden = found;
-    if ( found === false ) {
-        dom.text('#listsNoMatchText',
-            i18n$('listsNoMatch').replace('{{query}}', ( ) => pattern)
-        );
-    }
-};
-
-const clearSearch = ( ) => {
-    dom.prop('#findInLists', 'value', '');
-    searchFilterLists();
-    qs$('#findInLists').focus();
-};
-
 const perListHaystack = new WeakMap();
+
+// The text to search for a list, undefined to leave the list out of the search
+const haystackOf = listEntry => {
+    if ( dom.cl.has(listEntry, 'fromAdmin') ) { return; }
+    const rulesetDetails = rulesetMap.get(listEntry.dataset.rulesetid);
+    if ( rulesetDetails === undefined ) { return; }
+    let haystack = perListHaystack.get(rulesetDetails);
+    if ( haystack === undefined ) {
+        haystack = [
+            rulesetDetails.name,
+            rulesetDetails.group || '',
+            rulesetDetails.tags || '',
+            descriptionOf(rulesetDetails),
+        ].join(' ').trim();
+        perListHaystack.set(rulesetDetails, haystack);
+    }
+    return haystack;
+};
 
 /******************************************************************************/
 
@@ -690,7 +648,7 @@ async function start() {
     qs$('#lists').before(listsNote);
     qs$('#importRulesetURL').append(importNote);
 
-    dom.on('#findInLists', 'input', searchFilterLists);
+    bindListSearch(qs$('#findInLists'), { haystackOf, translate: i18n$ });
     dom.on('#lists', 'change', '.listEntry input[type="checkbox"]', ev => {
         const input = ev.target;
         const listEntry = input.closest('.listEntry');
@@ -718,7 +676,6 @@ async function start() {
     dom.on('#addListButton', 'click',
         ( ) => { toggleImportForm(qs$('#importRulesetURL').hidden); }
     );
-    dom.on('#listsNoMatchClear', 'click', clearSearch);
     dom.on('#importRulesetURL', 'keydown', ev => {
         if ( ev.key !== 'Escape' ) { return; }
         ev.preventDefault();

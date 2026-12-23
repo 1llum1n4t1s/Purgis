@@ -24,10 +24,10 @@ import { i18n, i18n$ } from './i18n.js';
 import {
     renderBlockReason,
     renderBlockedURL,
+    renderRedirectNotice,
     setupDisableWarning,
     setupLeaveButtons,
     setupURLParams,
-    urlToFragment,
 } from './shared/blocked-page.js';
 import { faIconsInit } from './fa-icons.js';
 
@@ -72,23 +72,7 @@ const lookupFilterLists = async ( ) => {
 /******************************************************************************/
 
 if ( typeof details.to === 'string' && details.to.length !== 0 ) {
-    const fragment = new DocumentFragment();
-    const text = i18n$('docblockedRedirectPrompt');
-    const linkPlaceholder = '{{url}}';
-    let pos = text.indexOf(linkPlaceholder);
-    if ( pos !== -1 ) {
-        const link = document.createElement('a');
-        link.href = details.to;
-        dom.cl.add(link, 'code');
-        link.append(urlToFragment(details.to)); 
-        fragment.append(
-            text.slice(0, pos),
-            link,
-            text.slice(pos + linkPlaceholder.length)
-        );
-        qs$('#urlskip').append(fragment);
-        dom.attr('#urlskip', 'hidden', null);
-    }
+    renderRedirectNotice(i18n$('docblockedRedirectPrompt'), details.to);
 }
 
 /******************************************************************************/

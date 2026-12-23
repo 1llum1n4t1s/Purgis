@@ -35,14 +35,6 @@
     "message": "ამ ვებსაიტზე",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "ვრცლად",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "მოკლედ",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "ნაგულისხმევი",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[მხოლოდ მისამართის საწყისი]\nexample.com\ngames.example\n…",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "მოქმედება",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "გვერდის ავტომატური განახლება ფილტრაციის რეჟიმის შეცვლისას",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "შესაძლებლობები გამოცდილი მომხმარებლებისთვის.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "მარქაფი",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "დაამარქაფეთ მითითებული პარამეტრები ფაილში ან აღადგინეთ ფაილიდან.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "აღდგენისას ყველა მიმდინარე პარამეტრი ჩანაცვლდება.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "შეზღუდული გვერდი",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite ზღუდავს მოცემული გვერდის ჩატვირთვას:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "გვერდი შეიზღუდა ფილტრით {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "ეს შეზღუდული გვერდი ცდილობს თქვენს სხვა საიტზე გადაყვანას. თუ განაგრძობთ, გაიხსნება: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "პარამეტრების გარეშე",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "უკან დაბრუნება",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "ამ ფანჯრის დახურვა",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "აღარ მეცნობოს ამ საიტზე",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "გაგრძელება",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "ელემენტის წაშლა",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "სეანსის წესების კრებული",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "შენახვა",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "დაბრუნება",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "დამატება",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "შეტანა და დამატება…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "გატანა…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "დამარქფება…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "აღდგენა…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "ჩამოყრა ნაგულისხმევ პარამეტრებზე…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "ყველა მორგებული პარამეტრი მოცილდება. ნამდვილად გსურთ დაბრუნება ნაგულისხმევ პარამეტრებზე?",

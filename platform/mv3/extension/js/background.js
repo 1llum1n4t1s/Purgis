@@ -183,7 +183,7 @@ async function onPermissionGrantedThruExtension(details, origins) {
     if ( hostnames.includes(details.hostname) === false ) { return; }
     const beforeLevel = await getFilteringMode(details.hostname);
     if ( beforeLevel === details.afterLevel ) { return; }
-    const afterLevel = await setFilteringMode(details.hostname, details.afterLevel);
+    const afterLevel = await setFilteringMode(details.hostname, details.afterLevel, true);
     if ( afterLevel !== details.afterLevel ) { return; }
     await registerContentScripts();
     if ( rulesetConfig.autoReload !== true ) { return; }
@@ -222,7 +222,9 @@ async function onPermissionsAdded(permissions) {
     if ( details !== undefined ) {
         const hostnames = hostnamesFromMatches(origins);
         if ( hostnames.includes(details.hostname) ) {
-            return onPermissionGrantedThruExtension(details, origins);
+            return onPermissionGrantedThruExtension(details, origins).catch(reason => {
+                ubolErr(`onPermissionGrantedThruExtension/${reason}`);
+            });
         }
     }
     return onPermissionGrantedThruBrowser(origins);
@@ -288,6 +290,8 @@ async function applyRulesets(rulesets) {
         await registerContentScripts();
     }
     broadcastMessage({ enabledRulesets: rulesetConfig.enabledRulesets });
+    // The rules left out before still are when the rules were not updated
+    dropped ??= await localRead('userDnrRuleDroppedCount');
     const response = {};
     if ( errors.length !== 0 ) {
         response.error = errors.join('\n');
@@ -356,7 +360,8 @@ async function setDeveloperMode(state) {
     await saveRulesetConfig();
     // The rules of the developer only apply in developer mode
     if ( rulesetConfig.developerMode !== before ) {
-        await updateUserRules();
+        const { error } = await updateUserRules();
+        if ( error ) { return { error }; }
     }
     return rulesetConfig.developerMode;
 }
@@ -621,14 +626,15 @@ async function onMessage(request, sender) {
         broadcastMessage({ showBlockedCount: rulesetConfig.showBlockedCount });
         return;
 
-    case 'setStrictBlockMode':
+    case 'setStrictBlockMode': {
         if ( await isAdminLockedSetting('strictBlockMode') ) {
             broadcastMessage({ strictBlockMode: rulesetConfig.strictBlockMode });
             return;
         }
-        await setStrictBlockMode(request.state);
+        const result = await setStrictBlockMode(request.state);
         broadcastMessage({ strictBlockMode: rulesetConfig.strictBlockMode });
-        return;
+        return result?.error ? { error: result.error } : undefined;
+    }
 
     case 'setPopupBlockMode':
         if ( await isAdminLockedSetting('popupBlockMode') ) {
@@ -680,7 +686,7 @@ async function onMessage(request, sender) {
     case 'setFilteringMode': {
         const beforeLevel = await getFilteringMode(request.hostname);
         if ( request.level === beforeLevel ) { return beforeLevel; }
-        const afterLevel = await setFilteringMode(request.hostname, request.level);
+        const afterLevel = await setFilteringMode(request.hostname, request.level, true);
         await Promise.all([ registerContentScripts(), registerUserScripts() ]);
         return afterLevel;
     }
@@ -695,7 +701,7 @@ async function onMessage(request, sender) {
 
     case 'setDefaultFilteringMode': {
         const beforeLevel = await getDefaultFilteringMode();
-        const afterLevel = await setDefaultFilteringMode(request.level);
+        const afterLevel = await setDefaultFilteringMode(request.level, true);
         if ( afterLevel !== beforeLevel ) {
             await Promise.all([ registerContentScripts(), registerUserScripts() ]);
         }
@@ -791,19 +797,29 @@ async function onMessage(request, sender) {
         return getSandboxFilters();
 
     case 'setSandboxFilters': {
+        const before = await getSandboxFilters();
         await setSandboxFilters(request.text);
         // The compilation also covers imported lists, which may have been
         // removed: the content scripts have their cosmetic filters
-        try {
-            await updateCompiledFilters();
-        } finally {
-            await Promise.all([
+        const register = async ( ) => {
+            const [ userRules ] = await Promise.all([
+                updateUserRules(),
                 registerContentScripts(),
                 registerUserScripts(),
-                updateUserRules(),
             ]);
+            return userRules.error;
+        };
+        try {
+            await updateCompiledFilters();
+        } catch(reason) {
+            // Not in use: what is stored must match what is in use
+            await setSandboxFilters(before);
+            await register().catch(( ) => { });
+            throw reason;
         }
-        return;
+        const error = await register().catch(reason => `${reason}`);
+        // Compiled: the filters are saved even when not all are in use
+        return error ? { saved: true, error } : undefined;
     }
 
     case 'customFiltersFromHostname':

@@ -146,8 +146,7 @@ async function startUnpicker() {
 
 /******************************************************************************/
 
-async function quitUnpicker() {
-    await toolOverlay.postMessage({ what: 'startCustomFilters' });
+function quitUnpicker() {
     toolOverlay.stop();
 }
 

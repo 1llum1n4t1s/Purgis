@@ -208,11 +208,11 @@
     "description": "Caption for the no-scripting per-site switch"
   },
   "popupMoreButton_v2": {
-    "message": "Qaybaha warbaahinta waaweyn",
+    "message": "Dheeri ah",
     "description": "Label to be used to show popup panel sections"
   },
   "popupLessButton_v2": {
-    "message": "Shaandhaynta qurxinta",
+    "message": "Ka yar",
     "description": "Label to be used to hide popup panel sections"
   },
   "popupTipGlobalRules": {
@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "Hal URL laynkiiba. URL-yada aan ansax ahayn waa la iska indho-tiraa aamusnaan.",
+    "message": "Soo dejiso oo ku dar…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "Waqtigii dhacay",
+    "message": "Dhoofin…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -584,7 +584,7 @@
     "description": "Will enable manual-edit mode (textarea)"
   },
   "rulesEditSave": {
-    "message": "Dhoofinta",
+    "message": "Kaydi",
     "description": "Will save manually-edited content and exit manual-edit mode"
   },
   "rulesEditDiscard": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Koodhka isha (GPLv3)",
+    "message": "Kaydso…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Source code",
+    "message": "Soo celi…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Turjumaada",
+    "message": "Ku celi dejinta goobjoogga ah…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1148,11 +1148,11 @@
     "description": "English: List of filter list names follows"
   },
   "docblockedBack": {
-    "message": "URL: {{url}}",
+    "message": "Dib u noqo",
     "description": "English: Go back"
   },
   "docblockedClose": {
-    "message": "Subscribe dheh",
+    "message": "Xidh daaqaddan",
     "description": "English: Close this window"
   },
   "docblockedDontWarn": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "aan xuduud lahayn",
+    "message": "Noqo",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {
@@ -1320,7 +1320,7 @@
     "description": "Second line of the dialog shown when navigating away from unsaved changes in the dashboard"
   },
   "settingsBehavior": {
-    "message": "Hab-dhaqanka",
+    "message": "Dabeecad",
     "description": "Section for the general behavior settings. Same wording as the Purgis Lite settings"
   },
   "settingsBackup": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Dejintaada gaarka ah ku kaydi fayl, ama ka soo celi fayl.",
+    "message": "Ku kaydso dejintaada habaysan fayl, ama soo celi dejintaada habaysan fayl.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

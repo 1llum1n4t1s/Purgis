@@ -35,14 +35,6 @@
     "message": "บนเว็บไซต์นี้",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "ขยาย",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "ย่อลง ",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "ค่าเริ่มต้น",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[hostnames only]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "ลักษณะการทำงาน",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "โหลดหน้าเว็บใหม่อัตโนมัติเมื่อเปลี่ยนโหมดการกรอง",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "เปิดใช้งานฟีเจอร์สำหรับผู้ใช้ทางเทคนิค",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Backup",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Back up your custom settings to a file, or restore your custom settings from a file.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Restoring will overwrite all your current custom settings.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "บล๊อกเพจ",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite ได้ป้องกันเพจเหล่านี้จากการโหลด:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "เว็บเพจถูกบล๊อก เพราะตรงกับรายการคัดกรองใน {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "เว็บเพจที่บล๊อกต้องการเด้งไปเว็บไซต์อื่น หากคุณต้องการดำเนินการต่อ คุณจะถูกนำทางโดยตรงไปที่: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "ไม่ระบุพารามิเตอร์",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "ย้อนกลับ",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "ปิดหน้าต่างนี้",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "อย่าเตือนเกี่ยวกับเว็บไซต์นี้ให้กับฉันอีก",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "ดำเนินต่อ",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "ลบองค์ประกอบ",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "ชุดกฎเซสชัน",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "บันทึก",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "ย้อนกลับ",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Add",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "นำเข้าและต่อท้าย…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "ส่งออก…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Back up…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Restore…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Reset to default settings…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "All your custom settings will be removed. Do you really want to reset to default settings?",

@@ -24,6 +24,7 @@ import * as s14e from '../../lib/s14e-serializer.js';
 import * as sfp from '../static-filtering-parser.js';
 import { minimizeRules, minimizeRuleset, validateRules } from '../ubo-parser.js';
 import { builtinScriptlets } from '../resources/scriptlets.js';
+import { extractMetadataFromList } from '../shared/list-metadata.js';
 import { fetchList } from './fetch-list.js';
 import { getTrustedTokens } from '../trusted-tokens.js';
 import { makeCosmeticScripts } from './make-cosmetic-filters.js';
@@ -39,51 +40,6 @@ const resourceTypes = await browser.runtime.sendMessage({
 });
 
 const fetchText = url => fetch(url).then(response => response.text());
-
-/******************************************************************************/
-
-function parseExpires(s) {
-    const matches = s.match(/(\d+)\s*([wdhm]?)/i);
-    if ( matches === null ) { return; }
-    let updateAfter = parseInt(matches[1], 10);
-    if ( updateAfter === 0 ) { return; }
-    if ( matches[2] === 'w' ) {
-        updateAfter *= 7 * 24;
-    } else if ( matches[2] === 'h' ) {
-        updateAfter = Math.max(updateAfter, 4) / 24;
-    } else if ( matches[2] === 'm' ) {
-        updateAfter = Math.max(updateAfter, 240) / 1440;
-    }
-    return updateAfter;
-}
-
-/******************************************************************************/
-
-function extractMetadataFromList(content, fields) {
-    const out = {};
-    const head = content.slice(0, 1024);
-    for ( let field of fields ) {
-        field = field.replace(/\s+/g, '-');
-        const re = new RegExp(`^(?:! *|# +)${field.replace(/-/g, '(?: +|-)')}: *(.+)$`, 'im');
-        const match = re.exec(head);
-        let value = match && match[1].trim() || undefined;
-        if ( value !== undefined && value.startsWith('%') ) {
-            value = undefined;
-        }
-        field = field.toLowerCase().replace(
-            /-[a-z]/g, s => s.charAt(1).toUpperCase()
-        );
-        out[field] = value;
-    }
-    // Pre-process known fields
-    if ( out.lastModified ) {
-        out.lastModified = (new Date(out.lastModified)).getTime() || 0;
-    }
-    if ( out.expires ) {
-        out.expires = parseExpires(out.expires);
-    }
-    return out;
-}
 
 /******************************************************************************/
 

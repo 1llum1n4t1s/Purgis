@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Сачувај резервну копију у датотеку...",
+    "message": "Направи резервну копију…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Врати из датотеке...",
+    "message": "Врати…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Врати на подразумевана подешавања...",
+    "message": "Врати на подразумевана подешавања…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {

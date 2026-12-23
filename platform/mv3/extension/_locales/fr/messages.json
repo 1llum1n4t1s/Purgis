@@ -35,14 +35,6 @@
     "message": "Sur ce site Web",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Plus",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Moins",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Par défaut",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[noms de domaine uniquement]\nexemple.com\njeux.exemple\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Comportement",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Recharger automatiquement la page lors du changement de mode de filtrage",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Active l'accès aux fonctionnalités adaptées aux utilisateurs techniques.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Sauvegarde",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Sauvegardez vos paramètres personnalisés dans un fichier, ou restaurez vos paramètres personnalisés depuis un fichier.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "La restauration remplacera tous vos paramètres personnalisés actuels.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Page bloquée",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite a empêché le chargement de cette page :",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "La page a été bloquée à cause d'un filtre correspondant dans {{listname}}",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "La page bloquée souhaite rediriger vers un autre site. Si vous choisissez de continuer, vous vous rendrez à l'adresse suivante : {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "sans paramètres",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Précédent",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Fermer cette fenêtre",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Ne plus me prévenir pour ce site",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Continuer",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Supprimer un élément",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Règles de session",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Enregistrer",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Rétablir",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Ajouter",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Importer",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Exporter",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Sauvegarder…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Restaurer…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Revenir aux paramètres par défaut",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Tous vos paramètres personnalisés seront supprimés. Voulez-vous vraiment revenir aux paramètres par défaut ?",

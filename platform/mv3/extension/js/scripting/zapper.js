@@ -19,6 +19,8 @@
     Home: https://github.com/gorhill/uBlock
 */
 
+/* globals createElementZapper */
+
 (async ( ) => {
 
 /******************************************************************************/
@@ -29,62 +31,14 @@ if ( ubolOverlay.file === '/zapper-ui.html' ) { return; }
 
 /******************************************************************************/
 
-// https://www.reddit.com/r/uBlockOrigin/comments/bktxtb/scrolling_doesnt_work/emn901o
-//   Override 'fixed' position property on body element if present.
+// @include zap-element.js
 
-// With touch-driven devices, first highlight the element and remove only
-// when tapping again the highlighted area.
-
-function zapElementAtPoint(mx, my, options) {
-    if ( options.highlight ) {
-        const elem = ubolOverlay.elementFromPoint(mx, my);
-        if ( elem ) {
-            ubolOverlay.highlightElements([ elem ]);
-        }
-        return;
-    }
-
-    let elemToRemove = ubolOverlay.highlightedElements?.[0] ?? null;
-    if ( elemToRemove === null && mx !== undefined ) {
-        elemToRemove = ubolOverlay.elementFromPoint(mx, my);
-    }
-
-    if ( elemToRemove instanceof Element === false ) { return; }
-
-    const getStyleValue = (elem, prop) => {
-        const style = window.getComputedStyle(elem);
-        return style ? style[prop] : '';
-    };
-
-    // Heuristic to detect scroll-locking: remove such lock when detected.
-    let maybeScrollLocked = elemToRemove.shadowRoot instanceof DocumentFragment;
-    if ( maybeScrollLocked === false ) {
-        let elem = elemToRemove;
-        do {
-            maybeScrollLocked =
-                parseInt(getStyleValue(elem, 'zIndex'), 10) >= 1000 ||
-                getStyleValue(elem, 'position') === 'fixed';
-            elem = elem.parentElement;
-        } while ( elem !== null && maybeScrollLocked === false );
-    }
-    if ( maybeScrollLocked ) {
-        const doc = document;
-        if ( getStyleValue(doc.body, 'overflowY') === 'hidden' ) {
-            doc.body.style.setProperty('overflow', 'auto', 'important');
-        }
-        if ( getStyleValue(doc.body, 'position') === 'fixed' ) {
-            doc.body.style.setProperty('position', 'initial', 'important');
-        }
-        if ( getStyleValue(doc.documentElement, 'position') === 'fixed' ) {
-            doc.documentElement.style.setProperty('position', 'initial', 'important');
-        }
-        if ( getStyleValue(doc.documentElement, 'overflowY') === 'hidden' ) {
-            doc.documentElement.style.setProperty('overflow', 'auto', 'important');
-        }
-    }
-    elemToRemove.remove();
-    ubolOverlay.highlightElementAtPoint(mx, my);
-}
+const zapElementAtPoint = createElementZapper({
+    elementFromPoint: (x, y) => ubolOverlay.elementFromPoint(x, y),
+    highlightElements: elems => { ubolOverlay.highlightElements(elems); },
+    highlightElementAtPoint: (x, y) => { ubolOverlay.highlightElementAtPoint(x, y); },
+    highlightedElement: ( ) => ubolOverlay.highlightedElements[0],
+});
 
 /******************************************************************************/
 

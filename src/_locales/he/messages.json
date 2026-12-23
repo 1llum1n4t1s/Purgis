@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "גבה לקובץ…",
+    "message": "גיבוי…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,7 +1064,7 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "שחזר מקובץ…",
+    "message": "שחזור…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "החזר למצב הקודם",
+    "message": "ביטול שינויים",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "גבה את ההגדרות המותאמות שלך לקובץ, או שחזר אותן מקובץ.",
+    "message": "גיבוי של ההגדרות האישיות לקובץ, או שחזור של ההגדרות האישיות מקובץ.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

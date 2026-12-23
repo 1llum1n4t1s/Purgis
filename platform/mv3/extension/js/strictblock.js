@@ -23,10 +23,10 @@ import { dom, qs$ } from './dom.js';
 import {
     renderBlockReason,
     renderBlockedURL,
+    renderRedirectNotice,
     setupDisableWarning,
     setupLeaveButtons,
     setupURLParams,
-    urlToFragment,
 } from './shared/blocked-page.js';
 import { fetchJSON } from './fetch.js';
 import { i18n$ } from './i18n.js';
@@ -67,31 +67,6 @@ async function proceed() {
         permanent,
     });
     window.location.replace(toURL.href);
-}
-
-/******************************************************************************/
-
-function fragmentFromTemplate(template, placeholder, text, details) {
-    const fragment = new DocumentFragment();
-    const pos = template.indexOf(placeholder);
-    if ( pos === -1 ) {
-        fragment.append(template);
-        return fragment;
-    }
-    const elem = document.createElement(details.tag);
-    const { attributes } = details;
-    if ( attributes ) {
-        for ( let i = 0; i < attributes.length; i+= 2 ) {
-            elem.setAttribute(attributes[i+0], attributes[i+1]);
-        }
-    }
-    elem.append(text);
-    fragment.append(
-        template.slice(0, pos),
-        elem,
-        template.slice(pos + placeholder.length)
-    );
-    return fragment;
 }
 
 /******************************************************************************/
@@ -206,13 +181,7 @@ setupURLParams(toURL.href, {
             const finalURL = urlSkip(toURL.href, false, urlskip.steps);
             if ( finalURL === undefined ) { continue; }
             toFinalURL.href = finalURL;
-            const fragment = fragmentFromTemplate(
-                i18n$('strictblockRedirectSentence1'),
-                '{{url}}', urlToFragment(finalURL),
-                { tag: 'a', attributes: [ 'href', finalURL, 'class', 'code' ] }
-            );
-            qs$('#urlskip').append(fragment);
-            dom.attr('#urlskip', 'hidden', null);
+            renderRedirectNotice(i18n$('strictblockRedirectSentence1'), finalURL);
             return;
         }
     }

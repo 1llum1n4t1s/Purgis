@@ -35,14 +35,6 @@
     "message": "اس ویب سائٹ پر",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "مزید",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "کم",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "طے شدہ",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[صرف ہوسٹ نام]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "رویہ",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "فلٹرنگ موڈ تبدیل کرتے وقت صفحہ خودکار طور پر دوبارہ لوڈ کریں۔",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "تکنیکی صارفین کے لیے موزوں خصوصیات تک رسائی کو قابل بناتا ہے۔",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "بیک اپ",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "اپنی حسب ضرورت ترتیبات کو فائل میں بیک اپ کریں، یا فائل سے اپنی حسب ضرورت ترتیبات بحال کریں۔",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "بحال کرنے سے آپ کی تمام موجودہ حسب ضرورت ترتیبات تبدیل ہو جائیں گی۔",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "صفحہ مسدود ہے",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite نے درج ذیل صفحہ کو لوڈ ہونے سے روک دیا ہے:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "صفحہ {{listname}} میں مماثل فلٹر کی وجہ سے مسدود کیا گیا تھا۔",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "مسدود صفحہ کسی دوسری سائٹ پر ری ڈائریکٹ کرنا چاہتا ہے۔ اگر آپ آگے بڑھنے کا انتخاب کرتے ہیں، تو آپ براہ راست اس پر تشریف لے جائیں گے: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "پیرامیٹرز کے بغیر",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "واپس جائیں",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "یہ ونڈو بند کریں",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "مجھے اس سائٹ کے بارے میں دوبارہ خبردار نہ کریں",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "آگے بڑھیں",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "ایک عنصر ہٹائیں",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "سیشن قواعد کا مجموعہ",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "محفوظ کریں",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "واپس جائیں",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "شامل کریں",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "درآمد کریں اور منسلک کریں…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "برآمد کریں…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "بیک اپ کریں…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "بحال کریں…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "پہلے سے طے شدہ ترتیبات پر ری سیٹ کریں…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "آپ کی تمام حسب ضرورت ترتیبات ہٹا دی جائیں گی۔ کیا آپ واقعی پہلے سے طے شدہ ترتیبات پر ری سیٹ کرنا چاہتے ہیں؟",

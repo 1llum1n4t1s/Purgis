@@ -35,14 +35,6 @@
     "message": "Pada laman web ini",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Lagi",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Kurangkan",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Lalai",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[nama hos sahaja]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Tingkah laku",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Muat semula halaman secara automatik apabila menukar mod penapisan",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Membolehkan akses kepada ciri yang sesuai untuk pengguna teknikal.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Sandaran",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Sandarkan tetapan tersuai anda ke fail, atau pulihkan tetapan tersuai anda daripada fail.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Pemulihan akan menimpa semua tetapan tersuai semasa anda.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Halaman disekat",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite telah menghalang halaman berikut daripada dimuatkan:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Halaman ini disekat kerana penapis yang sepadan dalam {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Halaman yang disekat ingin melencong ke laman lain. Jika anda memilih untuk meneruskan, anda akan melayari terus ke: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "tanpa parameter",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Kembali",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Tutup tetingkap ini",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Jangan amarkan saya lagi tentang laman ini",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Teruskan",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Alih keluar elemen",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Set peraturan sesi",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Simpan",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Kembalikan",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Tambah",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Import dan lampirkan…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Eksport…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Sandarkan…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Pulihkan…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Tetapkan semula ke tetapan lalai…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Semua tetapan tersuai anda akan dialih keluar. Adakah anda benar-benar ingin menetapkan semula ke tetapan lalai?",

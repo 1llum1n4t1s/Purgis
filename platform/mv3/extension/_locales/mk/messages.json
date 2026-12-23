@@ -35,14 +35,6 @@
     "message": "На оваа веб-страница",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Повеќе",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Помалку",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Почетни прилагодби",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[само домени]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Понашање",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Автоматски освежи ја страницата кога се менува режимот на филтрирање",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Овозможува пристап до функции погодни за технички корисници.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Бекап",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Направете резервна копија на вашите сопствени поставки во датотека или вратете ги вашите сопствени поставки од датотека.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Враќањето ќе ги пребрише сите ваши тековни сопствени поставки.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Блокирана страница",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite го спречи вчитувањето на следната страница:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Страницата беше блокирана поради соодветен филтер во {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Блокираната страница сака да пренасочи кон друга страница. Ако изберете да продолжите, ќе бидете пренасочени директно на: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "без параметри",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Оди назад",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Затвори го прозорецот",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Не ме преупредувај повторна за оваа веб-страница",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Продолжи",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Отстрани елемент",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Сесиски сет на правила",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Сними",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Поврати",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Додади",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Увези и додади…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Извоз…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Бекап…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Врати…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Ресетирај на стандардните поставки…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Сите ваши сопствени поставки ќе бидат отстранети. Дали навистина сакате да ги ресетирате на стандардните поставки?",

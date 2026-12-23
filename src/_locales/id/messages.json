@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Cadangkan ke berkas…",
+    "message": "Cadangkan…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,7 +1064,7 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Pulihkan dari berkas…",
+    "message": "Pulihkan…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "Urungkan",
+    "message": "Kembalikan",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Cadangkan pengaturan khusus Anda ke berkas, atau pulihkan pengaturan khusus Anda dari berkas.",
+    "message": "Cadangkan settingan khusus ke berkas, atau pulihkan settingan khusus dari berkas.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

@@ -19,6 +19,7 @@
     Home: https://github.com/gorhill/uBlock
 */
 
+import { createTouchHandler } from './shared/touch-tap.js';
 import { dom } from './dom.js';
 import { toolOverlay } from './tool-overlay-ui.js';
 
@@ -34,44 +35,14 @@ function onSvgClicked(ev) {
         options: {
             stay: true,
             highlight: dom.cl.has(dom.root, 'mobile') &&
-                ev.target !== toolOverlay.svgIslands,
+                ev.target !== toolOverlay.painter.islands,
         },
     });
 }
 
 /******************************************************************************/
 
-const onSvgTouch = (( ) => {
-    let startX = 0, startY = 0;
-    let t0 = 0;
-    return ev => {
-        if ( ev.type === 'touchstart' ) {
-            startX = ev.touches[0].screenX;
-            startY = ev.touches[0].screenY;
-            t0 = ev.timeStamp;
-            return;
-        }
-        if ( startX === undefined ) { return; }
-        const stopX = ev.changedTouches[0].screenX;
-        const stopY = ev.changedTouches[0].screenY;
-        const distance = Math.sqrt(
-            Math.pow(stopX - startX, 2) +
-            Math.pow(stopY - startY, 2)
-        );
-        // Interpret touch events as a tap if:
-        // - Swipe is not valid; and
-        // - The time between start and stop was less than 200ms.
-        const duration = ev.timeStamp - t0;
-        if ( distance >= 32 || duration >= 200 ) { return; }
-        onSvgClicked({
-            type: 'touch',
-            target: ev.target,
-            clientX: ev.changedTouches[0].pageX,
-            clientY: ev.changedTouches[0].pageY,
-        });
-        ev.preventDefault();
-    };
-})();
+const onSvgTouch = createTouchHandler({ onTap: onSvgClicked });
 
 /******************************************************************************/
 

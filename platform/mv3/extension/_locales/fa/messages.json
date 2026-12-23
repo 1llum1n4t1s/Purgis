@@ -35,14 +35,6 @@
     "message": "در این وبسایت",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "بیشتر",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "کمتر",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "پیش فرض",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[فقط نام میزبان]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "رفتار",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "بارگذاری مجدد خودکار صفحه هنگام تغییر حالت فیلتر",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "دسترسی به ویژگی‌های مناسب برای کاربران فنی را فعال می‌کند.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "پشتیبان‌گیری",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "از تنظیمات سفارشی خود در یک فایل پشتیبان بگیرید یا تنظیمات سفارشی خود را از یک فایل بازیابی کنید.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "بازیابی باعث رونویسی روی تمام تنظیمات سفارشی فعلی شما خواهد شد.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "صفحه مسدود شد",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite از بارگذاری صفحه زیر جلوگیری کرده است:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "این صفحه به دلیل وجود یک فیلتر منطبق در {{listname}} مسدود شد.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "صفحه مسدود شده می‌خواهد به سایت دیگری تغییر مسیر دهد. اگر ادامه دادن را انتخاب کنید، مستقیماً به اینجا هدایت می‌شوید: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "بدون پارامترها",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "بازگشت",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "بستن این پنجره",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "دیگر درباره این سایت به من هشدار نده",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "ادامه دادن",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "حذف یک عنصر",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "مجموعه قوانین نشست",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "ذخیره",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "بازگرداندن",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "افزودن",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "وارد کردن و افزودن...",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "صدور...",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "پشتیبان‌گیری...",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "بازیابی...",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "بازنشانی به تنظیمات پیش‌فرض...",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "تمام تنظیمات سفارشی شما حذف خواهد شد. آیا واقعاً می‌خواهید به تنظیمات پیش‌فرض بازنشانی کنید؟",

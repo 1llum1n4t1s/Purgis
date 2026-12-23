@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Respaldar en archivo…",
+    "message": "Respaldar…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,7 +1064,7 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Restaurar desde archivo…",
+    "message": "Restaurar…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {

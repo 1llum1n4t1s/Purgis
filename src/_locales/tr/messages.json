@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Dosyaya yedekle…",
+    "message": "Yedekle…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Dosyadan geri yükle…",
+    "message": "Geri yükle…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Varsayılan ayarlara sıfırla…",
+    "message": "Varsayılan ayarlara sıfırla... ",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Özel ayarlarınızı bir dosyaya yedekleyin veya özel ayarlarınızı bir dosyadan geri yükleyin.",
+    "message": "Ayarlarınızı bir dosyaya yedekleyin veya yedeklenmiş bir dosyadan alın.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

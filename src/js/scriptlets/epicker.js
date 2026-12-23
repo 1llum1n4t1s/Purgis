@@ -19,6 +19,8 @@
     Home: https://github.com/gorhill/uBlock
 */
 
+/* globals createElementFromPoint, createElementZapper, svgPathsFromElements, toolFrameCSS */
+
 (async ( ) => {
 
 /******************************************************************************/
@@ -61,43 +63,7 @@ const safeQuerySelectorAll = function(node, selector) {
 
 /******************************************************************************/
 
-const getElementBoundingClientRect = function(elem) {
-    let rect = typeof elem.getBoundingClientRect === 'function'
-        ? elem.getBoundingClientRect()
-        : { height: 0, left: 0, top: 0, width: 0 };
-
-    // https://github.com/gorhill/uBlock/issues/1024
-    // Try not returning an empty bounding rect.
-    if ( rect.width !== 0 && rect.height !== 0 ) {
-        return rect;
-    }
-    if ( elem.shadowRoot instanceof DocumentFragment ) {
-        return getElementBoundingClientRect(elem.shadowRoot);
-    }
-
-    let left = rect.left,
-        right = left + rect.width,
-        top = rect.top,
-        bottom = top + rect.height;
-
-    for ( const child of elem.children ) {
-        rect = getElementBoundingClientRect(child);
-        if ( rect.width === 0 || rect.height === 0 ) { continue; }
-        if ( rect.left < left ) { left = rect.left; }
-        if ( rect.right > right ) { right = rect.right; }
-        if ( rect.top < top ) { top = rect.top; }
-        if ( rect.bottom > bottom ) { bottom = rect.bottom; }
-    }
-
-    return {
-        bottom,
-        height: bottom - top,
-        left,
-        right,
-        top,
-        width: right - left
-    };
-};
+// @include tool-overlay-page.js
 
 /******************************************************************************/
 
@@ -112,31 +78,12 @@ const highlightElements = function(elems, force) {
     }
     targetElements = [];
 
-    const ow = self.innerWidth;
-    const oh = self.innerHeight;
-    const islands = [];
-
     for ( const elem of elems ) {
         if ( elem === pickerFrame ) { continue; }
         targetElements.push(elem);
-        const rect = getElementBoundingClientRect(elem);
-        // Ignore offscreen areas
-        if (
-            rect.left > ow || rect.top > oh ||
-            rect.left + rect.width < 0 || rect.top + rect.height < 0
-        ) {
-            continue;
-        }
-        islands.push(
-            `M${rect.left} ${rect.top}h${rect.width}v${rect.height}h-${rect.width}z`
-        );
     }
 
-    pickerFramePort.postMessage({
-        what: 'svgPaths',
-        ocean: `M0 0h${ow}v${oh}h-${ow}z`,
-        islands: islands.join(''),
-    });
+    pickerFramePort.postMessage(svgPathsFromElements(targetElements));
 };
 
 /******************************************************************************/
@@ -916,36 +863,12 @@ const showDialog = function(options) {
 
 /******************************************************************************/
 
-const elementFromPoint = (( ) => {
-    let lastX, lastY;
-
-    return (x, y) => {
-        if ( x !== undefined ) {
-            lastX = x; lastY = y;
-        } else if ( lastX !== undefined ) {
-            x = lastX; y = lastY;
-        } else {
-            return null;
-        }
-        if ( !pickerFrame ) { return null; }
-        pickerFrame.setAttribute('clicked', '');
-        let elem = document.elementFromPoint(x, y);
-        if (
-            elem === null || /* to skip following tests */
-            elem === document.body ||
-            elem === document.documentElement || (
-                pickerBootArgs.zap !== true &&
-                noCosmeticFiltering &&
-                resourceURLsFromElement(elem).length === 0
-            )
-        ) {
-            elem = null;
-        }
-        // https://github.com/uBlockOrigin/uBlock-issues/issues/380
-        pickerFrame.removeAttribute('clicked');
-        return elem;
-    };
-})();
+const elementFromPoint = createElementFromPoint(
+    ( ) => pickerFrame,
+    elem => pickerBootArgs.zap !== true &&
+        noCosmeticFiltering &&
+        resourceURLsFromElement(elem).length === 0
+);
 
 /******************************************************************************/
 
@@ -963,62 +886,14 @@ const filterElementAtPoint = function(mx, my, broad) {
 
 /******************************************************************************/
 
-// https://www.reddit.com/r/uBlockOrigin/comments/bktxtb/scrolling_doesnt_work/emn901o
-//   Override 'fixed' position property on body element if present.
+// @include zap-element.js
 
-// With touch-driven devices, first highlight the element and remove only
-// when tapping again the highlighted area.
-
-const zapElementAtPoint = function(mx, my, options) {
-    if ( options.highlight ) {
-        const elem = elementFromPoint(mx, my);
-        if ( elem ) {
-            highlightElements([ elem ]);
-        }
-        return;
-    }
-
-    let elemToRemove = targetElements.length !== 0 && targetElements[0] || null;
-    if ( elemToRemove === null && mx !== undefined ) {
-        elemToRemove = elementFromPoint(mx, my);
-    }
-
-    if ( elemToRemove instanceof Element === false ) { return; }
-
-    const getStyleValue = (elem, prop) => {
-        const style = window.getComputedStyle(elem);
-        return style ? style[prop] : '';
-    };
-
-    // Heuristic to detect scroll-locking: remove such lock when detected.
-    let maybeScrollLocked = elemToRemove.shadowRoot instanceof DocumentFragment;
-    if ( maybeScrollLocked === false ) {
-        let elem = elemToRemove;
-        do {
-            maybeScrollLocked =
-                parseInt(getStyleValue(elem, 'zIndex'), 10) >= 1000 ||
-                getStyleValue(elem, 'position') === 'fixed';
-            elem = elem.parentElement;
-        } while ( elem !== null && maybeScrollLocked === false );
-    }
-    if ( maybeScrollLocked ) {
-        const doc = document;
-        if ( getStyleValue(doc.body, 'overflowY') === 'hidden' ) {
-            doc.body.style.setProperty('overflow', 'auto', 'important');
-        }
-        if ( getStyleValue(doc.body, 'position') === 'fixed' ) {
-            doc.body.style.setProperty('position', 'initial', 'important');
-        }
-        if ( getStyleValue(doc.documentElement, 'position') === 'fixed' ) {
-            doc.documentElement.style.setProperty('position', 'initial', 'important');
-        }
-        if ( getStyleValue(doc.documentElement, 'overflowY') === 'hidden' ) {
-            doc.documentElement.style.setProperty('overflow', 'auto', 'important');
-        }
-    }
-    elemToRemove.remove();
-    highlightElementAtPoint(mx, my);
-};
+const zapElementAtPoint = createElementZapper({
+    elementFromPoint,
+    highlightElements,
+    highlightElementAtPoint,
+    highlightedElement: ( ) => targetElements[0],
+});
 
 /******************************************************************************/
 
@@ -1237,48 +1112,7 @@ const noCosmeticFiltering =
 // https://github.com/gorhill/uBlock/issues/1529
 //   In addition to inline styles, harden the element picker styles by using
 //   dedicated CSS rules.
-const pickerCSSStyle = [
-    'background: transparent',
-    'border: 0',
-    'border-radius: 0',
-    'box-shadow: none',
-    'color-scheme: light dark',
-    'display: block',
-    'filter: none',
-    'height: 100vh',
-    '    height: 100svh',
-    'left: 0',
-    'margin: 0',
-    'max-height: none',
-    'max-width: none',
-    'min-height: unset',
-    'min-width: unset',
-    'opacity: 1',
-    'outline: 0',
-    'padding: 0',
-    'pointer-events: auto',
-    'position: fixed',
-    'top: 0',
-    'transform: none',
-    'visibility: hidden',
-    'width: 100%',
-    'z-index: 2147483647',
-    ''
-].join(' !important;\n');
-
-
-const pickerCSS = `
-[${pickerUniqueId}] {
-    ${pickerCSSStyle}
-}
-[${pickerUniqueId}][loaded] {
-    visibility: visible !important;
-}
-[${pickerUniqueId}][clicked] {
-    cursor: crosshair !important;
-    pointer-events: none !important;
-}
-`;
+const pickerCSS = toolFrameCSS(pickerUniqueId);
 
 vAPI.userStylesheet.add(pickerCSS);
 vAPI.userStylesheet.apply();

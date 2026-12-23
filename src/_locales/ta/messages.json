@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "இறக்குமதி செய் மற்றும் இணை",
+    "message": "இறக்குமதி செய்து இணை…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "ஏற்று",
+    "message": "ஏற்றுமதி…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "கோப்பிற்கு காப்பு பிரதி எடு",
+    "message": "காப்புப் பிரதி எடு…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "கோப்பிலிருந்து மீட்டெடு...",
+    "message": "மீட்டமை…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "இயல்புநிலை அமைப்புகளுக்கு அகரமாக்கு...",
+    "message": "இயல்புநிலை அமைப்புகளுக்கு மீட்டமை…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "முன்நிலையாக்கு",
+    "message": "மீட்டமை",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "உங்கள் தனிப்பயன் அமைப்புகளை ஒரு கோப்பில் காப்புப் பிரதி எடுக்கவும், அல்லது ஒரு கோப்பிலிருந்து மீட்டெடுக்கவும்.",
+    "message": "உங்கள் தனிப்பயன் அமைப்புகளை ஒரு கோப்பில் காப்புப் பிரதி எடுக்கவும், அல்லது ஒரு கோப்பில் இருந்து உங்கள் தனிப்பயன் அமைப்புகளை மீட்டெடுக்கவும்.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

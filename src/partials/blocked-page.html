@@ -1,0 +1,30 @@
+<main id="rootContainer">
+    <div id="warningSign">
+        <span class="fa-icon" aria-hidden="true">exclamation-triangle</span>
+    </div>
+
+    <div>
+        <h1 data-i18n="{{prompt}}">_</h1>
+        <div id="theURL" class="collapsed">
+            <p class="code"><span>&nbsp;</span><button id="toggleParse" class="hidden" type="button" aria-controls="parsed" aria-expanded="false" aria-label="blockedUrlToggle"><span class="fa-icon">zoom-in</span><span class="fa-icon">zoom-out</span></button></p>
+            <ul id="parsed"></ul>
+        </div>
+    </div>
+
+    <p id="reason" hidden></p>
+
+    <div id="why"></div>
+
+    <div id="urlskip" hidden>
+    </div>
+
+    <div class="li">
+        <label><span class="input checkbox"><input type="checkbox" id="disableWarning"><svg viewBox="0 0 24 24"><path d="M1.73,12.91 8.1,19.28 22.79,4.59"/></svg></span><span data-i18n="{{dontWarn}}">_</span></label>
+    </div>
+
+    <div id="actionContainer">
+        <button id="back" data-i18n="{{back}}" type="button">_<span class="hover"></span></button>
+        <button id="bye" data-i18n="{{close}}" type="button">_<span class="hover"></span></button>
+        <button id="proceed" class="preferred" data-i18n="{{proceed}}" type="button"><span class="hover"></span></button>
+    </div>
+</main>

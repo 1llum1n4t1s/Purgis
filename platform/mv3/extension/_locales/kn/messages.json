@@ -35,14 +35,6 @@
     "message": "ಈ ವೆಬ್ಸೈಟ್ನಲ್ಲಿ",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "ಇನ್ನಷ್ಟು",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "ಕಡಿಮೆ",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "ಪೂರ್ವನಿಯೋಜಿತ",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[ಹೋಸ್ಟ್ಹೆಸರುಗಳು ಮಾತ್ರ]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "ನಡವಳಿಕೆ",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "ಶೋಧನಾ ವಿಧಾನವನ್ನು ಬದಲಾಯಿಸುವಾಗ ಪುಟವನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮರುಲೋಡ್ ಮಾಡು",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "ತಾಂತ್ರಿಕ ಬಳಕೆದಾರರಿಗೆ ಸೂಕ್ತವಾದ ವೈಶಿಷ್ಟ್ಯಗಳಿಗೆ ಪ್ರವೇಶವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುತ್ತದೆ.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "ಬ್ಯಾಕಪ್",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "ನಿಮ್ಮ ಕಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್ಗಳನ್ನು ಫೈಲ್ಗೆ ಬ್ಯಾಕಪ್ ಮಾಡಿ, ಅಥವಾ ನಿಮ್ಮ ಕಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್ಗಳನ್ನು ಫೈಲ್ನಿಂದ ಮರುಸ್ಥಾಪಿಸಿ.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "ಮರುಸ್ಥಾಪಿಸುವುದು ನಿಮ್ಮ ಎಲ್ಲಾ ಪ್ರಸ್ತುತ ಕಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್ಗಳನ್ನು ಅತಿಕ್ರಮಿಸುತ್ತದೆ.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "ಪುಟ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite ಈ ಕೆಳಗಿನ ಪುಟವನ್ನು ಲೋಡ್ ಆಗದಂತೆ ತಡೆದಿದೆ:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "{{listname}} ನಲ್ಲಿ ಹೊಂದಾಣಿಕೆಯ ಶೋಧಕದ ಕಾರಣದಿಂದ ಪುಟವನ್ನು ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "ನಿರ್ಬಂಧಿಸಿದ ಪುಟವು ಇನ್ನೊಂದು ಸೈಟ್ಗೆ ಮರುನಿರ್ದೇಶಿಸಲು ಬಯಸುತ್ತದೆ. ನೀವು ಮುಂದುವರಿಯಲು ಆರಿಸಿದರೆ, ನೀವು ನೇರವಾಗಿ ಇಲ್ಲಿಗೆ ನ್ಯಾವಿಗೇಟ್ ಮಾಡುತ್ತೀರಿ: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "ನಿಯತಾಂಕಗಳಿಲ್ಲದೆ",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "ಹಿಂದೆ ಹೋಗು",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "ಈ ವಿಂಡೋವನ್ನು ಮುಚ್ಚು",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "ಈ ಸೈಟ್ ಬಗ್ಗೆ ಮತ್ತೆ ಎಚ್ಚರಿಸಬೇಡಿ",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "ಮುಂದುವರಿಯಿರಿ",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "ಅಂಶವನ್ನು ತೆಗೆದುಹಾಕು",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "ಅಧಿವೇಶನ ನಿಯಮಗಳ ಗುಂಪು",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "ಉಳಿಸು",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "ಹಿಂದಿರುಗಿಸು",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "ಸೇರಿಸು",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "ಆಮದು ಮಾಡಿ ಮತ್ತು ಸೇರಿಸು…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "ರಫ್ತು ಮಾಡು…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "ಬ್ಯಾಕಪ್ ಮಾಡು…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "ಮರುಸ್ಥಾಪಿಸು…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "ಡೀಫಾಲ್ಟ್ ಸೆಟ್ಟಿಂಗ್ಗಳಿಗೆ ಮರುಹೊಂದಿಸು…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "ನಿಮ್ಮ ಎಲ್ಲಾ ಕಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್ಗಳನ್ನು ತೆಗೆದುಹಾಕಲಾಗುವುದು. ನೀವು ನಿಜವಾಗಿಯೂ ಡೀಫಾಲ್ಟ್ ಸೆಟ್ಟಿಂಗ್ಗಳಿಗೆ ಮರುಹೊಂದಿಸಲು ಬಯಸುವಿರಾ?",

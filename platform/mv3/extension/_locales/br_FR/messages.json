@@ -35,14 +35,6 @@
     "message": "War al lec'hienn-mañ",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Muioc'h",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Nebeutoc'h",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Dre ziouer",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[anvioù herberc'hierien hepken]\nskouer.com\nchoariou.skouer\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Emzalc'h",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Adkargañ ar bajenn ent-emgefreek pa vez cheñchet an doare silañ",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Gweredekaat a ra ar fonksionelezhioù azasaet d'an implijerien deknikel.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Gwared",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Gwaredit hoc'h arventennoù personelaet en ur restr pe adsavit hoc'h arventennoù personelaet adalek ur restr.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Ar gwared a erlec'hio an holl arventennoù personelaet a-vremañ.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Pajenn stanket",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite en deus miret ar bajenn-mañ da gargañ:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Stanket eo bet ar bajenn abalamour d'ur sil dereat e-barzh {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Ar bajenn stanket a fell dezhi adkas d'ul lec'hienn all. M'ho peus c'hoant da genderc'hel e vioc'h kaset d'ar chomlec'h-mañ: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "kuit a arventennoù",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Distreiñ",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Serriñ ar prenestr-mañ",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Arabat kemenn din diwar-benn al lec'hienn-mañ en-dro",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Kenderc'hel",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Dilemel un elfenn",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Hollad reolennoù an estez",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Enrollañ",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Nullañ",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Ouzhpennañ",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Enporzhiañ hag ouzhpennañ",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Ezporzhiañ",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Gwarediñ…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Adsevel…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Adlakaat an arventennoù dre ziouer…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Hoc'h holl arventennoù personelaet a vo dilamet. Daoust hag a fell deoc'h adlakaat an arventennoù dre ziouer?",

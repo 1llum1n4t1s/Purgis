@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "Mewnforio ac atodi...",
+    "message": "Mewnforio ac atodi…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "Allforio…",
+    "message": "Allforio",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Copïo wrth gefn i ffeil...",
+    "message": "Copïo wrth gefn…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Adfer o ffeil...",
+    "message": "Adfer…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Ailosod y gosodiadau i'r rhagosodiad...",
+    "message": "Ailosod i osodiadau diofyn…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "Gwrthdroi",
+    "message": "Dychwelwch",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Gwnewch gopi wrth gefn o'ch gosodiadau personol i ffeil, neu adferwch eich gosodiadau personol o ffeil.",
+    "message": "Copïwch eich gosodiadau arferol i ffeil, neu adferwch eich gosodiadau arferol o ffeil.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

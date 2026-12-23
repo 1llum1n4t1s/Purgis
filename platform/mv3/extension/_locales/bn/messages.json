@@ -35,14 +35,6 @@
     "message": "এই ওয়েবসাইটে",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "আরো",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "কম",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "পূর্ব-নির্ধারিত",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[hostnames only]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "আচরণ",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "ফিল্টারিং মোড পরিবর্তন করার সময় স্বয়ংক্রিয়ভাবে পুনরায় লোড করুন",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "প্রযুক্তিগত ব্যবহারকারীদের জন্য উপযুক্ত বৈশিষ্ট্যগুলিতে অ্যাক্সেস সক্ষম করুন",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "ব্যাকআপ",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "আপনার কাস্টম সেটিংস একটি ফাইলে ব্যাক আপ করুন, অথবা একটি ফাইল থেকে আপনার কাস্টম সেটিংস পুনরুদ্ধার করুন।",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "পুনরুদ্ধার করলে আপনার বর্তমান সকল কাস্টম সেটিংস ওভাররাইট হবে।",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "পাতা অবরুদ্ধ",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "ইউবিও লাইট এই পাতা লোড হওয়া আটকিয়েছে:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "{{listname}} এর একটি ছাঁকনির জন্য এই পাতাটি অবরুদ্ধ করা হয়েছে।",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "এই অবরুদ্ধ পাতাটি আরেকটি ওয়েবসাইটে নেয়। এগিয়ে যেতে চাইলে, সরাসরি এই জায়গায় যাবে: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "প্যারামিটার নেই",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "ফিরে যাও",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "জানালা বন্ধ করো",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "এই সাইট নিয়ে পুনরায় সতর্ক করবে না",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "এগিয়ে যাও",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "একটি উপাদান সরান",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "সেশন রুলসেট",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "সেভ করুন",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "পূর্বাবস্থায় ফেরান",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "যোগ করুন",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "আমদানি ও সংযোজন…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "রপ্তানি…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "ব্যাক আপ…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "পুনরুদ্ধার…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "ডিফল্ট সেটিংসে রিসেট…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "আপনার সকল কাস্টম সেটিংস মুছে ফেলা হবে। আপনি কি সত্যিই ডিফল্ট সেটিংসে রিসেট করতে চান?",

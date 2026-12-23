@@ -548,7 +548,7 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "导入并添加…",
+    "message": "导入并追加…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "备份到文件…",
+    "message": "备份…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "从文件还原…",
+    "message": "还原…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "重置为默认设置",
+    "message": "重置为默认设置…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "将您的自定义设置备份到文件，或从文件还原自定义设置。",
+    "message": "将自定义设置备份到文件，或从文件还原自定义设置。",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

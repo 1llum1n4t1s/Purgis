@@ -35,14 +35,6 @@
     "message": "Op deze website",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Meer",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Minder",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Standaard",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[alleen hostnamen]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Gedrag",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Pagina automatisch vernieuwen bij wijzigen van filtermodus",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Schakelt toegang tot voor technische gebruikers geschikte functies in.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Back-up",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Maak een back-up van uw aangepaste instellingen naar een bestand, of zet uw aangepaste instellingen terug vanuit een bestand.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Terugzetten overschrijft al uw huidige aangepaste instellingen.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Pagina geblokkeerd",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite heeft het laden van de volgende pagina voorkomen:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "De pagina is geblokkeerd vanwege een overeenkomend filter in {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "De geblokkeerde pagina wil u omleiden naar een andere website. Als u doorgaat, navigeert u rechtstreeks naar: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "zonder parameters",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Teruggaan",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Dit venster sluiten",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Mij niet meer waarschuwen over deze website",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Doorgaan",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Een element­ verwijderen",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Sessieregelset",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Opslaan",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Ongedaan maken",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Toevoegen",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Importeren en toevoegen…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Exporteren…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Back-up maken…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Terugzetten…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Standaardinstellingen terugzetten…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Al uw aangepaste instellingen zullen worden verwijderd. Wilt u de standaardinstellingen echt terugzetten?",

@@ -35,14 +35,6 @@
     "message": "Tällä sivustolla",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Enemmän",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Vähemmän",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Oletus",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[vain isäntänimiä]\nesimerkki.fi\npelit.esimerkki\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Toiminta",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Lataa sivu suodatustilan vaihtuessa automaattisesti uudelleen",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Aktivoi teknisille käyttäjille suunnatut ominaisuudet.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Varmuuskopiointi",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Varmuuskopioi asetuksesi tiedostoon, tai palauta aiempi varmuuskopio.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Palautus korvaa kaikki nykyiset asetuksesi.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Sivu estettiin",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite on estänyt seuraavan sivun latauksen:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Sivu estettiin listalla {{listname}} olevan sännön perusteella.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Estetty sivu ohjautuu eri sivustolle. Jos jatkat, siirryt suoraan osoitteeseen {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "parametritön",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Palaa takaisin",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Sulje tämä ikkuna",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Älä varoita minua tästä sivustosta uudelleen",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Jatka",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Poista elementti",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Istunnon sääntöryhmä",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Tallenna",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Palauta",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Lisää",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Tuo ja lisää…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Vie…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Varmuuskopioi…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Palauta…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Palauta oletusasetukset…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Kaikki tehndyt asetusmuutokset perutaan. Haluatko varmasti palauttaa oletusasetukset?",

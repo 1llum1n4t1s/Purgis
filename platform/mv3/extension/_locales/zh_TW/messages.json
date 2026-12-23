@@ -35,14 +35,6 @@
     "message": "在此網站上",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "更多",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "更少",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "預設",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[僅主機名稱]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "行為",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "變更過濾模式時自動重新載入",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "啟用適合技術使用者使用的功能。",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "備份",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "將你的自訂設定備份到檔案，或從檔案還原你的自訂設定。",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "還原將覆寫你目前所有的自訂設定。",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "已封鎖頁面",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite 已防止下列頁面載入：",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "由於符合 {{listname}} 中的過濾規則，此頁面已被封鎖。",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "被阻擋的頁面想要重定向到另一個網站。如果您選擇繼續，將直接導航至：{{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "不帶參數",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "返回",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "關閉此視窗",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "不再就此網站警告我",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "繼續",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "移除元素",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "工作階段規則集",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "儲存",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "還原",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "新增",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "匯入並加入…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "匯出…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "備份…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "還原…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "重設為預設設定……",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "所有自訂設定都將被移除。您確定要重設為預設值嗎？",

@@ -62,6 +62,15 @@ export default [ includeIgnoreFile(gitignorePath), {
         }],
     },
 }, {
+    // Purgis: ビルド時に埋め込む断片。定義は埋め込み先が使い、必要な値も埋め込み先が持つ。
+    files: ["src/partials/**/*.js"],
+    languageOptions: { sourceType: "script" },
+    rules: {
+        "no-undef": "off",
+        "no-unused-vars": ["error", { vars: "local" }],
+        "strict": "off",
+    },
+}, {
     files: ["**/*.json"],
     ignores: ["package-lock.json"],
     language: "json/json",

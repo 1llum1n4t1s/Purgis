@@ -35,14 +35,6 @@
     "message": "Trên trang web này",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Mở rộng",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Thu gọn",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Mặc định",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[hostnames only]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Hành vi",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Tự động tải lại trang khi thay đổi chế độ bộ lọc",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Cho phép truy cập các tính năng dành cho người dùng nâng cao.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Sao lưu",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Sao lưu cài đặt tùy chỉnh của bạn vào một tệp hoặc khôi phục cài đặt tùy chỉnh từ một tệp.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Khôi phục sẽ ghi đè lên những tùy chọn hiện tại của bạn.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Trang bị chặn",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite đã ngăn tải trang sau:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Trang này đã bị chặn vì bộ lọc phù hợp trong {{listname}}.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Trang đã chặn muốn chuyển hướng sang trang khác. Nếu đồng ý, bạn sẽ được chuyển hướng sang {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "không có thông số",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Quay lại",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Đóng cửa sổ này",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Đừng cảnh báo tôi lần nữa về trang web này",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Tiếp tục",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Xóa một phần tử",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Danh sách quy tắc phiên",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Lưu",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Đặt lại",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Thêm",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Nhập và thêm vào…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Xuất…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Sao lưu…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Khôi phục…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Đặt lại về cài đặt mặc định…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Tất cả cài đặt tùy chỉnh của bạn sẽ bị xóa. Bạn có thực sự muốn đặt lại về cài đặt mặc định không?",

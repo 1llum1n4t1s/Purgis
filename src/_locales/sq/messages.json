@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "Kopjoj në skedar…",
+    "message": "Rezervoj…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Rindërtoj sipas skedarit…",
+    "message": "Rikthej…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Kthej parametrat fillestarë…",
+    "message": "Rikthej parametrat standardë…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Ruani një kopje rezervë të parametrave tuaj të personalizuar në një skedar, ose riktheni parametrat nga një skedar.",
+    "message": "Mbani një kopje rezervë të parametrave që keni personalizuar ose riktheni parametrat e mëparshëm.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

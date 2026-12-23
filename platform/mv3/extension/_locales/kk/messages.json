@@ -35,14 +35,6 @@
     "message": "Бұл веб-сайтта",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Көбірек",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Азырақ",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Үнсіз келісім бойынша",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[тек хост атаулары]\nexample.com\ngames.example\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Тәртіп",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Сүзгілеу режимін өзгерткенде бетті автоматты түрде қайта жүктеу",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Техникалық пайдаланушыларға сай келетін мүмкіндіктерге қол жеткізуді іске қосады.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Сақтық көшірме",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Пайдаланушылық баптауларыңыздың файлға сақтық көшірмесін жасаңыз немесе пайдаланушылық баптауларыңызды файлдан қалпына келтіріңіз.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Қалпына келтіру барлық ағымдағы пайдаланушылық баптауларыңыздың үстінен жазады.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Бет блокталды",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite келесі беттің жүктелуіне жол бермеді:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "{{listname}} ішіндегі сәйкес сүзгіге байланысты бет блокталды.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Блокталған бет басқа сайтқа бағыттағысы келеді. Егер жалғастыруды таңдасаңыз, тікелей мына мекенжайға өтесіз: {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "параметрлерсіз",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Кері қайту",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Бұл терезені жабу",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Бұл сайт туралы маған қайта ескертпеу",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Жалғастыру",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Элементті өшіру",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Сеанс ережелері жиыны",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Сақтау",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Кері қайту",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Қосу",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Импорттау және соңына қосу…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Экспорттау…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Сақтық көшірме жасау…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Қалпына келтіру…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Бастапқы баптауларға қайтару…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Барлық пайдаланушылық баптауларыңыз өшіріледі. Расында бастапқы баптауларға қайтару керек пе?",

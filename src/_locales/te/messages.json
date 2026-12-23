@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "దిగుమతిచేసి పోడిగించుము",
+    "message": "దిగుమతి చేసి జోడించు…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "ఎగుమతి చేయు",
+    "message": "ఎగుమతి…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "ఫైల్ లో భద్రపరచు",
+    "message": "బ్యాకప్…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "ఫైల్ నుండి పునరుద్దరించు...",
+    "message": "పునరుద్ధరించు…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "సంస్థాపన అమరికలను పునరుద్దరించు...",
+    "message": "డిఫాల్ట్ సెట్టింగ్‌లకు రీసెట్ చేయి…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "మార్పులను తిరస్కరించు",
+    "message": "రివర్ట్ చేయండి",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {

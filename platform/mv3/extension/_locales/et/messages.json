@@ -35,14 +35,6 @@
     "message": "Sellel veebilehel",
     "description": "Label in the popup panel for the local tools section"
   },
-  "popupMoreButton": {
-    "message": "Rohkem",
-    "description": "Label to be used to show popup panel sections"
-  },
-  "popupLessButton": {
-    "message": "Vähem",
-    "description": "Label to be used to hide popup panel sections"
-  },
   "3pGroupDefault": {
     "message": "Vaikimisi",
     "description": "Header for a ruleset section in 'Filter lists pane'"
@@ -131,10 +123,6 @@
     "message": "[ainult hostinimed]\nnäide.com\nmängud.näide\n...",
     "description": "Default text for in edit field"
   },
-  "behaviorSectionLabel": {
-    "message": "Käitumine",
-    "description": "The header text for the 'Behavior' section"
-  },
   "autoReloadLabel": {
     "message": "Leht laadib ise uuesti filtreerimisrežiimi muutmisel",
     "description": "Label for a checkbox in the options page"
@@ -175,21 +163,9 @@
     "message": "Luba juurdepääs tehnilise taibuga kasutajatele mõeldud võimalustele.",
     "description": "Short description for a checkbox in the options page"
   },
-  "settingsBackupRestoreLabel": {
-    "message": "Varundamine / taastamine",
-    "description": "The header text for the back up/restore section"
-  },
-  "settingsBackupRestoreSummary": {
-    "message": "Varunda eriseadistused faili või taasta need failist.",
-    "description": "A summary description of the back up/restore section."
-  },
   "settingsBackupRestoreLegend": {
     "message": "Taastamine asendab olemasolevad seadistused.",
     "description": "Important information about the back up/restore section."
-  },
-  "strictblockTitle": {
-    "message": "Lehe sirvimine piiratud",
-    "description": "Web page title for the strict-blocked page"
   },
   "strictblockSentence1": {
     "message": "Purgis Lite ennetas järgmise veebilehe laadimist:",
@@ -198,30 +174,6 @@
   "strictblockReasonSentence1": {
     "message": "Lehe avamine keelati {{listname}} tõttu.",
     "description": "Text informing about what is causing the page to be blocked"
-  },
-  "strictblockRedirectSentence1": {
-    "message": "Keelatud leht üritab suunata teisele lehele. Jätkates nõustute avama {{url}}",
-    "description": "Text warning about an incoming redirect"
-  },
-  "strictblockNoParamsPrompt": {
-    "message": "ilma näitajateta",
-    "description": "Label to be used for the parameter-less URL"
-  },
-  "strictblockBack": {
-    "message": "Tagasi",
-    "description": "A button to go back to the previous web page"
-  },
-  "strictblockClose": {
-    "message": "Sulge see aken",
-    "description": "A button to close the current tab"
-  },
-  "strictblockDontWarn": {
-    "message": "Edaspidi luba mul seda sirvida",
-    "description": "Label for checkbox in document-blocked page"
-  },
-  "strictblockProceed": {
-    "message": "Jätka",
-    "description": "A button to navigate to the blocked page"
   },
   "zapperTipEnter": {
     "message": "Eemalda element",
@@ -262,38 +214,6 @@
   "developOptionSessionRuleset": {
     "message": "Seansi reeglitekogumik",
     "description": "An option in a dropdown list"
-  },
-  "saveButton": {
-    "message": "Salvesta",
-    "description": "Text for buttons used to save changes"
-  },
-  "revertButton": {
-    "message": "Taasta",
-    "description": "Text for buttons used to revert changes"
-  },
-  "addButton": {
-    "message": "Lisa",
-    "description": "Text for buttons used to add content"
-  },
-  "importAndAppendButton": {
-    "message": "Impordi ja lisa…",
-    "description": "Text for buttons used to import and append content"
-  },
-  "exportButton": {
-    "message": "Ekspordi…",
-    "description": "Text for buttons used to export content"
-  },
-  "backupButton": {
-    "message": "Varunda…",
-    "description": "Text for buttons used to back up content"
-  },
-  "restoreButton": {
-    "message": "Taasta…",
-    "description": "Text for buttons used to restore content"
-  },
-  "resetToDefaultButton": {
-    "message": "Lähtesta tavaseadetele…",
-    "description": "Text for buttons used to reset configurations to default"
   },
   "resetToDefaultConfirm": {
     "message": "Kõik enda loodud seaded eemaldatakse. Tahad tõesti lähtestada tavaseadetele?",

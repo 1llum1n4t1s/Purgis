@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "Importă și adaugă",
+    "message": "Importați și adăugați…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "Exportă",
+    "message": "Exportă…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "Restabilește din fișier…",
+    "message": "Restaurați…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "Restabilește reglările inițiale…",
+    "message": "Restabilește setările implicite…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1228,7 +1228,7 @@
     "description": "for generic 'Apply changes' buttons"
   },
   "genericRevert": {
-    "message": "Înlătură",
+    "message": "Reveniţi",
     "description": "for generic 'Revert' buttons"
   },
   "genericBytes": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "Salvează într-un fișier setările tale personalizate sau restabilește-le dintr-un fișier.",
+    "message": "Copiați setările personalizate într-un fișier sau restaurați setările personalizate dintr-un fișier.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {

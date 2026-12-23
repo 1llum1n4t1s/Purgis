@@ -19,6 +19,8 @@
     Home: https://github.com/gorhill/uBlock
 */
 
+/* globals cssRuleFromProcedural, hashFromStr */
+
 /******************************************************************************/
 
 import { MRUCache } from './mrucache.js';
@@ -147,18 +149,11 @@ SelectorCacheEntry.junkyard = [];
 /******************************************************************************/
 /******************************************************************************/
 
-// http://www.cse.yorku.ca/~oz/hash.html#djb2
-//   Must mirror content script surveyor's version
+// eslint-disable-next-line no-unused-vars -- 埋め込む hash-from-str.js が使う
+const hashMask = 0xFFFFFF;
+// @include hash-from-str.js
 
-const hashFromStr = (type, s) => {
-    const len = s.length;
-    const step = len + 7 >>> 3;
-    let hash = (type << 5) + type ^ len;
-    for ( let i = 0; i < len; i += step ) {
-        hash = (hash << 5) + hash ^ s.charCodeAt(i);
-    }
-    return hash & 0xFFFFFF;
-};
+// @include css-rule-from-procedural.js
 
 // https://github.com/gorhill/uBlock/issues/1668
 //   The key must be literal: unescape escaped CSS before extracting key.
@@ -648,31 +643,7 @@ CosmeticFilteringEngine.prototype.disableSurveyor = function(details) {
 
 CosmeticFilteringEngine.prototype.cssRuleFromProcedural = function(pfilter) {
     if ( pfilter.cssable !== true ) { return; }
-    const { tasks, action } = pfilter;
-    let mq, selector;
-    if ( Array.isArray(tasks) ) {
-        if ( tasks[0][0] !== 'matches-media' ) { return; }
-        mq = tasks[0][1];
-        if ( tasks.length > 2 ) { return; }
-        if ( tasks.length === 2 ) {
-            if ( tasks[1][0] !== 'spath' ) { return; }
-            selector = tasks[1][1];
-        }
-    }
-    let style;
-    if ( Array.isArray(action) ) {
-        if ( action[0] !== 'style' ) { return; }
-        selector = selector || pfilter.selector;
-        style = action[1];
-    }
-    if ( mq === undefined && style === undefined && selector === undefined ) { return; }
-    if ( mq === undefined ) {
-        return `${selector}\n{${style}}`;
-    }
-    if ( style === undefined ) {
-        return `@media ${mq} {\n${selector}\n{display:none!important;}\n}`;
-    }
-    return `@media ${mq} {\n${selector}\n{${style}}\n}`;
+    return cssRuleFromProcedural(pfilter);
 };
 
 /******************************************************************************/

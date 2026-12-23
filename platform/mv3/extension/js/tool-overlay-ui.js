@@ -19,6 +19,11 @@
     Home: https://github.com/gorhill/uBlock
 */
 
+import {
+    createHoverTracker,
+    createOverlayPainter,
+    makeMovable,
+} from './shared/tool-overlay-frame.js';
 import { dom, qs$ } from './dom.js';
 import { sendMessage } from './ext.js';
 
@@ -26,10 +31,7 @@ import { sendMessage } from './ext.js';
 
 export const toolOverlay = {
     url: new URL('about:blank'),
-    svgRoot: qs$('svg#overlay'),
-    svgOcean: qs$('svg#overlay > path'),
-    svgIslands: qs$('svg#overlay > path + path'),
-    emptyPath: 'M0 0',
+    painter: createOverlayPainter(qs$('svg#overlay')),
     port: null,
 
     start(onmessage) {
@@ -50,10 +52,9 @@ export const toolOverlay = {
             toolOverlay.port.onmessageerror = ( ) => {
                 this.onmessage({ what: 'stopTool' });
             };
-            this.moveable = qs$('aside:has(#move)');
-            if ( this.moveable !== null ) {
-                dom.on('aside #move', 'pointerdown', ev => { this.mover(ev); });
-                dom.on('aside #move', 'touchstart', this.eatTouchEvent);
+            const handle = qs$('aside #move');
+            if ( handle !== null ) {
+                makeMovable(handle.closest('aside'), handle);
             }
             this.onMessage({ what: 'startTool',
                 url: msg.url,
@@ -92,14 +93,11 @@ export const toolOverlay = {
         switch ( msg.what ) {
         case 'startTool': {
             this.url.href = msg.url;
-            const ow = msg.width;
-            const oh = msg.height;
-            this.svgOcean.setAttribute('d', `M0 0h${ow}v${oh}h-${ow}z`);
+            this.painter.reset(msg.width, msg.height);
             break;
         }
         case 'svgPaths':
-            this.svgOcean.setAttribute('d', msg.ocean + msg.islands);
-            this.svgIslands.setAttribute('d', msg.islands || this.emptyPath);
+            this.painter.paint(msg);
             break;
         default:
             break;
@@ -138,108 +136,12 @@ export const toolOverlay = {
 
     highlightElementUnderMouse(state) {
         if ( dom.cl.has(dom.root, 'mobile') ) { return; }
-        if ( state === this.mstrackerOn ) { return; }
-        this.mstrackerOn = state;
-        if ( this.mstrackerOn ) {
-            dom.on(document, 'mousemove', this.onHover, { passive: true });
-            return;
-        }
-        dom.off(document, 'mousemove', this.onHover, { passive: true });
-        if ( this.mstrackerTimer === undefined ) { return; }
-        self.cancelAnimationFrame(this.mstrackerTimer);
-        this.mstrackerTimer = undefined;
+        this.trackHover(state);
     },
-    onTimer() {
-        toolOverlay.mstrackerTimer = undefined;
+    trackHover: createHoverTracker((mx, my) => {
         if ( toolOverlay.port === null ) { return; }
-        toolOverlay.port.postMessage({
-            what: 'highlightElementAtPoint',
-            mx: toolOverlay.mstrackerX,
-            my: toolOverlay.mstrackerY,
-        });
-    },
-    onHover(ev) {
-        toolOverlay.mstrackerX = ev.clientX;
-        toolOverlay.mstrackerY = ev.clientY;
-        if ( toolOverlay.mstrackerTimer !== undefined ) { return; }
-        toolOverlay.mstrackerTimer =
-            self.requestAnimationFrame(toolOverlay.onTimer);
-    },
-    mstrackerOn: false,
-    mstrackerX: 0, mstrackerY: 0,
-    mstrackerTimer: undefined,
-
-    mover(ev) {
-        const target = ev.target;
-        if ( target.matches('#move') === false ) { return; }
-        if ( dom.cl.has(this.moveable, 'moving') ) { return; }
-        target.setPointerCapture(ev.pointerId);
-        this.moverX0 = ev.pageX;
-        this.moverY0 = ev.pageY;
-        const rect = this.moveable.getBoundingClientRect();
-        this.moverCX0 = rect.x + rect.width / 2;
-        this.moverCY0 = rect.y + rect.height / 2;
-        dom.cl.add(this.moveable, 'moving');
-        self.addEventListener('pointermove', this.moverMoveAsync, {
-            passive: true,
-            capture: true,
-        });
-        self.addEventListener('pointerup', this.moverStop, { capture: true, once: true });
-        ev.stopPropagation();
-        ev.preventDefault();
-    },
-    moverMove() {
-        this.moverTimer = undefined;
-        const cx1 = this.moverCX0 + this.moverX1 - this.moverX0;
-        const cy1 = this.moverCY0 + this.moverY1 - this.moverY0;
-        const rootW = dom.root.clientWidth;
-        const rootH = dom.root.clientHeight;
-        const moveableW = this.moveable.clientWidth;
-        const moveableH = this.moveable.clientHeight;
-        if ( cx1 < rootW / 2 ) {
-            this.moveable.style.setProperty('left', `${Math.max(cx1-moveableW/2,2)}px`);
-            this.moveable.style.removeProperty('right');
-        } else {
-            this.moveable.style.removeProperty('left');
-            this.moveable.style.setProperty('right', `${Math.max(rootW-cx1-moveableW/2,2)}px`);
-        }
-        if ( cy1 < rootH / 2 ) {
-            this.moveable.style.setProperty('top', `${Math.max(cy1-moveableH/2,2)}px`);
-            this.moveable.style.removeProperty('bottom');
-        } else {
-            this.moveable.style.removeProperty('top');
-            this.moveable.style.setProperty('bottom', `${Math.max(rootH-cy1-moveableH/2,2)}px`);
-        }
-    },
-    moverMoveAsync(ev) {
-        toolOverlay.moverX1 = ev.pageX;
-        toolOverlay.moverY1 = ev.pageY;
-        if ( toolOverlay.moverTimer !== undefined ) { return; }
-        toolOverlay.moverTimer = self.requestAnimationFrame(( ) => {
-            toolOverlay.moverMove();
-        });
-    },
-    moverStop(ev) {
-        if ( dom.cl.has(toolOverlay.moveable, 'moving') === false ) { return; }
-        dom.cl.remove(toolOverlay.moveable, 'moving');
-        self.removeEventListener('pointermove', toolOverlay.moverMoveAsync, {
-            passive: true,
-            capture: true,
-        });
-        ev.target.releasePointerCapture(ev.pointerId);
-        ev.stopPropagation();
-        ev.preventDefault();
-    },
-    eatTouchEvent(ev) {
-        if ( ev.target !== qs$('aside #move') ) { return; }
-        ev.stopPropagation();
-        ev.preventDefault();
-    },
-    moveable: null,
-    moverX0: 0, moverY0: 0,
-    moverX1: 0, moverY1: 0,
-    moverCX0: 0, moverCY0: 0,
-    moverTimer: undefined,
+        toolOverlay.port.postMessage({ what: 'highlightElementAtPoint', mx, my });
+    }),
 };
 
 /******************************************************************************/

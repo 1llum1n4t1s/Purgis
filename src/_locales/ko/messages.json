@@ -548,11 +548,11 @@
     "description": "Label for the checkbox use to trust the content of 'My filters' list"
   },
   "1pImport": {
-    "message": "가져오기 및 추가하기",
+    "message": "가져오기 및 추가하기…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExport": {
-    "message": "내보내기",
+    "message": "내보내기…",
     "description": "Button in the 'My filters' pane"
   },
   "1pExportFilename": {
@@ -1056,7 +1056,7 @@
     "description": "Shown in the About pane"
   },
   "aboutBackupDataButton": {
-    "message": "파일로 백업하기",
+    "message": "백업…",
     "description": "Text for button to create a backup of all settings"
   },
   "aboutBackupFilename": {
@@ -1064,11 +1064,11 @@
     "description": "English: my-purgis-backup_{{datetime}}.txt"
   },
   "aboutRestoreDataButton": {
-    "message": "파일로부터 복원하기...",
+    "message": "복원…",
     "description": "English: Restore from file..."
   },
   "aboutResetDataButton": {
-    "message": "기본 설정으로 초기화...",
+    "message": "기본 설정으로 초기화하기…",
     "description": "English: Reset to default settings..."
   },
   "aboutRestoreDataConfirm": {
@@ -1140,7 +1140,7 @@
     "description": "Used in the strict-blocking page"
   },
   "docblockedNoParamsPrompt": {
-    "message": "제외 매개 변수",
+    "message": "매개변수 없음",
     "description": "label to be used for the parameter-less URL: https://cloud.githubusercontent.com/assets/585534/9832014/bfb1b8f0-593b-11e5-8a27-fba472a5529a.png"
   },
   "docblockedFoundIn": {
@@ -1564,7 +1564,7 @@
     "description": "Warning under the setting to disable JavaScript by default"
   },
   "settingsBackupSummary": {
-    "message": "사용자 지정 설정을 파일로 백업하거나, 파일에서 복원합니다.",
+    "message": "사용자 지정 설정을 파일에 백업하거나 파일에서 사용자 지정 설정을 복원합니다.",
     "description": "Summary of the backup card of the settings pane"
   },
   "restoreWrongType": {
