@@ -34,35 +34,57 @@ import {
 } from './ext-offscreen.js';
 
 import {
+    digestFromText,
+    intersectHostnameIters,
+    matchesFromHostnames,
+} from './utils.js';
+
+import {
     getEnabledImportedLists,
     getImportedListCompiledData,
     updateImportedListData,
 } from './imported-lists.js';
 
 import {
-    intersectHostnameIters,
-    matchesFromHostnames,
-} from './utils.js';
+    ubolErr,
+    ubolLog,
+} from './debug.js';
 
 import { dnr } from './ext-compat.js';
 import { getFilteringModeDetails } from './mode-manager.js';
 import { getSandboxFilters } from './filter-manager.js';
 import { supportsOffscreenDocument } from './ext-offscreen.js';
-import { ubolLog } from './debug.js';
 
 /******************************************************************************/
+
+const COMPILER_IDLE_LIMIT = 60 * 1000;
+const COMPILER_TOTAL_LIMIT = 5 * 60 * 1000;
 
 async function parseRawFilters() {
     const {
         promise: offscreenPromise,
+        reject: offscreenReject,
         resolve: offscreenResolve,
     } = Promise.withResolvers();
     const offscreenURL = runtime.getURL('/js/offscreen/compile-filters.html');
+    const {
+        promise: timeoutPromise,
+        reject: timeoutReject,
+    } = Promise.withResolvers();
+    const onTimeout = ( ) => {
+        timeoutReject(new Error('The compilation of the filters timed out'));
+    };
+    // Give up when the compiler is silent for too long, not when there is much
+    // to do: it tells when it downloads or needs something
+    let idleTimer = self.setTimeout(onTimeout, COMPILER_IDLE_LIMIT);
+    const totalTimer = self.setTimeout(onTimeout, COMPILER_TOTAL_LIMIT);
     const handler = (request, sender, callback) => {
         // Only from our compiler, which is not in a tab
         if ( sender.tab !== undefined ) { return; }
         if ( sender.url !== offscreenURL ) { return; }
         if ( typeof request !== 'object' ) { return; }
+        self.clearTimeout(idleTimer);
+        idleTimer = self.setTimeout(onTimeout, COMPILER_IDLE_LIMIT);
         switch ( request?.what ) {
         case 'compileFilters:getResourceTypes':
             callback(Object.values(dnr.ResourceType));
@@ -71,7 +93,7 @@ async function parseRawFilters() {
             getSandboxFilters().then(text => {
                 if ( text ) { ubolLog(`Compiling user filters`); }
                 callback(text);
-            });
+            }).catch(offscreenReject);
             return true;
         case 'compileFilters:result':
             offscreenResolve(request);
@@ -80,18 +102,22 @@ async function parseRawFilters() {
             getEnabledImportedLists().then(result => {
                 if ( result?.length ) { ubolLog(`Compiling ${result.length} imported lists`); }
                 callback(result);
-            });
+            }).catch(offscreenReject);
             return true;
         case 'compileFilters:getImportedListCompiledData':
             getImportedListCompiledData(request.listid).then(result => {
                 if ( result?.serialized ) { ubolLog(`Reusing cached data for ${result.listid}`); }
                 callback(result);
-            });
+            }).catch(offscreenReject);
             return true;
         case 'compileFilters:updateImportedListData':
             updateImportedListData(request.listid, request).then(result => {
                 if ( result ) { ubolLog(`Updated cached data for ${result.listid}`); }
                 callback(result);
+            }).catch(reason => {
+                // The compiler has the data: the list still filters
+                ubolErr(`updateImportedListData/${reason}`);
+                callback();
             });
             return true;
         default:
@@ -99,11 +125,6 @@ async function parseRawFilters() {
         }
     };
     runtime.onMessage.addListener(handler);
-    const {
-        promise: timeoutPromise,
-        resolve: timeoutResolve,
-    } = Promise.withResolvers();
-    self.setTimeout(timeoutResolve, 60000);
     // A failure must not leave the listener or the document behind, the next
     // compilation would fail too
     try {
@@ -113,6 +134,8 @@ async function parseRawFilters() {
         ]);
         return result;
     } finally {
+        self.clearTimeout(idleTimer);
+        self.clearTimeout(totalTimer);
         runtime.onMessage.removeListener(handler);
         await closeOffscreenDocument();
     }
@@ -163,35 +186,24 @@ function prepareUserScripts(excluded, allowed, result) {
 
 async function saveRules(id, rules) {
     const storageId = `${id}Filters.dnrRules`;
-    const beforeRules = await localRead(storageId);
-    const afterRules = rules?.length && rules;
-    const modified = JSON.stringify(afterRules) !== JSON.stringify(beforeRules);
-    if ( modified === false ) { return false; }
-    if ( Array.isArray(afterRules) ) {
-        await localWrite(storageId, afterRules);
-    } else {
-        await localRemove(storageId);
-    }
-    return true;
+    return rules?.length
+        ? localWrite(storageId, rules)
+        : localRemove(storageId);
 }
 
 /******************************************************************************/
 
 // Imported lists' specific cosmetic data is not embedded in a script, it is
 // merged with the stock rulesets' data by the scripting manager. The stamp
-// lets the scripting manager know the data has changed.
+// lets the scripting manager know the data has changed: it is made from the
+// data, so that the same data is not needlessly stored again in the buckets.
 
 const IMPORTED_CSS_SPECIFIC_KEY = 'importedFilters.cssSpecific';
 
 async function saveImportedCssSpecific(data) {
     if ( data ) {
-        // Keep the stamp when nothing changed, so that stored data is not
-        // needlessly stored again.
-        const before = await localRead(IMPORTED_CSS_SPECIFIC_KEY);
-        if ( before?.data && JSON.stringify(before.data) === JSON.stringify(data) ) {
-            return;
-        }
-        return localWrite(IMPORTED_CSS_SPECIFIC_KEY, { stamp: Date.now(), data });
+        const stamp = await digestFromText(JSON.stringify(data));
+        return localWrite(IMPORTED_CSS_SPECIFIC_KEY, { stamp, data });
     }
     return localRemove(IMPORTED_CSS_SPECIFIC_KEY);
 }
@@ -288,6 +300,9 @@ async function update() {
         if ( Boolean(result) === false ) { return; }
     }
 
+    // The registered rules are no longer known to be as they should, until
+    // updateUserRules() is done
+    await localRemove('userDnrRuleDroppedCount');
     await Promise.all([
         saveRules('sandbox', result?.sandbox?.dnrRules),
         saveRules('imported', result?.imported?.dnrRules),

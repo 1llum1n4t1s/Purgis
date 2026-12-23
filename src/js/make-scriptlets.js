@@ -89,12 +89,25 @@ function compileRegexOrPathTarget(target) {
 
 // Space and `|` can't occur in the hostname of a URL: entries with these can
 // never match, and would break the format expected by the template.
+//
+// The hostnames are sorted by length: the index tells where those of a given
+// length start, as `length,start,length,start,...`, and ends with the size of
+// the string.
 
 function packHostnameRefs(hostnames) {
-    const entries = hostnames
-        .filter(a => /[\s|]/.test(a[0]) === false)
-        .map(a => `${a[0]}|${a[1]}`);
-    return JSON.stringify(` ${entries.join(' ')} `);
+    const index = [];
+    let packed = ' ';
+    let length = 0;
+    for ( const [ hn, refs ] of hostnames ) {
+        if ( /[\s|]/.test(hn) ) { continue; }
+        if ( hn.length !== length ) {
+            length = hn.length;
+            index.push(length, packed.length - 1);
+        }
+        packed += `${hn}|${refs} `;
+    }
+    index.push(0, packed.length);
+    return { refs: JSON.stringify(packed), index: JSON.stringify(index) };
 }
 
 // Splitting one string at runtime is cheaper than evaluating a large array
@@ -282,9 +295,14 @@ export function commit(rulesetId, template, secret) {
             'self.$scriptletFromRegexes$',
             `/* ${worldDetails.regexesOrPaths.size} */ ${JSON.stringify(scriptletFromRegexes)}`
         );
+        const packedHostnames = packHostnameRefs(hostnames);
         content = safeReplace(content,
             'self.$scriptletHostnameRefs$',
-            `/* ${hostnames.length} */ ${packHostnameRefs(hostnames)}`
+            `/* ${hostnames.length} */ ${packedHostnames.refs}`
+        );
+        content = safeReplace(content,
+            'self.$scriptletHostnameIndex$',
+            packedHostnames.index
         );
         content = safeReplace(content,
             'self.$scriptletArglists$',

@@ -46,12 +46,16 @@ import { getAdminRulesets } from './admin.js';
 import { hasBroadHostPermissions } from './ext-utils.js';
 import { purgisAssets } from './shared/purgis-assets.js';
 import { rulesFromText } from './dnr-parser.js';
+import { stringifySorted } from './stringify-sorted.js';
 import { supportsOffscreenDocument } from './ext-offscreen.js';
 
 /******************************************************************************/
 
 const SPECIAL_RULES_REALM = 5000000;
 const USER_RULES_BASE_RULE_ID = 9000000;
+// After the rules of the user's own filters, which keep their order
+const IMPORTED_RULES_BASE_RULE_ID = 9500000;
+const IMPORTED_UNORDERED_RULES_BASE_RULE_ID = 9600000;
 const USER_RULES_PRIORITY = 1000000;
 const TRUSTED_DIRECTIVE_BASE_RULE_ID = 8000000;
 const TRUSTED_DIRECTIVE_PRIORITY = USER_RULES_PRIORITY + 1000000;
@@ -174,23 +178,87 @@ pruneInvalidRegexRules.validated = new Map();
 
 /******************************************************************************/
 
+const isRegexRule = rule => Boolean(rule.condition?.regexFilter);
+
 async function getDynamicRegexRuleCount() {
     const rules = await dnr.getDynamicRules();
-    const regexRules = rules.filter(a => Boolean(a.condition?.regexFilter));
-    return regexRules.length;
+    return rules.filter(isRegexRule).length;
 }
 
 /******************************************************************************/
 
-async function updateRegexRules(currentRules, addRules, removeRuleIds) {
-    // Remove existing regex-related block rules
-    for ( const rule of currentRules ) {
-        if ( rule.id === 0 ) { continue; }
-        if ( rule.id >= SPECIAL_RULES_REALM ) { continue; }
-        if ( rule.condition.regexFilter === undefined ) { continue; }
-        removeRuleIds.push(rule.id);
-    }
+// Registering a rule is costly, even more so with the rules of large lists:
+// the rules already registered are left alone when they are still wanted.
 
+// What the browser returns for a rule may differ from what was given: the
+// default priority is filled in. A difference not known here only means that
+// the rule is registered again.
+function keyFromRule(rule) {
+    return stringifySorted({
+        ...rule,
+        id: undefined,
+        priority: rule.priority ?? 1,
+    });
+}
+
+// Gives an id to each wanted rule: its present one when it is registered, or
+// else a free one from `firstId` on.
+function diffRules(currentRules, wantedRules, firstId) {
+    const idsFromKey = new Map();
+    for ( const rule of currentRules ) {
+        const key = keyFromRule(rule);
+        const ids = idsFromKey.get(key);
+        if ( ids ) {
+            ids.push(rule.id);
+        } else {
+            idsFromKey.set(key, [ rule.id ]);
+        }
+    }
+    const keptIds = new Set();
+    const addRules = [];
+    for ( const rule of wantedRules ) {
+        const id = idsFromKey.get(keyFromRule(rule))?.pop();
+        if ( id === undefined ) {
+            addRules.push(rule);
+            continue;
+        }
+        rule.id = id;
+        keptIds.add(id);
+    }
+    let ruleId = firstId;
+    for ( const rule of addRules ) {
+        while ( keptIds.has(ruleId) ) { ruleId += 1; }
+        rule.id = ruleId++;
+    }
+    const removeRuleIds = currentRules.map(a => a.id)
+        .filter(id => keptIds.has(id) === false);
+    return { addRules, removeRuleIds };
+}
+
+// Same, for rules which must have their ids in the order given
+function diffOrderedRules(currentRules, wantedRules, firstId) {
+    const keyFromId = new Map(currentRules.map(a => [ a.id, keyFromRule(a) ]));
+    const keptIds = new Set();
+    const addRules = [];
+    let ruleId = firstId;
+    for ( const rule of wantedRules ) {
+        rule.id = ruleId++;
+        if ( keyFromId.get(rule.id) === keyFromRule(rule) ) {
+            keptIds.add(rule.id);
+        } else {
+            addRules.push(rule);
+        }
+    }
+    const removeRuleIds = currentRules.map(a => a.id)
+        .filter(id => keptIds.has(id) === false);
+    return { addRules, removeRuleIds };
+}
+
+/******************************************************************************/
+
+// The regex-based rules of the stock rulesets, which are not in these
+
+async function getStockRegexRules() {
     const rulesetDetails = await getEnabledRulesetsDetails(true);
 
     // Fetch regexes for all enabled rulesets
@@ -209,13 +277,8 @@ async function updateRegexRules(currentRules, addRules, removeRuleIds) {
             allRules.push(rule);
         }
     }
-    if ( allRules.length === 0 ) { return; }
-
     const validRules = await pruneInvalidRegexRules('regexes', allRules);
-    if ( validRules.length === 0 ) { return; }
-
-    ubolLog(`Add ${validRules.length} DNR regex rules`);
-    addRules.push(...validRules);
+    return toSafeDynamicRules(validRules);
 }
 
 /******************************************************************************/
@@ -223,7 +286,6 @@ async function updateRegexRules(currentRules, addRules, removeRuleIds) {
 // https://github.com/uBlockOrigin/uBOL-home/issues/715
 
 function toSafeDynamicRules(addRules) {
-    if ( Array.isArray(addRules) === false ) { return; }
     if ( dnr.RuleConditionKeys?.TOP_DOMAINS ) { return addRules; }
     const safeRules = [];
     for ( const rule of addRules ) {
@@ -242,7 +304,7 @@ function toSafeDynamicRules(addRules) {
 // Dynamic and session rules share quotas: their updates must not interleave
 let pendingRulesUpdate = Promise.resolve();
 function queueRulesUpdate(update) {
-    const result = pendingRulesUpdate.then(update);
+    const result = pendingRulesUpdate.then(( ) => update());
     pendingRulesUpdate = result.catch(reason => {
         ubolErr(`queueRulesUpdate/${reason}`);
     });
@@ -256,72 +318,71 @@ export function updateDynamicAndSessionRules() {
 async function applyDynamicAndSessionRules() {
     const currentRules = await dnr.getDynamicRules();
 
-    // Remove potentially left-over rules from previous version
-    const removeRuleIds = [];
-    let dynamicRegexCountBefore = 0;
-    for ( const rule of currentRules ) {
-        if ( rule.id >= SPECIAL_RULES_REALM ) { continue; }
-        // The rules of the user are not compared with those added here
-        if ( rule.condition.regexFilter ) { dynamicRegexCountBefore += 1; }
-        removeRuleIds.push(rule.id);
-        rule.id = 0;
-    }
+    // This also removes potentially left-over rules from previous version
+    const stockRules = currentRules.filter(a => a.id < SPECIAL_RULES_REALM);
+    const wantedRules = await getStockRegexRules();
+    const { addRules, removeRuleIds } = diffRules(stockRules, wantedRules, 1);
 
-    const addRules = [];
-    await updateRegexRules(currentRules, addRules, removeRuleIds);
-    if ( addRules.length === 0 && removeRuleIds.length === 0 ) { return; }
-
-    let dynamicRegexCountAfter = 0;
-    let ruleId = 1;
-    for ( const rule of addRules ) {
-        if ( rule?.condition.regexFilter ) { dynamicRegexCountAfter += 1; }
-        rule.id = ruleId++;
-    }
-    if ( dynamicRegexCountAfter !== 0 ) {
-        ubolLog(`Using ${dynamicRegexCountAfter}/${dnr.MAX_NUMBER_OF_REGEX_RULES} dynamic regex-based DNR rules`);
+    const regexCountBefore = stockRules.filter(isRegexRule).length;
+    const regexCountAfter = wantedRules.filter(isRegexRule).length;
+    if ( regexCountAfter !== 0 ) {
+        ubolLog(`Using ${regexCountAfter}/${dnr.MAX_NUMBER_OF_REGEX_RULES} dynamic regex-based DNR rules`);
     }
     // If we increase the number of dynamic regex rules, reset session rules to
     // reduce risk of hitting maximum regex count
-    if ( dynamicRegexCountAfter > dynamicRegexCountBefore ) {
+    if ( regexCountAfter > regexCountBefore ) {
         await clearSessionRules();
     }
 
     const response = {};
 
-    // The rules of the user only get what the stock rulesets leave: they are
-    // removed to make room, as the stock rules are added in one call which
-    // fails as a whole when over a limit, then those which fit are put back.
-    const userRuleIds = currentRules
+    // The rules of the user only get what the stock rulesets leave: those for
+    // which there is no room anymore are removed in the same call, as it fails
+    // as a whole when over a limit.
+    const userRules = currentRules
         .filter(a => a.id >= USER_RULES_BASE_RULE_ID)
-        .map(a => a.id);
+        .sort((a, b) => a.id - b.id);
+    const otherRules = currentRules
+        .filter(a => a.id >= SPECIAL_RULES_REALM && a.id < USER_RULES_BASE_RULE_ID)
+        .concat(wantedRules);
+    const fittingRules = rulesWithinDynamicQuota(userRules, otherRules);
+    let userRulesComplete = fittingRules.length === userRules.length &&
+        await localRead('userDnrRuleDroppedCount') === 0 &&
+        (await localRead('userDnrRuleCount') ?? 0) === userRules.length;
+    if ( fittingRules.length !== userRules.length ) {
+        await localRemove('userDnrRuleDroppedCount');
+        const fittingIds = new Set(fittingRules.map(a => a.id));
+        for ( const { id } of userRules ) {
+            if ( fittingIds.has(id) === false ) { removeRuleIds.push(id); }
+        }
+    }
 
+    // Unknown after a failure
+    let dynamicRules = otherRules.concat(fittingRules);
     try {
-        if ( userRuleIds.length !== 0 ) {
-            await dnr.updateDynamicRules({ removeRuleIds: userRuleIds });
-        }
-        await dnr.updateDynamicRules({
-            addRules: toSafeDynamicRules(addRules),
-            removeRuleIds,
-        });
-        if ( removeRuleIds.length !== 0 ) {
-            ubolLog(`Remove ${removeRuleIds.length} dynamic DNR rules`);
-        }
-        if ( addRules.length !== 0 ) {
-            ubolLog(`Add ${addRules.length} dynamic DNR rules`);
+        if ( addRules.length !== 0 || removeRuleIds.length !== 0 ) {
+            await dnr.updateDynamicRules({ addRules, removeRuleIds });
+            ubolLog(`Removed ${removeRuleIds.length}, added ${addRules.length} dynamic DNR rules`);
         }
     } catch(reason) {
         ubolErr(`updateDynamicAndSessionRules/${reason}`);
         response.error = `${reason}`;
+        dynamicRules = undefined;
+        userRulesComplete = false;
     }
 
-    // Already in the queue: not updateUserRules()
-    const userRules = await applyUserRules();
-    if ( userRules.error ) {
-        response.error ||= userRules.error;
+    // There may be room now for rules of the user which were left out
+    if ( userRulesComplete === false ) {
+        // Already in the queue: not updateUserRules()
+        const userRules = await applyUserRules({ dynamicRules, updateSession: false });
+        if ( userRules.error ) {
+            response.error ||= userRules.error;
+        }
+        response.dropped = userRules.dropped;
+        dynamicRules = undefined;
     }
-    response.dropped = userRules.dropped;
 
-    const result = await applySessionRules();
+    const result = await applySessionRules(dynamicRules);
     if ( result?.error ) {
         response.error ||= result.error;
     }
@@ -331,19 +392,13 @@ async function applyDynamicAndSessionRules() {
 
 /******************************************************************************/
 
-async function updateStrictBlockRules(currentRules, addRules, removeRuleIds) {
-    // Remove existing strictblock-related rules
-    for ( const rule of currentRules ) {
-        if ( isStrictBlockRule(rule) === false ) { continue; }
-        removeRuleIds.push(rule.id);
-    }
-
-    if ( rulesetConfig.strictBlockMode === false ) { return; }
+async function getStrictBlockRules() {
+    if ( rulesetConfig.strictBlockMode === false ) { return []; }
 
     // https://github.com/uBlockOrigin/uBOL-home/issues/428#issuecomment-3172663563
     // https://bugs.webkit.org/show_bug.cgi?id=298199
     // https://developer.apple.com/forums/thread/756214
-    if ( webextFlavor === 'safari' ) { return; }
+    if ( webextFlavor === 'safari' ) { return []; }
 
     const [
         hasOmnipotence,
@@ -361,7 +416,7 @@ async function updateStrictBlockRules(currentRules, addRules, removeRuleIds) {
     if ( hasOmnipotence === false ) {
         localRemove('excludedStrictBlockHostnames');
         sessionRemove('excludedStrictBlockHostnames');
-        return;
+        return [];
     }
 
     // Fetch strick-block rules
@@ -383,16 +438,14 @@ async function updateStrictBlockRules(currentRules, addRules, removeRuleIds) {
     }
 
     const validRules = await pruneInvalidRegexRules('strictblock', allRules);
-    if ( validRules.length === 0 ) { return; }
-    ubolLog(`Add ${validRules.length} DNR strictblock rules`);
+    if ( validRules.length === 0 ) { return []; }
     for ( const rule of validRules ) {
         rule.priority = STRICTBLOCK_PRIORITY;
-        addRules.push(rule);
     }
 
     const allExcluded = permanentlyExcluded.concat(temporarilyExcluded);
-    if ( allExcluded.length === 0 ) { return; }
-    addRules.unshift({
+    if ( allExcluded.length === 0 ) { return validRules; }
+    validRules.unshift({
         action: { type: 'allow' },
         condition: {
             requestDomains: allExcluded,
@@ -400,7 +453,7 @@ async function updateStrictBlockRules(currentRules, addRules, removeRuleIds) {
         },
         priority: STRICTBLOCK_PRIORITY,
     });
-    ubolLog(`Add 1 DNR session rule with ${allExcluded.length} for excluded strict-block domains`);
+    return validRules;
 }
 
 async function excludeFromStrictBlock(hostname, permanent) {
@@ -436,41 +489,32 @@ function updateSessionRules() {
     return queueRulesUpdate(applySessionRules);
 }
 
-async function applySessionRules() {
-    const addRulesUnfiltered = [];
-    const removeRuleIds = [];
+// `dynamicRules` are the dynamic rules when they are already known
+async function applySessionRules(dynamicRules) {
     const currentRules = await dnr.getSessionRules();
-    await updateStrictBlockRules(currentRules, addRulesUnfiltered, removeRuleIds);
-    if ( addRulesUnfiltered.length === 0 && removeRuleIds.length === 0 ) { return; }
+    const strictBlockRules = currentRules.filter(isStrictBlockRule);
+    const unfilteredRules = await getStrictBlockRules();
+    if ( unfilteredRules.length === 0 && strictBlockRules.length === 0 ) { return; }
     const maxRegexCount = dnr.MAX_NUMBER_OF_REGEX_RULES * 0.95;
-    const dynamicRegexCount = await getDynamicRegexRuleCount();
+    const dynamicRegexCount = dynamicRules !== undefined
+        ? dynamicRules.filter(isRegexRule).length
+        : await getDynamicRegexRuleCount();
     let regexCount = dynamicRegexCount;
-    let ruleId = 1;
-    for ( const rule of addRulesUnfiltered ) {
-        rule.id = ruleId++;
-        if ( Boolean(rule.condition.regexFilter) === false ) { continue; }
+    const wantedRules = unfilteredRules.filter(rule => {
+        if ( isRegexRule(rule) === false ) { return true; }
         regexCount += 1;
-        if ( regexCount < maxRegexCount ) { continue; }
-        rule.id = 0;
-    }
-    const sessionRegexCount = regexCount - dynamicRegexCount;
-    const addRules = addRulesUnfiltered.filter(a => a.id !== 0);
-    const rejectedRuleCount = addRulesUnfiltered.length - addRules.length;
+        return regexCount < maxRegexCount;
+    });
+    const rejectedRuleCount = unfilteredRules.length - wantedRules.length;
     if ( rejectedRuleCount !== 0 ) {
         ubolLog(`Too many regex-based filters, ${rejectedRuleCount} session rules dropped`);
     }
-    if ( sessionRegexCount !== 0 ) {
-        ubolLog(`Using ${sessionRegexCount}/${dnr.MAX_NUMBER_OF_REGEX_RULES} session regex-based DNR rules`);
-    }
+    const { addRules, removeRuleIds } = diffRules(strictBlockRules, wantedRules, 1);
     const response = {};
+    if ( addRules.length === 0 && removeRuleIds.length === 0 ) { return response; }
     try {
         await dnr.updateSessionRules({ addRules, removeRuleIds });
-        if ( removeRuleIds.length !== 0 ) {
-            ubolLog(`Remove ${removeRuleIds.length} session DNR rules`);
-        }
-        if ( addRules.length !== 0 ) {
-            ubolLog(`Add ${addRules.length} session DNR rules`);
-        }
+        ubolLog(`Removed ${removeRuleIds.length}, added ${addRules.length} session DNR rules`);
     } catch(reason) {
         ubolErr(`updateSessionRules/${reason}`);
         response.error = `${reason}`;
@@ -854,12 +898,14 @@ function updateUserRules() {
     return queueRulesUpdate(applyUserRules);
 }
 
+function isUnsafe(rule) {
+    return rule.action.type === 'redirect' ||
+        rule.action.type === 'modifyHeaders';
+}
+
 // The rules are added in one call, which fails as a whole when over a limit:
 // keep those which fit, the first ones having priority.
 function rulesWithinDynamicQuota(rules, otherRules) {
-    const isUnsafe = a => a.action.type === 'redirect' ||
-        a.action.type === 'modifyHeaders';
-    const isRegex = a => a.condition?.regexFilter !== undefined;
     let count = (dnr.MAX_NUMBER_OF_DYNAMIC_RULES ??
         dnr.MAX_NUMBER_OF_DYNAMIC_AND_SESSION_RULES ??
         Infinity) - otherRules.length;
@@ -871,10 +917,10 @@ function rulesWithinDynamicQuota(rules, otherRules) {
     let unsafeCount = (dnr.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES ?? Infinity) -
         otherRules.filter(isUnsafe).length;
     let regexCount = (dnr.MAX_NUMBER_OF_REGEX_RULES ?? Infinity) -
-        otherRules.filter(isRegex).length;
+        otherRules.filter(isRegexRule).length;
     return rules.filter(rule => {
         const unsafe = isUnsafe(rule);
-        const regex = isRegex(rule);
+        const regex = isRegexRule(rule);
         if ( count <= 0 ) { return false; }
         if ( unsafe && unsafeCount <= 0 ) { return false; }
         if ( regex && regexCount <= 0 ) { return false; }
@@ -885,14 +931,15 @@ function rulesWithinDynamicQuota(rules, otherRules) {
     });
 }
 
-async function applyUserRules() {
+// `dynamicRules` are the dynamic rules when they are already known
+async function applyUserRules({ dynamicRules, updateSession = true } = {}) {
     const [
-        dynamicRules,
+        currentRules,
         userRulesText = '',
         sandboxRules,
         importedRules,
     ] = await Promise.all([
-        dnr.getDynamicRules(),
+        dynamicRules ?? dnr.getDynamicRules(),
         localRead('userDnrRules'),
         localRead('sandboxFilters.dnrRules'),
         localRead('importedFilters.dnrRules'),
@@ -911,17 +958,16 @@ async function applyUserRules() {
     rules.forEach(a => {
         a.priority = (a.priority || 1) + USER_RULES_PRIORITY;
     });
+    const ownRules = new Set(rules);
     if ( Array.isArray(importedRules) ) {
         importedRules.forEach(a => rules.push(a));
     }
-    const userRules = dynamicRules.filter(a => a.id >= USER_RULES_BASE_RULE_ID);
-    const removeRuleIds = userRules.map(a => a.id);
+    const userRules = currentRules.filter(a => a.id >= USER_RULES_BASE_RULE_ID);
+    const otherRules = currentRules.filter(a => a.id < USER_RULES_BASE_RULE_ID);
     const rejectedRegexes = [];
     const validRules = await pruneInvalidRegexRules('user', rules, rejectedRegexes);
     const safeRules = toSafeDynamicRules(validRules);
-    const addRules = rulesWithinDynamicQuota(safeRules,
-        dynamicRules.filter(a => a.id < USER_RULES_BASE_RULE_ID)
-    );
+    const wantedRules = rulesWithinDynamicQuota(safeRules, otherRules);
     const out = { added: 0, removed: 0, errors: [] };
 
     if ( rejectedRegexes.length !== 0 ) {
@@ -930,56 +976,88 @@ async function applyUserRules() {
         );
     }
     // Not a failure: the count is reported apart from the errors
-    const droppedCount = safeRules.length - addRules.length;
+    const droppedCount = safeRules.length - wantedRules.length;
     if ( droppedCount !== 0 ) {
         ubolLog(`updateUserRules() / ${droppedCount} rules dropped: over the limit of dynamic DNR rules`);
         out.dropped = droppedCount;
     }
 
-    if ( removeRuleIds.length === 0 && addRules.length === 0 ) {
-        await localRemove('userDnrRuleCount');
-        return out;
-    }
+    // The first of the user's own rules has priority over the next ones: these
+    // are few, and keep their order. So do the imported rules which redirect
+    // or modify headers: with the same priority, the browser may use the id to
+    // choose which one applies.
+    const importedWantedRules = wantedRules.filter(a => ownRules.has(a) === false);
+    const diffs = [
+        diffOrderedRules(
+            userRules.filter(a => a.id < IMPORTED_RULES_BASE_RULE_ID),
+            wantedRules.filter(a => ownRules.has(a)),
+            USER_RULES_BASE_RULE_ID
+        ),
+        diffOrderedRules(
+            userRules.filter(a => a.id >= IMPORTED_RULES_BASE_RULE_ID &&
+                a.id < IMPORTED_UNORDERED_RULES_BASE_RULE_ID
+            ),
+            importedWantedRules.filter(isUnsafe),
+            IMPORTED_RULES_BASE_RULE_ID
+        ),
+        diffRules(
+            userRules.filter(a => a.id >= IMPORTED_UNORDERED_RULES_BASE_RULE_ID),
+            importedWantedRules.filter(a => isUnsafe(a) === false),
+            IMPORTED_UNORDERED_RULES_BASE_RULE_ID
+        ),
+    ];
+    const addRules = diffs.flatMap(a => a.addRules);
+    const removeRuleIds = diffs.flatMap(a => a.removeRuleIds);
 
-    let ruleId = 0;
-    for ( const rule of addRules ) {
-        rule.id = USER_RULES_BASE_RULE_ID + ruleId++;
-    }
-
-    // Rules are first removed separately to ensure registered rules match
-    // user rules text. A bad rule in user rules text would prevent the
-    // rules from being removed if the removal was done at the same time as
-    // adding rules.
     // Regex-based rules share one quota with session rules: make room for
     // ours, applySessionRules() then uses what is left
-    const hasRegex = rules => rules.some(a => a.condition?.regexFilter);
-    const addsRegex = hasRegex(addRules);
-    const changesRegex = addsRegex || hasRegex(userRules);
+    const removedIds = new Set(removeRuleIds);
+    const addsRegex = addRules.some(isRegexRule);
+    const changesRegex = addsRegex ||
+        userRules.some(a => removedIds.has(a.id) && isRegexRule(a));
 
+    let userRuleCount = wantedRules.length;
     try {
-        await dnr.updateDynamicRules({ removeRuleIds });
+        // The count is there only when the registered rules are as they should
+        if ( addRules.length !== 0 || removeRuleIds.length !== 0 ) {
+            await localRemove('userDnrRuleDroppedCount');
+        }
         if ( addsRegex ) { await clearSessionRules(); }
-        await dnr.updateDynamicRules({ addRules });
-        if ( removeRuleIds.length !== 0 ) {
-            ubolLog(`updateUserRules() / Removed ${removeRuleIds.length} dynamic DNR rules`);
+        // In one call, as each takes a time which depends on how many rules
+        // are registered. A bad rule in user rules text also prevents the
+        // rules from being removed: these are then removed separately, to
+        // ensure registered rules match user rules text.
+        if ( addRules.length !== 0 || removeRuleIds.length !== 0 ) {
+            try {
+                await dnr.updateDynamicRules({ addRules, removeRuleIds });
+            } catch(reason) {
+                if ( addRules.length !== 0 && removeRuleIds.length !== 0 ) {
+                    await dnr.updateDynamicRules({ removeRuleIds });
+                }
+                throw reason;
+            }
         }
-        if ( addRules.length !== 0 ) {
-            ubolLog(`updateUserRules() / Added ${addRules.length} DNR rules`);
-        }
+        ubolLog(`updateUserRules() / Removed ${removeRuleIds.length}, added ${addRules.length} DNR rules`);
         out.added = addRules.length;
         out.removed = removeRuleIds.length;
+        await localWrite('userDnrRuleDroppedCount', droppedCount);
     } catch(reason) {
         ubolErr(`updateUserRules/${reason}`);
         out.errors.push(`${reason}`);
         out.error = `${reason}`;
+        userRuleCount = (await getEffectiveUserRules()).length;
     } finally {
-        const userRules = await getEffectiveUserRules();
-        if ( userRules.length === 0 ) {
+        if ( userRuleCount === 0 ) {
             await localRemove('userDnrRuleCount');
         } else {
-            await localWrite('userDnrRuleCount', addRules.length);
+            await localWrite('userDnrRuleCount', userRuleCount);
         }
-        if ( changesRegex ) { await applySessionRules(); }
+        if ( changesRegex && updateSession ) {
+            await applySessionRules(out.error
+                ? undefined
+                : otherRules.concat(wantedRules)
+            );
+        }
     }
     return out;
 }

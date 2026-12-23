@@ -415,6 +415,10 @@
     "message": "The list couldn’t be loaded. Check its address, or use “Update now” to try again.",
     "description": "Purgis dashboard: note shown when a list just added could not be downloaded"
   },
+  "listsMissing": {
+    "message": "Enabled lists that couldn’t be downloaded and block nothing for now: {{count}}. Purgis tries again in about an hour, or at once with “Update now”.",
+    "description": "Purgis dashboard: note shown after a change of the filter lists, {{count}} is a number of filter lists"
+  },
   "listsUpdateFailed": {
     "message": "Lists that couldn’t be updated: {{count}}. Blocking continues with the previously downloaded data.",
     "description": "Purgis dashboard: note shown after Update now, {{count}} is a number of filter lists"

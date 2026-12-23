@@ -415,6 +415,10 @@
     "message": "リストを読み込めませんでした。URL を確かめるか、「今すぐ更新」で再試行してください。",
     "description": "Purgis dashboard: note shown when a list just added could not be downloaded"
   },
+  "listsMissing": {
+    "message": "有効なリストのうち{{count}}件はダウンロードできず、今は何も遮断していません。約1時間後に自動で再試行します。「今すぐ更新」ですぐに再試行できます。",
+    "description": "Purgis dashboard: note shown after a change of the filter lists, {{count}} is a number of filter lists"
+  },
   "listsUpdateFailed": {
     "message": "{{count}}件のリストを更新できませんでした。前に取得した内容で遮断を続けます。",
     "description": "Purgis dashboard: note shown after Update now, {{count}} is a number of filter lists"

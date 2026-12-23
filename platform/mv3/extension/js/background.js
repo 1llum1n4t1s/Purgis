@@ -50,10 +50,12 @@ import {
 
 import {
     addImportedLists,
+    countMissingImportedLists,
     getEnabledImportedLists,
     getFailedImportedLists,
     getImportedLists,
     removeImportedLists,
+    rescheduleImportedListsUpdate,
     updateImportedLists,
 } from './imported-lists.js';
 
@@ -250,7 +252,8 @@ onPermissionsChanged.pending = Promise.resolve();
 /******************************************************************************/
 
 // `error`: the rules could not be updated. `dropped`: how many rules were left
-// out as over the limits of the browser, which is not a failure.
+// out as over the limits of the browser, which is not a failure. `missing`: how
+// many enabled lists filter nothing as they could not be downloaded.
 async function applyRulesets(rulesets) {
     const result = await enableRulesets(rulesets);
     const stockUpdated = result.stockUpdated ?? false;
@@ -292,6 +295,13 @@ async function applyRulesets(rulesets) {
     if ( dropped ) {
         response.dropped = dropped;
     }
+    // Nothing is ever downloaded where the lists can't be compiled
+    const missing = supportsOffscreenDocument === true
+        ? await countMissingImportedLists()
+        : 0;
+    if ( missing ) {
+        response.missing = missing;
+    }
     return response;
 }
 
@@ -301,14 +311,16 @@ setRulesetsApplier(applyRulesets);
 
 // `force` downloads all the enabled lists, not only those due for an update
 async function refreshImportedLists(force = false) {
-    const nothing = { failed: [], dropped: 0 };
+    const nothing = { failed: [], dropped: 0, missing: 0 };
     if ( supportsOffscreenDocument !== true ) { return nothing; }
     const time = Date.now();
     const toUpdate = await updateImportedLists(force);
     if ( toUpdate.length === 0 ) { return nothing; }
     // The lists which fail keep filtering with the data downloaded before
+    const errors = [];
     await updateCompiledFilters().catch(reason => {
         ubolErr(`refreshImportedLists/${reason}`);
+        errors.push(`${reason}`);
     });
     const failed = await getFailedImportedLists(toUpdate, time);
     const [ , , userRules ] = await Promise.all([
@@ -316,7 +328,18 @@ async function refreshImportedLists(force = false) {
         registerUserScripts(),
         updateUserRules(),
     ]);
-    return { failed, dropped: userRules.dropped ?? 0 };
+    if ( userRules.error ) {
+        errors.push(userRules.error);
+    }
+    const response = {
+        failed,
+        dropped: userRules.dropped ?? 0,
+        missing: await countMissingImportedLists(),
+    };
+    if ( errors.length !== 0 ) {
+        response.error = errors.join('\n');
+    }
+    return response;
 }
 
 /******************************************************************************/
@@ -326,6 +349,10 @@ async function setDeveloperMode(state) {
     rulesetConfig.developerMode = state === true;
     toggleDeveloperMode(rulesetConfig.developerMode);
     broadcastMessage({ developerMode: rulesetConfig.developerMode });
+    if ( rulesetConfig.developerMode !== before ) {
+        // The registered rules no longer match, until they are updated
+        await localRemove('userDnrRuleDroppedCount');
+    }
     await saveRulesetConfig();
     // The rules of the developer only apply in developer mode
     if ( rulesetConfig.developerMode !== before ) {
@@ -754,6 +781,7 @@ async function onMessage(request, sender) {
             await Promise.all([
                 registerContentScripts(),
                 registerUserScripts(),
+                updateUserRules(),
             ]);
         }
         return;
@@ -786,6 +814,12 @@ async function onMessage(request, sender) {
 
     case 'getConsoleOutput':
         return getConsoleOutput();
+
+    case 'addImportedLists':
+        return addImportedLists(request.lists);
+
+    case 'removeImportedLists':
+        return removeImportedLists(request.lists);
 
     case 'importFilterList': {
         const modified = await addImportedLists([ request.url ]);
@@ -915,7 +949,10 @@ async function startSession() {
     const hasImportedLists = isNewVersion &&
         (await getEnabledImportedLists()).length !== 0;
     if ( importedUpdated || hasImportedLists ) {
-        await updateCompiledFilters();
+        // A failure must not prevent the start: what was compiled before is used
+        await updateCompiledFilters().catch(reason => {
+            ubolErr(`startSession/${reason}`);
+        });
         deferredTasks.add('registerUserScripts');
         deferredTasks.add('updateUserRules');
     } else if ( shouldInject ) {
@@ -951,6 +988,10 @@ async function startSession() {
     }
 
     await processDeferredTasks();
+
+    await rescheduleImportedListsUpdate().catch(reason => {
+        ubolErr(`rescheduleImportedListsUpdate/${reason}`);
+    });
 
     // Lists compiled by another version are downloaded again, without delaying
     // the start

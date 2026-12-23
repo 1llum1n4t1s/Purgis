@@ -441,13 +441,14 @@ async function getCompiledListData(list) {
         what: 'compileFilters:getImportedListCompiledData',
         listid: list.id,
     });
-    if ( Boolean(result?.serialized) === false ) {
-        return updateList(list);
-    }
-    if ( result.refetch ) {
-        const compiled = await updateList(list);
+    if ( result?.refetch ) {
+        // A list which fails must not prevent the use of the others
+        const compiled = await updateList(list).catch(reason => {
+            console.error(`${list.id}: ${reason}`);
+        });
         if ( compiled ) { return compiled; }
     }
+    if ( Boolean(result?.serialized) === false ) { return; }
     return s14e.deserialize(result.serialized);
 }
 

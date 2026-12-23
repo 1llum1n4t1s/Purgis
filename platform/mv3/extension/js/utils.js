@@ -137,6 +137,16 @@ export const broadcastMessage = message => {
 
 /******************************************************************************/
 
+export async function digestFromText(text) {
+    const bytes = new TextEncoder().encode(text);
+    const digest = await self.crypto.subtle.digest('SHA-256', bytes);
+    return Array.from(new Uint8Array(digest),
+        a => a.toString(16).padStart(2, '0')
+    ).join('');
+}
+
+/******************************************************************************/
+
 // The goal is just to be able to find out whether a specific version is older
 // than another one.
 

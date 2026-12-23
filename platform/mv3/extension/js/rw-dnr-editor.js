@@ -284,6 +284,8 @@ export class ReadWriteDNREditor extends DNREditor {
 
     async saveEditorText(editor) {
         const text = editor.getEditorText().trim();
+        // The registered rules no longer match, until they are updated
+        await localRemove('userDnrRuleDroppedCount');
         await (text.length !== 0
             ? localWrite('userDnrRules', text)
             : localRemove('userDnrRules')

@@ -20,16 +20,12 @@
 */
 
 import {
-    addImportedLists,
-    getImportedLists,
-    removeImportedLists,
-} from './imported-lists.js';
-
-import {
     localRead, localRemove, localWrite,
     runtime,
     sendMessage,
 } from './ext.js';
+
+import { getImportedLists } from './imported-lists.js';
 
 /******************************************************************************/
 
@@ -156,10 +152,16 @@ export async function restoreFromObject(targetConfig) {
         enabledRulesets.includes(a) === false
     );
     if ( importedListsToRemove.length ) {
-        await removeImportedLists(importedListsToRemove);
+        await send({
+            what: 'removeImportedLists',
+            lists: importedListsToRemove,
+        });
     }
     if ( importedListsToAdd.length ) {
-        await addImportedLists(importedListsToAdd);
+        await send({
+            what: 'addImportedLists',
+            lists: importedListsToAdd,
+        });
     }
     await send({
         what: 'applyRulesets',
@@ -222,6 +224,8 @@ export async function restoreFromObject(targetConfig) {
     });
 
     const dnrRules = targetConfig.dnrRules ?? [];
+    // The registered rules no longer match, until they are updated
+    await localRemove('userDnrRuleDroppedCount');
     if ( dnrRules.length !== 0 ) {
         await localWrite('userDnrRules', dnrRules.join('\n'));
     } else {

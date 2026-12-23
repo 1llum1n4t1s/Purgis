@@ -142,6 +142,12 @@ function showRulesResult(result) {
     dom.text('#dnrError', lines.join('\n'));
 }
 
+function missingListsText(result) {
+    if ( Boolean(result?.missing) === false ) { return ''; }
+    return i18n$('listsMissing')
+        .replace('{{count}}', renderNumber(result.missing));
+}
+
 async function updateDownloadedLists() {
     const button = qs$('#updateListsButton');
     if ( button.disabled ) { return; }
@@ -153,18 +159,22 @@ async function updateDownloadedLists() {
         const response = await sendMessage({ what: 'updateImportedLists', force: true });
         await renderFilterLists(true);
         showRulesResult(response);
-        // The lists which failed keep the data downloaded before
+        // The lists which failed keep the data downloaded before, if any
         let failed = response?.failed?.length;
         if ( failed === undefined ) {
             // The update as a whole failed: none of the lists was updated
             const lists = await sendMessage({ what: 'getImportedLists' });
             failed = lists?.filter(a => a.enabled).length || 1;
         }
-        if ( failed !== 0 ) {
-            showNote(listsNote, i18n$('listsUpdateFailed')
+        failed -= response?.missing ?? 0;
+        const lines = [];
+        if ( failed > 0 ) {
+            lines.push(i18n$('listsUpdateFailed')
                 .replace('{{count}}', renderNumber(failed))
             );
         }
+        lines.push(missingListsText(response));
+        showNote(listsNote, lines.join(' ').trim());
     } finally {
         delete dom.body.dataset.updatingLists;
         dom.cl.remove(dom.body, 'committing');
@@ -559,7 +569,9 @@ const applyEnabledRulesets = (( ) => {
             if ( final ) {
                 msg.toRemove = toRemove;
             }
-            showRulesResult(await sendMessage(msg));
+            const result = await sendMessage(msg);
+            showRulesResult(result);
+            showNote(listsNote, missingListsText(result));
         }
 
         dom.cl.remove(dom.body, 'committing');
@@ -640,9 +652,10 @@ async function importFromInput() {
     showRulesResult(response);
     const loaded = await isListLoaded(url);
     dom.cl.remove(dom.body, 'committing');
-    if ( loaded === false ) {
-        showNote(listsNote, i18n$('listImportFailed'));
-    }
+    showNote(listsNote, loaded
+        ? missingListsText(response)
+        : i18n$('listImportFailed')
+    );
 }
 
 function removeImportedList(ev) {

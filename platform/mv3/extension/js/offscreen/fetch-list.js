@@ -25,11 +25,50 @@ import { detectListSyntax, envForListSyntax } from '../shared/list-syntax.js';
 
 /******************************************************************************/
 
+// A server which does not answer, or stops sending, must not hold the other
+// lists. In seconds.
+const FETCH_IDLE_LIMIT = 15;
+const FETCH_TOTAL_LIMIT = 120;
+
+// The browser limits the connections to a same server: a download may have to
+// wait for others. How many times something was received, for each server.
+const progressFromHost = new Map();
+
 async function fetchText(url, progressFn) {
-    const response = await fetch(url).catch(( ) => { });
+    if ( URL.canParse(url) === false ) {
+        return { url, error: `Bad URL: "${url}"` };
+    }
+    // Count ticks rather than compare times: while another list is being
+    // compiled nothing is read, this must not be held against the server
+    const controller = new AbortController();
+    const { host } = new URL(url);
+    let progress = progressFromHost.get(host);
+    let idle = 0;
+    let total = 0;
+    const timer = self.setInterval(( ) => {
+        const before = progress;
+        progress = progressFromHost.get(host);
+        idle = progress === before ? idle + 1 : 0;
+        total += 1;
+        if ( idle < FETCH_IDLE_LIMIT && total < FETCH_TOTAL_LIMIT ) { return; }
+        controller.abort();
+    }, 1000);
+    try {
+        return await fetchTextUntil(url, controller.signal, ( ) => {
+            progressFromHost.set(host, (progressFromHost.get(host) ?? 0) + 1);
+            if ( progressFn ) { progressFn(); }
+        });
+    } finally {
+        self.clearInterval(timer);
+    }
+}
+
+async function fetchTextUntil(url, signal, progressFn) {
+    const response = await fetch(url, { signal }).catch(( ) => { });
     if ( response?.ok !== true ) {
         return { url, error: `Fetching from "${url}" failed` };
     }
+    progressFn();
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
     const parts = [];
@@ -38,7 +77,7 @@ async function fetchText(url, progressFn) {
             const { done, value } = await reader.read();
             if ( done ) { break; }
             parts.push(decoder.decode(value, { stream: true }));
-            if ( progressFn ) { progressFn(); }
+            progressFn();
         }
     } catch {
         return { url, error: `Fetching content from "${url}" failed` };

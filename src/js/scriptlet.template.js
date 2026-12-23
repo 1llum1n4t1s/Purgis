@@ -50,11 +50,21 @@ if ( $hasHostnames$ ) {
     // creating thousands of array entries each time is costly.
     // Format: ` hostname|refs hostname|refs `
     const hostnameRefs = self.$scriptletHostnameRefs$;
+    // Where the hostnames of a given length start, to search only these:
+    // `[ length, start, length, start, ..., 0, end ]`
+    const hostnameIndex = self.$scriptletHostnameIndex$;
     const collectRefs = hn => {
+        let i = 0;
+        while ( hostnameIndex[i] !== hn.length ) {
+            i += 2;
+            if ( i >= hostnameIndex.length ) { return; }
+        }
+        const start = hostnameIndex[i+1];
         const needle = ` ${hn}|`;
-        const pos = hostnameRefs.indexOf(needle);
+        // The last space is shared with the next length
+        const pos = hostnameRefs.slice(start, hostnameIndex[i+3] + 1).indexOf(needle);
         if ( pos === -1 ) { return; }
-        const beg = pos + needle.length;
+        const beg = start + pos + needle.length;
         const end = hostnameRefs.indexOf(' ', beg);
         for ( const ref of JSON.parse(`[${hostnameRefs.slice(beg, end)}]`) ) {
             todo.add(ref);

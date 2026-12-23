@@ -22,6 +22,7 @@
 import * as sfp from './static-filtering-parser.js';
 import punycode from './punycode.js';
 import redirectResourceMap from './redirect-resources.js';
+import { stringifySorted } from './stringify-sorted.js';
 
 /******************************************************************************/
 
@@ -116,23 +117,6 @@ function ownerFromPropertyPath(root, path) {
 
 /******************************************************************************/
 
-function propertySorter(k, v) {
-    if ( k.startsWith('_') ) { return; }
-    if ( Array.isArray(v) ) {
-        return typeof v[0] === 'string' ? v.sort() : v;
-    }
-    if ( v instanceof Object ) {
-        const sorted = {};
-        for ( const kk of Object.keys(v).sort() ) {
-            sorted[kk] = v[kk];
-        }
-        return sorted;
-    }
-    return v;
-}
-
-/******************************************************************************/
-
 function mergeDomains(rules, includeProp, excludeProp) {
     const out = [];
     const distinctRules = new Map();
@@ -147,7 +131,7 @@ function mergeDomains(rules, includeProp, excludeProp) {
         const excludes = rule.condition[excludeProp];
         rule.condition[excludeProp] = undefined;
         rule.id = undefined;
-        const hash = JSON.stringify(rule, propertySorter);
+        const hash = stringifySorted(rule);
         const details = distinctRules.get(hash) || { id };
         if ( details.initialized !== true ) {
             details.initialized = true;
@@ -207,7 +191,7 @@ function mergeArrays(rules, propertyPath, emptyIsAll = false) {
         }
         owner[prop] = undefined;
         rule.id = undefined;
-        const hash = JSON.stringify(rule, propertySorter);
+        const hash = stringifySorted(rule);
         const details = distinctRules.get(hash) || { id };
         if ( details.initialized !== true ) {
             details.initialized = true;
@@ -239,6 +223,107 @@ function mergeArrays(rules, propertyPath, emptyIsAll = false) {
 
 /******************************************************************************/
 
+// Most rules of the large lists are about one hostname and differ by nothing
+// else. Going through the merging below one by one is what takes most of the
+// time, so all but the first one of these are set aside in one rule, which is
+// merged with the first one when the request domains are.
+//
+// Only where the result is the same: a rule stays when another one is about the
+// same hostname but differs otherwise, as these two may be merged before.
+
+function setAsideHostnameRules(rules) {
+    const groupFromHostname = new Map();
+    const groups = new Map();
+    const candidates = new Map();
+    for ( const rule of rules ) {
+        const { condition } = rule;
+        const hostnames = condition.requestDomains;
+        if ( hostnames?.length !== 1 ) { continue; }
+        if ( condition.excludedRequestDomains ) { continue; }
+        const { id } = rule;
+        rule.id = undefined;
+        condition.requestDomains = undefined;
+        const key = JSON.stringify(rule);
+        rule.id = id;
+        condition.requestDomains = hostnames;
+        let group = groups.get(key);
+        if ( group === undefined ) {
+            groups.set(key, group = { key, first: undefined, hostnames: [] });
+        }
+        candidates.set(rule, group);
+        const other = groupFromHostname.get(hostnames[0]);
+        if ( other === undefined ) {
+            groupFromHostname.set(hostnames[0], group);
+        } else if ( other !== group ) {
+            groupFromHostname.set(hostnames[0], null);
+        }
+    }
+    const kept = [];
+    for ( const rule of rules ) {
+        const group = candidates.get(rule);
+        const hn = group && rule.condition.requestDomains[0];
+        if ( group === undefined || groupFromHostname.get(hn) === null ) {
+            kept.push(rule);
+        } else if ( group.first === undefined ) {
+            group.first = hn;
+            kept.push(rule);
+        } else if ( hn !== group.first ) {
+            group.hostnames.push(hn);
+        }
+    }
+    const aside = [];
+    for ( const { key, hostnames } of groups.values() ) {
+        if ( hostnames.length === 0 ) { continue; }
+        const rule = JSON.parse(key);
+        rule.condition.requestDomains = hostnames;
+        aside.push(rule);
+    }
+    return { kept, aside };
+}
+
+// A long list of hostnames is only compared as a whole until it is merged:
+// replace it with a short reference meanwhile.
+
+function shortenRequestDomains(rules) {
+    const refs = new Map();
+    const lists = new Map();
+    for ( const { condition } of rules ) {
+        const hostnames = condition.requestDomains;
+        if ( Array.isArray(hostnames) === false ) { continue; }
+        if ( hostnames.length < 8 ) { continue; }
+        const key = hostnames.sort().join(' ');
+        let ref = refs.get(key);
+        if ( ref === undefined ) {
+            // Can't be a hostname
+            refs.set(key, ref = ` ${refs.size}`);
+            lists.set(ref, hostnames);
+        }
+        condition.requestDomains = [ ref ];
+    }
+    return lists;
+}
+
+function restoreRequestDomains(rules, lists) {
+    for ( const { condition } of rules ) {
+        const hostnames = lists.get(condition.requestDomains?.[0]);
+        if ( hostnames === undefined ) { continue; }
+        // Merging appends to the list
+        condition.requestDomains = hostnames.slice();
+    }
+}
+
+/******************************************************************************/
+
+function mergeAllButRequestDomains(rules) {
+    rules = mergeArrays(rules, 'action.responseHeaders');
+    rules = mergeArrays(rules, 'action.redirect.transform.queryTransform.removeParams');
+    rules = mergeArrays(rules, 'condition.responseHeaders');
+    rules = mergeArrays(rules, 'condition.resourceTypes', true);
+    rules = mergeArrays(rules, 'condition.requestMethods', true);
+    rules = mergeDomains(rules, 'initiatorDomains', 'excludedInitiatorDomains');
+    return rules;
+}
+
 export function minimizeRuleset(rules) {
     rules.forEach(rule => {
         const { condition } = rule;
@@ -248,12 +333,13 @@ export function minimizeRuleset(rules) {
         if ( condition.regexFilter ) { return; }
         condition.excludedResourceTypes = [ 'main_frame' ];
     });
-    rules = mergeArrays(rules, 'action.responseHeaders');
-    rules = mergeArrays(rules, 'action.redirect.transform.queryTransform.removeParams');
-    rules = mergeArrays(rules, 'condition.responseHeaders');
-    rules = mergeArrays(rules, 'condition.resourceTypes', true);
-    rules = mergeArrays(rules, 'condition.requestMethods', true);
-    rules = mergeDomains(rules, 'initiatorDomains', 'excludedInitiatorDomains');
+    const { kept, aside } = setAsideHostnameRules(rules);
+    const lists = shortenRequestDomains(kept);
+    rules = mergeAllButRequestDomains(kept);
+    restoreRequestDomains(rules, lists);
+    for ( const rule of mergeAllButRequestDomains(aside) ) {
+        rules.push(rule);
+    }
     rules = mergeDomains(rules, 'requestDomains', 'excludedRequestDomains');
     rules = mergeDomains(rules, 'topDomains', 'excludedTopDomains');
     rules.forEach(rule => {

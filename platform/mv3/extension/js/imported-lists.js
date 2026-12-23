@@ -44,10 +44,20 @@ const RETRY_DELAY = 60 * 60 * 1000;
 
 /******************************************************************************/
 
+// Not further than the delay, in case the clock was set back
+function isRetryTime(retry, now) {
+    return retry > now && retry <= now + RETRY_DELAY;
+}
+
 // When to download a list next: a failed download is tried again later, and
 // data compiled by another version of the extension is outdated.
 function getUpdateTime(list) {
-    if ( list.time.retry !== undefined ) { return list.time.retry; }
+    const now = Date.now();
+    if ( list.time.retry !== undefined ) {
+        return isRetryTime(list.time.retry, now) ? list.time.retry : 0;
+    }
+    // The clock was set back
+    if ( list.time.updated > now ) { return 0; }
     if ( list.compiledVersion !== runtime.getManifest().version ) { return 0; }
     return list.time.updated + list.expires * MS_PER_DAY;
 }
@@ -77,6 +87,13 @@ async function getCompiledListIds() {
 
 /******************************************************************************/
 
+// The time registered may be far in the future if the clock was set back since
+export function rescheduleImportedListsUpdate() {
+    return queueListsUpdate(async ( ) =>
+        scheduleImportedListsUpdate(await getImportedLists())
+    );
+}
+
 async function scheduleImportedListsUpdate(lists) {
     let earlierTime = Infinity;
     for ( const list of lists ) {
@@ -105,7 +122,11 @@ export async function getImportedLists() {
 
 /******************************************************************************/
 
-export async function updateEnabledImportedLists(toEnable, toDisable) {
+export function updateEnabledImportedLists(toEnable, toDisable) {
+    return queueListsUpdate(( ) => enableImportedLists(toEnable, toDisable));
+}
+
+async function enableImportedLists(toEnable, toDisable) {
     const importedLists = await getImportedLists();
     const reImported = /^[a-z-]+:\/\//;
     const enableRulesetIds = toEnable.filter(a => reImported.test(a));
@@ -118,6 +139,8 @@ export async function updateEnabledImportedLists(toEnable, toDisable) {
         if ( toEnable.includes(list.id) ) {
             if ( list.enabled === true ) { continue; }
             list.enabled = true;
+            // Selected by the user: do not wait to download it
+            delete list.time.retry;
             modified = true;
         } else if ( toDisable.includes(list.id) ) {
             if ( list.enabled !== true ) { continue; }
@@ -178,11 +201,29 @@ export async function enableImportedRulesets(rulesets) {
 const toRefetch = new Set();
 
 export async function getImportedListCompiledData(listid) {
+    const refetch = toRefetch.delete(listid);
+    const serialized = await localRead(`rulesets.imported.compiled.${listid}`);
     return {
         listid,
-        refetch: toRefetch.delete(listid),
-        serialized: await localRead(`rulesets.imported.compiled.${listid}`),
+        refetch: refetch || Boolean(serialized) === false &&
+            await queueListsUpdate(( ) => shouldFetchMissingList(listid)),
+        serialized,
     };
+}
+
+// A list without data is downloaded by any compilation. When this failed, wait
+// before trying again: a server which does not answer would slow down every
+// change of the filter lists.
+async function shouldFetchMissingList(listid) {
+    const lists = await getImportedLists();
+    const list = lists.find(a => listid === a.id);
+    if ( list === undefined ) { return false; }
+    const now = Date.now();
+    if ( isRetryTime(list.time.retry, now) ) { return false; }
+    // Removed when the download succeeds
+    list.time.retry = now + RETRY_DELAY;
+    await saveImportedLists(lists);
+    return true;
 }
 
 /******************************************************************************/
@@ -216,7 +257,11 @@ async function saveImportedListData(listid, details) {
 
 // URL will be ruleset id
 
-export async function addImportedLists(toImport) {
+export function addImportedLists(toImport) {
+    return queueListsUpdate(( ) => addLists(toImport));
+}
+
+async function addLists(toImport) {
     const lists = await getImportedLists();
     const beforeCount = lists.length;
     for ( let details of toImport ) {
@@ -256,7 +301,11 @@ export async function addImportedLists(toImport) {
 
 /******************************************************************************/
 
-export async function removeImportedLists(ids) {
+export function removeImportedLists(ids) {
+    return queueListsUpdate(( ) => removeLists(ids));
+}
+
+async function removeLists(ids) {
     const setOfIds = new Set(Array.isArray(ids) ? ids : [ ids ]);
     const beforeLists = await getImportedLists();
     const afterLists = beforeLists.filter(a => setOfIds.has(a.id) === false);
@@ -293,6 +342,15 @@ export function updateImportedLists(force = false) {
         }
         return toUpdate;
     });
+}
+
+// How many enabled lists filter nothing, as they could not be downloaded
+export async function countMissingImportedLists() {
+    const [ lists, compiledIds ] = await Promise.all([
+        getEnabledImportedLists(),
+        getCompiledListIds(),
+    ]);
+    return lists.filter(a => compiledIds.includes(a.id) === false).length;
 }
 
 // The lists among `ids` which were not downloaded since `time`

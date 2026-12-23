@@ -175,6 +175,7 @@ function registerGeneric(context, genericDetails) {
 const SPECIFIC_BUCKET_COUNT = 512;
 const SPECIFIC_BUCKET_PREFIX = 'css.specific.bucket.';
 const SPECIFIC_REGEXES_KEY = 'css.specific.regexes';
+const SPECIFIC_DIGESTS_KEY = 'css.specific.digests';
 const SPECIFIC_STORED_KEY = 'css.specific.stored';
 
 // Written by compiled-filters.js
@@ -230,6 +231,14 @@ function specificBucketsFromRulesets(datasets) {
     return out;
 }
 
+async function digestsFromBuckets(buckets) {
+    return Object.fromEntries(await Promise.all(
+        Object.entries(buckets).map(async ([ key, bucket ]) =>
+            [ key, await ut.digestFromText(JSON.stringify(bucket)) ]
+        )
+    ));
+}
+
 async function storeSpecificCosmetic(rulesetIds, imported) {
     // A storage failure must not prevent the registration of content scripts.
     // Without the token, the data will be stored again next time.
@@ -251,7 +260,8 @@ async function updateSpecificCosmetic(rulesetIds, imported) {
     if ( token !== '' && await sessionRead(SPECIFIC_STORED_KEY) === token ) { return; }
     await sessionRemove(SPECIFIC_STORED_KEY);
 
-    let toStore = {};
+    const storedKeys = new Set(await localKeys());
+    let toKeep = {};
     let datasets = [];
     if ( expectedCount !== 0 ) {
         datasets = await Promise.all(
@@ -259,16 +269,24 @@ async function updateSpecificCosmetic(rulesetIds, imported) {
         );
         datasets = datasets.filter(a => a);
         if ( importedData ) { datasets.push(importedData); }
-        toStore = specificBucketsFromRulesets(datasets);
-        // All at once, so that content scripts never see a partial update
+        toKeep = specificBucketsFromRulesets(datasets);
+        toKeep[SPECIFIC_DIGESTS_KEY] = await digestsFromBuckets(toKeep);
+        // Only what changed, as the whole can be many megabytes
+        const before = await localRead(SPECIFIC_DIGESTS_KEY) ?? {};
+        const after = toKeep[SPECIFIC_DIGESTS_KEY];
+        const toStore = Object.fromEntries(Object.entries(toKeep).filter(([ key ]) =>
+            storedKeys.has(key) === false || after[key] === undefined ||
+            after[key] !== before[key]
+        ));
+        // All at once, so that content scripts never see a partial update, and
+        // that the digests are always those of the stored buckets
         await browser.storage.local.set(toStore);
     }
 
-    const keys = await localKeys() || [];
-    await localRemove(keys.filter(a => {
+    await localRemove(Array.from(storedKeys).filter(a => {
         // TODO: remove after a few versions after 2026.516.1652
         if ( a.startsWith('css.procedural.') ) { return true; }
-        return a.startsWith('css.specific.') && Object.hasOwn(toStore, a) === false;
+        return a.startsWith('css.specific.') && Object.hasOwn(toKeep, a) === false;
     }));
 
     // Try again next time if a ruleset could not be fetched
@@ -287,6 +305,9 @@ async function registerCosmetic(context) {
         if ( count === 0 ) { continue; }
         rulesetIds.push(rulesetDetails.id);
     }
+    // The browser gives them in no particular order: the same rulesets must
+    // give the same data, which is then not stored again
+    rulesetIds.sort();
 
     const imported = await localRead(IMPORTED_CSS_SPECIFIC_KEY);
     const hasImported = Boolean(imported?.data);
