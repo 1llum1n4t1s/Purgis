@@ -1,6 +1,6 @@
 # Block Page
 
-The page shown instead of a blocked document. MV2 (`document-blocked.html`) and MV3 (`strictblock.html`) share one stylesheet. Other parts are in [Components](components.md).
+The page shown instead of a blocked document. MV2 (`document-blocked.html`) and MV3 (`strictblock.html`) share one stylesheet (`blocked-page-common.css`), one markup partial (`src/partials/blocked-page.html`) and `src/js/shared/blocked-page.js`. Other parts are in [Components](components.md).
 
 One centred Lift card holding:
 - a 72px Teal Halo warning badge
