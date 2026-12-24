@@ -19,7 +19,7 @@
     Home: https://github.com/gorhill/uBlock
 */
 
-/* globals PSelectorRoot, applyRemoveAction, cssRuleFromProcedural, runProceduralSelectors */
+/* globals PSelectorRoot, ProceduralStyler, cssRuleFromProcedural */
 
 // Important!
 // Isolate from global scope
@@ -33,6 +33,7 @@ if ( self.ProceduralFiltererAPI !== undefined ) {
 
 const chrome = self.chrome ?? self.browser;
 
+// eslint-disable-next-line no-unused-vars -- 埋め込む procedural-styler.js が使う
 const randomToken = ( ) => {
     const n = Math.random();
     return String.fromCharCode(n * 25 + 97) +
@@ -47,13 +48,15 @@ const randomToken = ( ) => {
 
 /******************************************************************************/
 
-class ProceduralFilterer {
+// @include procedural-styler.js
+
+/******************************************************************************/
+
+class ProceduralFilterer extends ProceduralStyler {
     constructor() {
+        super('display:none!important;');
         this.selectors = [];
-        this.styleTokenMap = new Map();
-        this.styledNodes = new Set();
         this.timer = undefined;
-        this.hideStyle = 'display:none!important;';
     }
 
     async reset() {
@@ -67,10 +70,10 @@ class ProceduralFilterer {
         this.selectors.length = 0;
         const promises = [];
         for ( const [ style, token ] of this.styleTokenMap ) {
-            for ( const elem of this.styledNodes ) {
+            for ( const elem of this.styledNodes.get(token) ?? [] ) {
                 elem.removeAttribute(token);
             }
-            const css = `[${token}]\n{${style}}\n`;
+            const css = this.styleRuleFromToken(token, style);
             promises.push(
                 chrome.runtime.sendMessage({ what: 'removeCSS', css }).catch(( ) => { })
             );
@@ -88,79 +91,17 @@ class ProceduralFilterer {
         }
     }
 
-    // This allows to perform potentially expensive initialization steps
-    // before the filters are ready to be applied.
-    primeProceduralSelector(pselector) {
-        if ( pselector.action === undefined ) {
-            this.styleTokenFromStyle(this.hideStyle);
-        } else if ( pselector.action[0] === 'style' ) {
-            this.styleTokenFromStyle(pselector.action[1]);
-        }
-        return pselector;
-    }
-
     uBOL_commit() {
         if ( this.timer !== undefined ) {
             self.cancelAnimationFrame(this.timer);
             this.timer = undefined;
         }
 
-        // https://github.com/uBlockOrigin/uBlock-issues/issues/341
-        //   Be ready to unhide nodes which no longer matches any of
-        //   the procedural selectors.
-        const toUnstyle = this.styledNodes;
-        this.styledNodes = new Set();
-
-        runProceduralSelectors(this.selectors, (nodes, pselector) => {
-            this.processNodes(nodes, pselector.action);
-        });
-
-        this.unprocessNodes(toUnstyle);
+        this.applyProceduralSelectors(this.selectors);
     }
 
-    styleTokenFromStyle(style) {
-        if ( style === undefined ) { return; }
-        let styleToken = this.styleTokenMap.get(style);
-        if ( styleToken !== undefined ) { return styleToken; }
-        styleToken = randomToken();
-        this.styleTokenMap.set(style, styleToken);
-        self.cssAPI.insert(`[${styleToken}]\n{${style}}\n`);
-        return styleToken;
-    }
-
-    processNodes(nodes, action) {
-        const op = action && action[0] || '';
-        const arg = op !== '' ? action[1] : '';
-        switch ( op ) {
-        case '':
-            /* fall through */
-        case 'style': {
-            const styleToken = this.styleTokenFromStyle(
-                arg === '' ? this.hideStyle : arg
-            );
-            for ( const node of nodes ) {
-                // 同じ値でも書くと変更として扱われ、:watch-attr() が再評価を繰り返す
-                if ( node.hasAttribute(styleToken) === false ) {
-                    node.setAttribute(styleToken, '');
-                }
-                this.styledNodes.add(node);
-            }
-            break;
-        }
-        default:
-            applyRemoveAction(nodes, op, arg);
-            break;
-        }
-    }
-
-    unprocessNodes(nodes) {
-        const tokens = Array.from(this.styleTokenMap.values());
-        for ( const node of nodes ) {
-            if ( this.styledNodes.has(node) ) { continue; }
-            for ( const token of tokens ) {
-                node.removeAttribute(token);
-            }
-        }
+    insertStyleRule(ruleText) {
+        self.cssAPI.insert(ruleText);
     }
 
     onSelectorStateChanged() {

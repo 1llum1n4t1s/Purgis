@@ -19,7 +19,7 @@
     Home: https://github.com/gorhill/uBlock
 */
 
-/* globals hashFromStr */
+/* globals classesFromNode, idFromNode */
 
 /******************************************************************************/
 
@@ -40,8 +40,9 @@ if ( document.documentElement === null ) { return; }
 
 const maxSurveyTimeSlice = 4;
 const maxSurveyNodeSlice = 64;
+// eslint-disable-next-line no-unused-vars -- 埋め込む hashes-from-node.js が使う
 const seenHashes = new Set();
-const pendingHashes = new Set();
+const newHashes = new Set();
 const pendingSelectors = [];
 const stopAllRatio = 0.95; // To be investigated
 
@@ -87,45 +88,7 @@ const pendingNodes = {
 // eslint-disable-next-line no-unused-vars -- 埋め込む hash-from-str.js が使う
 const hashMask = 0xFFFF;
 // @include hash-from-str.js
-
-/******************************************************************************/
-
-// Extract all classes/ids: these will be passed to the cosmetic
-// filtering engine, and in return we will obtain only the relevant
-// CSS selectors.
-
-// https://github.com/gorhill/uBlock/issues/672
-// http://www.w3.org/TR/2014/REC-html5-20141028/infrastructure.html#space-separated-tokens
-// http://jsperf.com/enumerate-classes/6
-
-const uBOL_idFromNode = node => {
-    const raw = node.id;
-    if ( typeof raw !== 'string' || raw.length === 0 ) { return; }
-    const hash = hashFromStr(0x23 /* '#' */, raw.trim());
-    if ( seenHashes.has(hash) ) { return; }
-    seenHashes.add(hash);
-    pendingHashes.add(hash);
-};
-
-// https://github.com/uBlockOrigin/uBlock-issues/discussions/2076
-//   Performance: avoid using Element.classList
-const uBOL_classesFromNode = node => {
-    const s = node.getAttribute('class');
-    if ( typeof s !== 'string' ) { return; }
-    const len = s.length;
-    for ( let beg = 0, end = 0; beg < len; beg += 1 ) {
-        end = s.indexOf(' ', beg);
-        if ( end === beg ) { continue; }
-        if ( end === -1 ) { end = len; }
-        const token = s.slice(beg, end).trimEnd();
-        beg = end;
-        if ( token.length === 0 ) { continue; }
-        const hash = hashFromStr(0x2E /* '.' */, token);
-        if ( seenHashes.has(hash) ) { continue; }
-        seenHashes.add(hash);
-        pendingHashes.add(hash);
-    }
-};
+// @include hashes-from-node.js
 
 /******************************************************************************/
 
@@ -133,7 +96,7 @@ const uBOL_classesFromNode = node => {
 // mirror packLowlyGeneric() in make-rulesets.js.
 
 const processPendingHashes = ( ) => {
-    for ( const hash of pendingHashes ) {
+    for ( const hash of newHashes ) {
         const needle = `\x7F${hash} `;
         for ( const selectorMap of genericSelectorMaps ) {
             const bucket = selectorMap[hash & selectorMap.length - 1];
@@ -163,8 +126,8 @@ const uBOL_processNodes = ( ) => {
         pendingNodes.next(nodes);
         if ( nodes.length === 0 ) { break; }
         for ( const node of nodes ) {
-            uBOL_idFromNode(node);
-            uBOL_classesFromNode(node);
+            idFromNode(node);
+            classesFromNode(node);
         }
         nodes.length = 0;
         if ( performance.now() >= deadline ) { break; }
@@ -180,7 +143,7 @@ const uBOL_processNodes = ( ) => {
     }
     processPendingHashes();
     const styleSheetSelectors = exceptPendingSelectors();
-    pendingHashes.clear();
+    newHashes.clear();
     pendingSelectors.length = 0;
     if ( styleSheetSelectors === '' ) {
         surveyMissCount += 1;
@@ -210,13 +173,13 @@ const uBOL_processChanges = mutations => {
                 pendingNodes.add(added);
             }
         } else if ( mutation.attributeName === 'class' ) {
-            uBOL_classesFromNode(mutation.target);
+            classesFromNode(mutation.target);
         } else {
-            uBOL_idFromNode(mutation.target);
+            idFromNode(mutation.target);
         }
     }
     if ( pendingNodes.hasNodes() === false ) {
-        if ( pendingHashes.size === 0 ) { return; }
+        if ( newHashes.size === 0 ) { return; }
     }
     lastDomChange = Date.now();
     if ( processTimer !== undefined ) { return; }

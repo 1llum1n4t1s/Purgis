@@ -631,8 +631,7 @@ const runProceduralSelectors = (pselectors, onMatch) => {
 
 /******************************************************************************/
 
-// 見た目を変えるだけの操作（既定の非表示と style）は、スタイルの入れ方が版ごとに
-// 違うので扱わない。
+// 見た目を変えるだけの操作（既定の非表示と style）は、procedural-styler.js が扱う。
 
 const applyRemoveAction = (nodes, op, arg) => {
     switch ( op ) {

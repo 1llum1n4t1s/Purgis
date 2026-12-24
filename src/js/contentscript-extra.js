@@ -19,7 +19,7 @@
     Home: https://github.com/gorhill/uBlock
 */
 
-/* globals PSelectorRoot, applyRemoveAction, runProceduralSelectors */
+/* globals PSelectorRoot, ProceduralStyler */
 
 if (
     typeof vAPI === 'object' &&
@@ -33,14 +33,19 @@ if (
 
 /******************************************************************************/
 
-class ProceduralFilterer {
+// eslint-disable-next-line no-unused-vars -- 埋め込む procedural-styler.js が使う
+const randomToken = ( ) => vAPI.randomToken();
+// @include procedural-styler.js
+
+/******************************************************************************/
+
+class ProceduralFilterer extends ProceduralStyler {
     constructor(domFilterer) {
+        // DOMFilterer は、規則の先頭のトークンでここが入れた規則を見分ける
+        super(vAPI.hideStyle, vAPI.randomToken());
         this.domFilterer = domFilterer;
         this.mustApplySelectors = false;
         this.selectors = new Map();
-        this.masterToken = vAPI.randomToken();
-        this.styleTokenMap = new Map();
-        this.styledNodes = new Set();
         if ( vAPI.domWatcher instanceof Object ) {
             vAPI.domWatcher.addListener(this);
         }
@@ -67,84 +72,16 @@ class ProceduralFilterer {
         }
     }
 
-    // This allows to perform potentially expensive initialization steps
-    // before the filters are ready to be applied.
-    primeProceduralSelector(pselector) {
-        if ( pselector.action === undefined ) {
-            this.styleTokenFromStyle(vAPI.hideStyle);
-        } else if ( pselector.action[0] === 'style' ) {
-            this.styleTokenFromStyle(pselector.action[1]);
-        }
-        return pselector;
-    }
-
     commitNow() {
         if ( this.selectors.size === 0 ) { return; }
 
         this.mustApplySelectors = false;
 
-        // https://github.com/uBlockOrigin/uBlock-issues/issues/341
-        //   Be ready to unhide nodes which no longer matches any of
-        //   the procedural selectors.
-        const toUnstyle = this.styledNodes;
-        this.styledNodes = new Set();
-
-        runProceduralSelectors(this.selectors.values(), (nodes, pselector) => {
-            this.processNodes(nodes, pselector.action);
-        });
-
-        this.unprocessNodes(toUnstyle);
+        this.applyProceduralSelectors(this.selectors.values());
     }
 
-    styleTokenFromStyle(style) {
-        if ( style === undefined ) { return; }
-        let styleToken = this.styleTokenMap.get(style);
-        if ( styleToken !== undefined ) { return styleToken; }
-        styleToken = vAPI.randomToken();
-        this.styleTokenMap.set(style, styleToken);
-        this.domFilterer.addCSS(
-            `[${this.masterToken}][${styleToken}]\n{${style}}`,
-            { silent: true, mustInject: true }
-        );
-        return styleToken;
-    }
-
-    processNodes(nodes, action) {
-        const op = action && action[0] || '';
-        const arg = op !== '' ? action[1] : '';
-        switch ( op ) {
-        case '':
-            /* fall through */
-        case 'style': {
-            const styleToken = this.styleTokenFromStyle(
-                arg === '' ? vAPI.hideStyle : arg
-            );
-            for ( const node of nodes ) {
-                // 同じ値でも書くと変更として扱われ、:watch-attr() が再評価を繰り返す
-                if ( node.hasAttribute(this.masterToken) === false ) {
-                    node.setAttribute(this.masterToken, '');
-                }
-                if ( node.hasAttribute(styleToken) === false ) {
-                    node.setAttribute(styleToken, '');
-                }
-                this.styledNodes.add(node);
-            }
-            break;
-        }
-        default:
-            applyRemoveAction(nodes, op, arg);
-            break;
-        }
-    }
-
-    // TODO: Current assumption is one style per hit element. Could be an
-    //       issue if an element has multiple styling and one styling is
-    //       brought back. Possibly too rare to care about this for now.
-    unprocessNodes(nodes) {
-        for ( const node of nodes ) {
-            if ( this.styledNodes.has(node) ) { continue; }
-            node.removeAttribute(this.masterToken);
-        }
+    insertStyleRule(ruleText) {
+        this.domFilterer.addCSS(ruleText, { silent: true, mustInject: true });
     }
 
     createProceduralFilter(o) {

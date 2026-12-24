@@ -19,7 +19,7 @@
     Home: https://github.com/gorhill/uBlock
 */
 
-/* globals hashFromStr */
+/* globals classesFromNode, idFromNode */
 
 /*******************************************************************************
 
@@ -606,7 +606,7 @@ vAPI.DOMFilterer = class {
         const hasProcedural = this.proceduralFilterer instanceof Object;
         const includePrivateSelectors = (bits & 0b01) !== 0;
         const masterToken = hasProcedural
-            ? `[${this.proceduralFilterer.masterToken}]`
+            ? `[${this.proceduralFilterer.commonToken}]`
             : undefined;
         for ( const css of this.stylesheets ) {
             for ( const block of this.explodeCSS(css) ) {
@@ -920,7 +920,7 @@ vAPI.DOMFilterer = class {
 // vAPI.domSurveyor
 
 {
-    const queriedHashes = new Set();
+    const seenHashes = new Set();
     const newHashes = new Set();
     const maxSurveyNodes = 65536;
     const pendingLists = [];
@@ -939,10 +939,11 @@ vAPI.DOMFilterer = class {
     // eslint-disable-next-line no-unused-vars -- 埋め込む hash-from-str.js が使う
     const hashMask = 0xFFFFFF;
     // @include hash-from-str.js
+    // @include hashes-from-node.js
 
     const addHashes = hashes => {
         for ( const hash of hashes ) {
-            queriedHashes.add(hash);
+            seenHashes.add(hash);
         }
     };
 
@@ -979,43 +980,6 @@ vAPI.DOMFilterer = class {
 
     const hasPendingNodes = ( ) => {
         return pendingLists.length !== 0 || newHashes.size !== 0 ;
-    };
-
-    // Extract all classes/ids: these will be passed to the cosmetic
-    // filtering engine, and in return we will obtain only the relevant
-    // CSS selectors.
-
-    // https://github.com/gorhill/uBlock/issues/672
-    // http://www.w3.org/TR/2014/REC-html5-20141028/infrastructure.html#space-separated-tokens
-    // http://jsperf.com/enumerate-classes/6
-
-    const idFromNode = node => {
-        const raw = node.id;
-        if ( typeof raw !== 'string' || raw.length === 0 ) { return; }
-        const hash = hashFromStr(0x23 /* '#' */, raw.trim());
-        if ( queriedHashes.has(hash) ) { return; }
-        queriedHashes.add(hash);
-        newHashes.add(hash);
-    };
-
-    // https://github.com/uBlockOrigin/uBlock-issues/discussions/2076
-    //   Performance: avoid using Element.classList
-    const classesFromNode = node => {
-        const s = node.getAttribute('class');
-        if ( typeof s !== 'string' ) { return; }
-        const len = s.length;
-        for ( let beg = 0, end = 0; beg < len; beg += 1 ) {
-            end = s.indexOf(' ', beg);
-            if ( end === beg ) { continue; }
-            if ( end === -1 ) { end = len; }
-            const token = s.slice(beg, end).trimEnd();
-            beg = end;
-            if ( token.length === 0 ) { continue; }
-            const hash = hashFromStr(0x2E /* '.' */, token);
-            if ( queriedHashes.has(hash) ) { continue; }
-            queriedHashes.add(hash);
-            newHashes.add(hash);
-        }
     };
 
     const getSurveyResults = safeOnly => {
