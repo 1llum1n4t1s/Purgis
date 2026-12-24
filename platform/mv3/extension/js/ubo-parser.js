@@ -462,6 +462,47 @@ export function validateRules(rules) {
 
 /******************************************************************************/
 
+// A bare name is a hostname only when the filter has no option other than the
+// party and the types to match: `promo.jpg$domain=example.com` is about a
+// pattern to find in the URL. This is how the static network filtering engine
+// sees it, see `hasNoOptionUnits()` in static-net-filtering.js.
+
+const patternOptions = new Set([
+    sfp.NODE_TYPE_NET_OPTION_NAME_CSP,
+    sfp.NODE_TYPE_NET_OPTION_NAME_DENYALLOW,
+    sfp.NODE_TYPE_NET_OPTION_NAME_EMPTY,
+    sfp.NODE_TYPE_NET_OPTION_NAME_FROM,
+    sfp.NODE_TYPE_NET_OPTION_NAME_IMPORTANT,
+    sfp.NODE_TYPE_NET_OPTION_NAME_METHOD,
+    sfp.NODE_TYPE_NET_OPTION_NAME_MP4,
+    sfp.NODE_TYPE_NET_OPTION_NAME_PERMISSIONS,
+    sfp.NODE_TYPE_NET_OPTION_NAME_REASON,
+    sfp.NODE_TYPE_NET_OPTION_NAME_REDIRECT,
+    sfp.NODE_TYPE_NET_OPTION_NAME_REMOVEPARAM,
+    sfp.NODE_TYPE_NET_OPTION_NAME_REQUESTHEADER,
+    sfp.NODE_TYPE_NET_OPTION_NAME_RESPONSEHEADER,
+    sfp.NODE_TYPE_NET_OPTION_NAME_TO,
+    sfp.NODE_TYPE_NET_OPTION_NAME_TOP,
+    sfp.NODE_TYPE_NET_OPTION_NAME_URLTRANSFORM,
+]);
+
+const partyOptions = new Set([
+    sfp.NODE_TYPE_NET_OPTION_NAME_1P,
+    sfp.NODE_TYPE_NET_OPTION_NAME_3P,
+]);
+
+function isHostnameFilter(parser) {
+    if ( parser.isHostnamePattern() === false ) { return false; }
+    if ( parser.isLeftHnAnchored() ) { return true; }
+    if ( parser.hasOptions() === false ) { return true; }
+    return parser.getNodeTypes().some(type =>
+        patternOptions.has(type) ||
+        partyOptions.has(type) === false && parser.isNegatedOption(type)
+    ) === false;
+}
+
+/******************************************************************************/
+
 // Priority:
 //   Removeparam: 1-4
 //   Block: 10 (default priority)
@@ -486,9 +527,13 @@ export function parseNetworkFilter(parser, details = {}, out = []) {
     }
 
     let pattern = parser.getNetPattern();
-    if ( parser.isHostnamePattern() ) {
+    if ( isHostnameFilter(parser) ) {
         rule.condition.requestDomains = [ pattern ];
-    } else if ( parser.isPlainPattern() || parser.isGenericPattern() ) {
+    } else if (
+        parser.isHostnamePattern() ||
+        parser.isPlainPattern() ||
+        parser.isGenericPattern()
+    ) {
         if ( parser.isLeftHnAnchored() ) {
             pattern = `||${pattern}`;
         } else if ( parser.isLeftAnchored() ) {
@@ -530,6 +575,7 @@ export function parseNetworkFilter(parser, details = {}, out = []) {
 
     let subpriority = 0;
     let isImportant = false;
+    let isExceptedRedirect = false;
 
     for ( const type of parser.getNodeTypes() ) {
         switch ( type ) {
@@ -683,12 +729,19 @@ export function parseNetworkFilter(parser, details = {}, out = []) {
         case sfp.NODE_TYPE_NET_OPTION_NAME_REASON:
             break;
         case sfp.NODE_TYPE_NET_OPTION_NAME_REDIRECT: {
-            if ( rule.action.type !== 'block' ) { return; }
+            if ( rule.action.type !== (isException ? 'allow' : 'block') ) { return; }
             let value = parser.getNetOptionValue(type);
             const match = /:(\d+)$/.exec(value);
             if ( match ) {
                 subpriority = Math.min(parseInt(match[1], 10) || 0, 8);
                 value = value.slice(0, match.index);
+            }
+            if ( isException ) {
+                // Without a value, all redirections are excepted
+                if ( value !== '' && validRedirectResources.has(value) === false ) { return; }
+                rule.action.type = 'block';
+                isExceptedRedirect = true;
+                break;
             }
             if ( validRedirectResources.has(value) === false ) { return; }
             rule.action.type = 'redirect';
@@ -698,13 +751,15 @@ export function parseNetworkFilter(parser, details = {}, out = []) {
             break;
         }
         case sfp.NODE_TYPE_NET_OPTION_NAME_REMOVEPARAM: {
-            const details = sfp.parseQueryPruneValue(parser.getNetOptionValue(type));
+            const value = parser.getNetOptionValue(type);
+            // `removeparam=|` is the same as `removeparam`
+            const details = sfp.parseQueryPruneValue(value === '|' ? '' : value);
             if ( details.bad ) { return; }
             if ( details.not ) { return; }
             if ( details.re ) { return; }
-            const removeParams = [];
+            let transform = { query: '' };
             if ( details.name ) {
-                removeParams.push(details.name);
+                transform = { queryTransform: { removeParams: [ details.name ] } };
                 if ( rule.condition.urlFilter === undefined ) {
                     if ( rule.condition.regexFilter === undefined ) {
                         rule.condition.urlFilter = `^${details.name}=`;
@@ -712,9 +767,7 @@ export function parseNetworkFilter(parser, details = {}, out = []) {
                 }
             }
             rule.action.type = 'redirect';
-            rule.action.redirect = {
-                transform: { queryTransform: { removeParams } }
-            };
+            rule.action.redirect = { transform };
             defaultResourceTypes.add('main_frame');
             defaultResourceTypes.add('sub_frame');
             defaultResourceTypes.add('xmlhttprequest');
@@ -814,19 +867,17 @@ export function parseNetworkFilter(parser, details = {}, out = []) {
     }
     let priority = 1;
     if ( rule.action.type === 'block' ) {
-        priority = isImportant ? 40 : 10;
+        if ( isExceptedRedirect ) {
+            priority = 21 + subpriority;
+        } else {
+            priority = isImportant ? 40 : 10;
+        }
     } else if ( rule.action.type === 'allow' ) {
         priority = 30;
     } else if ( rule.action.type === 'redirect' ) {
         if ( rule.action.redirect.extensionPath ) {
-            if ( isException ) {
-                rule.action.type = 'block';
-                delete rule.action.redirect;
-                priority = 20;
-            } else {
-                priority = (isImportant ? 41 : 11) + subpriority;
-            }
-        } else if ( rule.action.redirect.transform?.queryTransform?.removeParams ) {
+            priority = (isImportant ? 41 : 11) + subpriority;
+        } else if ( rule.action.redirect.transform ) {
             if ( isException ) {
                 rule.action.type = 'allow';
                 delete rule.action.redirect;
@@ -842,8 +893,18 @@ export function parseNetworkFilter(parser, details = {}, out = []) {
     if ( priority !== 1 ) {
         rule.priority = priority;
     }
+    // For documents, `domain=` becomes a list of request domains, which is added
+    // to the existing one: removing the whole query would then affect all the
+    // pages of these domains.
+    if ( rule.action.redirect?.transform?.query === '' ) {
+        const { condition } = rule;
+        if ( condition.initiatorDomains && condition.requestDomains ) {
+            condition.resourceTypes = condition.resourceTypes?.filter(a => a !== 'main_frame');
+            if ( condition.resourceTypes?.length === 0 ) { return; }
+        }
+    }
     out.push(rule);
-    if ( rule.action.redirect?.transform?.queryTransform?.removeParams ) {
+    if ( rule.action.redirect?.transform ) {
         expandRemoveparamsRule(rule, out);
     }
     return out;
