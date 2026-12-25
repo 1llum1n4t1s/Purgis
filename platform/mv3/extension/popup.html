@@ -21,32 +21,36 @@
     <div id="hostname" class="p-site"><span></span><span>&nbsp;</span></div>
     <button id="gotoDashboard" class="p-iconbtn globalTools" type="button" data-i18n-title="popupTipDashboard" aria-label="popupTipDashboard"><span class="fa-icon">cogs</span></button>
 </header>
+<!-- @include popup-tabs.html -->
 
 <main>
-    <section class="p-power">
-        <button id="powerSwitch" class="p-power-btn" type="button" aria-pressed="true" aria-label="popupPowerToggle"><span class="fa-icon">power-off</span></button>
-        <p id="powerStatus" class="p-power-status" aria-live="polite"></p>
-        <p id="blockedCount" class="p-power-count" hidden><span data-i18n="popupBlockedOnThisPage_v2">_</span><span class="p-power-count-value"></span></p>
-    </section>
+    <div id="panelSite" class="p-tabpanel" role="tabpanel" aria-labelledby="tabSite">
+        <section class="p-power">
+            <button id="powerSwitch" class="p-power-btn" type="button" aria-pressed="true" aria-label="popupPowerToggle"><span class="fa-icon">power-off</span></button>
+            <p id="powerStatus" class="p-power-status" aria-live="polite"></p>
+            <p id="blockedCount" class="p-power-count" hidden><span data-i18n="popupBlockedOnThisPage_v2">_</span><span class="p-power-count-value"></span></p>
+        </section>
 
-    <section class="p-panel p-strength needData">
-        <h2 class="p-panel-title" data-i18n="popupFilteringModeLabel">_</h2>
-        <div class="p-segmented" role="radiogroup" aria-label="popupFilteringModeLabel">
-            <button type="button" role="radio" data-level="1" aria-checked="false"><span data-i18n="filteringMode1Name">_</span></button>
-            <button type="button" role="radio" data-level="2" aria-checked="false"><span data-i18n="filteringMode2Name">_</span><span class="fa-icon" aria-hidden="true">lock</span></button>
-        </div>
-        <p id="modeHint" class="p-hint" aria-live="polite"></p>
-        <p id="modeNote" class="p-hint p-hint-warn" role="status" hidden><span class="fa-icon" aria-hidden="true">lock</span><span id="modeNoteText"></span></p>
-        <p id="modeFailNote" class="p-hint p-hint-warn" role="status" data-i18n="settingApplyFailed" hidden></p>
-    </section>
+        <section class="p-panel p-strength needData">
+            <h2 class="p-panel-title" data-i18n="popupFilteringModeLabel">_</h2>
+            <div class="p-segmented" role="radiogroup" aria-label="popupFilteringModeLabel">
+                <button type="button" role="radio" data-level="1" aria-checked="false"><span data-i18n="filteringMode1Name">_</span></button>
+                <button type="button" role="radio" data-level="2" aria-checked="false"><span data-i18n="filteringMode2Name">_</span><span class="fa-icon" aria-hidden="true">lock</span></button>
+            </div>
+            <p id="modeHint" class="p-hint" aria-live="polite"></p>
+            <p id="modeNote" class="p-hint p-hint-warn" role="status" hidden><span class="fa-icon" aria-hidden="true">lock</span><span id="modeNoteText"></span></p>
+            <p id="modeFailNote" class="p-hint p-hint-warn" role="status" data-i18n="settingApplyFailed" hidden></p>
+        </section>
 
-    <nav class="p-tools localTools needHTTP">
-        <button id="gotoPicker" class="p-tool tool enabled" type="button" data-i18n-title="pickerTipEnter"><span class="fa-icon">eye-dropper</span><span data-i18n="popupToolPicker">_</span></button>
-        <button id="gotoZapper" class="p-tool tool enabled" type="button" data-i18n-title="zapperTipEnter"><span class="fa-icon">bolt</span><span data-i18n="popupToolZapper">_</span></button>
-        <button id="gotoUnpicker" class="p-tool tool" type="button" data-i18n-title="unpickerTipEnter"><span class="fa-icon">eye-open</span><span data-i18n="popupToolUnpicker">_</span></button>
-        <button id="gotoReport" class="p-tool tool enabled" type="button" data-i18n-title="popupTipReport"><span class="fa-icon">comment-alt</span><span data-i18n="popupToolReport">_</span></button>
-        <button id="gotoMatchedRules" class="p-tool tool" type="button"><span class="fa-icon">list-alt</span><span data-i18n="popupToolMatchedRules">_</span></button>
-    </nav>
+        <nav class="p-tools localTools needHTTP">
+            <button id="gotoPicker" class="p-tool tool enabled" type="button" data-i18n-title="pickerTipEnter"><span class="fa-icon">eye-dropper</span><span data-i18n="popupToolPicker">_</span></button>
+            <button id="gotoZapper" class="p-tool tool enabled" type="button" data-i18n-title="zapperTipEnter"><span class="fa-icon">bolt</span><span data-i18n="popupToolZapper">_</span></button>
+            <button id="gotoUnpicker" class="p-tool tool" type="button" data-i18n-title="unpickerTipEnter"><span class="fa-icon">eye-open</span><span data-i18n="popupToolUnpicker">_</span></button>
+            <button id="gotoReport" class="p-tool tool enabled" type="button" data-i18n-title="popupTipReport"><span class="fa-icon">comment-alt</span><span data-i18n="popupToolReport">_</span></button>
+            <button id="gotoMatchedRules" class="p-tool tool" type="button"><span class="fa-icon">list-alt</span><span data-i18n="popupToolMatchedRules">_</span></button>
+        </nav>
+    </div>
+    <!-- @include popup-panels.html -->
 </main>
 
 <aside>

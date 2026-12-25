@@ -500,6 +500,17 @@ onBroadcast(msg => {
         }
     }
 
+    // Filter lists to switch on or off, the others stay as they are
+    if ( Array.isArray(details.states) ) {
+        for ( const [ assetKey, state ] of details.states ) {
+            if ( state ) {
+                selectedListKeySet.add(assetKey);
+            } else {
+                selectedListKeySet.delete(assetKey);
+            }
+        }
+    }
+
     // Imported filter lists to remove
     if ( Array.isArray(details.toRemove) ) {
         for ( let i = 0, n = details.toRemove.length; i < n; i++ ) {
@@ -563,6 +574,24 @@ onBroadcast(msg => {
 
 /******************************************************************************/
 
+// Switch one list on or off. The filters are loaded again once for all the
+// switches made while they are being loaded.
+{
+    let pendingReload;
+
+    µb.setFilterListState = async function(assetKey, state) {
+        this.applyFilterListSelection({ states: [ [ assetKey, state ] ] });
+        pendingReload ??= (async ( ) => {
+            await this.loadFilterLists.pendingPromise;
+            pendingReload = undefined;
+            await this.loadFilterLists();
+        })();
+        await pendingReload;
+    };
+}
+
+/******************************************************************************/
+
 µb.listKeysFromCustomFilterLists = function(raw) {
     const urls = typeof raw === 'string'
         ? raw.trim().split(/[\n\r]+/)
@@ -586,7 +615,10 @@ onBroadcast(msg => {
     //   Be sure to end with an empty line.
     content = content.trim();
     this.removeCompiledFilterList(this.userFiltersPath);
-    return io.put(this.userFiltersPath, content);
+    return io.put(this.userFiltersPath, content).then(result => {
+        broadcast({ what: 'userFiltersSaved' });
+        return result;
+    });
 };
 
 µb.loadUserFilters = function() {

@@ -1419,10 +1419,6 @@
     "message": "Tento web odpovídá blokovacímu filtru.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "Technické podrobnosti",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "Domovská stránka tohoto seznamu",
     "description": "Purgis dashboard"

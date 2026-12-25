@@ -25,6 +25,7 @@ import { dom, qs$ } from './dom.js';
 import { downloadText, openFilePicker, readFileAsText } from './shared/file-io.js';
 import { TrustedSiteParser } from './trusted-sites.js';
 import { i18n$ } from './i18n.js';
+import { onBroadcast } from './broadcast.js';
 import { renderEntryRows } from './shared/entry-list.js';
 
 /******************************************************************************/
@@ -463,5 +464,22 @@ dom.on('#whitelistAddInput', 'input', ( ) => {
 });
 
 renderWhitelist(true);
+
+// Changed by another device: what is being edited is kept, on top of the change
+onBroadcast(async msg => {
+    if ( msg.what !== 'settingsSynced' ) { return; }
+    const linesOf = text => new Set(text.split('\n').map(a => a.trim()));
+    const before = linesOf(cachedWhitelist);
+    const edited = linesOf(getEditorText());
+    await renderWhitelist();
+    const isAdded = a => edited.has(a) && before.has(a) === false;
+    const isRemoved = a => edited.has(a) === false && before.has(a);
+    const saved = cachedWhitelist.split('\n');
+    const merged = saved.filter(a => isRemoved(a.trim()) === false).concat(
+        Array.from(edited).filter(a => isAdded(a) && saved.includes(a) === false)
+    );
+    if ( merged.join('\n') === saved.join('\n') ) { return; }
+    setEditorText(merged.join('\n'));
+});
 
 /******************************************************************************/

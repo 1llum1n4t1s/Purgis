@@ -1415,10 +1415,6 @@
     "message": "Tämä sivusto vastaa estosuodatinta.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "Tekniset tiedot",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "Tämän listan kotisivu",
     "description": "Purgis dashboard"

@@ -50,10 +50,10 @@ import {
 
 import {
     addImportedLists,
-    countMissingImportedLists,
     getEnabledImportedLists,
     getFailedImportedLists,
     getImportedLists,
+    getMissingImportedLists,
     removeImportedLists,
     rescheduleImportedListsUpdate,
     updateImportedLists,
@@ -142,6 +142,7 @@ import { dnr } from './ext-compat.js';
 import { getListOverlaps } from './list-overlaps.js';
 import { setNotificationPromptDisabled } from './prevent-notification-prompt.js';
 import { setPopupBlockMode } from './prevent-popup.js';
+import { startSettingsSync } from './sync-settings.js';
 import { supportsOffscreenDocument } from './ext-offscreen.js';
 import { toggleToolbarIcon } from './action.js';
 
@@ -301,7 +302,7 @@ async function applyRulesets(rulesets) {
     }
     // Nothing is ever downloaded where the lists can't be compiled
     const missing = supportsOffscreenDocument === true
-        ? await countMissingImportedLists()
+        ? (await getMissingImportedLists()).length
         : 0;
     if ( missing ) {
         response.missing = missing;
@@ -309,7 +310,113 @@ async function applyRulesets(rulesets) {
     return response;
 }
 
-setRulesetsApplier(applyRulesets);
+/******************************************************************************/
+
+// The dashboard and the popup send the lists which were switched, restoring a
+// backup all the lists to enable. One change is applied at a time, or the last one to finish would
+// undo the others.
+let rulesetsQueue = Promise.resolve();
+
+function queueRulesetsChange(change) {
+    const result = rulesetsQueue.then(change);
+    rulesetsQueue = result.catch(( ) => { });
+    return result;
+}
+
+// The administrator's changes are applied on top of what is on at that time
+setRulesetsApplier(( ) => queueRulesetsChange(( ) =>
+    applyRulesets(rulesetConfig.enabledRulesets)
+));
+
+// `states`: an array of [ id, state ]. To be called from the queue only.
+async function applyRulesetStates(states) {
+    const idsWith = async changes => {
+        const ids = new Set(await getEnabledRulesets());
+        for ( const [ id, state ] of changes ) {
+            if ( state ) {
+                ids.add(id);
+            } else {
+                ids.delete(id);
+            }
+        }
+        return Array.from(ids);
+    };
+    let response = await applyRulesets(await idsWith(states));
+    if ( response.error === undefined || states.length < 2 ) { return response; }
+    // The browser refuses all the changes of a call when one of them is over
+    // its limits: apply those left one by one, first those which make room
+    const enabled = new Set(await getEnabledRulesets());
+    const left = states.filter(([ id, state ]) => enabled.has(id) !== state)
+        .sort((a, b) => a[1] - b[1]);
+    if ( left.length === 0 ) { return response; }
+    const errors = [];
+    for ( const change of left ) {
+        response = await applyRulesets(await idsWith([ change ]));
+        if ( response.error ) { errors.push(response.error); }
+    }
+    if ( errors.length !== 0 ) {
+        response.error = Array.from(new Set(errors)).join('\n');
+    }
+    return response;
+}
+
+// The switches made while another change is applied are applied together
+const pendingRulesetStates = new Map();
+let pendingRulesetStatesChange;
+
+function setRulesetState(id, state) {
+    pendingRulesetStates.set(id, state);
+    pendingRulesetStatesChange ??= queueRulesetsChange(async ( ) => {
+        const states = Array.from(pendingRulesetStates);
+        pendingRulesetStates.clear();
+        pendingRulesetStatesChange = undefined;
+        const { error } = await applyRulesetStates(states);
+        const [ on, failed ] = await Promise.all([
+            getEnabledRulesets(),
+            supportsOffscreenDocument === true ? getMissingImportedLists() : [],
+        ]);
+        return { on, failed, error: error !== undefined };
+    });
+    return pendingRulesetStatesChange;
+}
+
+// Lists which only matter to the developers of the extension
+const developerRulesets = new Set([ 'ubol-tests' ]);
+
+async function getPopupLists() {
+    const [
+        rulesetDetails,
+        enabledRulesets,
+        adminRulesets,
+    ] = await Promise.all([
+        getRulesetDetails(),
+        getEnabledRulesets(),
+        getAdminRulesets(),
+    ]);
+    const lists = [];
+    for ( const ruleset of rulesetDetails.values() ) {
+        const { id, group } = ruleset;
+        const on = enabledRulesets.includes(id);
+        if ( developerRulesets.has(id) && on === false ) {
+            if ( rulesetConfig.developerMode !== true ) { continue; }
+        }
+        lists.push({
+            key: id,
+            name: ruleset.name || id,
+            on,
+            // As on the filter lists page of the dashboard
+            group: group === 'multipurpose' ? 'misc' : group,
+            descKey: ruleset.descKey,
+            lang: ruleset.lang,
+            langKey: ruleset.langKey,
+            preferred: ruleset.preferred,
+            downloadable: ruleset.downloadable,
+            locked: adminRulesets.includes(`+${id}`) || adminRulesets.includes(`-${id}`),
+            counted: group !== 'imported' && ruleset.downloadable !== true,
+        });
+    }
+    return { lists, max: dnr.MAX_NUMBER_OF_ENABLED_STATIC_RULESETS };
+}
 
 /******************************************************************************/
 
@@ -338,7 +445,7 @@ async function refreshImportedLists(force = false) {
     const response = {
         failed,
         dropped: userRules.dropped ?? 0,
-        missing: await countMissingImportedLists(),
+        missing: (await getMissingImportedLists()).length,
     };
     if ( errors.length !== 0 ) {
         response.error = errors.join('\n');
@@ -518,13 +625,27 @@ async function onMessage(request, sender) {
 
     switch ( request.what ) {
 
-    case 'applyRulesets': {
-        const response = await applyRulesets(request.enabledRulesets);
-        if ( request.toRemove ) {
-            await removeImportedLists(request.toRemove);
-        }
-        return response;
+    case 'applyRulesets':
+        return queueRulesetsChange(( ) => applyRulesets(request.enabledRulesets));
+
+    case 'changeRulesets': {
+        return queueRulesetsChange(async ( ) => {
+            const response = await applyRulesetStates(request.states);
+            if ( request.toRemove ) {
+                await removeImportedLists(request.toRemove);
+            }
+            return response;
+        });
     }
+
+    case 'setRulesetState':
+        return setRulesetState(request.id, request.state === true);
+
+    case 'getPopupLists':
+        return getPopupLists();
+
+    case 'getDisabledFeatures':
+        return adminReadEx('disabledFeatures');
 
     case 'getDefaultConfig': {
         const rulesets = await getDefaultRulesetsFromEnv();
@@ -840,9 +961,9 @@ async function onMessage(request, sender) {
     case 'importFilterList': {
         const modified = await addImportedLists([ request.url ]);
         if ( modified !== true ) { break; }
-        const rulesets = await getEnabledRulesets();
-        rulesets.push(request.url);
-        return applyRulesets(rulesets);
+        return queueRulesetsChange(( ) =>
+            applyRulesetStates([ [ request.url, true ] ])
+        );
     }
 
     case 'getImportedLists': {
@@ -1097,6 +1218,11 @@ if ( runtime.onUserScriptMessage ) {
     }
     runtime.onUserScriptMessage.addListener(answerMessage);
 }
+
+startSettingsSync(
+    request => onMessage(request),
+    isFullyInitialized.then(( ) => process.wakeupRun === false)
+);
 
 browser.permissions.onRemoved.addListener((...args) => {
     isFullyInitialized.then(( ) => {

@@ -1415,10 +1415,6 @@
     "message": "এই সাইটটি একটি অবরোধ ফিল্টারের সাথে মিলে গেছে।",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "প্রযুক্তিগত বিবরণ",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "এই তালিকার হোম পেজ",
     "description": "Purgis dashboard"

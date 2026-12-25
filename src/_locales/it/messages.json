@@ -1419,10 +1419,6 @@
     "message": "Questo sito corrisponde a un filtro di blocco.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "Dettagli tecnici",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "Pagina iniziale di questa lista",
     "description": "Purgis dashboard"

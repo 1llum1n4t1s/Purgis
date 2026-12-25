@@ -339,7 +339,7 @@ import µb from './background.js';
     );
 
     if ( changed ) {
-        this.savePermanentFirewallRules();
+        this.savePermanentURLFilteringRules();
     }
 };
 

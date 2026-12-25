@@ -16,7 +16,7 @@ body.nodata .needData {
 /* 管理者が無効にした機能。モードを変える操作だけを隠し、今の状態（状態の文・ブロック数・
    モードの説明）は見えるままにする。 */
 body[data-forbid~="filteringMode"] .p-power-btn,
-body[data-forbid~="filteringMode"] .p-segmented,
+body[data-forbid~="filteringMode"] #panelSite .p-segmented,
 body[data-forbid~="filteringMode"] #modeNote,
 body[data-forbid~="zapper"] #gotoZapper,
 body[data-forbid~="picker"] #gotoPicker,

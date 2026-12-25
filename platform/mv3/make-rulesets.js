@@ -30,6 +30,10 @@ import {
     mergeRules,
 } from './js/static-dnr-filtering.js';
 import {
+    documentRegexFromCondition,
+    regexFromUrlFilter,
+} from './js/strictblock-rules.js';
+import {
     expandRemoveparamsRule,
     minimizeRuleset,
 } from './js/ubo-parser.js';
@@ -211,50 +215,6 @@ log(`Secret: ${secret}`, false);
 
 /******************************************************************************/
 
-const restrSeparator = '[^%.0-9a-z_-]';
-
-const rePatternFromUrlFilter = s => {
-    let anchor = 0b000;
-    if ( s.startsWith('||') ) {
-        anchor = 0b100;
-        s = s.slice(2);
-    } else if ( s.startsWith('|') ) {
-        anchor = 0b010;
-        s = s.slice(1);
-    }
-    if ( s.endsWith('|') ) {
-        anchor |= 0b001;
-        s = s.slice(0, -1);
-    }
-    let reStr = s.replace(rePatternFromUrlFilter.rePlainChars, '\\$&')
-                 .replace(rePatternFromUrlFilter.reSeparators, restrSeparator)
-                 .replace(rePatternFromUrlFilter.reDanglingAsterisks, '')
-                 .replace(rePatternFromUrlFilter.reAsterisks, '.*?');
-    if ( anchor & 0b100 ) {
-        reStr = (
-            reStr.startsWith('\\.') ?
-                rePatternFromUrlFilter.restrHostnameAnchor2 :
-                rePatternFromUrlFilter.restrHostnameAnchor1
-        ) + reStr;
-    } else if ( anchor & 0b010 ) {
-        reStr = '^' + reStr;
-    }
-    if ( anchor & 0b001 ) {
-        reStr += '$';
-    } else if ( reStr.endsWith(restrSeparator) ) {
-        reStr += '?';
-    }
-    return (new RegExp(reStr)).source;
-};
-rePatternFromUrlFilter.rePlainChars = /[.+?${}()|[\]\\]/g;
-rePatternFromUrlFilter.reSeparators = /\^/g;
-rePatternFromUrlFilter.reDanglingAsterisks = /^\*+|\*+$/g;
-rePatternFromUrlFilter.reAsterisks = /\*+/g;
-rePatternFromUrlFilter.restrHostnameAnchor1 = '^[^:]+://([^:/]+\\.)?';
-rePatternFromUrlFilter.restrHostnameAnchor2 = '^[^:]+://([^:/]+)?';
-
-/******************************************************************************/
-
 async function fetchListFromCache(assetDetails) {
     const fname = assetDetails.id;
     logProgress(`Reading locally cached ${platform}/${fname}`);
@@ -422,24 +382,7 @@ function toJSONRuleset(ruleset) {
 
 function toStrictBlockRule(rule, out) {
     const { condition } = rule;
-    let regexFilter;
-    if ( condition.urlFilter ) {
-        regexFilter = rePatternFromUrlFilter(condition.urlFilter);
-    } else if ( condition.regexFilter ) {
-        regexFilter = condition.regexFilter;
-    } else {
-        regexFilter = '^https?://.*';
-    }
-    if ( regexFilter.startsWith('^') === false ) {
-        regexFilter = `^.*${regexFilter}`;
-    }
-    if (
-        regexFilter.endsWith('$') === false &&
-        regexFilter.endsWith('.*') === false &&
-        regexFilter.endsWith('.+') === false
-    ) {
-        regexFilter = `${regexFilter}.*`;
-    }
+    const regexFilter = documentRegexFromCondition(condition);
     const strictBlockRule = out.get(regexFilter) || {
         action: {
             type: 'redirect',
@@ -453,6 +396,12 @@ function toStrictBlockRule(rule, out) {
         },
         priority: 29,
     };
+    // For the strict-blocked page, not part of the rule given to the browser
+    if ( condition.urlFilter ) {
+        strictBlockRule.filter = condition.urlFilter;
+    } else if ( condition.regexFilter ) {
+        strictBlockRule.filter = `/${condition.regexFilter}/`;
+    }
     if ( condition.requestDomains ) {
         strictBlockRule.condition.requestDomains ??= [];
         strictBlockRule.condition.requestDomains = Array.from(
@@ -617,7 +566,7 @@ async function processDnrRules(assetDetails, network, dnrRules) {
         const { urlFilter, regexFilter, requestDomains } = condition;
         let re;
         if ( urlFilter !== undefined ) {
-            re = rePatternFromUrlFilter(urlFilter);
+            re = regexFromUrlFilter(urlFilter);
         } else if ( regexFilter !== undefined ) {
             re = regexFilter;
         } else {
@@ -935,7 +884,7 @@ async function processPopupRules(assetDetails, popupRules) {
             }
             let re;
             if ( urlFilter ) {
-                re = rePatternFromUrlFilter(urlFilter);
+                re = regexFromUrlFilter(urlFilter);
             } else if ( regexFilter ) {
                 re = regexFilter;
             }

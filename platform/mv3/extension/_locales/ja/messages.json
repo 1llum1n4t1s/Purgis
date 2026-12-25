@@ -295,14 +295,6 @@
     "message": "サイトを追加（例: example.com）",
     "description": "Purgis dashboard"
   },
-  "settingApplyFailed": {
-    "message": "変更を反映できませんでした。もう一度お試しください。",
-    "description": "Shown in the dashboard when a setting or the custom filters could not be applied"
-  },
-  "filtersSavedNotApplied": {
-    "message": "保存しましたが、一部のルールを適用できませんでした。",
-    "description": "Shown in the dashboard when the custom filters were saved, but the browser refused some of the rules"
-  },
   "resetFailed": {
     "message": "初期設定に戻す途中でエラーが起き、一部の設定が戻っていない可能性があります。もう一度お試しください。",
     "description": "Shown under the backup card when resetting to the default settings failed"

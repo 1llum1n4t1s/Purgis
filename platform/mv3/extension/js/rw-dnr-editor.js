@@ -28,6 +28,7 @@ import {
 } from './ext.js';
 import { dom, qs$ } from './dom.js';
 import { i18n, i18n$ } from './i18n.js';
+import { keepFocus, mergeEdits } from './merge-edits.js';
 import { DNREditor } from './dnr-editor.js';
 import { parseFilters } from './ubo-parser.js';
 import { textFromRules } from './dnr-parser.js';
@@ -51,11 +52,31 @@ export class ReadWriteDNREditor extends DNREditor {
         });
         browser.storage.onChanged.addListener((changes, area) => {
             if ( area !== 'local' ) { return; }
+            if ( changes.userDnrRules && editor.editor === this ) {
+                this.onRulesSaved(editor, changes.userDnrRules.newValue);
+            }
             const { userDnrRuleCount } = changes;
             if ( userDnrRuleCount instanceof Object === false ) { return; }
             const { newValue } = changes.userDnrRuleCount;
             this.updateSummaryPanel(editor, { userDnrRuleCount: newValue });
         });
+    }
+
+    // Saved here or elsewhere: what is being edited is kept
+    onRulesSaved(editor, rules) {
+        const saved = editor.normalizeEditorText(rules);
+        const base = editor.lastSavedText;
+        if ( saved === base ) { return; }
+        const edited = editor.editorTextChanged();
+        editor.lastSavedText = saved;
+        if ( edited ) {
+            const text = editor.view.state.doc.toString();
+            const changes = mergeEdits(base, text, saved, true);
+            editor.view.dispatch({ changes });
+        } else {
+            keepFocus(( ) => { editor.setEditorText(saved); });
+        }
+        editor.updateView();
     }
 
     off(editor) {
@@ -284,13 +305,23 @@ export class ReadWriteDNREditor extends DNREditor {
 
     async saveEditorText(editor) {
         const text = editor.getEditorText().trim();
+        // What is typed from now on is still to be saved
+        const before = editor.lastSavedText;
+        editor.lastSavedText = editor.normalizeEditorText(text);
         // The registered rules no longer match, until they are updated
         await localRemove('userDnrRuleDroppedCount');
-        await (text.length !== 0
-            ? localWrite('userDnrRules', text)
-            : localRemove('userDnrRules')
-        );
-        const response = await sendMessage({ what: 'updateUserDnrRules' })
+        try {
+            await (text.length !== 0
+                ? localWrite('userDnrRules', text)
+                : localRemove('userDnrRules')
+            );
+        } catch (e) {
+            if ( editor.editor === this ) { editor.lastSavedText = before; }
+            throw e;
+        }
+        const response = await sendMessage({ what: 'updateUserDnrRules' });
+        // Another editor was selected in the meantime
+        if ( editor.editor !== this ) { return; }
         if ( response instanceof Object ) {
             this.updateFeedbackPanel(editor, response);
         }

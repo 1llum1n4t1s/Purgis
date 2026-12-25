@@ -22,6 +22,7 @@
 import { dom, qs$ } from './dom.js';
 import { i18n, i18n$ } from './i18n.js';
 import {
+    renderBlockFilters,
     renderBlockReason,
     renderBlockedURL,
     renderRedirectNotice,
@@ -142,11 +143,10 @@ dom.on('#proceed', 'click', ( ) => {
 });
 
 lookupFilterLists().then((lists = []) => {
-    // フィルターの書式は「技術的な詳細」に畳み、理由は人の言葉の1文で先に見せる。
-    const why = qs$('template.why').content.cloneNode(true);
-    i18n.render(why);
-    dom.text(qs$(why, '.why'), details.fs);
-    qs$('#why').append(why);
+    renderBlockFilters({
+        label: i18n$('docblockedPrompt2'),
+        filters: [ { text: details.fs } ],
+    });
     renderBlockReason({
         listNames: lists.map(list => i18n.patchUnicodeFlags(list.title)),
         listSentence: i18n$('blockedReasonList'),

@@ -41,6 +41,8 @@ const obsoleteTemplateString = i18n$('3pExternalListObsolete');
 const recentlyUpdated = 1 * 60 * 60 * 1000; // 1 hour
 
 let listsetDetails = {};
+// The lists as they were when last drawn
+let listsBefore = {};
 
 // The clock button forces an update of the list: its name is the sentence that
 // says when the list was last updated.
@@ -103,9 +105,15 @@ const renderFilterLists = ( ) => {
         const listEntryPrevious =
             qs$(`${keySelector(groupkey)} ${keySelector(listkey)}`);
         if ( listEntryPrevious !== null ) {
-            if ( dom.cl.has(listEntryPrevious, 'checked') ) {
-                dom.cl.add(listEntry, 'checked');
-            }
+            // Keep a change of the user which was not applied yet. Otherwise
+            // show the list as it is now: it may have been switched elsewhere,
+            // as in the popup.
+            const checked = dom.cl.has(listEntryPrevious, 'checked');
+            const before = listsBefore[listkey];
+            const changed = before !== undefined && checked !== (before.off !== true);
+            dom.cl.toggle(listEntry, 'checked',
+                changed ? checked : listDetails.off !== true
+            );
             if ( dom.cl.has(listEntryPrevious, 'stickied') ) {
                 dom.cl.add(listEntry, 'stickied');
             }
@@ -217,6 +225,7 @@ const renderFilterLists = ( ) => {
 
     const onListsReceived = response => {
         // Store in global variable
+        listsBefore = listsetDetails.available ?? {};
         listsetDetails = response;
         hashFromListsetDetails();
 
@@ -635,8 +644,9 @@ const selectFilterLists = async ( ) => {
     });
     listsetDetails.ignoreGenericCosmeticFilters = checked;
 
-    // Filter lists to remove/select
-    const toSelect = [];
+    // Filter lists to remove/switch. Only what was changed here is sent, as
+    // lists may be switched elsewhere at the same time, as in the popup.
+    const states = [];
     const toRemove = [];
     for ( const liEntry of qsa$('#lists .listEntry[data-role="leaf"]') ) {
         const listkey = liEntry.dataset.key;
@@ -649,19 +659,18 @@ const selectFilterLists = async ( ) => {
             listDetails.off = true;
             continue;
         }
-        if ( dom.cl.has(liEntry, 'checked') ) {
-            toSelect.push(listkey);
-            listDetails.off = false;
-        } else {
-            listDetails.off = true;
+        const on = dom.cl.has(liEntry, 'checked');
+        if ( on !== (listDetails.off !== true) ) {
+            states.push([ listkey, on ]);
         }
+        listDetails.off = on === false;
     }
 
     hashFromListsetDetails();
 
     await vAPI.messaging.send('dashboard', {
         what: 'applyFilterListSelection',
-        toSelect,
+        states,
         toImport,
         toRemove,
     });

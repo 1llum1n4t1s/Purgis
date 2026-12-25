@@ -1419,10 +1419,6 @@
     "message": "Dette websted matcher et blokeringsfilter.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "Tekniske detaljer",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "Denne listes hjemmeside",
     "description": "Purgis dashboard"

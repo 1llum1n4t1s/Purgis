@@ -24,63 +24,67 @@
                 <div id="hostname" class="p-site"><span></span><span>&nbsp;</span></div>
                 <a href="dashboard.html" class="p-iconbtn" target="uBODashboard" data-i18n-title="popupTipDashboard" aria-label="popupTipDashboard"><span class="fa-icon">cogs</span></a>
             </header>
-            <div id="stickyTools" class="p-power">
-                <button id="switch" class="p-power-btn" type="button" aria-label="popupPowerToggle" aria-pressed="true" title><span class="fa-icon">power-off</span></button>
-            </div>
-            <p id="powerStatus" class="p-power-status" aria-live="polite"></p>
-            <p id="blockedCount" class="p-power-count" hidden><span data-i18n="popupBlockedOnThisPage_v2">_</span><span class="p-power-count-value"></span></p>
+            <!-- @include popup-tabs.html -->
         </div>
         <main>
-            <div id="reloadNotice" class="p-notice" role="status">
-                <span data-i18n="popupReloadNeeded"></span>
-                <button id="refresh" data-reload class="p-btn" type="button"><span class="fa-icon">refresh</span><span data-i18n="loggerReloadTip"></span></button>
-            </div>
-            <div id="saveNotice" class="p-notice" role="status">
-                <span data-i18n="popupUnsavedChanges"></span>
-                <span class="p-notice-actions">
-                    <button id="saveRules" class="p-btn" type="button" data-i18n-title="popupTipSaveRules"><span class="fa-icon">lock</span><span data-i18n="rulesEditSave"></span></button>
-                    <button id="revertRules" class="p-btn" type="button" data-i18n-title="popupTipRevertRules"><span class="fa-icon">eraser</span><span data-i18n="genericRevert"></span></button>
-                </span>
-            </div>
-            <div id="unprocessedRequestWarning" role="alert">
-                <span data-i18n="unprocessedRequestTooltip"></span>
-                <span class="p-notice-actions">
-                    <button data-reload class="p-btn" type="button"><span class="fa-icon">refresh</span><span data-i18n="loggerReloadTip"></span></button>
-                    <button class="dismiss p-iconbtn" type="button" aria-label="popupDismissWarning"><svg viewBox="0 0 20 20"><path d="M3,3 17,17M3,17 17,3" /></svg></button>
-                </span>
-            </div>
-            <nav id="basicTools" class="p-tools">
-                <button id="gotoPick" class="p-tool tool enabled needPick" type="button" data-i18n-title="popupTipPicker"><span class="fa-icon">eye-dropper</span><span data-i18n="popupToolPicker">_</span></button>
-                <button id="gotoZap" class="p-tool tool enabled needPick" type="button" data-i18n-title="popupTipZapper"><span class="fa-icon">bolt</span><span data-i18n="popupToolZapper">_</span></button>
-                <button id="gotoReport" class="p-tool tool enabled needPick" type="button" data-i18n-title="popupTipReport"><span class="fa-icon">comment-alt</span><span data-i18n="popupToolReport">_</span></button>
-                <a href="logger-ui.html#_" class="p-tool tool enabled" target="uBOLogger" data-i18n-title="popupTipLog"><span class="fa-icon">list-alt</span><span data-i18n="popupToolLogger">_</span></a>
-            </nav>
-            <details id="siteSettings" class="p-disclosure">
-                <summary><span data-i18n="popupSiteSwitchesTitle">_</span><span class="fa-icon" aria-hidden="true">angle-up</span></summary>
-                <div class="p-switch-group" role="group" aria-labelledby="switchGroupDefault">
-                    <h3 id="switchGroupDefault" class="p-switch-heading" data-i18n="popupSwitchGroupDefault">_</h3>
-                    <button id="no-cosmetic-filtering" class="hnSwitch p-switch" type="button" role="switch" aria-checked="false" aria-label title><span class="fa-icon">eye-slash</span><span class="caption" data-i18n="popupNoCosmeticFiltering_v2"></span><span class="p-switch-count"></span><span class="p-toggle" aria-hidden="true"></span></button>
+            <div id="panelSite" class="p-tabpanel" role="tabpanel" aria-labelledby="tabSite">
+                <div class="p-power">
+                    <button id="switch" class="p-power-btn" type="button" aria-label="popupPowerToggle" aria-pressed="true" title><span class="fa-icon">power-off</span></button>
                 </div>
-                <div class="p-switch-group" role="group" aria-labelledby="switchGroupOptional">
-                    <h3 id="switchGroupOptional" class="p-switch-heading" data-i18n="popupSwitchGroupOptional">_</h3>
-                    <button id="no-popups" class="hnSwitch p-switch" type="button" role="switch" aria-checked="false" aria-label title><span class="fa-icon">ph-popups</span><span class="caption" data-i18n="popupNoPopups_v2"></span><span class="p-switch-count"></span><span class="p-toggle" aria-hidden="true"></span></button>
-                    <button id="no-large-media" class="hnSwitch p-switch" type="button" role="switch" aria-checked="false" aria-label title><span class="fa-icon">film</span><span class="caption" data-i18n="popupNoLargeMedia_v2"></span><span class="p-switch-count"></span><span class="p-toggle" aria-hidden="true"></span></button>
-                    <button id="no-remote-fonts" class="hnSwitch p-switch" type="button" role="switch" aria-checked="false" aria-label title><span class="fa-icon">ph-readermode-text-size</span><span class="caption" data-i18n="popupNoRemoteFonts_v2"></span><span class="p-switch-count"></span><span class="p-toggle" aria-hidden="true"></span></button>
-                    <button id="no-scripting" class="hnSwitch p-switch" type="button" role="switch" aria-checked="false" aria-label title aria-describedby="scriptingWarning"><span class="fa-icon">code</span><span class="caption" data-i18n="popupNoScripting_v2"></span><span class="p-switch-count"></span><span class="p-toggle" aria-hidden="true"></span></button>
-                    <p id="scriptingWarning" class="p-switch-note" data-i18n="popupScriptingWarning"></p>
+                <p id="powerStatus" class="p-power-status" aria-live="polite"></p>
+                <p id="blockedCount" class="p-power-count" hidden><span data-i18n="popupBlockedOnThisPage_v2">_</span><span class="p-power-count-value"></span></p>
+                <div id="reloadNotice" class="p-notice" role="status">
+                    <span data-i18n="popupReloadNeeded"></span>
+                    <button id="refresh" data-reload class="p-btn" type="button"><span class="fa-icon">refresh</span><span data-i18n="loggerReloadTip"></span></button>
                 </div>
-            </details>
-            <div id="basicStats" class="p-stats" data-more="d">
-                <div class="p-stat"><span data-i18n="popupDomainsConnected_v2">_</span><span>_</span></div>
-                <div class="p-stat"><span data-i18n="popupBlockedSinceInstall_v2">_</span><span>_</span></div>
+                <div id="saveNotice" class="p-notice" role="status">
+                    <span data-i18n="popupUnsavedChanges"></span>
+                    <span class="p-notice-actions">
+                        <button id="saveRules" class="p-btn" type="button" data-i18n-title="popupTipSaveRules"><span class="fa-icon">lock</span><span data-i18n="rulesEditSave"></span></button>
+                        <button id="revertRules" class="p-btn" type="button" data-i18n-title="popupTipRevertRules"><span class="fa-icon">eraser</span><span data-i18n="genericRevert"></span></button>
+                    </span>
+                </div>
+                <div id="unprocessedRequestWarning" role="alert">
+                    <span data-i18n="unprocessedRequestTooltip"></span>
+                    <span class="p-notice-actions">
+                        <button data-reload class="p-btn" type="button"><span class="fa-icon">refresh</span><span data-i18n="loggerReloadTip"></span></button>
+                        <button class="dismiss p-iconbtn" type="button" aria-label="popupDismissWarning"><svg viewBox="0 0 20 20"><path d="M3,3 17,17M3,17 17,3" /></svg></button>
+                    </span>
+                </div>
+                <nav id="basicTools" class="p-tools">
+                    <button id="gotoPick" class="p-tool tool enabled needPick" type="button" data-i18n-title="popupTipPicker"><span class="fa-icon">eye-dropper</span><span data-i18n="popupToolPicker">_</span></button>
+                    <button id="gotoZap" class="p-tool tool enabled needPick" type="button" data-i18n-title="popupTipZapper"><span class="fa-icon">bolt</span><span data-i18n="popupToolZapper">_</span></button>
+                    <button id="gotoReport" class="p-tool tool enabled needPick" type="button" data-i18n-title="popupTipReport"><span class="fa-icon">comment-alt</span><span data-i18n="popupToolReport">_</span></button>
+                    <a href="logger-ui.html#_" class="p-tool tool enabled" target="uBOLogger" data-i18n-title="popupTipLog"><span class="fa-icon">list-alt</span><span data-i18n="popupToolLogger">_</span></a>
+                </nav>
+                <details id="siteSettings" class="p-disclosure">
+                    <summary><span data-i18n="popupSiteSwitchesTitle">_</span><span class="fa-icon" aria-hidden="true">angle-up</span></summary>
+                    <div class="p-switch-group" role="group" aria-labelledby="switchGroupDefault">
+                        <h3 id="switchGroupDefault" class="p-switch-heading" data-i18n="popupSwitchGroupDefault">_</h3>
+                        <button id="no-cosmetic-filtering" class="hnSwitch p-switch" type="button" role="switch" aria-checked="false" aria-label title><span class="fa-icon">eye-slash</span><span class="caption" data-i18n="popupNoCosmeticFiltering_v2"></span><span class="p-switch-count"></span><span class="p-toggle" aria-hidden="true"></span></button>
+                    </div>
+                    <div class="p-switch-group" role="group" aria-labelledby="switchGroupOptional">
+                        <h3 id="switchGroupOptional" class="p-switch-heading" data-i18n="popupSwitchGroupOptional">_</h3>
+                        <button id="no-popups" class="hnSwitch p-switch" type="button" role="switch" aria-checked="false" aria-label title><span class="fa-icon">ph-popups</span><span class="caption" data-i18n="popupNoPopups_v2"></span><span class="p-switch-count"></span><span class="p-toggle" aria-hidden="true"></span></button>
+                        <button id="no-large-media" class="hnSwitch p-switch" type="button" role="switch" aria-checked="false" aria-label title><span class="fa-icon">film</span><span class="caption" data-i18n="popupNoLargeMedia_v2"></span><span class="p-switch-count"></span><span class="p-toggle" aria-hidden="true"></span></button>
+                        <button id="no-remote-fonts" class="hnSwitch p-switch" type="button" role="switch" aria-checked="false" aria-label title><span class="fa-icon">ph-readermode-text-size</span><span class="caption" data-i18n="popupNoRemoteFonts_v2"></span><span class="p-switch-count"></span><span class="p-toggle" aria-hidden="true"></span></button>
+                        <button id="no-scripting" class="hnSwitch p-switch" type="button" role="switch" aria-checked="false" aria-label title aria-describedby="scriptingWarning"><span class="fa-icon">code</span><span class="caption" data-i18n="popupNoScripting_v2"></span><span class="p-switch-count"></span><span class="p-toggle" aria-hidden="true"></span></button>
+                        <p id="scriptingWarning" class="p-switch-note" data-i18n="popupScriptingWarning"></p>
+                    </div>
+                </details>
+                <div id="basicStats" class="p-stats" data-more="d">
+                    <div class="p-stat"><span data-i18n="popupDomainsConnected_v2">_</span><span>_</span></div>
+                    <div class="p-stat"><span data-i18n="popupBlockedSinceInstall_v2">_</span><span>_</span></div>
+                </div>
+                <div class="p-version" data-more="d">
+                    <span data-i18n="popupVersion"></span><span id="version"></span>
+                </div>
+                <div id="moreOrLess">
+                    <button id="statsToggle" class="p-btn" type="button" data-section="d" aria-expanded="false"><span data-i18n="popupStatsToggle">_</span><span class="fa-icon" aria-hidden="true">angle-up</span></button>
+                    <button id="firewallToggle" class="p-btn" type="button" data-section="e" aria-expanded="false"><span data-i18n="popupFirewallToggle">_</span><span class="fa-icon" aria-hidden="true">angle-up</span></button>
+                </div>
             </div>
-            <div class="p-version" data-more="d">
-                <span data-i18n="popupVersion"></span><span id="version"></span>
-            </div>
-            <div id="moreOrLess">
-                <button id="statsToggle" class="p-btn" type="button" data-section="d" aria-expanded="false"><span data-i18n="popupStatsToggle">_</span><span class="fa-icon" aria-hidden="true">angle-up</span></button>
-                <button id="firewallToggle" class="p-btn" type="button" data-section="e" aria-expanded="false"><span data-i18n="popupFirewallToggle">_</span><span class="fa-icon" aria-hidden="true">angle-up</span></button>
-            </div>
+            <!-- @include popup-panels.html -->
         </main>
     </div>
     <div id="firewall" data-more="e">

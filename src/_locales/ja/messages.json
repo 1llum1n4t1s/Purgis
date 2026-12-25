@@ -1407,10 +1407,6 @@
     "message": "このサイトはブロック用のフィルターに一致しました。",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "技術的な詳細",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "findListsPlaceholder": {
     "message": "リストを検索",
     "description": "Placeholder for the input field used to find lists"
@@ -2070,6 +2066,82 @@
   "listsNoMatchClear": {
     "message": "検索を解除",
     "description": "Purgis dashboard"
+  },
+  "settingApplyFailed": {
+    "message": "変更を反映できませんでした。もう一度お試しください。",
+    "description": "Shown in the dashboard when a setting or the custom filters could not be applied"
+  },
+  "filtersSavedNotApplied": {
+    "message": "保存しましたが、一部のルールを適用できませんでした。",
+    "description": "Shown in the dashboard when the custom filters were saved, but the browser refused some of the rules"
+  },
+  "popupListsFailed": {
+    "message": "ダウンロードできず、今は何も遮断していないリスト: {{names}}",
+    "description": "Shown in the popup after a filter list was switched on; {{names}} are names of filter lists"
+  },
+  "popupListsUnavailable": {
+    "message": "フィルターリストを読み込めませんでした。ポップアップを開き直してください。",
+    "description": "Shown in the popup when the filter lists could not be read"
+  },
+  "settingsSyncHeading": {
+    "message": "同期",
+    "description": "Title of the group of the settings page about keeping the settings of several computers the same"
+  },
+  "settingsSyncPrompt": {
+    "message": "複数の PC で設定を同期する",
+    "description": "A switch of the settings page"
+  },
+  "settingsSyncNote": {
+    "message": "同じブラウザーアカウントでログインした PC どうしで、設定・フィルターリスト・自分のフィルター・サイト別の設定を共有します。",
+    "description": "Note under settingsSyncPrompt"
+  },
+  "settingsSyncNow": {
+    "message": "今すぐ同期",
+    "description": "A button"
+  },
+  "settingsSyncHelp": {
+    "message": "使う前に",
+    "description": "Title of the details about the synchronization"
+  },
+  "settingsSyncHelpAccount": {
+    "message": "すべての PC で同じブラウザーアカウントにログインし、ブラウザー側で拡張機能の同期をオンにしてください。そのうえで、この設定を PC ごとにオンにします。",
+    "description": "Details about the synchronization"
+  },
+  "settingsSyncHelpJoin": {
+    "message": "オンにすると、すでに同期されている設定がこの PC の設定より優先されます。自分のフィルターは消さずに、両方を合わせます。その後は、設定ごとに新しい変更を採用します。",
+    "description": "Details about the synchronization"
+  },
+  "settingsSyncHelpBrowsers": {
+    "message": "Chrome と Firefox のように、違うブラウザーの間では同期できません。",
+    "description": "Details about the synchronization"
+  },
+  "settingsSyncHelpOff": {
+    "message": "オフにしても、同期済みの設定は残ります。初期設定に戻すと、この PC の同期はオフになります。",
+    "description": "Details about the synchronization"
+  },
+  "settingsSyncStateOff": {
+    "message": "同期はオフです。設定はこの PC だけに保存されます。",
+    "description": "State of the synchronization"
+  },
+  "settingsSyncStateWorking": {
+    "message": "同期しています…",
+    "description": "State of the synchronization"
+  },
+  "settingsSyncStateReady": {
+    "message": "ブラウザーの同期ストレージに反映済みです。ほかの PC に届くまで時間がかかることがあります。",
+    "description": "State of the synchronization"
+  },
+  "settingsSyncStatePartial": {
+    "message": "同期された設定の一部を、この PC に反映できませんでした。「今すぐ同期」をお試しください。",
+    "description": "State of the synchronization. The button is settingsSyncNow"
+  },
+  "settingsSyncStateFull": {
+    "message": "設定が多く、ブラウザーの同期ストレージ（約100KB）に入りません。この PC の設定はそのままです。自分のフィルターやルールを減らしてから、もう一度お試しください。",
+    "description": "State of the synchronization"
+  },
+  "settingsSyncStateError": {
+    "message": "同期できませんでした。この PC の設定はそのままです。ブラウザーのログインと同期の状態を確かめてから、もう一度お試しください。",
+    "description": "State of the synchronization"
   },
   "dummy": {
     "message": "This entry must be the last one",

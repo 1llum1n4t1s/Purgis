@@ -295,14 +295,6 @@
     "message": "Add a site (e.g. example.com)",
     "description": "Purgis dashboard"
   },
-  "settingApplyFailed": {
-    "message": "The change could not be fully applied. Try again.",
-    "description": "Shown in the dashboard when a setting or the custom filters could not be applied"
-  },
-  "filtersSavedNotApplied": {
-    "message": "Saved, but some of the network rules could not be applied.",
-    "description": "Shown in the dashboard when the custom filters were saved, but the browser refused some of the rules"
-  },
   "resetFailed": {
     "message": "Something went wrong while resetting, and some settings may not be back to their defaults. Try again.",
     "description": "Shown under the backup card when resetting to the default settings failed"

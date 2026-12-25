@@ -20,10 +20,14 @@
 */
 
 import { dom, qs$, qsa$ } from './dom.js';
+import { initPopupTabs, showPopupTabs } from './shared/popup-tabs.js';
 import { isConfusableHostname, renderHostname } from './shared/hostname.js';
 import { i18n$ } from './i18n.js';
+import { initPopupLists } from './shared/popup-lists.js';
+import { initPopupSettings } from './shared/popup-settings.js';
 import punycode from '../lib/punycode.js';
 import { renderPowerState } from './shared/popup-power.js';
+import { setTheme } from './theme.js';
 
 /******************************************************************************/
 
@@ -875,6 +879,8 @@ const renderPopup = function() {
     if ( popupData.tabTitle ) {
         document.title = popupData.appName + ' - ' + popupData.tabTitle;
     }
+
+    showPopupTabs(popupData.noDashboard !== true);
 
     const { isTrustedSite } = popupData;
 
@@ -1873,6 +1879,123 @@ const getPopupData = async function(tabId, first = false) {
         }
     });
 }
+
+/******************************************************************************/
+
+const canReload = ( ) => dom.cl.has(dom.body, 'nodata') === false;
+
+const showLists = initPopupLists({
+    load: ( ) => messaging.send('popupPanel', { what: 'getPopupLists' }),
+    toggle: (key, state) => messaging.send('popupPanel', {
+        what: 'setFilterListState',
+        key,
+        state,
+    }),
+    canReload,
+    reload: ( ) => { reloadTab(); },
+});
+
+/******************************************************************************/
+
+const browserSettingNames = new Set([
+    'prefetchingDisabled',
+    'hyperlinkAuditingDisabled',
+    'webrtcIPAddressHidden',
+]);
+
+async function loadSettings() {
+    const [ settings, local ] = await Promise.all([
+        messaging.send('dashboard', { what: 'userSettings' }),
+        messaging.send('dashboard', { what: 'getLocalData' }),
+    ]);
+    const itemOf = (key, labelKey, details = {}) => ({
+        key,
+        label: i18n$(labelKey),
+        value: settings[key] === true,
+        disabled: settings[key] === undefined ||
+            browserSettingNames.has(key) && local.privacySettingsSupported === false ||
+            key === 'cloudStorageEnabled' && local.cloudStorageSupported === false,
+        ...details,
+        note: details.note && i18n$(details.note),
+    });
+    const privacy = [
+        itemOf('prefetchingDisabled', 'settingsPrefetchingDisabledPrompt', {
+            note: 'settingsPrefetchingDisabledNote',
+        }),
+        itemOf('hyperlinkAuditingDisabled', 'settingsHyperlinkAuditingDisabledPrompt', {
+            note: 'settingsHyperlinkAuditingDisabledNote',
+        }),
+        itemOf('notificationPromptDisabled', 'settingsNotificationPromptDisabledPrompt', {
+            note: 'settingsNotificationPromptDisabledNote',
+            reload: true,
+        }),
+        itemOf('noCSPReports', 'settingsNoCSPReportsPrompt', {
+            note: 'settingsNoCSPReportsNote',
+        }),
+        itemOf('cnameUncloakEnabled', 'settingsUncloakCnamePrompt', {
+            note: 'settingsUncloakCnameNote',
+            reload: true,
+        }),
+    ];
+    if ( settings.canLeakLocalIPAddresses === true ) {
+        privacy.splice(3, 0, itemOf('webrtcIPAddressHidden', 'settingsWebRTCIPAddressHiddenPrompt', {
+            note: 'settingsWebRTCIPAddressHiddenNote',
+        }));
+    }
+    return [
+        { title: i18n$('settingsBehavior'), items: [
+            itemOf('collapseBlocked', 'settingsCollapseBlockedPrompt', {
+                note: 'settingsCollapseBlockedNote',
+                reload: true,
+            }),
+            itemOf('showIconBadge', 'settingsIconBadgePrompt'),
+            itemOf('contextMenuEnabled', 'settingsContextMenuPrompt', {
+                note: 'settingsContextMenuNote',
+            }),
+            itemOf('cloudStorageEnabled', 'settingsCloudStorageEnabledPrompt', {
+                note: 'settingsCloudStorageNote',
+            }),
+        ] },
+        { title: i18n$('3pGroupPrivacy'), items: privacy },
+        { title: i18n$('settingsAppearance'), items: [
+            {
+                key: 'uiTheme',
+                label: i18n$('settingsThemeLabel'),
+                value: settings.uiTheme,
+                choices: [
+                    { value: 'auto', label: i18n$('settingsThemeAuto') },
+                    { value: 'light', label: i18n$('settingsThemeLight') },
+                    { value: 'dark', label: i18n$('settingsThemeDark') },
+                ],
+            },
+            itemOf('colorBlindFriendly', 'settingsColorBlindPrompt'),
+            itemOf('tooltipsDisabled', 'settingsTooltipsPrompt'),
+        ] },
+        { title: i18n$('settingsAdvanced'), items: [
+            itemOf('advancedUserEnabled', 'settingsAdvancedUserPrompt', {
+                note: 'settingsAdvancedUserNote',
+            }),
+        ] },
+    ];
+}
+
+const showSettings = initPopupSettings({
+    load: loadSettings,
+    set: async (name, value) => {
+        await messaging.send('dashboard', { what: 'userSettings', name, value });
+        if ( name === 'uiTheme' ) { setTheme(value); }
+        // The first tab depends on some of the settings
+        await getPopupData(popupData.tabId);
+    },
+    canReload,
+    reload: ( ) => { reloadTab(); },
+    openMore: ( ) => { qs$('.p-header > a[href="dashboard.html"]').click(); },
+});
+
+initPopupTabs({
+    filterLists: showLists,
+    popupSettings: showSettings,
+});
 
 /******************************************************************************/
 

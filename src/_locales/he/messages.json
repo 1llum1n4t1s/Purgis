@@ -1415,10 +1415,6 @@
     "message": "אתר זה תואם למסנן חסימה.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "פרטים טכניים",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "דף הבית של רשימה זו",
     "description": "Purgis dashboard"

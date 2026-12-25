@@ -1415,10 +1415,6 @@
     "message": "ಈ ಸೈಟ್ ನಿರ್ಬಂಧಿಸುವ ಶೋಧಕಕ್ಕೆ ಹೊಂದಿಕೆಯಾಗುತ್ತದೆ.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "ತಾಂತ್ರಿಕ ವಿವರಗಳು",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "ಈ ಪಟ್ಟಿಯ ಮುಖಪುಟ",
     "description": "Purgis dashboard"

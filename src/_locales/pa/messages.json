@@ -1419,10 +1419,6 @@
     "message": "ਇਹ ਸਾਈਟ ਪਾਬੰਦੀ ਲਾਉਣ ਵਾਲੇ ਇੱਕ ਫਿਲਟਰ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਹੈ।",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "ਤਕਨੀਕੀ ਵੇਰਵੇ",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "ਇਸ ਸੂਚੀ ਦਾ ਮੁੱਖ ਸਫ਼ਾ",
     "description": "Purgis dashboard"

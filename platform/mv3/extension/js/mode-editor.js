@@ -28,6 +28,30 @@ import { sendMessage } from './ext.js';
 
 /******************************************************************************/
 
+function applyEdits(base, edited, current) {
+    // Same normalization as for the edited text
+    [ base, current ] = [ base, current ].map(a =>
+        modesFromText(textFromModes(a)).modes
+    );
+    const isEdited = new Set();
+    for ( const mode of Object.keys(edited) ) {
+        const before = new Set(base[mode]);
+        const after = new Set(edited[mode]);
+        for ( const hn of before ) {
+            if ( after.has(hn) === false ) { isEdited.add(hn); }
+        }
+        for ( const hn of after ) {
+            if ( before.has(hn) === false ) { isEdited.add(hn); }
+        }
+    }
+    return Object.fromEntries(Object.keys(edited).map(mode => [ mode, [
+        ...current[mode].filter(hn => isEdited.has(hn) === false),
+        ...edited[mode].filter(hn => isEdited.has(hn)),
+    ]]));
+}
+
+/******************************************************************************/
+
 export class ModeEditor {
     constructor(editor) {
         this.editor = editor;
@@ -41,9 +65,11 @@ export class ModeEditor {
             const message = ev.data;
             if ( message instanceof Object === false ) { return; }
             if ( message.filteringModeDetails === undefined ) { return; }
-            // TODO: merge with ongoing edits?
+            // Do not lose ongoing edits, see saveEditorText()
+            if ( this.editor.editorTextChanged() ) { return; }
             const text = textFromModes(message.filteringModeDetails);
             this.editor.setEditorText(text, true);
+            this.base = message.filteringModeDetails;
         };
     }
 
@@ -54,18 +80,37 @@ export class ModeEditor {
     }
 
     async getText() {
-        const modes = await sendMessage({ what: 'getFilteringModeDetails' });
-        return textFromModes(modes);
+        this.base = await sendMessage({ what: 'getFilteringModeDetails' });
+        return textFromModes(this.base);
+    }
+
+    onReverted(editor) {
+        this.base = modesFromText(editor.lastSavedText).modes;
     }
 
     async saveEditorText(editor) {
-        const { modes } = modesFromText(editor.getEditorText());
-        if ( modes instanceof Object === false ) { return; }
+        const before = editor.getEditorText();
+        const { modes: edited } = modesFromText(before);
+        if ( edited instanceof Object === false ) { return; }
+        const current = await sendMessage({ what: 'getFilteringModeDetails' });
+        if ( current === undefined || current.error ) { return false; }
+        // Only what was edited is changed: the modes may have been changed
+        // elsewhere in the meantime
+        const modes = applyEdits(this.base, edited, current);
         const modesAfter = await sendMessage({ what: 'setFilteringModeDetails', modes });
         // On failure, keep what is in the editor, still to be saved
         if ( modesAfter === undefined || modesAfter.error ) { return false; }
+        // Another editor was selected in the meantime
+        if ( editor.editor !== this ) { return; }
         const text = textFromModes(modesAfter);
-        editor.setEditorText(text);
+        if ( editor.getEditorText() !== before ) {
+            // What was typed since then is still to be saved
+            this.base = edited;
+            editor.lastSavedText = editor.normalizeEditorText(text);
+            return true;
+        }
+        this.base = modesAfter;
+        editor.setEditorText(text, true);
         return true;
     }
 

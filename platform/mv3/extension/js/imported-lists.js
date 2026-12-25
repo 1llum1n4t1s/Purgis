@@ -344,13 +344,13 @@ export function updateImportedLists(force = false) {
     });
 }
 
-// How many enabled lists filter nothing, as they could not be downloaded
-export async function countMissingImportedLists() {
+// The enabled lists which filter nothing as they could not be downloaded
+export async function getMissingImportedLists() {
     const [ lists, compiledIds ] = await Promise.all([
         getEnabledImportedLists(),
         getCompiledListIds(),
     ]);
-    return lists.filter(a => compiledIds.includes(a.id) === false).length;
+    return lists.filter(a => compiledIds.includes(a.id) === false).map(a => a.id);
 }
 
 // The lists among `ids` which were not downloaded since `time`

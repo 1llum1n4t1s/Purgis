@@ -1415,10 +1415,6 @@
     "message": "Goobtan waxay la mid tahay shaandhada xannibaadda.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "Faahfaahin farsamo",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "Bogga hore ee liiskan",
     "description": "Purgis dashboard"

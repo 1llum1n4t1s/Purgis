@@ -1419,10 +1419,6 @@
     "message": "Bu site bir engelleme filtresiyle eşleşiyor.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "Teknik ayrıntılar",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "Bu listenin ana sayfası",
     "description": "Purgis dashboard"

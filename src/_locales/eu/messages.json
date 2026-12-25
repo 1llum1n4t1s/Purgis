@@ -1415,10 +1415,6 @@
     "message": "Webgune honek blokeatze-iragazki batekin bat egiten du.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "Xehetasun teknikoak",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "Zerrenda honen hasierako orria",
     "description": "Purgis dashboard"

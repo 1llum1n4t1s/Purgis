@@ -1415,10 +1415,6 @@
     "message": "Mae'r wefan hon yn cyfateb i hidl rhwystro.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "Manylion technegol",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "Hafan y rhestr hon",
     "description": "Purgis dashboard"

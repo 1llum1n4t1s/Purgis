@@ -29,8 +29,8 @@ import {
     renderNumber,
     selectionOfNode,
 } from './shared/list-tree.js';
-import { hashFromIterable, nodeFromTemplate } from './dashboard.js';
 import { i18n, i18n$ } from './i18n.js';
+import { nodeFromTemplate } from './dashboard.js';
 import { sendMessage } from './ext.js';
 import { sortTreeEntries } from './shared/list-order.js';
 
@@ -499,15 +499,17 @@ const applyEnabledRulesets = (( ) => {
     const apply = async (final = false) => {
         dom.cl.add(dom.body, 'committing');
 
-        const enabledRulesets = [];
+        // Only what was changed here is sent, as lists may be switched
+        // elsewhere at the same time, as in the popup
+        const states = [];
         const rulesetEntries =
             qsa$('#lists [data-role="leaf"][data-rulesetid]');
         for ( const listEntry of rulesetEntries ) {
             const checked = qs$(listEntry, 'input[type="checkbox"]:checked') !== null;
-            if ( checked === false ) { continue; }
             const { rulesetid } = listEntry.dataset;
             if ( dom.cl.has(listEntry, 'fromAdmin') ) { continue; }
-            enabledRulesets.push(rulesetid);
+            if ( checked === visuallyEnabledRulesets.has(rulesetid) ) { continue; }
+            states.push([ rulesetid, checked ]);
         }
 
         dom.cl.remove('#lists .listEntry.toggled', 'toggled');
@@ -516,13 +518,11 @@ const applyEnabledRulesets = (( ) => {
             qsa$('#lists [data-role="leaf"][data-rulesetid][data-remove]')
         ).map(a => a.dataset.rulesetid);
 
-        const modified = hashFromIterable(enabledRulesets) !==
-            hashFromIterable(visuallyEnabledRulesets) ||
-            final && toRemove.length;
+        const modified = states.length !== 0 || final && toRemove.length !== 0;
         if ( modified ) {
             const msg = {
-                what: 'applyRulesets',
-                enabledRulesets,
+                what: 'changeRulesets',
+                states,
             };
             if ( final ) {
                 msg.toRemove = toRemove;

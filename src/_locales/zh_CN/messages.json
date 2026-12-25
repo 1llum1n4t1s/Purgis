@@ -1419,10 +1419,6 @@
     "message": "此网站与某条屏蔽规则匹配。",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "技术详情",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "此列表的主页",
     "description": "Purgis dashboard"

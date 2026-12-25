@@ -1419,10 +1419,6 @@
     "message": "Този сайт съвпада с филтър за блокиране.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "Технически подробности",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "Начална страница на този списък",
     "description": "Purgis dashboard"

@@ -21,6 +21,13 @@
 
 import { dom, qs$ } from './dom.js';
 import {
+    filterFromDocumentRule,
+    isDocumentBlockRule,
+    matchDocumentRule,
+} from './strictblock-rules.js';
+import { localRead, sendMessage } from './ext.js';
+import {
+    renderBlockFilters,
     renderBlockReason,
     renderBlockedURL,
     renderRedirectNotice,
@@ -28,9 +35,9 @@ import {
     setupLeaveButtons,
     setupURLParams,
 } from './shared/blocked-page.js';
+import { deserialize } from '../lib/s14e-serializer.js';
 import { fetchJSON } from './fetch.js';
 import { i18n$ } from './i18n.js';
-import { sendMessage } from './ext.js';
 import { urlSkip } from './urlskip.js';
 
 /******************************************************************************/
@@ -100,53 +107,83 @@ setupURLParams(toURL.href, {
 
 /******************************************************************************/
 
-// Find which list caused the blocking.
+// Find which filters caused the blocking, and the lists they come from.
+
+async function findStockFilters(details) {
+    const rules = await fetchJSON(`/rulesets/strictblock/${details.id}`);
+    const out = [];
+    for ( const rule of rules ) {
+        const match = matchDocumentRule(rule, toURL);
+        if ( match === undefined ) { continue; }
+        // The types of the filter are not in the rule
+        const { hostname } = match;
+        let text = rule.filter;
+        if ( text === undefined ) {
+            text = hostname ? `||${hostname}^` : '*';
+        } else if ( hostname ) {
+            text = `${text}$to=${hostname}`;
+        }
+        out.push({ text, source: details.name, certain: true });
+    }
+    return out;
+}
+
+function findCompiledFilters(rules, source) {
+    const out = [];
+    for ( const rule of rules ?? [] ) {
+        if ( isDocumentBlockRule(rule) === false ) { continue; }
+        const match = matchDocumentRule(rule, toURL);
+        if ( match === undefined ) { continue; }
+        const text = filterFromDocumentRule(rule, match.hostname);
+        out.push({ text, source, certain: match.certain });
+    }
+    return out;
+}
+
+async function findImportedFilters(importedLists) {
+    // Reading the data of all the lists is slow: first look in the rules made
+    // from all of these
+    const allRules = await localRead('importedFilters.dnrRules');
+    if ( findCompiledFilters(allRules).length === 0 ) { return []; }
+    const results = await Promise.all(importedLists.map(async details => {
+        const serialized = await localRead(`rulesets.imported.compiled.${details.id}`);
+        if ( Boolean(serialized) === false ) { return []; }
+        return findCompiledFilters(deserialize(serialized).dnrRules, details.name);
+    }));
+    return results.flat();
+}
 
 (async ( ) => {
     const rulesetDetails = await rulesetDetailsPromise;
-    let iList = -1;
-    const searchInList = async i => {
-        if ( iList !== -1 ) { return; }
-        const rules = await fetchJSON(`/rulesets/strictblock/${rulesetDetails[i].id}`);
-        if ( iList !== -1 ) { return; }
-        const toHref = toURL.href;
-        for ( const rule of rules ) {
-            const { regexFilter, requestDomains } = rule.condition;
-            let matchesDomain = requestDomains === undefined;
-            if ( requestDomains ) {
-                let hn = toURL.hostname;
-                for (;;) {
-                    if ( requestDomains.includes(hn) ) {
-                        matchesDomain = true;
-                        break;
-                    }
-                    const pos = hn.indexOf('.');
-                    if ( pos === -1 ) { break; }
-                    hn = hn.slice(pos+1);
-                }
-                if ( matchesDomain === false ) { continue; }
-            }
-            const re = new RegExp(regexFilter);
-            const matchesRegex = re.test(toHref);
-            if ( matchesDomain && matchesRegex ) {
-                iList = i;
-            }
-        }
-    };
-    const toFetch = [];
-    for ( let i = 0; i < rulesetDetails.length; i++ ) {
-        if ( Boolean(rulesetDetails[i].rules.strictblock) === false ) { continue; }
-        toFetch.push(searchInList(i));
+    const results = await Promise.allSettled([
+        localRead('sandboxFilters.dnrRules').then(rules =>
+            findCompiledFilters(rules, i18n$('sandboxEditorLabel'))
+        ),
+        ...rulesetDetails.filter(a => a.rules?.strictblock).map(findStockFilters),
+        findImportedFilters(rulesetDetails.filter(a => /^[a-z-]+:\/\//.test(a.id))),
+    ]);
+    let found = results.flatMap(a => a.value ?? []);
+    if ( found.some(a => a.certain) ) {
+        found = found.filter(a => a.certain);
     }
-    try {
-        await Promise.all(toFetch);
-    } catch {
+    // Same filter in many lists: show it once
+    const filters = new Map();
+    for ( const { text, source } of found ) {
+        const sources = filters.get(text) ?? new Set();
+        filters.set(text, sources.add(source));
     }
     // リストが特定できなくても、一般的な1文は必ず出す。
     renderBlockReason({
-        listNames: iList === -1 ? [] : [ rulesetDetails[iList].name ],
+        listNames: Array.from(new Set(found.map(a => a.source))),
         listSentence: i18n$('blockedReasonList'),
         genericSentence: i18n$('blockedReasonGeneric'),
+    });
+    renderBlockFilters({
+        label: i18n$('docblockedPrompt2'),
+        filters: Array.from(filters, ([ text, sources ]) => ({
+            text,
+            source: Array.from(sources).join(' / '),
+        })),
     });
 })();
 

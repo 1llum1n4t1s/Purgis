@@ -1415,10 +1415,6 @@
     "message": "يطابق هذا الموقع أحد خيارات التصفية الحاجبة.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "تفاصيل تقنية",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "الصفحة الرئيسية لهذه القائمة",
     "description": "Purgis dashboard"

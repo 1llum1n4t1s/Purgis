@@ -30,9 +30,6 @@
     margin: 0;
     padding-inline-start: var(--default-gap-xsmall);
     }
-details > *:not(summary) {
-    margin-inline-start: 1em;
-    }
 
 #urlskip a {
     max-height: 3lh;

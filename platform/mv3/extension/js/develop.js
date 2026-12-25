@@ -424,7 +424,6 @@ class Editor {
             note.hidden = false;
         }
         if ( saved !== true ) { return; }
-        this.lastSavedText = this.normalizeEditorText(this.getEditorText());
         this.updateView();
     }
 
@@ -432,6 +431,7 @@ class Editor {
         if ( this.editorTextChanged() === false ) { return; }
         qs$('#developNote').hidden = true;
         this.setEditorText(this.lastSavedText);
+        this.editor.onReverted?.(this);
     }
 
     smartBackspace(transaction) {

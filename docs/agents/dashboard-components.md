@@ -17,6 +17,9 @@ One card per list group, with a 44px header holding the group name and the enabl
 ## Backup Card
 The backup, restore and reset buttons of both settings pages sit in one `.backupCard` driven by `src/js/shared/backup-card.js`; formats and validation stay in each edition's `settings.js`. Restore checks and error messages are in [Backup card](backup-card.md).
 
+## Sync Card
+The card above the backup card (`src/partials/settings-sync-card.html`, driven by `src/js/shared/settings-sync-card.js`) holds the switch, one status line with a "Sync now" button (hidden while the sync is off) and a folded "Before you turn it on" list. The status is a `role="status"` line, in Danger only for a failure or a partial result. It is hidden where the browser has no sync storage, and in Safari. How the sync works is in [Settings sync](settings-sync.md).
+
 ## Status Card (MV2 settings)
 The first card of the Settings page answers "is it protecting me?": the number of filter lists in use, when they were last updated, the number of trusted sites (the built-in entries are not counted) and an "Open filter lists" button. A value that can't be read is left out, and so is the card when none can be read.
 

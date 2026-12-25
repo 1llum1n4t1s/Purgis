@@ -131,7 +131,7 @@ const adminSettings = {
     async process() {
         if ( this.keys.has('rulesets') ) {
             ubolLog('admin setting "rulesets" changed');
-            await applyRulesets(rulesetConfig.enabledRulesets);
+            await applyRulesets();
             const results = await Promise.all([
                 getAdminRulesets(),
                 getEnabledRulesets(),

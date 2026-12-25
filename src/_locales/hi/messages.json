@@ -1415,10 +1415,6 @@
     "message": "यह साइट एक ब्लॉकिंग फ़िल्टर से मेल खाती है।",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "तकनीकी विवरण",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "इस सूची का होम पेज",
     "description": "Purgis dashboard"

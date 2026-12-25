@@ -1415,10 +1415,6 @@
     "message": "Laman web ini sepadan dengan penapis sekatan.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "Butiran teknikal",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "Laman utama senarai ini",
     "description": "Purgis dashboard"

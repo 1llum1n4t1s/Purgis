@@ -1419,10 +1419,6 @@
     "message": "Ο ιστότοπος αυτός ταιριάζει με ένα φίλτρο φραγής.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "Τεχνικές λεπτομέρειες",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "Αρχική σελίδα αυτής της λίστας",
     "description": "Purgis dashboard"

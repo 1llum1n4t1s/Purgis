@@ -1415,10 +1415,6 @@
     "message": "ఈ సైట్ ఒక నిరోధక ఫిల్టర్‌కు సరిపోలుతోంది.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "సాంకేతిక వివరాలు",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "ఈ జాబితా హోమ్ పేజీ",
     "description": "Purgis dashboard"

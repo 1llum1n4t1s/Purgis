@@ -267,6 +267,16 @@ export async function addCustomFilters(hostname, toAdd) {
 
 /******************************************************************************/
 
+// Replace the filters of a site
+export function setCustomFilters(hostname, selectors) {
+    const key = `site.${hostname}`;
+    return selectors.length !== 0
+        ? writeToStorage(key, selectors)
+        : removeFromStorage(key);
+}
+
+/******************************************************************************/
+
 export async function removeAllCustomFilters(hostname) {
     if ( hostname === '*' ) {
         const keys = await getAllCustomFilterKeys();

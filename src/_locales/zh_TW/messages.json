@@ -1419,10 +1419,6 @@
     "message": "此網站符合某條封鎖規則。",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "技術詳細資料",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "此清單的首頁",
     "description": "Purgis dashboard"

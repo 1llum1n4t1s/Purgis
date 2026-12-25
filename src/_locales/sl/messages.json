@@ -1415,10 +1415,6 @@
     "message": "Ta stran ustreza filtru za blokiranje.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "Tehnične podrobnosti",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "Domača stran tega seznama",
     "description": "Purgis dashboard"

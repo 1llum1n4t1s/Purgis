@@ -27,6 +27,7 @@ import { downloadText, openFilePicker, readFileAsText } from './shared/file-io.j
 import { denseBase64 } from './base64-custom.js';
 import { hostnameFromURI } from './uri-utils.js';
 import { i18n$ } from './i18n.js';
+import { onBroadcast } from './broadcast.js';
 import publicSuffixList from './publicsuffix.js';
 
 /******************************************************************************/
@@ -678,6 +679,17 @@ vAPI.messaging.send('dashboard', {
     thePanes.orig.original = details.permanentRules;
     thePanes.edit.original = details.sessionRules;
     publicSuffixList.fromSelfie?.(details.pslSelfie, denseBase64);
+    onPresentationChanged(true);
+});
+
+// Changed by another device. Ongoing edits are kept: only the lines edited are
+// sent when saving.
+onBroadcast(async msg => {
+    if ( msg.what !== 'settingsSynced' || self.hasUnsavedData() ) { return; }
+    const details = await vAPI.messaging.send('dashboard', { what: 'getRules' });
+    if ( self.hasUnsavedData() ) { return; }
+    thePanes.orig.original = details.permanentRules;
+    thePanes.edit.original = details.sessionRules;
     onPresentationChanged(true);
 });
 

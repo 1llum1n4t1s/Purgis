@@ -22,7 +22,10 @@
 import { browser, runtime, sendMessage } from './ext.js';
 import { dom, qs$, qsa$ } from './dom.js';
 import { guessRegistrableDomain, renderHostname } from './shared/hostname.js';
+import { initPopupTabs, showPopupTabs } from './shared/popup-tabs.js';
 import { i18n$ } from './i18n.js';
+import { initPopupLists } from './shared/popup-lists.js';
+import { initPopupSettings } from './shared/popup-settings.js';
 import punycode from './punycode.js';
 import { renderPowerState } from './shared/popup-power.js';
 
@@ -36,6 +39,7 @@ const tabURL = new URL(runtime.getURL('/'));
 
 function renderAdminRules() {
     const { disabledFeatures: forbid = [] } = popupPanelData;
+    showPopupTabs(forbid.includes('dashboard') === false);
     if ( forbid.length === 0 ) { return; }
     dom.body.dataset.forbid = forbid.join(' ');
 }
@@ -44,15 +48,20 @@ function renderAdminRules() {
 
 // 英語の「filtering mode」「basic」「optimal」は、文の途中で使う小文字の語なので、
 // 見出しとボタンに置くときだけ語頭を大文字にする（ほかの言語は変えない）。
-function capitalizeEnglishLabels() {
-    let language = '';
+const isEnglish = (( ) => {
     try {
-        language = browser.i18n.getUILanguage();
+        return /^en\b/i.test(browser.i18n.getUILanguage());
     } catch {
     }
-    if ( /^en\b/i.test(language) === false ) { return; }
-    const capitalize = text => text.charAt(0).toUpperCase() + text.slice(1);
-    for ( const elem of qsa$('.p-panel-title, .p-segmented > button > span:first-child') ) {
+    return false;
+})();
+const capitalize = text => isEnglish
+    ? text.charAt(0).toUpperCase() + text.slice(1)
+    : text;
+
+function capitalizeEnglishLabels() {
+    if ( isEnglish === false ) { return; }
+    for ( const elem of qsa$('#panelSite :is(.p-panel-title, .p-segmented > button > span:first-child)') ) {
         elem.textContent = capitalize(elem.textContent);
     }
     const group = qs$('.p-segmented');
@@ -236,14 +245,16 @@ async function commitFilteringMode(beforeLevel, afterLevel) {
         setFilteringMode(actualLevel);
     }
     if ( actualLevel !== beforeLevel && popupPanelData.autoReload ) {
-        const justReload = tabURL.href === currentTab.url;
-        self.setTimeout(( ) => {
-            if ( justReload ) {
-                browser.tabs.reload(currentTab.id);
-            } else {
-                browser.tabs.update(currentTab.id, { url: tabURL.href });
-            }
-        }, 437);
+        self.setTimeout(reloadPage, 437);
+    }
+}
+
+// On the page shown in place of a blocked one, load the page which was blocked
+function reloadPage() {
+    if ( tabURL.href === currentTab.url ) {
+        browser.tabs.reload(currentTab.id);
+    } else {
+        browser.tabs.update(currentTab.id, { url: tabURL.href });
     }
 }
 
@@ -388,6 +399,152 @@ dom.on('#gotoUnpicker', 'click', ( ) => {
 
 /******************************************************************************/
 
+const canReload = ( ) => /^https?:/.test(tabURL.protocol);
+
+const showLists = initPopupLists({
+    load: ( ) => sendMessage({ what: 'getPopupLists' }),
+    toggle: (id, state) => sendMessage({ what: 'setRulesetState', id, state }),
+    canReload,
+    reload: reloadPage,
+});
+
+/******************************************************************************/
+
+const settingMessages = {
+    autoReload: 'setAutoReload',
+    showBlockedCount: 'setShowBlockedCount',
+    strictBlockMode: 'setStrictBlockMode',
+    popupBlockMode: 'setPopupBlockMode',
+    notificationPromptDisabled: 'setNotificationPromptDisabled',
+    developerMode: 'setDeveloperMode',
+};
+
+async function loadSettings() {
+    const data = await sendMessage({ what: 'getOptionsPageData' });
+    const locked = new Set(data.adminLockedSettings);
+    const itemOf = (key, labelKey, details = {}) => ({
+        key,
+        label: i18n$(labelKey),
+        value: data[key] === true,
+        ...details,
+        disabled: locked.has(key)
+            ? i18n$('settingManagedByAdmin')
+            : details.disabled,
+    });
+    const protection = [];
+    if ( data.disabledFeatures?.includes('filteringMode') !== true ) {
+        protection.push({
+            key: 'defaultFilteringMode',
+            label: i18n$('defaultFilteringModeSectionLabel'),
+            // 'Complete' is chosen per site: it shows as 'optimal' here
+            value: Math.min(data.defaultFilteringMode, 2),
+            choices: [ 1, 2 ].map(value => ({
+                value,
+                label: capitalize(i18n$(`filteringMode${value}Name`)),
+            })),
+            note: i18n$('defaultFilteringModeDescription'),
+            disabled: locked.has('defaultFiltering') &&
+                i18n$('settingManagedByAdmin'),
+            reload: true,
+        });
+    }
+    if ( /^safari/.test(runtime.getURL('')) === false ) {
+        protection.push(itemOf('strictBlockMode', 'enableStrictBlockLabel', {
+            value: data.hasOmnipotence && data.strictBlockMode,
+            note: i18n$('enableStrictBlockLegend'),
+            disabled: data.hasOmnipotence !== true &&
+                i18n$('enableStrictBlockNeedsOptimal'),
+        }));
+    }
+    protection.push(
+        itemOf('popupBlockMode', 'enablePopupBlockLabel', {
+            note: i18n$('enablePopupBlockLegend'),
+            reload: true,
+        }),
+        itemOf('notificationPromptDisabled', 'settingsNotificationPromptDisabledPrompt', {
+            note: i18n$('settingsNotificationPromptDisabledNote'),
+            reload: true,
+        })
+    );
+    const advanced = [];
+    if ( data.disabledFeatures?.includes('develop') !== true ) {
+        advanced.push(itemOf('developerMode', 'developerModeLabel', {
+            note: i18n$('developerModeLegend'),
+        }));
+    }
+    return [
+        { title: i18n$('protectionSectionLabel'), items: protection },
+        { title: i18n$('displaySectionLabel'), items: [
+            itemOf('autoReload', 'autoReloadLabel'),
+            itemOf('showBlockedCount', 'showBlockedCountLabel', {
+                value: data.canShowBlockedCount && data.showBlockedCount,
+                disabled: data.canShowBlockedCount !== true,
+            }),
+        ] },
+        { title: i18n$('advancedSectionLabel'), items: advanced },
+    ];
+}
+
+async function setSetting(key, value) {
+    if ( key === 'defaultFilteringMode' ) {
+        // Nothing may come before this: the permission can only be asked for
+        // from the click
+        if ( value === 2 ) {
+            const granted = await browser.permissions.request({
+                origins: [ '<all_urls>' ],
+            });
+            if ( granted !== true ) { return i18n$('modePermissionDenied'); }
+        }
+        const level = await sendMessage({ what: 'setDefaultFilteringMode', level: value });
+        if ( typeof level !== 'number' ) { return i18n$('settingApplyFailed'); }
+    } else {
+        const response = await sendMessage({ what: settingMessages[key], state: value });
+        if ( response?.error ) { return i18n$('settingApplyFailed'); }
+    }
+    await refreshSite();
+}
+
+// The first tab depends on some of the settings
+async function refreshSite() {
+    if ( dom.cl.has(dom.body, 'nodata') ) { return; }
+    const response = await sendMessage({
+        what: 'popupPanelData',
+        origin: tabURL.origin,
+        hostname: tabURL.hostname,
+    });
+    if ( response instanceof Object === false ) { return; }
+    Object.assign(popupPanelData, response);
+    await Promise.all([ readBlockedCount(), readPermissionState() ]);
+    renderMatchedRulesTool();
+    setFilteringMode(popupPanelData.level);
+}
+
+const showSettings = initPopupSettings({
+    load: loadSettings,
+    set: setSetting,
+    canReload,
+    reload: reloadPage,
+    openMore: ( ) => { runtime.openOptionsPage(); },
+});
+
+initPopupTabs({
+    filterLists: showLists,
+    popupSettings: showSettings,
+});
+
+/******************************************************************************/
+
+function renderMatchedRulesTool() {
+    dom.cl.toggle('#gotoMatchedRules', 'enabled',
+        popupPanelData.isSideloaded === true &&
+        popupPanelData.developerMode &&
+        typeof currentTab.id === 'number' &&
+        isNaN(currentTab.id) === false
+    );
+}
+
+/******************************************************************************/
+
 async function init() {
     const [ tab ] = await browser.tabs.query({
         active: true,
@@ -430,12 +587,7 @@ async function init() {
         toUnicode: punycode.toUnicode,
     });
 
-    dom.cl.toggle('#gotoMatchedRules', 'enabled',
-        popupPanelData.isSideloaded === true &&
-        popupPanelData.developerMode &&
-        typeof currentTab.id === 'number' &&
-        isNaN(currentTab.id) === false
-    );
+    renderMatchedRulesTool();
 
     const isHTTP = url.protocol === 'http:' || url.protocol === 'https:';
     dom.cl.toggle(dom.root, 'isHTTP', isHTTP);
@@ -450,6 +602,10 @@ async function tryInit() {
         const status = await init();
         if ( status === false ) {
             dom.cl.add(dom.body, 'nodata');
+            // What the administrator disabled is also hidden without a website
+            popupPanelData.disabledFeatures ??=
+                await sendMessage({ what: 'getDisabledFeatures' }) ?? [];
+            renderAdminRules();
             // 電源のボタンは隠さず、押せない状態にして状態の行で伝える（MV2 版と同じ）
             renderPowerState(false, false);
             // 1つ目の span に入れる。長いときはここが省略される

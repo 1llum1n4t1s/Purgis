@@ -550,6 +550,35 @@ body > .editorFrame.cm-maximized {
 .settingCard > details ~ details {
     border-top: 1px solid var(--p-line);
     }
+.settingRow ~ details {
+    border-top: 1px solid var(--p-line);
+    }
+/* 設定の同期。状態の文とボタンを1行に並べ、狭い画面では折り返す */
+#settingsSync .syncState {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    }
+#settingsSync .syncState > button[hidden] {
+    display: none;
+    }
+#settingsSync .syncStatus {
+    color: var(--p-ink-2);
+    flex: 1 1 16em;
+    font-size: var(--p-text-sm);
+    line-height: 1.5;
+    margin: 0;
+    }
+#settingsSync .syncStatus.warn {
+    color: var(--p-danger);
+    }
+#settingsSync details > ul {
+    color: var(--p-ink-2);
+    font-size: var(--p-text-sm);
+    line-height: 1.6;
+    margin: var(--p-space-2) 0 0;
+    max-width: 70ch;
+    padding-inline-start: 1.5em;
+    }
 .settingCard summary {
     cursor: pointer;
     font-weight: 600;

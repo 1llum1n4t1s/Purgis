@@ -33,6 +33,13 @@ import {
 import { findOverlaps, signatureOf } from './shared/list-overlap.js';
 
 import {
+    getSettingsSync,
+    retrySettingsSync,
+    setSettingsSync,
+    suspendSettingsSync,
+} from './sync-settings.js';
+
+import {
     permanentFirewall,
     permanentSwitches,
     permanentURLFiltering,
@@ -329,6 +336,7 @@ function popupDataFromTabId(tabId, tabTitle) {
         fontSize: µbhs.popupFontSize,
         godMode: µbhs.filterAuthorMode,
         isTrustedSite: true,
+        noDashboard: µb.noDashboard,
         userFiltersAreEnabled: µb.userFiltersAreEnabled(),
         rawURL: topURL,
         pageURL: normalizedURL,
@@ -480,8 +488,48 @@ async function launchReporter(request) {
     return supportURL.href;
 }
 
+// The user's own filters are not a list to choose: they have their own page
+function getPopupLists() {
+    const lists = [];
+    for ( const [ key, list ] of Object.entries(µb.availableFilterLists) ) {
+        if ( list.content !== 'filters' ) { continue; }
+        if ( key === µb.userFiltersPath ) { continue; }
+        lists.push({
+            key,
+            name: list.title || key,
+            on: µb.selectedFilterLists.includes(key),
+            group: list.group2 || list.group,
+            lang: list.lang,
+            langKey: list.langKey,
+            preferred: list.preferred,
+        });
+    }
+    return { lists };
+}
+
+async function setFilterListState(key, state) {
+    await µb.setFilterListState(key, state);
+    const metadata = await io.metadata();
+    const on = µb.selectedFilterLists.slice();
+    // A list which could not be updated keeps filtering with its cached content
+    const failed = on.filter(key =>
+        metadata[key]?.error !== undefined &&
+        metadata[key].cached !== true &&
+        Boolean(µb.availableFilterLists[key]?.entryCount) === false
+    );
+    return { on, failed };
+}
+
 async function onMessage(request) {
     switch ( request.what ) {
+    case 'getPopupLists':
+        await µb.isReadyPromise;
+        return getPopupLists();
+
+    case 'setFilterListState':
+        await µb.isReadyPromise;
+        return setFilterListState(request.key, request.state === true);
+
     case 'getHiddenElementCount':
         return getElementCount(request.tabId, 'elements');
 
@@ -978,6 +1026,9 @@ async function restoreUserData(request) {
         userData.externalLists = userData.externalLists.join('\n');
     }
 
+    // The settings restored are changes to synchronize
+    const resumeSettingsSync = await suspendSettingsSync();
+
     // https://github.com/chrisaljoudi/uBlock/issues/1102
     //   Ensure all currently cached assets are flushed from storage AND memory.
     io.rmrf();
@@ -989,6 +1040,7 @@ async function restoreUserData(request) {
     //   (after a pause long enough for the dashboard to show the failure).
     try {
         await restoreUserDataAfterWipe(request, userData);
+        await resumeSettingsSync();
     } catch (reason) {
         setTimeout(( ) => { vAPI.app.restart(); }, 5000);
         const error = new Error(String(reason));
@@ -1060,6 +1112,9 @@ async function restoreUserDataAfterWipe(request, userData) {
 // Remove all stored data but keep global counts, people can become
 // quite attached to numbers
 async function resetUserData() {
+    // Only for this device: the synchronization is off once restarted
+    await suspendSettingsSync();
+
     await Promise.all([
         cacheStorage.clear(),
         vAPI.storage.clear(),
@@ -1392,6 +1447,15 @@ async function onMessage(request) {
 
     case 'getLocalData':
         return getLocalData();
+
+    case 'getSettingsSync':
+        return getSettingsSync();
+
+    case 'setSettingsSync':
+        return setSettingsSync(request.enabled === true);
+
+    case 'retrySettingsSync':
+        return retrySettingsSync();
 
     case 'getSupportData': {
         return getSupportData();

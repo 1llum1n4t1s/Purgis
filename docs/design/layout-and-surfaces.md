@@ -2,7 +2,7 @@
 
 ## Layout
 
-The popup is a single 340px column in both editions. The header holds the icon, the site pill and a cog button, with 12px gaps and 12px by 16px padding. The main column stacks the power area, one panel and the tool strip with 12px gaps and 16px side padding. The MV3 popup fits without scrolling. The MV2 popup keeps the header, power button, status and blocked count sticky at the top, and scrolls vertically when the browser caps the popup height. Its default screen is the status, the blocked count, the tools and a closed "Fine-tune this site" row. Two buttons, "Statistics" and "Connection rules", open the stats and the power-user firewall pane, which opens beside the 340px column.
+The popup is a single 340px column in both editions. The header holds the icon, the site pill and a cog button, with 12px gaps and 12px by 16px padding. Below it are three tabs (see Popup Tabs in [Components](components.md)). The first one stacks the power area, one panel and the tool strip with 12px gaps and 16px side padding. The MV3 popup fits without scrolling. The MV2 popup keeps the header and the tabs sticky at the top, and scrolls vertically when the browser caps the popup height. Its default screen is the status, the blocked count, the tools and a closed "Fine-tune this site" row. Two buttons, "Statistics" and "Connection rules", open the stats and the power-user firewall pane, which opens beside the 340px column.
 
 Spacing follows a 4px base: 4, 8, 12, 16 and 24px (`--p-space-1` to `--p-space-5`). Gaps between siblings are mostly 12px. Card padding is 12 to 16px in the popup and 24px on block pages (16px on mobile).
 

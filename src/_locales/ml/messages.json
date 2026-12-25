@@ -1415,10 +1415,6 @@
     "message": "ഈ സൈറ്റ് ഒരു ബ്ലോക്കിംഗ് ഫിൽട്ടറുമായി പൊരുത്തപ്പെടുന്നു.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "സാങ്കേതിക വിശദാംശങ്ങൾ",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "ഈ ലിസ്റ്റിന്റെ ഹോം പേജ്",
     "description": "Purgis dashboard"

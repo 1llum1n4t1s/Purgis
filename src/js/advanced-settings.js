@@ -22,6 +22,7 @@
 /* global CodeMirror, uBlockDashboard */
 
 import { dom, qs$ } from './dom.js';
+import { onBroadcast } from './broadcast.js';
 
 /******************************************************************************/
 
@@ -188,5 +189,19 @@ dom.on('#advancedSettingsApply', 'click', ( ) => {
 });
 
 renderAdvancedSettings(true);
+
+// Changed by another device: what is being edited is kept, on top of the change
+onBroadcast(async msg => {
+    if ( msg.what !== 'settingsSynced' ) { return; }
+    const before = new Map(JSON.parse(beforeHash));
+    const edited = arrayFromString(cmEditor.getValue())
+        .filter(([ k, v ]) => before.get(k) !== v);
+    await renderAdvancedSettings();
+    if ( edited.length === 0 ) { return; }
+    const values = new Map(edited);
+    cmEditor.setValue(cmEditor.getValue().replace(/^( *)(\S+) .*$/gm,
+        (line, indent, k) => values.has(k) ? `${indent}${k} ${values.get(k)}` : line
+    ));
+});
 
 /******************************************************************************/

@@ -1415,10 +1415,6 @@
     "message": "இந்தத் தளம் ஒரு தடுப்பு வடிகட்டியுடன் பொருந்துகிறது.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "தொழில்நுட்ப விவரங்கள்",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "இந்தப் பட்டியலின் முகப்புப் பக்கம்",
     "description": "Purgis dashboard"

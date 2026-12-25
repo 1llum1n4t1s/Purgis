@@ -1415,10 +1415,6 @@
     "message": "Este sitio coincide cun filtro de bloqueo.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "Detalles técnicos",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "Páxina de inicio desta lista",
     "description": "Purgis dashboard"

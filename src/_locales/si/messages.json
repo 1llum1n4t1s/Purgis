@@ -1415,10 +1415,6 @@
     "message": "මෙම අඩවිය අවහිර කිරීමේ පෙරහනකට ගැළපේ.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "තාක්ෂණික විස්තර",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "මෙම ලැයිස්තුවේ මුල් පිටුව",
     "description": "Purgis dashboard"

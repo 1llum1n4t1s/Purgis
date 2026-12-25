@@ -52,6 +52,7 @@ import contextMenu from './contextmenu.js';
 import io from './assets.js';
 import { redirectEngine } from './redirect-engine.js';
 import scriptletFilteringEngine from './scriptlet-filtering.js';
+import { startSettingsSync } from './sync-settings.js';
 import staticExtFilteringEngine from './static-ext-filtering.js';
 import { staticFilteringReverseLookup } from './reverselookup.js';
 import { ubolog } from './console.js';
@@ -404,6 +405,8 @@ function createDefaultProps() {
         µb.supportStats.allReadyAfter += ' (selfie)';
     }
     ubolog(`All ready ${µb.supportStats.allReadyAfter} after launch`);
+
+    startSettingsSync();
 
     // https://github.com/chrisaljoudi/uBlock/issues/184
     //   Check for updates not too far in the future.

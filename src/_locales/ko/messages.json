@@ -1419,10 +1419,6 @@
     "message": "이 사이트는 차단 필터와 일치합니다.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "기술 정보",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "이 목록의 홈페이지",
     "description": "Purgis dashboard"

@@ -1407,10 +1407,6 @@
     "message": "This site matches a blocking filter.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "Technical details",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "findListsPlaceholder": {
     "message": "Find lists",
     "description": "Placeholder for the input field used to find lists"
@@ -2070,6 +2066,82 @@
   "listsNoMatchClear": {
     "message": "Clear search",
     "description": "Purgis dashboard"
+  },
+  "settingApplyFailed": {
+    "message": "The change could not be fully applied. Try again.",
+    "description": "Shown in the dashboard when a setting or the custom filters could not be applied"
+  },
+  "filtersSavedNotApplied": {
+    "message": "Saved, but some of the network rules could not be applied.",
+    "description": "Shown in the dashboard when the custom filters were saved, but the browser refused some of the rules"
+  },
+  "popupListsFailed": {
+    "message": "Couldn’t download these lists, so they block nothing for now: {{names}}",
+    "description": "Shown in the popup after a filter list was switched on; {{names}} are names of filter lists"
+  },
+  "popupListsUnavailable": {
+    "message": "Couldn’t load the filter lists. Close the popup and open it again.",
+    "description": "Shown in the popup when the filter lists could not be read"
+  },
+  "settingsSyncHeading": {
+    "message": "Sync",
+    "description": "Title of the group of the settings page about keeping the settings of several computers the same"
+  },
+  "settingsSyncPrompt": {
+    "message": "Sync settings between your computers",
+    "description": "A switch of the settings page"
+  },
+  "settingsSyncNote": {
+    "message": "Shares the settings, filter lists, custom filters and per-site settings between the computers signed in to the same browser account.",
+    "description": "Note under settingsSyncPrompt"
+  },
+  "settingsSyncNow": {
+    "message": "Sync now",
+    "description": "A button"
+  },
+  "settingsSyncHelp": {
+    "message": "Before you turn it on",
+    "description": "Title of the details about the synchronization"
+  },
+  "settingsSyncHelpAccount": {
+    "message": "Sign in to the same browser account on every computer, and let the browser sync extensions. Then turn this setting on, on each computer.",
+    "description": "Details about the synchronization"
+  },
+  "settingsSyncHelpJoin": {
+    "message": "When you turn it on, the settings already synced replace the ones of this computer. Your own filters are kept and combined. From then on, the latest change of each setting wins.",
+    "description": "Details about the synchronization"
+  },
+  "settingsSyncHelpBrowsers": {
+    "message": "Settings can’t be synced between different browsers, such as Chrome and Firefox.",
+    "description": "Details about the synchronization"
+  },
+  "settingsSyncHelpOff": {
+    "message": "Turning it off keeps what is already synced. Resetting to the default settings turns the sync off on this computer.",
+    "description": "Details about the synchronization"
+  },
+  "settingsSyncStateOff": {
+    "message": "Sync is off. The settings are only kept on this computer.",
+    "description": "State of the synchronization"
+  },
+  "settingsSyncStateWorking": {
+    "message": "Syncing…",
+    "description": "State of the synchronization"
+  },
+  "settingsSyncStateReady": {
+    "message": "Saved to the sync storage of the browser. It may take a while to reach your other computers.",
+    "description": "State of the synchronization"
+  },
+  "settingsSyncStatePartial": {
+    "message": "Some of the synced settings could not be applied on this computer. Try “Sync now”.",
+    "description": "State of the synchronization. The button is settingsSyncNow"
+  },
+  "settingsSyncStateFull": {
+    "message": "Your settings don’t fit in the sync storage of the browser (about 100 KB). They are safe on this computer. Remove some of your filters or rules, then try again.",
+    "description": "State of the synchronization"
+  },
+  "settingsSyncStateError": {
+    "message": "Could not sync. The settings are safe on this computer. Check that the browser is signed in and syncs extensions, then try again.",
+    "description": "State of the synchronization"
   },
   "dummy": {
     "message": "This entry must be the last one",

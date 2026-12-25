@@ -1419,10 +1419,6 @@
     "message": "ეს საიტი ემთხვევა შემზღუდავ ფილტრს.",
     "description": "Block page: plain-language reason used when the name of the filter list is not available"
   },
-  "blockedDetailsLabel": {
-    "message": "ტექნიკური დეტალები",
-    "description": "Block page: summary of the collapsed section that holds the filter syntax"
-  },
   "listHomeLinkLabel": {
     "message": "ამ სიის მთავარი გვერდი",
     "description": "Purgis dashboard"

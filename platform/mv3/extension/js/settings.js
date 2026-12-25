@@ -19,10 +19,22 @@
     Home: https://github.com/gorhill/uBlock
 */
 
+import {
+    SYNC_ENABLED_KEY,
+    SYNC_RETRY_KEY,
+    SYNC_STATUS_KEY,
+} from './shared/settings-sync.js';
 import { bindBackupCard, showBackupNote } from './shared/backup-card.js';
-import { browser, i18n, sendMessage } from './ext.js';
+import {
+    browser,
+    i18n,
+    localRead, localWrite,
+    sendMessage,
+    webextFlavor,
+} from './ext.js';
 import { dom, qs$, qsa$ } from './dom.js';
 import { downloadText, readFileAsText } from './shared/file-io.js';
+import { bindSettingsSyncCard } from './shared/settings-sync-card.js';
 import { hashFromIterable } from './dashboard.js';
 import { renderEntryRows } from './shared/entry-list.js';
 import { renderFilterLists } from './filter-lists.js';
@@ -308,6 +320,8 @@ async function restoreSettings(file) {
 async function resetSettings() {
     showBackupNote();
     try {
+        // Only for this device
+        await localWrite(SYNC_ENABLED_KEY, false);
         const api = await import('./backup-restore.js');
         await api.restoreFromObject({});
     } catch(reason) {
@@ -322,6 +336,33 @@ bindBackupCard(qs$('section[data-pane="settings"] .backupCard'), {
     onBackup: backupSettings,
     onRestore: restoreSettings,
     onReset: resetSettings,
+});
+
+/******************************************************************************/
+
+bindSettingsSyncCard(qs$('#settingsSync'), {
+    getText: key => i18n.getMessage(key),
+    async read() {
+        const [ enabled, status ] = await Promise.all([
+            localRead(SYNC_ENABLED_KEY),
+            localRead(SYNC_STATUS_KEY),
+        ]);
+        return {
+            // Safari has the API, but synchronizes nothing
+            supported: webextFlavor !== 'safari' && browser.storage.sync !== undefined,
+            enabled: enabled === true,
+            state: status?.state,
+        };
+    },
+    setEnabled: enabled => localWrite(SYNC_ENABLED_KEY, enabled),
+    retry: ( ) => localWrite(SYNC_RETRY_KEY, Date.now()),
+    onChange(callback) {
+        browser.storage.local.onChanged.addListener(changes => {
+            if ( changes[SYNC_ENABLED_KEY] || changes[SYNC_STATUS_KEY] ) {
+                callback();
+            }
+        });
+    },
 });
 
 /******************************************************************************/
@@ -422,6 +463,8 @@ listen.onmessage = ev => {
 
     if ( render ) {
         renderWidgets();
+    } else if ( message.filteringModeDetails !== undefined ) {
+        renderSiteModes();
     }
     if ( renderLists ) {
         renderFilterLists(true);

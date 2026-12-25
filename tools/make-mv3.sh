@@ -165,6 +165,7 @@ cp platform/mv3/*.js "$UBOL_BUILD_DIR"/
 cp platform/mv3/*.mjs "$UBOL_BUILD_DIR"/
 bun tools/expand-includes.mjs "$UBOL_BUILD_DIR"/make-rulesets.js
 cp platform/mv3/extension/js/ubo-parser.js "$UBOL_BUILD_DIR"/js/
+cp platform/mv3/extension/js/strictblock-rules.js "$UBOL_BUILD_DIR"/js/
 cp platform/mv3/extension/js/stringify-sorted.js "$UBOL_BUILD_DIR"/js/
 cp platform/mv3/extension/js/utils.js "$UBOL_BUILD_DIR"/js/
 cp "$UBO_DIR"/src/lib/punycode.js "$UBOL_BUILD_DIR"/js/

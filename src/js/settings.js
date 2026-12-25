@@ -24,6 +24,8 @@ import { dom, qs$, qsa$ } from './dom.js';
 import { downloadText, readFileAsText } from './shared/file-io.js';
 import { i18n, i18n$ } from './i18n.js';
 import { setAccentColor, setTheme } from './theme.js';
+import { bindSettingsSyncCard } from './shared/settings-sync-card.js';
+import { onBroadcast } from './broadcast.js';
 
 /******************************************************************************/
 
@@ -258,6 +260,18 @@ function onValueChanged(ev) {
 
 // TODO: use data-* to declare simple settings
 
+function renderUserSettings(details) {
+    for ( const checkbox of qsa$('[data-setting-type="bool"]') ) {
+        const name = dom.attr(checkbox, 'data-setting-name') || '';
+        if ( details[name] === undefined ) { continue; }
+        checkbox.checked = details[name] === true;
+    }
+    for ( const elem of qsa$('[data-setting-type="value"]') ) {
+        elem.value = details[dom.attr(elem, 'data-setting-name')];
+    }
+    synchronizeDOM();
+}
+
 function onUserSettingsReceived(details) {
     const checkboxes = qsa$('[data-setting-type="bool"]');
     const onchange = ev => {
@@ -273,7 +287,6 @@ function onUserSettingsReceived(details) {
             dom.attr(checkbox, 'disabled', '');
             continue;
         }
-        checkbox.checked = details[name] === true;
         dom.on(checkbox, 'change', onchange);
     }
 
@@ -284,7 +297,6 @@ function onUserSettingsReceived(details) {
     }
 
     qsa$('[data-setting-type="value"]').forEach(function(elem) {
-        elem.value = details[dom.attr(elem, 'data-setting-name')];
         dom.on(elem, 'change', onValueChanged);
     });
 
@@ -296,8 +308,41 @@ function onUserSettingsReceived(details) {
         onReset: resetUserData,
     });
 
-    synchronizeDOM();
+    renderUserSettings(details);
 }
+
+/******************************************************************************/
+
+bindSettingsSyncCard(qs$('#settingsSync'), {
+    getText: i18n$,
+    read: ( ) => vAPI.messaging.send('dashboard', { what: 'getSettingsSync' }),
+    setEnabled: enabled => vAPI.messaging.send('dashboard', {
+        what: 'setSettingsSync',
+        enabled,
+    }),
+    retry: ( ) => vAPI.messaging.send('dashboard', { what: 'retrySettingsSync' }),
+    onChange(callback) {
+        onBroadcast(msg => {
+            if ( msg.what === 'settingsSyncChanged' ) { callback(); }
+        });
+    },
+});
+
+// The settings were changed by another device
+onBroadcast(async msg => {
+    if ( msg.what !== 'settingsSynced' ) { return; }
+    const details = await vAPI.messaging.send('dashboard', { what: 'userSettings' });
+    renderUserSettings(details);
+    setTheme(details.uiTheme, true);
+    setAccentColor(details.uiAccentCustom, details.uiAccentCustom0, true);
+    if ( self.parent !== self ) {
+        self.parent.postMessage(
+            { what: 'advancedUserEnabled', value: details.advancedUserEnabled },
+            self.location.origin
+        );
+    }
+    renderProtectionStatus();
+});
 
 /******************************************************************************/
 

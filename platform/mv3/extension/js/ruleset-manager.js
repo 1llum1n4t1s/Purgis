@@ -35,6 +35,11 @@ import {
 } from './ext.js';
 
 import {
+    isAnyDocumentRule,
+    strictBlockRulesFromRules,
+} from './strictblock-rules.js';
+
+import {
     rulesetConfig,
     saveRulesetConfig,
 } from './config.js';
@@ -60,11 +65,14 @@ const USER_RULES_PRIORITY = 1000000;
 const TRUSTED_DIRECTIVE_BASE_RULE_ID = 8000000;
 const TRUSTED_DIRECTIVE_PRIORITY = USER_RULES_PRIORITY + 1000000;
 const STRICTBLOCK_PRIORITY = 29;
+// The rules which show the strict-blocked page for all the documents of a list
+// must not be left without room by the regex-based rules of the user
+const RESERVED_REGEX_RULE_COUNT = 10;
 
 /******************************************************************************/
 
 const isStrictBlockRule = rule => {
-    if ( rule.priority !== STRICTBLOCK_PRIORITY ) { return false; }
+    if ( rule.id >= TRUSTED_DIRECTIVE_BASE_RULE_ID ) { return false; }
     if ( rule.condition?.resourceTypes === undefined ) { return false; }
     if ( rule.condition.resourceTypes.length !== 1 ) { return false; }
     if ( rule.condition.resourceTypes[0] !== 'main_frame' ) { return false; }
@@ -405,11 +413,15 @@ async function getStrictBlockRules() {
         rulesetDetails,
         permanentlyExcluded = [],
         temporarilyExcluded = [],
+        sandboxRules,
+        importedRules,
     ] = await Promise.all([
         hasBroadHostPermissions(),
         getEnabledRulesetsDetails(true),
         localRead('excludedStrictBlockHostnames'),
         sessionRead('excludedStrictBlockHostnames'),
+        localRead('sandboxFilters.dnrRules'),
+        localRead('importedFilters.dnrRules'),
     ]);
 
     // Strict-block rules can only be enforced with omnipotence
@@ -433,27 +445,46 @@ async function getStrictBlockRules() {
         if ( Array.isArray(rules) === false ) { continue; }
         for ( const rule of rules ) {
             rule.action.redirect.regexSubstitution = substitution;
+            rule.priority = STRICTBLOCK_PRIORITY;
+            // Only for the strict-blocked page
+            delete rule.filter;
             allRules.push(rule);
         }
     }
 
-    const validRules = await pruneInvalidRegexRules('strictblock', allRules);
+    // What the imported lists and the user's own filters block: without these,
+    // the browser shows its own error page, which doesn't tell why
+    const ownRules = strictBlockRulesFromRules(sandboxRules ?? [],
+        substitution, USER_RULES_PRIORITY
+    );
+    const listRules = strictBlockRulesFromRules(importedRules ?? [], substitution);
+
+    // The first ones are kept when there are too many. The patterns of the
+    // imported lists come last: the browser still blocks what these match,
+    // while the stock rulesets have no other rule for the documents.
+    const validRules = toSafeDynamicRules(
+        await pruneInvalidRegexRules('strictblock', [
+            ...ownRules,
+            ...listRules.filter(a => isAnyDocumentRule(a)),
+            ...allRules,
+            ...listRules.filter(a => isAnyDocumentRule(a) === false),
+        ])
+    );
     if ( validRules.length === 0 ) { return []; }
-    for ( const rule of validRules ) {
-        rule.priority = STRICTBLOCK_PRIORITY;
-    }
 
     const allExcluded = permanentlyExcluded.concat(temporarilyExcluded);
     if ( allExcluded.length === 0 ) { return validRules; }
-    validRules.unshift({
+    // This also overrides the matching block rules, which have a lower priority
+    const priorities = new Set(validRules.map(a => a.priority));
+    const allowRules = Array.from(priorities).map(priority => ({
         action: { type: 'allow' },
         condition: {
             requestDomains: allExcluded,
             resourceTypes: [ 'main_frame' ],
         },
-        priority: STRICTBLOCK_PRIORITY,
-    });
-    return validRules;
+        priority,
+    }));
+    return allowRules.concat(validRules);
 }
 
 async function excludeFromStrictBlock(hostname, permanent) {
@@ -502,8 +533,15 @@ async function applySessionRules(dynamicRules) {
     let regexCount = dynamicRegexCount;
     const wantedRules = unfilteredRules.filter(rule => {
         if ( isRegexRule(rule) === false ) { return true; }
+        // Few of them, each for all the hostnames of the lists
+        if ( isAnyDocumentRule(rule) ) {
+            if ( regexCount >= dnr.MAX_NUMBER_OF_REGEX_RULES ) { return false; }
+            regexCount += 1;
+            return true;
+        }
+        if ( regexCount + 1 >= maxRegexCount ) { return false; }
         regexCount += 1;
-        return regexCount < maxRegexCount;
+        return true;
     });
     const rejectedRuleCount = unfilteredRules.length - wantedRules.length;
     if ( rejectedRuleCount !== 0 ) {
@@ -917,6 +955,7 @@ function rulesWithinDynamicQuota(rules, otherRules) {
     let unsafeCount = (dnr.MAX_NUMBER_OF_UNSAFE_DYNAMIC_RULES ?? Infinity) -
         otherRules.filter(isUnsafe).length;
     let regexCount = (dnr.MAX_NUMBER_OF_REGEX_RULES ?? Infinity) -
+        RESERVED_REGEX_RULE_COUNT -
         otherRules.filter(isRegexRule).length;
     return rules.filter(rule => {
         const unsafe = isUnsafe(rule);
@@ -1011,10 +1050,7 @@ async function applyUserRules({ dynamicRules, updateSession = true } = {}) {
 
     // Regex-based rules share one quota with session rules: make room for
     // ours, applySessionRules() then uses what is left
-    const removedIds = new Set(removeRuleIds);
     const addsRegex = addRules.some(isRegexRule);
-    const changesRegex = addsRegex ||
-        userRules.some(a => removedIds.has(a.id) && isRegexRule(a));
 
     let userRuleCount = wantedRules.length;
     try {
@@ -1052,7 +1088,9 @@ async function applyUserRules({ dynamicRules, updateSession = true } = {}) {
         } else {
             await localWrite('userDnrRuleCount', userRuleCount);
         }
-        if ( changesRegex && updateSession ) {
+        // The strict-block rules are also made from these rules
+        const changesRules = addRules.length !== 0 || removeRuleIds.length !== 0;
+        if ( changesRules && updateSession ) {
             await applySessionRules(out.error
                 ? undefined
                 : otherRules.concat(wantedRules)

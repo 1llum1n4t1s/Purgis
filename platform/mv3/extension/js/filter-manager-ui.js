@@ -22,6 +22,7 @@
 import { browser, i18n, sendMessage } from './ext.js';
 import { dom, qs$, qsa$ } from './dom.js';
 import { downloadText, openFilePicker, readFileAsText } from './shared/file-io.js';
+import { keepFocus, mergeEdits } from './merge-edits.js';
 import { nodeFromTemplate } from './dashboard.js';
 import punycode from './punycode.js';
 
@@ -173,6 +174,12 @@ async function renderCustomFilters() {
         }
         return selectorNode;
     };
+    // Changed elsewhere: do not lose what is being typed, see endEdit()
+    if ( focusedEditableContent !== null ) {
+        mustRenderCustomFilters = true;
+        return;
+    }
+    mustRenderCustomFilters = false;
     const storedData = new Map(data);
     const domData = dataFromDOM();
     const hostnames = Array.from(
@@ -293,8 +300,21 @@ async function onHostnameChanged(target, before, after) {
     }
 
     dom.cl.add(dom.body, 'committing');
+    let selectors = selectorsFromNode(target);
     // Remove old hostname from storage
     if ( hostnameNode.dataset.ugly ) {
+        // They may have been changed elsewhere since the list was rendered
+        const removed = selectorsFromNode(target, true)
+            .filter(a => selectors.includes(a) === false);
+        const stored = await sendMessage({ what: 'getAllCustomFilters' });
+        if ( Array.isArray(stored) === false ) {
+            target.textContent = before;
+            showRowError(hostnameNode, 'settingApplyFailed');
+            dom.cl.remove(dom.body, 'committing');
+            return;
+        }
+        selectors = (new Map(stored).get(hostnameNode.dataset.ugly) ?? [])
+            .filter(a => removed.includes(a) === false);
         await sendMessage({ what: 'removeAllCustomFilters',
             hostname: hostnameNode.dataset.ugly,
         });
@@ -304,7 +324,7 @@ async function onHostnameChanged(target, before, after) {
     hostnameNode.dataset.pretty = after;
     await sendMessage({ what: 'addCustomFilters',
         hostname: hostnameFromNode(target),
-        selectors: selectorsFromNode(target),
+        selectors,
     });
     await debounceRenderCustomFilters();
     dom.cl.remove(dom.body, 'committing');
@@ -391,12 +411,15 @@ function startEdit(ev) {
     if ( itemNode !== null ) { clearRowError(itemNode); }
 }
 
-function endEdit(ev) {
+async function endEdit(ev) {
     const { target } = ev;
-    if ( target.textContent !== target.dataset.pretty ) {
-        onTextChanged(target);
-    }
     focusedEditableContent = null;
+    if ( target.textContent !== target.dataset.pretty ) {
+        await onTextChanged(target);
+    }
+    if ( mustRenderCustomFilters ) {
+        debounceRenderCustomFilters();
+    }
 }
 
 function commitEdit(ev) {
@@ -432,6 +455,7 @@ function validateEdit(ev) {
 }
 
 let focusedEditableContent = null;
+let mustRenderCustomFilters = false;
 
 /******************************************************************************/
 
@@ -629,12 +653,31 @@ async function startsSandboxEditor() {
     const { FilterEditor } = await import('./filter-editor.js');
 
     const SandboxFilterEditor = class extends FilterEditor {
+        // Saved here or elsewhere: what is being edited is kept
+        onSaved(filters) {
+            // The filters are put back when they can't be saved
+            if ( this.saving ) { return; }
+            const saved = this.normalizeContent(filters);
+            const base = this.lastSavedText;
+            if ( saved === base ) { return this.updateViewAsync(); }
+            const edited = this.contentChanged();
+            this.lastSavedText = saved;
+            if ( edited ) {
+                const text = this.view.state.doc.toString();
+                this.view.dispatch({ changes: mergeEdits(base, text, saved) });
+            } else {
+                keepFocus(( ) => { this.setContent(saved); });
+            }
+            this.updateViewAsync();
+        }
         async saveContent() {
             if ( this.contentChanged() === false ) { return; }
             const note = qs$('#sandboxNote');
             note.hidden = true;
             const text = this.getContent();
-            const response = await sendMessage({ what: 'setSandboxFilters', text });
+            this.saving = true;
+            const response = await sendMessage({ what: 'setSandboxFilters', text })
+                .finally(( ) => { this.saving = false; });
             // On failure, what is in the editor is still to be saved
             if ( response?.error ) {
                 const saved = response.saved === true;
@@ -645,7 +688,9 @@ async function startsSandboxEditor() {
                 note.hidden = false;
                 if ( saved === false ) { return; }
             }
-            await super.saveContent();
+            // What was typed since then is still to be saved
+            this.lastSavedText = this.normalizeContent(text);
+            this.onSaved(await sendMessage({ what: 'getSandboxFilters' }));
         }
         revertContent() {
             if ( this.contentChanged() ) {
@@ -685,8 +730,9 @@ async function start() {
         if ( area !== undefined && area !== 'local' ) { return; }
         if ( Object.keys(changes).some(a => a.startsWith('site.')) ) {
             debounceRenderCustomFilters();
-        } else if ( changes.sandboxFilters ) {
-            startsSandboxEditor.editor.loadContent();
+        }
+        if ( changes.sandboxFilters ) {
+            startsSandboxEditor.editor?.onSaved(changes.sandboxFilters.newValue);
         }
     });
 

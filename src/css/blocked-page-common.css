@@ -203,7 +203,7 @@ body {
     line-height: 1.5;
     margin: 0 0 var(--p-space-3);
     }
-/* 理由の1文。フィルターの書式（#why の「技術的な詳細」）より前に出す */
+/* 理由の1文。フィルターの書式（#why）より前に出す */
 #reason {
     line-height: 1.6;
     margin: 0 0 var(--p-space-4);
@@ -211,9 +211,9 @@ body {
 #reason q {
     font-weight: 700;
     }
-#why summary {
+#why > p:not(.code) {
     color: var(--p-ink-2);
-    cursor: pointer;
+    margin: 0;
     }
 .code {
     font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -252,7 +252,14 @@ body[dir="rtl"] #theURL #toggleParse {
 p.why.code {
     background-color: var(--p-surface-2);
     border-radius: var(--p-radius-sm);
+    overflow-wrap: anywhere;
     padding: var(--p-space-2) var(--p-space-3);
+    }
+.why-source {
+    color: var(--p-ink-2);
+    display: block;
+    font-family: var(--p-font);
+    font-size: var(--p-text-sm);
     }
 #parsed {
     background-color: var(--p-surface);
@@ -272,6 +279,7 @@ p.why.code {
     }
 #actionContainer > button {
     border-radius: var(--p-radius-sm);
+    font-family: inherit;
     font-weight: 600;
     margin-bottom: 0;
     min-height: 40px;

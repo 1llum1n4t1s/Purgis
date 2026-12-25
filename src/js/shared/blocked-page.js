@@ -152,7 +152,7 @@ export function setupURLParams(rawURL, { noParamsLabel, onToggle } = {}) {
 
 /******************************************************************************/
 
-// ブロックの理由を、フィルターの書式より前に出す人の言葉の1文として #reason に描画する。
+// ブロックの理由を、フィルターの書式より前に出す、人の言葉の1文として #reason に描画する。
 // listNames にフィルターリスト名（文字列、または国旗画像入りの Node）があれば
 // listSentence（{{listname}} を含む）に <q> で埋め込み、無ければ genericSentence を出す。
 // 文言は呼び出し側から受け取る。
@@ -187,6 +187,32 @@ export function renderBlockReason({ listNames = [], listSentence = '', genericSe
     dom.clear(container);
     container.append(fragment);
     dom.attr(container, 'hidden', null);
+}
+
+/******************************************************************************/
+
+// 原因のフィルターを、理由の文のすぐ下（#why）に描画する。filters には
+// { text, source } を渡す。source は、どのリストのものかを添えるとき（一致した
+// フィルターが複数あるとき）だけ使う、文字列か Node。
+export function renderBlockFilters({ label, filters }) {
+    const container = qs$('#why');
+    dom.clear(container);
+    if ( filters.length === 0 ) { return; }
+    const p = dom.create('p');
+    p.append(label);
+    container.append(p);
+    for ( const { text, source } of filters ) {
+        const code = dom.create('p');
+        code.className = 'why code';
+        code.append(text);
+        if ( filters.length > 1 && source ) {
+            const span = dom.create('span');
+            span.className = 'why-source';
+            span.append(source);
+            code.append(span);
+        }
+        container.append(code);
+    }
 }
 
 /******************************************************************************/
