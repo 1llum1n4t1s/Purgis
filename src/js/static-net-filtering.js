@@ -5948,6 +5948,7 @@ export function dnrFromCompiled(op, context, ...args) {
     }
 
     // Patch modifier filters
+    const otherRules = [];
     for ( const rule of ruleset ) {
         if ( rule.__modifierType === undefined ) { continue; }
         let patchDomainOption = false;
@@ -6010,7 +6011,7 @@ export function dnrFromCompiled(op, context, ...args) {
                 rule.action.redirect = {
                     transform: {
                         queryTransform: {
-                            removeParams: [ paramName ]
+                            removeParams: [ sfp.dnrNameFromRemoveparam(paramName) ]
                         }
                     }
                 };
@@ -6036,23 +6037,21 @@ export function dnrFromCompiled(op, context, ...args) {
                     ];
                 }
             }
-            // https://github.com/uBlockOrigin/uBOL-home/discussions/575
-            const { urlFilter } = condition;
-            if ( urlFilter === undefined ) {
-                if ( condition.regexFilter === undefined ) {
-                    if ( paramName !== '' ) {
-                        condition.urlFilter = `^${paramName}=`;
-                    }
-                }
-            } else if ( urlFilter.startsWith('||') ) {
-                if ( urlFilter.toLowerCase().includes(paramName.toLowerCase()) === false ) {
-                    condition.urlFilter = `${condition.urlFilter}*^${paramName}=`;
-                }
+            let otherConditions = [];
+            if ( paramName !== '' && rule._error === undefined ) {
+                [ rule.condition, ...otherConditions ] = sfp.dnrConditionsFromRemoveparam(
+                    condition,
+                    sfp.dnrNameFromRemoveparam(paramName)
+                );
             }
-            if ( rule.__modifierAction !== ALLOW_REALM ) { break; }
-            // Use low-priority "allow" to implement removeparam allow filter
-            rule.action.type = 'allow';
-            rule.action.redirect = undefined;
+            if ( rule.__modifierAction === ALLOW_REALM ) {
+                // Use low-priority "allow" to implement removeparam allow filter
+                rule.action.type = 'allow';
+                rule.action.redirect = undefined;
+            }
+            for ( const condition of otherConditions ) {
+                otherRules.push({ ...structuredClone(rule), condition });
+            }
             break;
         }
         case 'uritransform': {
@@ -6111,6 +6110,10 @@ export function dnrFromCompiled(op, context, ...args) {
                 rule.condition.excludedInitiatorDomains = undefined;
             }
         }
+    }
+
+    for ( const rule of otherRules ) {
+        ruleset.push(rule);
     }
 
     // Default priority is 1, remove priority if 1 or less.

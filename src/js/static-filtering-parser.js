@@ -3041,6 +3041,83 @@ export function parseRedirectValue(arg) {
     return { token, priority, asDataURI };
 }
 
+// Purgis: the name to give to a DNR rule for the parameter `name`, which can be
+// already encoded in the filter: the browser encodes the names by itself.
+
+export function dnrNameFromRemoveparam(name) {
+    if ( /%[0-9a-f]{2}/i.test(name) === false ) { return name; }
+    try {
+        return decodeURIComponent(name);
+    } catch {
+    }
+    return name;
+}
+
+// Purgis: the URL patterns of a DNR rule which removes the parameter `name`.
+//
+// Only one of the rules matching a request is applied, and one with nothing to
+// remove takes the place of the others: match only the URLs which have the
+// parameter, when it can be known where to look for it.
+// https://github.com/uBlockOrigin/uBOL-home/discussions/575
+
+function urlFiltersFromRemoveparam(urlFilter, name) {
+    // The browser compares with the encoded name, and does not accept
+    // non-ASCII characters in a pattern
+    const param = encodeURIComponent(name).replaceAll('%20', '+');
+    if ( urlFilter === undefined ) { return [ `^${param}=` ]; }
+    if ( urlFilter.endsWith('|') ) { return [ urlFilter ]; }
+    // Without an anchor, the pattern could be about any part of the URL
+    if ( urlFilter.startsWith('|') === false && /[/?]/.test(urlFilter) === false ) {
+        return [ urlFilter ];
+    }
+    const pattern = urlFilter.replace(/\*+$/, '');
+    if ( /^\|*$/.test(pattern) ) { return [ `^${param}=` ]; }
+    // Already in the pattern as a parameter, maybe only a part of its name
+    const parts = pattern.toLowerCase().split(/[?&^*]/).slice(1);
+    const last = parts.at(-1) ?? '';
+    const lastName = /\*([^/?&=^*]+)(?:=[^/?&^*]*)?\^*$/.exec(pattern.toLowerCase())?.[1];
+    for ( const s of [ name.toLowerCase(), param.toLowerCase() ] ) {
+        if ( parts.some(a => a === s || a.startsWith(`${s}=`)) ) { return [ urlFilter ]; }
+        if ( last !== '' && s.startsWith(last) ) { return [ urlFilter ]; }
+        if ( lastName !== undefined && s.endsWith(lastName) ) { return [ urlFilter ]; }
+    }
+    const out = [];
+    const add = (before, after) => {
+        out.push(`${before}*^${param}=${after}`);
+        // The separator before `name` may be the last character of `before`
+        if ( /[?&^]$/.test(before) ) {
+            out.push(`${before}${param}=${after}`);
+        }
+    };
+    add(pattern, '');
+    // What follows a wildcard may be in the query, after `name`
+    for ( const { index } of pattern.matchAll(/\*(?=[^/?]*[^/?^*][^/?]*$)/g) ) {
+        const before = pattern.slice(0, index);
+        const after = pattern.slice(index + 1);
+        add(before, `*${after}`);
+        if ( after.startsWith('=') ) {
+            out.push(`${before}*^${param}${after}`);
+        }
+    }
+    return out;
+}
+
+export function dnrConditionsFromRemoveparam(condition, name) {
+    if ( condition.regexFilter !== undefined ) { return [ condition ]; }
+    const { urlFilter } = condition;
+    return urlFiltersFromRemoveparam(urlFilter, name).map(a => {
+        const out = { ...structuredClone(condition), urlFilter: a };
+        // The browser removes only the names of the same case. This can be
+        // required from the pattern when there is nothing but a hostname in it.
+        if ( a !== urlFilter && /[a-z]/i.test(name) && encodeURIComponent(name) === name ) {
+            if ( urlFilter === undefined || /^\|\|(?:[^/?&=^*A-Z]|\*(?=\.))*[/?^*]*$/.test(urlFilter) ) {
+                out.isUrlFilterCaseSensitive = true;
+            }
+        }
+        return out;
+    });
+}
+
 export function parseQueryPruneValue(arg) {
     let s = arg.trim();
     if ( s === '' ) { return { all: true }; }

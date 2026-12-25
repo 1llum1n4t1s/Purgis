@@ -576,6 +576,7 @@ export function parseNetworkFilter(parser, details = {}, out = []) {
     let subpriority = 0;
     let isImportant = false;
     let isExceptedRedirect = false;
+    let otherConditions = [];
 
     for ( const type of parser.getNodeTypes() ) {
         switch ( type ) {
@@ -759,15 +760,14 @@ export function parseNetworkFilter(parser, details = {}, out = []) {
             if ( details.re ) { return; }
             let transform = { query: '' };
             if ( details.name ) {
-                transform = { queryTransform: { removeParams: [ details.name ] } };
-                if ( rule.condition.urlFilter === undefined ) {
-                    if ( rule.condition.regexFilter === undefined ) {
-                        rule.condition.urlFilter = `^${details.name}=`;
-                    }
-                }
+                const name = sfp.dnrNameFromRemoveparam(details.name);
+                transform = { queryTransform: { removeParams: [ name ] } };
+                [ rule.condition, ...otherConditions ] =
+                    sfp.dnrConditionsFromRemoveparam(rule.condition, name);
             }
             rule.action.type = 'redirect';
             rule.action.redirect = { transform };
+            defaultResourceTypes.add('image');
             defaultResourceTypes.add('main_frame');
             defaultResourceTypes.add('sub_frame');
             defaultResourceTypes.add('xmlhttprequest');
@@ -903,9 +903,17 @@ export function parseNetworkFilter(parser, details = {}, out = []) {
             if ( condition.resourceTypes?.length === 0 ) { return; }
         }
     }
-    out.push(rule);
-    if ( rule.action.redirect?.transform ) {
-        expandRemoveparamsRule(rule, out);
+    const rules = [ rule ];
+    for ( const { urlFilter } of otherConditions ) {
+        const other = structuredClone(rule);
+        other.condition.urlFilter = urlFilter;
+        rules.push(other);
+    }
+    for ( const rule of rules ) {
+        out.push(rule);
+        if ( rule.action.redirect?.transform ) {
+            expandRemoveparamsRule(rule, out);
+        }
     }
     return out;
 }
