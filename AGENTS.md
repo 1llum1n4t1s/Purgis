@@ -25,6 +25,7 @@ Purgis は uBlock Origin のフォークで、MV2 版（Purgis: `src/` と `plat
 
 - 両版の画面は同じ見た目・文言にそろえる。両版で使う UI を変えるときは `src/` の共有部品を直し、新しい共有ファイルを足したら `tools/copy-common-files.sh`（MV2）と `tools/make-mv3.sh`（MV3）のコピー対象にも加える。
 - ダッシュボードの画面（サイドバー・設定カード・フィルター一覧・エディター枠など）を変える前に [docs/agents/dashboard-components.md](docs/agents/dashboard-components.md) を読む。
+  - サイドバーを変える前に [docs/agents/dashboard-sidebar.md](docs/agents/dashboard-sidebar.md) を読む。
   - バックアップ・復元・初期化のカードを変える前に [docs/agents/backup-card.md](docs/agents/backup-card.md) を読む。
   - 設定の同期（画面・`settings-sync.js`・`sync-settings.js`）や、同期する設定を足す・変える前に [docs/agents/settings-sync.md](docs/agents/settings-sync.md) を読む。
   - サイト別設定・信頼済みサイトの一覧を変える前に [docs/agents/entry-lists.md](docs/agents/entry-lists.md) を読む。

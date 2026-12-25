@@ -98,7 +98,7 @@ Tokens and shared CSS/JS live once under `src/` and are copied into both builds;
 
 ## Overview
 
-**Creative North Star: "The Quiet Switch"**. Every surface first answers whether Purgis is protecting this site and how hard, with one large control rather than a panel of numbers; everything else sits one step away in the dashboard. The reasoning is in [Visual direction](docs/design/visual-direction.md).
+**Creative North Star: "The Quiet Switch"**. Every surface first answers whether Purgis is protecting this site and how hard, with one large control rather than a panel of numbers; everything else sits one step away, in the popup's other tabs or the dashboard. The reasoning is in [Visual direction](docs/design/visual-direction.md).
 
 ## Details
 
@@ -108,6 +108,8 @@ Tokens and shared CSS/JS live once under `src/` and are copied into both builds;
 - [Typography](docs/design/typography.md): the system Japanese UI sans and the size hierarchy.
 - [Layout, elevation and shapes](docs/design/layout-and-surfaces.md): spacing, flat one-level cards and corners.
 - [Components](docs/design/components.md): popup parts, buttons, inputs and focus.
+- [Popup status](docs/design/popup-status.md): site name, power button and blocked count.
+- [Popup tabs](docs/design/popup-tabs.md): the tab row and the filter list and settings tabs.
 - [Strength control](docs/design/strength-control.md): states, keyboard use and stored values in both editions.
 - [MV2 popup parts](docs/design/mv2-popup-parts.md): stats line, section buttons, notices and dynamic-filtering cells.
 - [Block page](docs/design/block-page.md): contents and button rules of the page shown instead of a blocked document.
