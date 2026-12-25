@@ -37,6 +37,7 @@ let sliderPartsPos = -1;
 
 function validateSelector(selector) {
     validateSelector.error = undefined;
+    selector = selector.trim();
     if ( selector === '' ) { return; }
     const result = {};
     if ( selectorCompiler.compile(selector, result) ) {

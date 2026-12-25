@@ -262,7 +262,7 @@ function rulesToDoc(clearHistory) {
 /******************************************************************************/
 
 function filterRules(key) {
-    const filter = qs$('#ruleFilter input').value;
+    const filter = qs$('#ruleFilter input').value.trim();
     const rules = thePanes[key].modified;
     if ( filter === '' ) { return rules; }
     const out = [];
@@ -365,7 +365,7 @@ function exportUserRulesToFile() {
         timer = self.requestIdleCallback(( ) => {
             timer = undefined;
             if ( mergeView.editor().isClean(cleanEditToken) === false ) { return; }
-            const filter = qs$('#ruleFilter input').value;
+            const filter = qs$('#ruleFilter input').value.trim();
             if ( filter === presentationState.filter ) { return; }
             presentationState.filter = filter;
             toggleOverlay();

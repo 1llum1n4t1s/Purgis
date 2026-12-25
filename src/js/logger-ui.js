@@ -1286,7 +1286,7 @@ dom.on(document, 'keydown', ev => {
     };
 
     const updateWidgets = function() {
-        const value = staticFilterNode().value;
+        const value = staticFilterNode().value.trim();
         dom.cl.toggle(
             qs$(dialog, '#createStaticFilter'),
             'disabled',
@@ -1328,7 +1328,9 @@ dom.on(document, 'keydown', ev => {
         // Create static filter
         if ( target.id === 'createStaticFilter' ) {
             ev.stopPropagation();
-            const value = staticFilterNode().value
+            const textarea = staticFilterNode();
+            textarea.value = textarea.value.trim();
+            const value = textarea.value
                 .replace(/^((?:@@)?\/.+\/)(\$|$)/, '$1*$2');
             // Avoid duplicates
             if ( Object.hasOwn(createdStaticFilters, value) ) { return; }

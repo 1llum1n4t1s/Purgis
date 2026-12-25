@@ -254,7 +254,9 @@ async function start() {
     await setURL(params.get('url'));
 
     dom.on('#header input[type="url"]', 'change', ev => {
-        setURL(ev.target.value);
+        const url = ev.target.value.trim();
+        setInputURL(url);
+        setURL(url);
     });
 
     dom.on('#reloadURL', 'click', ( ) => {

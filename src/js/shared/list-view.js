@@ -66,7 +66,7 @@ export async function renderListOverlaps({ load, keyOf, nameOf, translate }) {
 //   haystackOf(entry): the text to search for a row, undefined to skip the row
 export function bindListSearch(input, { haystackOf, translate }) {
     const search = ( ) => {
-        const pattern = input.value;
+        const pattern = input.value.trim();
         dom.cl.toggle('#lists', 'searchMode', pattern !== '');
         const noMatch = qs$('#listsNoMatch');
         if ( pattern === '' ) {

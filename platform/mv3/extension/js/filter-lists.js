@@ -595,7 +595,7 @@ async function isListLoaded(url) {
 
 async function importFromInput() {
     const input = qs$('.importRulesetURL input[type="url"]');
-    const url = input.value;
+    const url = input.value = input.value.trim();
     if ( isListURL(url) === false ) {
         showInvalidURL(true);
         input.focus();

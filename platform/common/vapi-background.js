@@ -1078,8 +1078,9 @@ vAPI.cloud = (( ) => {
         if ( typeof details !== 'object' || details === null ) { return; }
 
         if ( typeof details.deviceName === 'string' ) {
-            vAPI.localStorage.setItem('deviceName', details.deviceName);
-            options.deviceName = details.deviceName;
+            const deviceName = details.deviceName.trim();
+            vAPI.localStorage.setItem('deviceName', deviceName);
+            options.deviceName = deviceName;
         }
         return getOptions();
     };
