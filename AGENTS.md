@@ -13,7 +13,7 @@ Purgis は uBlock Origin のフォークで、MV2 版（Purgis: `src/` と `plat
 
 ## コマンド
 
-- 依存の導入: `bun install --frozen-lockfile`（Bun 1.4.5 以上）。ビルド・CI・補助スクリプトはすべて Bun で動かし、Node・npm・Python は使わない（`platform/npm` が配る Node 向けパッケージの中身だけは Node で動く形を保つ）。
+- 依存の導入: `bun install --frozen-lockfile`（Bun 1.5.0 以上）。ビルド・CI・補助スクリプトはすべて Bun で動かし、Node・npm・Python は使わない（`platform/npm` が配る Node 向けパッケージの中身だけは Node で動く形を保つ）。
 - Lint: `bun run lint`。テストスクリプトは無い（`bun run test` は常に失敗する）。
 - MV3 ビルド: `make mv3-chromium`（`mv3-firefox`・`mv3-edge`・`mv3-safari` も同様）。
 - MV2 ビルド: `tools/pull-assets.sh` のあと `make chromium firefox`。

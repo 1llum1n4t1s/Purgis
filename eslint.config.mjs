@@ -42,6 +42,8 @@ export default [ includeIgnoreFile(gitignorePath), {
         "strict": "error",
         "semi": ["error", "always"],
         "no-extra-semi": "error",
+        // ESLint 10 の推奨設定で加わった規則。上流のコードに多数あり、直すと取り込みにくくなる。
+        "no-useless-assignment": "off",
     },
 }, {
     // Purgis: MV2 版と MV3 版で共有する UI 部品。拡張機能 API とメッセージ送信は
