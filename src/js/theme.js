@@ -30,6 +30,8 @@ import {
     setTheme,
 } from './shared/theme.js';
 
+import { Hsluv } from '../lib/hsluv/hsluv.js';
+
 /******************************************************************************/
 
 function setAccentColor(
@@ -38,8 +40,8 @@ function setAccentColor(
     propagate,
     stylesheet = ''
 ) {
-    if ( accentEnabled && stylesheet === '' && self.hsluv !== undefined ) {
-        stylesheet = buildAccentStylesheet(accentColor, self.hsluv);
+    if ( accentEnabled && stylesheet === '' ) {
+        stylesheet = buildAccentStylesheet(accentColor, new Hsluv());
         vAPI.messaging.send('dom', { what: 'uiAccentStylesheet', stylesheet });
     }
     applyAccentStylesheet(accentEnabled, stylesheet, propagate);

@@ -87,11 +87,19 @@ export function setTheme(theme, propagate = false) {
 }
 
 // アクセント色から、各濃さの CSS 変数を定義するスタイルシートを作る。
-// hsluv は呼び出し側から渡す（MV2 版は lib/hsluv をグローバルに読み込む）。
+// hsluv は呼び出し側から渡す（lib/hsluv の Hsluv のインスタンス）。
 export function buildAccentStylesheet(accentColor, hsluv) {
-    const toRGB = hsl => hsluv.hsluvToRgb(hsl).map(a => Math.round(a * 255)).join(' ');
+    const toRGB = hsl => {
+        [ hsluv.hsluv_h, hsluv.hsluv_s, hsluv.hsluv_l ] = hsl;
+        hsluv.hsluvToRgb();
+        return [ hsluv.rgb_r, hsluv.rgb_g, hsluv.rgb_b ].map(a =>
+            Math.round(a * 255)
+        ).join(' ');
+    };
     // Normalize first
-    const hsl = hsluv.hexToHsluv(accentColor);
+    hsluv.hex = accentColor;
+    hsluv.hexToHsluv();
+    const hsl = [ hsluv.hsluv_h, hsluv.hsluv_s, hsluv.hsluv_l ];
     hsl[0] = Math.round(hsl[0] * 10) / 10;
     hsl[1] = Math.round(Math.min(100, Math.max(0, hsl[1])));
     // Use normalized result to derive all shades
