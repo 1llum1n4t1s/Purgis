@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "Sekliklių sąrašas, kurį sukūrė EasyList autoriai.",
+    "message": "Sekliklių ir kriptovaliutų kasėjų sąrašas, kurį sukūrė EasyList autoriai.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

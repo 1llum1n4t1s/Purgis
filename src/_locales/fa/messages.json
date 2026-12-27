@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "لیستی برای ردیاب‌ها، از سازندگان EasyList.",
+    "message": "لیستی برای ردیاب‌ها و استخراج‌کننده‌های رمزارز، از سازندگان EasyList.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

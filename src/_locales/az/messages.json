@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "EasyList yaradıcılarından izləyicilər üçün siyahı.",
+    "message": "EasyList yaradıcılarından izləyicilər və kriptomaynerlər üçün siyahı.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

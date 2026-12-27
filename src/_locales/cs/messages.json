@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "Seznam sledovačů od tvůrců EasyList.",
+    "message": "Seznam sledovačů a těžařů kryptoměn od tvůrců EasyList.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

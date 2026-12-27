@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "EasyList 제작진이 만든 추적기 목록입니다.",
+    "message": "EasyList 제작진이 만든 추적기 및 암호화폐 채굴기 목록입니다.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

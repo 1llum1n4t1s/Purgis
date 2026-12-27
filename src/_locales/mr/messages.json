@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "ट्रॅकरसाठीची सूची, EasyList च्या निर्मात्यांकडून.",
+    "message": "ट्रॅकर आणि क्रिप्टो मायनरसाठीची सूची, EasyList च्या निर्मात्यांकडून.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "由 EasyList 作者維護的追蹤器清單。",
+    "message": "由 EasyList 作者維護的追蹤器與挖礦程式清單。",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

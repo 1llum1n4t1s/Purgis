@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "EasyList авторларынан трекерлерге арналған тізім.",
+    "message": "EasyList авторларынан трекерлер мен криптомайнерлерге арналған тізім.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "Seuraimien lista EasyListin tekijöiltä.",
+    "message": "Seuraimien ja kryptolouhijoiden lista EasyListin tekijöiltä.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

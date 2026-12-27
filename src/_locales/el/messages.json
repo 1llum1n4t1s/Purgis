@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "Μια λίστα για ιχνηλάτες, από τους δημιουργούς του EasyList.",
+    "message": "Μια λίστα για ιχνηλάτες και εξορύκτες κρυπτονομισμάτων, από τους δημιουργούς του EasyList.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

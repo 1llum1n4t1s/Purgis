@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "Lista elementów śledzących od twórców EasyList.",
+    "message": "Lista elementów śledzących i koparek kryptowalut od twórców EasyList.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

@@ -1692,7 +1692,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "EasyList と同じ開発元の、トラッカー向けフィルターリストです。",
+    "message": "EasyList と同じ開発元の、トラッカーとマイニング（仮想通貨の採掘）向けフィルターリストです。",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {
@@ -1908,7 +1908,7 @@
     "description": "One-line description under the name of a filter list: what it filters"
   },
   "listDesc_adguard_generic": {
-    "message": "AdGuard 独自の広告フィルターです（EasyList 由来の部分は含みません）。",
+    "message": "AdGuard 独自の、広告とマイニング（仮想通貨の採掘）を対象にするフィルターです（EasyList 由来の部分は含みません）。",
     "description": "One-line description under the name of a filter list: what it filters"
   },
   "listDesc_adguard_search_ads": {
@@ -1936,7 +1936,7 @@
     "description": "One-line description under the name of a filter list: what it filters"
   },
   "listDesc_ublock_privacy": {
-    "message": "uBlock Origin 独自の、トラッカーやプライバシーの漏れを対象にするフィルターです。",
+    "message": "uBlock Origin 独自の、トラッカー・プライバシーの漏れ・マイニング（仮想通貨の採掘）を対象にするフィルターです。",
     "description": "One-line description under the name of a filter list: what it filters"
   },
   "listDesc_ublock_unbreak": {

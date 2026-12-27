@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "รายการสำหรับตัวติดตาม จากผู้จัดทำ EasyList",
+    "message": "รายการสำหรับตัวติดตามและตัวขุดคริปโต จากผู้จัดทำ EasyList",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

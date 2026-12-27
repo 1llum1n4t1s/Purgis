@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "Jarraitzaileentzako zerrenda, EasyList-en egileen eskutik.",
+    "message": "Jarraitzaileentzako eta kriptomeatzarientzako zerrenda, EasyList-en egileen eskutik.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

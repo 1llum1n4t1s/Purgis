@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "EasyList-এর নির্মাতাদের তৈরি ট্র্যাকারের তালিকা।",
+    "message": "EasyList-এর নির্মাতাদের তৈরি ট্র্যাকার ও ক্রিপ্টো মাইনারের তালিকা।",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

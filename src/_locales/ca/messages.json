@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "Una llista de rastrejadors, dels creadors d'EasyList.",
+    "message": "Una llista de rastrejadors i miners de criptomonedes, dels creadors d'EasyList.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "Seznam sledilnikov, ki ga pripravljajo ustvarjalci seznama EasyList.",
+    "message": "Seznam sledilnikov in kriptorudarjev, ki ga pripravljajo ustvarjalci seznama EasyList.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

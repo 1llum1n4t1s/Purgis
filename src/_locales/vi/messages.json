@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "Danh sách về trình theo dõi, từ những người tạo ra EasyList.",
+    "message": "Danh sách về trình theo dõi và công cụ khai thác tiền số, từ những người tạo ra EasyList.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

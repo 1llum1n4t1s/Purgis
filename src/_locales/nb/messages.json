@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "En liste for sporere, fra skaperne av EasyList.",
+    "message": "En liste for sporere og kryptominere, fra skaperne av EasyList.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

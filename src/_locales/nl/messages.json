@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "Een lijst voor trackers, van de makers van EasyList.",
+    "message": "Een lijst voor trackers en cryptominers, van de makers van EasyList.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

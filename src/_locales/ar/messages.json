@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "قائمة لأدوات التتبع، من صانعي EasyList.",
+    "message": "قائمة لأدوات التتبع وبرمجيات تعدين العملات المشفرة، من صانعي EasyList.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

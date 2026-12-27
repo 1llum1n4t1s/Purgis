@@ -1692,7 +1692,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "A list for trackers, from the makers of EasyList.",
+    "message": "A list for trackers and cryptocurrency miners, from the makers of EasyList.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {
@@ -1908,7 +1908,7 @@
     "description": "One-line description under the name of a filter list: what it filters"
   },
   "listDesc_adguard_generic": {
-    "message": "AdGuard's own ad filters, without the part taken from EasyList.",
+    "message": "AdGuard's own filters for ads and cryptocurrency miners, without the part taken from EasyList.",
     "description": "One-line description under the name of a filter list: what it filters"
   },
   "listDesc_adguard_search_ads": {
@@ -1936,7 +1936,7 @@
     "description": "One-line description under the name of a filter list: what it filters"
   },
   "listDesc_ublock_privacy": {
-    "message": "uBlock Origin's own filters for trackers and privacy leaks.",
+    "message": "uBlock Origin's own filters for trackers, privacy leaks and cryptocurrency miners.",
     "description": "One-line description under the name of a filter list: what it filters"
   },
   "listDesc_ublock_unbreak": {

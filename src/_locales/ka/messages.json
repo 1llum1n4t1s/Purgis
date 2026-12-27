@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "მეთვალყურეებისთვის განკუთვნილი სია EasyList-ის შემქმნელებისგან.",
+    "message": "მეთვალყურეებისა და კრიპტოგამომმუშავებლებისთვის განკუთვნილი სია EasyList-ის შემქმნელებისგან.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {

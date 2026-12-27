@@ -1684,7 +1684,7 @@
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_easyprivacy": {
-    "message": "EasyList නිර්මාණකරුවන්ගෙන් ලුහුබැඳීම් සඳහා වන ලැයිස්තුවකි.",
+    "message": "EasyList නිර්මාණකරුවන්ගෙන් ලුහුබැඳීම් සහ ක්‍රිප්ටෝ කැණීම් සඳහා වන ලැයිස්තුවකි.",
     "description": "One-line description of a filter list in the dashboard"
   },
   "listDesc_pgl": {
