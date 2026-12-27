@@ -1755,6 +1755,14 @@
     "message": "Očisti pretragu",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "Do sada blokirano",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "Ušteđeni podaci",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "Ova stavka mora biti posljednja",
     "description": "so we dont need to deal with comma for last entry"

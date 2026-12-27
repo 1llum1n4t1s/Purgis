@@ -1755,6 +1755,14 @@
     "message": "پاک کردن جستجو",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "مسدودشده تاکنون",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "دادهٔ صرفه‌جویی‌شده",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "این باید آخرین مطلب باشد",
     "description": "so we dont need to deal with comma for last entry"

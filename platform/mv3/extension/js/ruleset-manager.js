@@ -29,6 +29,7 @@ import {
 import {
     i18n,
     localRead, localRemove, localWrite,
+    rulesetPathFromId,
     runtime,
     sessionRead, sessionRemove, sessionWrite,
     webextFlavor,
@@ -739,7 +740,7 @@ export async function getRulesetRules(id) {
     const { total, regex } = ruleset.rules;
     const promises = [];
     if ( total !== regex ) {
-        promises.push(fetchJSON(`/rulesets/main/${id}`));
+        promises.push(fetchJSON(rulesetPathFromId(id).replace(/\.json$/, '')));
     }
     if ( regex ) {
         promises.push(fetchJSON(`/rulesets/regex/${id}`));

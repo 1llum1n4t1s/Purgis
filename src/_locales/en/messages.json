@@ -2143,6 +2143,18 @@
     "message": "Could not sync. The settings are safe on this computer. Check that the browser is signed in and syncs extensions, then try again.",
     "description": "State of the synchronization"
   },
+  "popupTotalBlocked": {
+    "message": "Blocked so far",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "Data saved",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "popupTotalDataSavedValue": {
+    "message": "≈ {{size}}",
+    "description": "An estimated amount of data, example: ≈ 120 MB. Languages without this entry use the English one"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

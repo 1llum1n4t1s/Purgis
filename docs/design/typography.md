@@ -8,7 +8,7 @@
 - **Headline** (700, 17px, 1.5): the one-sentence lead on a block page ("Purgis has prevented the following page from loading:").
 - **Title** (600, 14px, 1.5): the site pill, the power status line, segment labels, dashboard sidebar items and button labels.
 - **Body** (400, 14px, 1.5): running text and site-switch captions. 14px is the popup base size, and MV2 lets the user override it with its popup font-size setting.
-- **Numeral** (600, 14px, tabular numerals): changing counts in the MV2 stats line, so digits do not jitter. The counts at the end of a switch use the same tabular numerals at 12px.
+- **Numeral** (600, 14px, tabular numerals): changing counts in the MV2 stats line, so digits do not jitter. The two figures of the total card are the same at 17px. The counts at the end of a switch use the same tabular numerals at 12px.
 - **Label** (600, 12px, 1.5): panel titles that name the control below them.
 - **Small** (400, 12px, 1.5): hints under a control, captions of numbers and the version line.
 - **Caption** (400, 12px, 1.3): the short captions under tool icons.

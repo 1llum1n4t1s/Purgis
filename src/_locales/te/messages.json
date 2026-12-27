@@ -1755,6 +1755,14 @@
     "message": "శోధనను తీసివేయి",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "ఇప్పటివరకు నిరోధించినవి",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "ఆదా అయిన డేటా",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "ఇది అంతిమంగా వుండాల్సిన నమోదు",
     "description": "so we dont need to deal with comma for last entry"

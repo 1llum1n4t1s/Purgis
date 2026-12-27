@@ -1755,6 +1755,14 @@
     "message": "Hapus pencarian",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "Diblokir sejauh ini",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "Data yang dihemat",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "Entri ini harus menjadi yang terakhir",
     "description": "so we dont need to deal with comma for last entry"

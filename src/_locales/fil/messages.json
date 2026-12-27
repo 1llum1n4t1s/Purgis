@@ -1755,6 +1755,14 @@
     "message": "I-clear ang paghahanap",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "Na-block hanggang ngayon",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "Natipid na data",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "Dapat mahuli ang entry na ito",
     "description": "so we dont need to deal with comma for last entry"

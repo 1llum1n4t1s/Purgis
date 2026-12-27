@@ -1755,6 +1755,14 @@
     "message": "검색 지우기",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "지금까지 차단한 수",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "절약한 데이터",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

@@ -3,7 +3,7 @@
 Parts that only the Purgis (MV2) popup has. Parts shared with Purgis Lite are in [Components](components.md).
 
 ## Stats Line
-One secondary row, opened by the "Statistics" button under the main column. Each stat is a 14px/600 tabular value over a 12px muted caption, side by side, followed by the version.
+The number of domains connected on this page, opened by the "Statistics" button under the main column. It is a 14px/600 tabular value over a 12px muted caption, followed by the version. The requests blocked so far are in the total card of both editions ([Popup status](popup-status.md)).
 
 ## Section Buttons
 Two text buttons side by side under the main column, "Statistics" and "Connection rules". Each opens or closes one section (the stats line, or the dynamic-filtering pane beside the column) and says which with `aria-expanded` and a turning chevron. A button is hidden when an administrator disabled or locked its section.

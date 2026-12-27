@@ -1755,6 +1755,14 @@
     "message": "Esborra la cerca",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "Blocat fins ara",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "Dades estalviades",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "Aquesta entrada ha de ser l'última",
     "description": "so we dont need to deal with comma for last entry"

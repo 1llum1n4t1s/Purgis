@@ -107,6 +107,8 @@ import {
     updateUserRules,
 } from './ruleset-manager.js';
 
+import { getBlockStats, startBlockStats } from './block-stats.js';
+
 import {
     getConsoleOutput,
     getMatchedRules,
@@ -843,6 +845,9 @@ async function onMessage(request, sender) {
     case 'excludeFromStrictBlock':
         return excludeFromStrictBlock(request.hostname, request.permanent);
 
+    case 'getBlockStats':
+        return getBlockStats();
+
     case 'getMatchedRules':
         return getMatchedRules(request.tabId);
 
@@ -1218,6 +1223,10 @@ if ( runtime.onUserScriptMessage ) {
     }
     runtime.onUserScriptMessage.addListener(answerMessage);
 }
+
+startBlockStats().catch(reason => {
+    ubolErr(`startBlockStats/${reason}`);
+});
 
 startSettingsSync(
     request => onMessage(request),

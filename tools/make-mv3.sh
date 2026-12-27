@@ -200,6 +200,8 @@ if [ -n "$BEFORE" ]; then
 fi
 cd - > /dev/null
 rm -rf "$UBOL_BUILD_DIR"
+# Purgis: 累計ブロック数で数えるルールの表。ルールの ID が確定したあとに作る
+bun tools/mv3-countable-rules.mjs "$UBOL_DIR"
 
 echo "*** PurgisLite.$PLATFORM: extension ready"
 echo "Extension location: $UBOL_DIR/"
@@ -209,6 +211,8 @@ echo "Extension location: $UBOL_DIR/"
 # Release build: set the version from the tag.
 if [ -n "$TAGNAME" ]; then
     rm -rf "$UBOL_DIR/rulesets/debug"
+else
+    echo "export const isDevelopmentBuild = true;" > "$UBOL_DIR/js/build-flags.js"
 fi
 TAGNAME="$(bun tools/mv3-manifest.mjs "$UBOL_DIR/manifest.json" "$PLATFORM" "$TAGNAME")"
 

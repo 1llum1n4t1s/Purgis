@@ -339,6 +339,7 @@ function popupDataFromTabId(tabId, tabTitle) {
         noDashboard: µb.noDashboard,
         userFiltersAreEnabled: µb.userFiltersAreEnabled(),
         rawURL: topURL,
+        requestStatsDisabled: µbhs.requestStatsDisabled,
         pageURL: normalizedURL,
         pageHostname: rootHostname,
         pageDomain: domainFromHostname(rootHostname),

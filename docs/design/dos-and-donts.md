@@ -14,7 +14,7 @@
 - **Do** take every colour, radius, space and font from `src/css/purgis-tokens.css` (`--p-*`). Dashboards and block pages receive the same values through `src/css/purgis-theme.css`, which maps the upstream theme variables and the teal `--primary-*` ramp. The popups load only the tokens, so upstream variables there are not bridged.
 - **Do** define a light value and a `-dark` sibling for every new colour.
 - **Do** keep the tool strip to icon-over-caption tools, in one row unless the captions need a second, with the same short captions in both editions.
-- **Do** keep popup counts to one secondary line with tabular numerals: the blocked count is a single 12px muted line under the power status in both editions, and MV2 adds 14px/600 values over 12px muted captions in its closed-by-default stats row.
+- **Do** keep popup counts to one secondary line with tabular numerals: the blocked count is a single 12px muted line under the power status in both editions, the total is one row of two figures under the tools, and MV2 adds 14px/600 values over 12px muted captions in its closed-by-default stats row.
 - **Do** make the safe action primary on block pages: "Back" in Deep Teal leads, and "Proceed" stays on the neutral button surface at the far end.
 - **Do** use the same concepts, words and layout in Purgis and Purgis Lite, and differ only where the engines differ (MV3 segmented strength against MV2 per-site switches and stats).
 - **Do** add new Purgis strings to `src/_locales/*/messages.json` before the `"dummy"` entry. A string Purgis Lite also shows is written only there and listed in `platform/mv3/shared-locale-keys.json`; `platform/mv3/extension/_locales` keeps only Lite-only strings and Lite-specific wording of a shared key name (the edition name).
@@ -27,4 +27,4 @@
 - **Don't** use teal for idle or decorative elements or for plain information that is not a link, and don't introduce a second brand accent (orange is not part of the identity).
 - **Don't** nest a card inside a card. Group with wells instead.
 - **Don't** load remote fonts or add a display face. Use the system UI stack only.
-- **Don't** claim Purgis is lighter or faster, or show speed or memory numbers, until they are measured.
+- **Don't** claim Purgis is lighter or faster, or show speed or memory numbers, until they are measured. The data saved in the popup is an estimate, marked with "≈".

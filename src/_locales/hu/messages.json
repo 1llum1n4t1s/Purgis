@@ -1755,6 +1755,14 @@
     "message": "Keresés törlése",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "Eddig blokkolva",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "Megtakarított adat",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "Ez a bejegyzés utolsó kell hogy legyen",
     "description": "so we dont need to deal with comma for last entry"

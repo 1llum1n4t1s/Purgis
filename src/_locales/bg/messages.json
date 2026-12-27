@@ -1755,6 +1755,14 @@
     "message": "Изчистване на търсенето",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "Блокирано досега",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "Спестени данни",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "Това поле трябва да бъде последното",
     "description": "so we dont need to deal with comma for last entry"

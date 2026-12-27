@@ -138,3 +138,12 @@ export async function adminRead(key) {
 }
 
 /******************************************************************************/
+
+// The Edge package has the rulesets at its root
+export function rulesetPathFromId(id) {
+    const { rule_resources } = runtime.getManifest().declarative_net_request;
+    const path = rule_resources.find(a => a.id === id)?.path ?? `rulesets/main/${id}.json`;
+    return path.startsWith('/') ? path : `/${path}`;
+}
+
+/******************************************************************************/

@@ -1755,6 +1755,14 @@
     "message": "Borrar a busca",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "Bloqueado ata agora",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "Datos aforrados",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "Esta ten que ser a derradeira entrada",
     "description": "so we dont need to deal with comma for last entry"

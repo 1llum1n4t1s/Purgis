@@ -1755,6 +1755,14 @@
     "message": "Очистить поиск",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "Всего заблокировано",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "Сэкономлено данных",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "Эта запись должна быть последней",
     "description": "so we dont need to deal with comma for last entry"

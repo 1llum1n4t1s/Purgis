@@ -44,6 +44,7 @@
     "activeTab",
     "alarms",
     "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
     "offscreen",
     "scripting",
     "storage",

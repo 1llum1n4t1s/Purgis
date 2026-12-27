@@ -2143,6 +2143,18 @@
     "message": "同期できませんでした。この PC の設定はそのままです。ブラウザーのログインと同期の状態を確かめてから、もう一度お試しください。",
     "description": "State of the synchronization"
   },
+  "popupTotalBlocked": {
+    "message": "これまでのブロック数",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "節約したデータ量",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "popupTotalDataSavedValue": {
+    "message": "約 {{size}}",
+    "description": "An estimated amount of data, example: ≈ 120 MB. Languages without this entry use the English one"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

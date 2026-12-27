@@ -1755,6 +1755,14 @@
     "message": "অনুসন্ধান মুছুন",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "এ পর্যন্ত অবরুদ্ধ",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "সাশ্রয় হওয়া ডেটা",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

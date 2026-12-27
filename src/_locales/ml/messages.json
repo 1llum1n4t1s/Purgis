@@ -1755,6 +1755,14 @@
     "message": "തിരയൽ മായ്ക്കുക",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "ഇതുവരെ തടഞ്ഞത്",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "ലാഭിച്ച ഡാറ്റ",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

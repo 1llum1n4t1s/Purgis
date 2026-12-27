@@ -1755,6 +1755,14 @@
     "message": "清除搜尋",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "累計封鎖",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "節省的資料量",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "此條目須為最後一個",
     "description": "so we dont need to deal with comma for last entry"

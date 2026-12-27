@@ -1755,6 +1755,14 @@
     "message": "ਖੋਜ ਸਾਫ਼ ਕਰੋ",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "ਹੁਣ ਤੱਕ ਰੋਕਿਆ",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "ਬਚਾਇਆ ਡਾਟਾ",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "This entry must be the last one",
     "description": "so we dont need to deal with comma for last entry"

@@ -22,22 +22,21 @@
 import {
     dnr,
     normalizeDNRRules,
-    webext,
 } from './ext-compat.js';
 
 import {
+    rulesetPathFromId,
     sessionRead,
     sessionWrite,
 } from './ext.js';
+
+import { isDevelopmentBuild } from './build-flags.js';
 
 /******************************************************************************/
 
 const isModern = dnr.onRuleMatchedDebug instanceof Object;
 
-export const isSideloaded = (( ) => {
-    const { permissions } = webext.runtime.getManifest();
-    return permissions?.includes('declarativeNetRequestFeedback') ?? false;
-})();
+export const isSideloaded = isDevelopmentBuild;
 
 /******************************************************************************/
 
@@ -119,7 +118,7 @@ const getRuleset = async rulesetId => {
     if ( rulesetId === dnr.DYNAMIC_RULESET_ID ) {
         rules = await dnr.getDynamicRules().catch(( ) => undefined);
     } else {
-        const response = await fetch(`/rulesets/main/${rulesetId}.json`).catch(( ) => undefined);
+        const response = await fetch(rulesetPathFromId(rulesetId)).catch(( ) => undefined);
         if ( response === undefined ) { return; }
         rules = await response.json().catch(( ) =>
             undefined

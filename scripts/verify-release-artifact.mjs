@@ -252,7 +252,14 @@ export function verifyArchive(archivePath, variantName) {
     check(manifest.manifest_version === variant.manifestVersion, `manifest_version が ${variant.manifestVersion} ではありません`);
     check(manifest.version === release.version, `manifest の版 (${manifest.version}) がタグの版 (${release.version}) と違います`);
     check(manifest.short_name === variant.shortName, `short_name (${manifest.short_name}) が ${variant.shortName} ではありません`);
-    check(!manifest.permissions?.includes('declarativeNetRequestFeedback'), 'デバッグ用の権限 declarativeNetRequestFeedback が残っています（開発用ビルド）');
+    // Purgis Lite は累計ブロック数に declarativeNetRequestFeedback を使う。開発用ビルドかどうかは build-flags.js で見分ける。
+    if ( variant.manifestVersion === 3 ) {
+        check(manifest.permissions?.includes('declarativeNetRequestFeedback'), '累計ブロック数に使う権限 declarativeNetRequestFeedback がありません');
+        check(/\bisDevelopmentBuild = false;/.test(entries.get('js/build-flags.js')?.toString('utf8') ?? ''), 'js/build-flags.js が配信用ではありません（開発用ビルド）');
+        check(Buffer.isBuffer(entries.get('rulesets/countable-rules.json')), 'rulesets/countable-rules.json がありません');
+    } else {
+        check(!manifest.permissions?.includes('declarativeNetRequestFeedback'), 'MV2 版に declarativeNetRequestFeedback があります');
+    }
 
     // 言語: 既定の言語の messages.json が必要。全言語が読めること、manifest の __MSG_ が解決できることを確かめる。
     check(typeof manifest.default_locale === 'string' && manifest.default_locale !== '', 'default_locale がありません');

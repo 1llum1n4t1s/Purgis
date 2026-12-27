@@ -1,6 +1,6 @@
 # Privacy Policy - Purgis / Purgis Lite
 
-Last updated: December 25, 2026
+Last updated: December 27, 2026
 
 ## Overview
 
@@ -25,10 +25,11 @@ Only if you turn on "Sync settings between your computers" on the settings page 
 ### Purgis Lite (MV3)
 
 - **declarativeNetRequest**: register blocking rules with the browser and show the number of blocked requests on the toolbar icon.
+- **declarativeNetRequestFeedback**: count how often blocking rules were applied, to show the total number of blocked requests and an estimate of the data saved in the popup. Only the count, and the numbers and times of the rules that were counted, are stored, never the URLs or names of the sites you visit. If you allow the extension in Incognito windows, their count is part of the total.
 - **scripting / userScripts**: inject element-hiding rules and anti-circumvention scripts into pages, only on sites where you have granted access. If you turn on "Hide notification permission prompts" in the settings, scripting is also used to inject a script that suppresses sites' requests for notification permission.
 - **activeTab**: switch the filtering mode and pick elements on the page where you press the toolbar button.
 - **storage / unlimitedStorage**: save settings and filters, and share them through the browser's sync feature if you turn that on.
-- **alarms**: scheduled updates of additional and imported lists, and periodic internal housekeeping.
+- **alarms**: scheduled updates of additional and imported lists, adding up the number of blocked requests, and periodic internal housekeeping.
 - **offscreen**: parse filters and fetch additional and imported lists in an internal browser page.
 - **Host access (all sites)**: apply blocking and element hiding on every site. Page content is never read out and sent anywhere.
 

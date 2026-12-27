@@ -82,7 +82,7 @@ Fixed constraints:
 ## Evidence on Hand
 
 - **Assets**: the icon set in `src/img/`, and the existing localized strings in `src/_locales` and `platform/mv3/extension/_locales`.
-- **Speed**: there is no benchmark yet showing that Purgis is lighter than uBlock Origin. Do not state speed or memory numbers in the UI or store copy until they are measured.
+- **Speed**: there is no benchmark yet showing that Purgis is lighter than uBlock Origin. Do not state speed or memory numbers in the UI or store copy until they are measured. The popup shows an estimate of the data saved, derived from a measurement and marked with "≈"; it is not a claim about speed.
 - **Social proof**: there are no testimonials, user counts or press. Do not invent any.
 
 ## Product Principles

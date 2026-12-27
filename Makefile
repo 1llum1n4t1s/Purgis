@@ -15,6 +15,8 @@ mv3-sources := \
 	tools/mv3-locales.mjs \
 	tools/expand-includes.mjs \
 	tools/make-meta.mjs \
+	tools/mv3-countable-rules.mjs \
+	tools/mv3-manifest.mjs \
 	$(shell find ./src -type f) \
 	$(wildcard platform/mv3/*) \
 	$(shell find ./platform/mv3/extension -name codemirror-ubol -prune -o -type f) \

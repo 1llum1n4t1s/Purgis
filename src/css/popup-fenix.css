@@ -99,28 +99,6 @@ body.off .p-switch-group {
     opacity: 0.55;
     }
 
-/* 数値は補助の1行。値を上、説明を下に小さく置き、横に並べる */
-.p-stats {
-    color: var(--p-ink-2);
-    display: flex;
-    font-size: var(--p-text-sm);
-    gap: var(--p-space-3);
-    padding: 0 var(--p-space-3);
-    }
-.p-stat {
-    display: flex;
-    flex: 1 1 0;
-    flex-direction: column-reverse;
-    gap: 1px;
-    min-width: 0;
-    }
-.p-stat > span:last-child {
-    color: var(--p-ink);
-    font-size: var(--p-text);
-    font-variant-numeric: tabular-nums;
-    font-weight: 600;
-    }
-
 #basicTools .needPick:not(.canPick),
 body.off #basicTools .needPick {
     display: none;

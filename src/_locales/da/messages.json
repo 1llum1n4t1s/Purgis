@@ -1755,6 +1755,14 @@
     "message": "Ryd søgning",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "Blokeret indtil nu",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "Sparet data",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "Denne post skal være den sidste",
     "description": "so we dont need to deal with comma for last entry"

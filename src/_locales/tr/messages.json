@@ -1755,6 +1755,14 @@
     "message": "Aramayı temizle",
     "description": "Purgis dashboard"
   },
+  "popupTotalBlocked": {
+    "message": "Şimdiye kadar engellenen",
+    "description": "Caption of the number of network requests blocked so far, over all sites"
+  },
+  "popupTotalDataSaved": {
+    "message": "Tasarruf edilen veri",
+    "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
   "dummy": {
     "message": "Bu girdi en sonda olmalıdır",
     "description": "so we dont need to deal with comma for last entry"

@@ -26,6 +26,7 @@ import { i18n$ } from './i18n.js';
 import { initPopupLists } from './shared/popup-lists.js';
 import { initPopupSettings } from './shared/popup-settings.js';
 import punycode from '../lib/punycode.js';
+import { renderBlockTotal } from './shared/popup-total.js';
 import { renderPowerState } from './shared/popup-power.js';
 import { setTheme } from './theme.js';
 
@@ -875,6 +876,20 @@ const renderPickTools = function(isOn) {
 
 // Assume everything has to be done incrementally.
 
+// What was blocked so far. Administrators can disable the statistics.
+const renderTotal = function() {
+    const isDisabled = popupData.requestStatsDisabled ||
+        (popupData.popupPanelDisabledSections & sectionStatsBit) !== 0;
+    const blocked = isDisabled ? 0 : popupData.globalBlockedRequestCount;
+    const total = popupData.globalAllowedRequestCount + blocked;
+    renderBlockTotal(blocked, total === 0 || popupData.tooltipsDisabled ? '' : statsStr
+        .replace('{{count}}', formatNumber(blocked))
+        .replace('{{percent}}', formatNumber(Math.floor(blocked * 100 / total)))
+    );
+};
+
+/******************************************************************************/
+
 const renderPopup = function() {
     if ( popupData.tabTitle ) {
         document.title = popupData.appName + ' - ' + popupData.tabTitle;
@@ -946,15 +961,7 @@ const renderPopup = function() {
         isWebPage && isTrustedSite !== true ? null : ''
     );
 
-    blocked = popupData.globalBlockedRequestCount;
-    total = popupData.globalAllowedRequestCount + blocked;
-    if ( total === 0 ) {
-        text = formatNumber(0);
-    } else {
-        text = statsStr.replace('{{count}}', formatNumber(blocked))
-                       .replace('{{percent}}', formatNumber(Math.floor(blocked * 100 / total)));
-    }
-    dom.text('[data-i18n^="popupBlockedSinceInstall"] + span', text);
+    renderTotal();
 
     // This will collate all domains, touched or not
     renderPrivacyExposure();

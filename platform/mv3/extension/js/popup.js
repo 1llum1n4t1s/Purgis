@@ -19,7 +19,7 @@
     Home: https://github.com/gorhill/uBlock
 */
 
-import { browser, runtime, sendMessage } from './ext.js';
+import { browser, localRead, runtime, sendMessage } from './ext.js';
 import { dom, qs$, qsa$ } from './dom.js';
 import { guessRegistrableDomain, renderHostname } from './shared/hostname.js';
 import { initPopupTabs, showPopupTabs } from './shared/popup-tabs.js';
@@ -27,6 +27,7 @@ import { i18n$ } from './i18n.js';
 import { initPopupLists } from './shared/popup-lists.js';
 import { initPopupSettings } from './shared/popup-settings.js';
 import punycode from './punycode.js';
+import { renderBlockTotal } from './shared/popup-total.js';
 import { renderPowerState } from './shared/popup-power.js';
 
 /******************************************************************************/
@@ -617,7 +618,19 @@ async function tryInit() {
     }
 }
 
+// Over all sites, so it does not depend on the current tab. The stored count is
+// shown at once, then what was blocked since is added.
+async function initBlockTotal() {
+    const response = sendMessage({ what: 'getBlockStats' });
+    const stored = await localRead('blockStats');
+    renderBlockTotal(stored?.blockedCount);
+    const stats = await response;
+    if ( stats instanceof Object === false ) { return; }
+    renderBlockTotal(stats.blockedCount);
+}
+
 tryInit();
+initBlockTotal();
 
 /******************************************************************************/
 
