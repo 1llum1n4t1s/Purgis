@@ -1,6 +1,6 @@
 {
   "name": "purgis",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "npm dev tools",
   "type": "module",
   "packageManager": "bun@1.5.0",
