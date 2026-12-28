@@ -846,6 +846,20 @@ async function processScriptletFilters(assetDetails, mapin) {
 
 /******************************************************************************/
 
+// These files are injected in all frames of all pages: comments and
+// indentation make up more than a third of their size. Names are left as is.
+// Non-ASCII characters printed by the transpiler are escaped, since these make
+// the browser store the whole script with two bytes per character.
+function minifyWhitespace(code) {
+    const transpiler = new globalThis.Bun.Transpiler({
+        loader: 'js',
+        minifyWhitespace: true,
+    });
+    return transpiler.transformSync(code).replace(/[^\x00-\x7F]/g, c =>
+        `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`
+    );
+}
+
 async function processScriptletFramework() {
     const beginTemplate = await fs.readFile('./js/offscreen/scriptlet-begin.template.js', {
         encoding: 'utf8',
@@ -855,11 +869,11 @@ async function processScriptletFramework() {
     });
     const result = makeScriptlets.commitFramework(beginTemplate, endTemplate, secret);
     if ( result.MAIN ) {
-        writeFile(`${scriptletDir}/scriptlet/main/scriptlet-begin.js`, result.MAIN.beginCode);
+        writeFile(`${scriptletDir}/scriptlet/main/scriptlet-begin.js`, minifyWhitespace(result.MAIN.beginCode));
         writeFile(`${scriptletDir}/scriptlet/main/scriptlet-end.js`, result.MAIN.endCode);
     }
     if ( result.ISOLATED ) {
-        writeFile(`${scriptletDir}/scriptlet/isolated/scriptlet-begin.js`, result.ISOLATED.beginCode);
+        writeFile(`${scriptletDir}/scriptlet/isolated/scriptlet-begin.js`, minifyWhitespace(result.ISOLATED.beginCode));
         writeFile(`${scriptletDir}/scriptlet/isolated/scriptlet-end.js`, result.ISOLATED.endCode);
     }
 }
@@ -868,6 +882,10 @@ async function processScriptletFramework() {
 
 async function processPopupRules(assetDetails, popupRules) {
     if ( popupRules.length === 0 ) { return; }
+    // One string instead of an array, see prevent-popup.js
+    const packHostnames = hostnames => hostnames.length !== 0
+        ? ` ${hostnames.toSorted(hostnameCompare).join(' ')} `
+        : '';
     const reduceRules = (data, rule) => {
         const { condition }  = rule;
         if ( condition.domainType ) { return data; }
@@ -897,10 +915,10 @@ async function processPopupRules(assetDetails, popupRules) {
             const entry = { re, f: isUrlFilterCaseSensitive ? '' : 'i' };
             details.rules.push(entry);
             if ( condition.requestDomains ) {
-                entry.to = condition.requestDomains.sort(hostnameCompare);
+                entry.to = packHostnames(condition.requestDomains);
             }
             if ( condition.excludedRequestDomains ) {
-                entry.xto = condition.excludedRequestDomains.sort(hostnameCompare);
+                entry.xto = packHostnames(condition.excludedRequestDomains);
             }
             return data;
         }
@@ -933,11 +951,11 @@ async function processPopupRules(assetDetails, popupRules) {
     popupRules.reduce(reduceRules, data);
     const count = data.block.hostnames.length + data.block.regexes.size;
     if ( count === 0 ) { return; }
-    data.block.hostnames = data.block.hostnames.toSorted(hostnameCompare);
+    data.block.hostnames = packHostnames(data.block.hostnames);
     data.block.regexes = Array.from(data.block.regexes.values()).map(a =>
         [ a.token, JSON.stringify(a.rules) ]
     ).flat();
-    data.allow.hostnames = data.allow.hostnames.toSorted(hostnameCompare);
+    data.allow.hostnames = packHostnames(data.allow.hostnames);
     data.allow.regexes = Array.from(data.allow.regexes.values()).map(a =>
         [ a.token, JSON.stringify(a.rules) ]
     ).flat();

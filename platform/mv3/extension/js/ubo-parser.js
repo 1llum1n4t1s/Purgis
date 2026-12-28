@@ -390,7 +390,7 @@ function dropEntities(rule, prop) {
     const sanitized = condition[prop].filter(a => isNotEntity(a));
     if ( sanitized.length === condition[prop].length ) { return; }
     if ( sanitized.length === 0 ) { return 0; }
-    condition.requestDomains = sanitized;
+    condition[prop] = sanitized;
 }
 
 /******************************************************************************/

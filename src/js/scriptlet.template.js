@@ -48,25 +48,35 @@ const todo = new Set();
 if ( $hasHostnames$ ) {
     // One string instead of arrays: this code is injected in all frames, and
     // creating thousands of array entries each time is costly.
-    // Format: ` hostname|refs hostname|refs `
+    // The format is documented in packHostnameRefs().
     const hostnameRefs = self.$scriptletHostnameRefs$;
-    // Where the hostnames of a given length start, to search only these:
-    // `[ length, start, length, start, ..., 0, end ]`
     const hostnameIndex = self.$scriptletHostnameIndex$;
-    const collectRefs = hn => {
-        let i = 0;
-        while ( hostnameIndex[i] !== hn.length ) {
-            i += 2;
-            if ( i >= hostnameIndex.length ) { return; }
-        }
-        const start = hostnameIndex[i+1];
-        const needle = ` ${hn}|`;
-        // The last space is shared with the next length
-        const pos = hostnameRefs.slice(start, hostnameIndex[i+3] + 1).indexOf(needle);
+    const sectionFromKey = key => {
+        const needle = ` ${key}|`;
+        const pos = hostnameIndex.indexOf(needle);
         if ( pos === -1 ) { return; }
-        const beg = start + pos + needle.length;
-        const end = hostnameRefs.indexOf(' ', beg);
-        for ( const ref of JSON.parse(`[${hostnameRefs.slice(beg, end)}]`) ) {
+        const beg = parseInt(hostnameIndex.slice(pos + needle.length), 10);
+        return hostnameRefs.slice(beg, hostnameRefs.indexOf(' . ', beg) + 1);
+    };
+    const collectRefs = hn => {
+        const dot = hn.lastIndexOf('.');
+        const label = dot === -1 ? '.' : hn.slice(dot + 1);
+        const name = dot === -1 ? hn : hn.slice(0, dot);
+        const section = sectionFromKey(label) ??
+            sectionFromKey(`${label}/${name.length}`);
+        if ( section === undefined ) { return; }
+        const needle = ` ${name}`;
+        let pos = -1;
+        for (;;) {
+            pos = section.indexOf(needle, pos + 1);
+            if ( pos === -1 ) { return; }
+            // The name must not be only the start of a longer one
+            const c = section.charAt(pos + needle.length);
+            if ( c === '|' || c === ' ' ) { break; }
+        }
+        const beg = section.indexOf('|', pos) + 1;
+        const end = section.indexOf(' ', beg);
+        for ( const ref of JSON.parse(`[${section.slice(beg, end)}]`) ) {
             todo.add(ref);
         }
     };

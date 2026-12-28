@@ -87,27 +87,87 @@ function compileRegexOrPathTarget(target) {
 
 /******************************************************************************/
 
-// Space and `|` can't occur in the hostname of a URL: entries with these can
-// never match, and would break the format expected by the template.
+// A single non-Latin1 character makes the browser store the whole script with
+// two bytes per character, which is slower to load and parse.
+
+function stringifyToASCII(data) {
+    return JSON.stringify(data).replace(/[^\x00-\x7F]/g, c =>
+        `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`
+    );
+}
+
+// The most used arglists get the smallest indices, since the indices are
+// repeated for each hostname. Index 0 is reserved for broad exclusions.
+
+function renumberArglists(worldDetails) {
+    const { arglists, hostnames, regexesOrPaths } = worldDetails;
+    const counts = new Array(arglists.size).fill(0);
+    for ( const targets of [ hostnames, regexesOrPaths ] ) {
+        for ( const refs of targets.values() ) {
+            for ( const ref of refs ) {
+                counts[ref < 0 ? ~ref : ref] += 1;
+            }
+        }
+    }
+    const keys = Array.from(arglists.keys());
+    const order = Array.from(keys.keys()).slice(1).sort((a, b) =>
+        counts[b] - counts[a] || a - b
+    );
+    order.unshift(0);
+    const newIndices = [];
+    order.forEach((from, to) => { newIndices[from] = to; });
+    return {
+        arglists: order.map(i => keys[i]),
+        serializeRefs: refs => Array.from(refs, ref =>
+            ref < 0 ? ~newIndices[~ref] : newIndices[ref]
+        ).join(','),
+    };
+}
+
+// The hostnames are grouped by last label, then by refs, both of which are
+// thus written only once. A section holds the hostnames of one label, without
+// that label. When there are many, they are further divided by length, so that
+// only a small part of the data is searched at runtime:
 //
-// The hostnames are sorted by length: the index tells where those of a given
-// length start, as `length,start,length,start,...`, and ends with the size of
-// the string.
+//   refs:  ` example www.example|1,2 other|3 . example|4 . `
+//   index: ` com|0 net|34 `
+//
+// The keys of a divided section are as ` com/7|0 com/11|15 `.
+//
+// The label of the hostnames without a dot is `.`.
+//
+// Whitespace and `|` can't occur in the hostname of a URL, which can't start
+// with a dot either: such entries can never match, and would break the format.
+
+const MAX_SECTION_SIZE = 200;
 
 function packHostnameRefs(hostnames) {
-    const index = [];
-    let packed = ' ';
-    let length = 0;
+    const labels = new Map();
     for ( const [ hn, refs ] of hostnames ) {
-        if ( /[\s|]/.test(hn) ) { continue; }
-        if ( hn.length !== length ) {
-            length = hn.length;
-            index.push(length, packed.length - 1);
+        if ( /^\.|[\s|]/.test(hn) ) { continue; }
+        const pos = hn.lastIndexOf('.');
+        const label = pos === -1 ? '.' : hn.slice(pos + 1);
+        const name = pos === -1 ? hn : hn.slice(0, pos);
+        if ( labels.has(label) === false ) {
+            labels.set(label, []);
         }
-        packed += `${hn}|${refs} `;
+        labels.get(label).push({ name, refs });
     }
-    index.push(0, packed.length);
-    return { refs: JSON.stringify(packed), index: JSON.stringify(index) };
+    let packed = ' ';
+    let index = ' ';
+    for ( const [ label, entries ] of labels ) {
+        const sections = entries.length > MAX_SECTION_SIZE
+            ? Map.groupBy(entries, a => `${label}/${a.name.length}`)
+            : new Map([ [ label, entries ] ]);
+        for ( const [ key, section ] of sections ) {
+            index += `${key}|${packed.length - 1} `;
+            for ( const [ refs, group ] of Map.groupBy(section, a => a.refs) ) {
+                packed += `${group.map(a => a.name).join(' ')}|${refs} `;
+            }
+            packed += '. ';
+        }
+    }
+    return { refs: stringifyToASCII(packed), index: stringifyToASCII(index) };
 }
 
 // Splitting one string at runtime is cheaper than evaluating a large array
@@ -116,9 +176,9 @@ function packHostnameRefs(hostnames) {
 function packStrings(strings) {
     const separator = '\x7F';
     if ( strings.length === 0 || strings.some(a => a.includes(separator)) ) {
-        return JSON.stringify(strings);
+        return stringifyToASCII(strings);
     }
-    return `${JSON.stringify(strings.join(separator))}.split('\\x7F')`;
+    return `${stringifyToASCII(strings.join(separator))}.split('\\x7F')`;
 }
 
 /******************************************************************************/
@@ -276,24 +336,31 @@ export function commit(rulesetId, template, secret) {
     const stats = {};
     for ( const world of Object.keys(worlds) ) {
         const worldDetails = worlds[world];
-        const { args, arglists } = worldDetails;
+        const { args } = worldDetails;
+        const { arglists, serializeRefs } = renumberArglists(worldDetails);
         const hostnames = Array.from(worldDetails.hostnames).toSorted((a, b) =>
             hostnameCompare(a[0], b[0])
-        ).map(a => ([ a[0], JSON.stringify(Array.from(a[1]).map(a => JSON.parse(a))).slice(1,-1)]));
+        ).map(a => [ a[0], serializeRefs(a[1]) ]);
         const scriptletFromRegexes = Array.from(worldDetails.regexesOrPaths)
             .map(a => [
                 compileRegexOrPathTarget(a[0]),
-                JSON.stringify(Array.from(a[1])).slice(1,-1),
+                serializeRefs(a[1]),
             ]).flat();
         if ( hostnames.length === 0 && scriptletFromRegexes.length === 0 ) { continue; }
         let content = safeReplace(template, 'self.$scriptletSecret$', JSON.stringify(secret));
         content = safeReplace(content, 'self.$hasHostnames$', JSON.stringify(hostnames.length !== 0));
-        content = safeReplace(content, 'self.$hasEntities$', JSON.stringify(worldDetails.hasEntities));
-        content = safeReplace(content, 'self.$hasAncestors$', JSON.stringify(worldDetails.hasAncestors));
+        // These include the targets of exceptions, unlike the flags of
+        // `worldDetails` which tell where to inject.
+        content = safeReplace(content, 'self.$hasEntities$', JSON.stringify(
+            hostnames.some(a => a[0].endsWith('.*') || a[0].endsWith('.*>>'))
+        ));
+        content = safeReplace(content, 'self.$hasAncestors$', JSON.stringify(
+            hostnames.some(a => a[0].endsWith('>>'))
+        ));
         content = safeReplace(content, 'self.$hasRegexes$', JSON.stringify(scriptletFromRegexes.length !== 0));
         content = safeReplace(content,
             'self.$scriptletFromRegexes$',
-            `/* ${worldDetails.regexesOrPaths.size} */ ${JSON.stringify(scriptletFromRegexes)}`
+            `/* ${worldDetails.regexesOrPaths.size} */ ${stringifyToASCII(scriptletFromRegexes)}`
         );
         const packedHostnames = packHostnameRefs(hostnames);
         content = safeReplace(content,
@@ -306,7 +373,7 @@ export function commit(rulesetId, template, secret) {
         );
         content = safeReplace(content,
             'self.$scriptletArglists$',
-            `/* ${arglists.size} */ ${packStrings(Array.from(arglists.keys()))}`
+            `/* ${arglists.length} */ ${packStrings(arglists)}`
         );
         content = safeReplace(content,
             'self.$scriptletArgs$',
