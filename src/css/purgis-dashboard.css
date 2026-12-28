@@ -282,8 +282,7 @@ body:not(.advancedUser) #dashboard-nav .tabButton[data-pane="dyna-rules.html"]:n
     }
 
 /* ボタン。言語によらず画面と同じ書体にする */
-body button,
-:root.hidpi body button {
+body button {
     font-family: var(--p-font);
     font-weight: 600;
     letter-spacing: 0;
