@@ -323,10 +323,6 @@
     "message": "Dangos nifer y ceisiadau bloc ar yr eicon",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "Analluoga awgrymiadau offer",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "Defnyddio'r ddewislen cyd-destun lle bo'n briodol",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "Cyfeillgar i ddallwyr lliw",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "Gwedd",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "Thema",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "Lliw acen personol",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "Galluogi cefnogaeth storio cwmwl",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "Rwy'n ddefnyddiwr profiadol",
@@ -399,25 +383,9 @@
     "message": "Datguddio enwau canonaidd",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "Uwch",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "Nodweddion sy'n addas ar gyfer defnyddwyr technegol yn unig",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "gosodiadau uwch",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "Adferiad diwethaf:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "Copiau wrth gefn diwethaf:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "{{netFilterCount}} hidl rhwydwaith ＋ {{cosmeticFilterCount}} hidl cosmetig o:",
@@ -1195,33 +1163,9 @@
     "message": "Amheus",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "Allforio i storfa cwmwl",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "Mewnforio o storfa cwmwl",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "Mewnforio o storfa cwmwl a chyfuno â gosodiadau cyfredol",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "…\n…",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "Enw'r ddyfais hon:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "Rhybudd! Newidiwch y gosodiadau uwch hyn ar eich menter eich hun.",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "Cyflwyno",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "Rhoi newidiadau ar waith",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "Dychwelwch",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "beit",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "Blocio elfen mewn ffrâm…",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "Lleddfu modd blocio",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "Storfa: {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "KB",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "MB",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "GB",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "Clicio i lwytho",
@@ -1479,30 +1403,6 @@
     "message": "Nid gwefan",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
   },
-  "settingsStatusHeading": {
-    "message": "Statws amddiffyn",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "Rhestri hidlo ar waith",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "Rhestri wedi'u diweddaru ddiwethaf",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "Gwefannau dibynadwy",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "Agor y rhestri hidlo",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "Nid yw'n gadael blwch gwag lle cafodd hysbyseb neu ddelwedd ei rhwystro.",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "Rhwystrwch elfennau a mwy yn gyflym o'r ddewislen clic dde.",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "Yn caniatáu i chi gadw eich gosodiadau a'ch hidlyddion yn storfa cysoni cwmwl eich porwr.",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "Yn atal y porwr rhag cysylltu ymlaen llaw â chyfeiriadau rydych yn eu rhwystro.",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "Data a arbedwyd",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "Amddiffyn",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Arddangos",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "This entry must be the last one",

@@ -19,11 +19,11 @@
     Home: https://github.com/gorhill/uBlock
 */
 
-// Purgis: MV2 版と MV3 版で共通の、テーマ（ライト／ダーク・アクセント色・
-// 端末種別のクラス）を画面へ反映する UI 部品。
+// Purgis: MV2 版と MV3 版で共通の、テーマ（ライト／ダーク・端末種別の
+// クラス）を画面へ反映する UI 部品。
 //
 // この層は拡張機能 API（vAPI・ext.js）とメッセージ送信を使わない。
-// 設定の読み込みと、生成したスタイルシートの保存は版ごとの theme.js が行う。
+// 設定の読み込みは版ごとの theme.js が行う。
 
 /******************************************************************************/
 
@@ -83,64 +83,6 @@ export function setTheme(theme, propagate = false) {
         root.dataset.uiTheme = theme || 'light';
         root.classList.toggle('dark', isDark);
         root.classList.toggle('light', isDark === false);
-    });
-}
-
-// アクセント色から、各濃さの CSS 変数を定義するスタイルシートを作る。
-// hsluv は呼び出し側から渡す（lib/hsluv の Hsluv のインスタンス）。
-export function buildAccentStylesheet(accentColor, hsluv) {
-    const toRGB = hsl => {
-        [ hsluv.hsluv_h, hsluv.hsluv_s, hsluv.hsluv_l ] = hsl;
-        hsluv.hsluvToRgb();
-        return [ hsluv.rgb_r, hsluv.rgb_g, hsluv.rgb_b ].map(a =>
-            Math.round(a * 255)
-        ).join(' ');
-    };
-    // Normalize first
-    hsluv.hex = accentColor;
-    hsluv.hexToHsluv();
-    const hsl = [ hsluv.hsluv_h, hsluv.hsluv_s, hsluv.hsluv_l ];
-    hsl[0] = Math.round(hsl[0] * 10) / 10;
-    hsl[1] = Math.round(Math.min(100, Math.max(0, hsl[1])));
-    // Use normalized result to derive all shades
-    const shades = [ 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95 ];
-    const text = [];
-    text.push(':root.accented {');
-    for ( const shade of shades ) {
-        hsl[2] = shade;
-        text.push(`   --primary-${shade}: ${toRGB(hsl)};`);
-    }
-    text.push('}');
-    hsl[1] = Math.min(25, hsl[1]);
-    hsl[2] = 80;
-    text.push(
-        ':root.light.accented {',
-        `    --button-surface-rgb: ${toRGB(hsl)};`,
-        '}',
-    );
-    hsl[2] = 30;
-    text.push(
-        ':root.dark.accented {',
-        `    --button-surface-rgb: ${toRGB(hsl)};`,
-        '}',
-    );
-    text.push('');
-    return text.join('\n');
-}
-
-// アクセント色のスタイルシートを適用する（無効なら取り除く）。
-export function applyAccentStylesheet(accentEnabled, stylesheet, propagate = false) {
-    forEachWindow(propagate, w => {
-        const wdoc = w.document;
-        let style = wdoc.querySelector('style#accentColors');
-        if ( style !== null ) { style.remove(); }
-        if ( accentEnabled ) {
-            style = wdoc.createElement('style');
-            style.id = 'accentColors';
-            style.textContent = stylesheet;
-            wdoc.head.append(style);
-        }
-        wdoc.documentElement.classList.toggle('accented', accentEnabled === true);
     });
 }
 

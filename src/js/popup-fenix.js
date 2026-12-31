@@ -882,7 +882,7 @@ const renderTotal = function() {
         (popupData.popupPanelDisabledSections & sectionStatsBit) !== 0;
     const blocked = isDisabled ? 0 : popupData.globalBlockedRequestCount;
     const total = popupData.globalAllowedRequestCount + blocked;
-    renderBlockTotal(blocked, total === 0 || popupData.tooltipsDisabled ? '' : statsStr
+    renderBlockTotal(blocked, total === 0 ? '' : statsStr
         .replace('{{count}}', formatNumber(blocked))
         .replace('{{percent}}', formatNumber(Math.floor(blocked * 100 / total)))
     );
@@ -1118,11 +1118,6 @@ let renderOnce = function() {
 
     if ( popupData.uiPopupConfig !== undefined ) {
         dom.attr(dom.body, 'data-ui', popupData.uiPopupConfig);
-    }
-
-    dom.cl.toggle(dom.body, 'no-tooltips', popupData.tooltipsDisabled === true);
-    if ( popupData.tooltipsDisabled === true ) {
-        dom.attr('[title]', 'title', null);
     }
 
     // https://github.com/uBlockOrigin/uBlock-issues/issues/22
@@ -1904,67 +1899,25 @@ const showLists = initPopupLists({
 
 /******************************************************************************/
 
-const browserSettingNames = new Set([
-    'prefetchingDisabled',
-    'hyperlinkAuditingDisabled',
-    'webrtcIPAddressHidden',
-]);
-
 async function loadSettings() {
-    const [ settings, local ] = await Promise.all([
-        messaging.send('dashboard', { what: 'userSettings' }),
-        messaging.send('dashboard', { what: 'getLocalData' }),
-    ]);
+    const settings = await messaging.send('dashboard', { what: 'userSettings' });
     const itemOf = (key, labelKey, details = {}) => ({
         key,
         label: i18n$(labelKey),
         value: settings[key] === true,
-        disabled: settings[key] === undefined ||
-            browserSettingNames.has(key) && local.privacySettingsSupported === false ||
-            key === 'cloudStorageEnabled' && local.cloudStorageSupported === false,
+        disabled: settings[key] === undefined,
         ...details,
         note: details.note && i18n$(details.note),
     });
-    const privacy = [
-        itemOf('prefetchingDisabled', 'settingsPrefetchingDisabledPrompt', {
-            note: 'settingsPrefetchingDisabledNote',
-        }),
-        itemOf('hyperlinkAuditingDisabled', 'settingsHyperlinkAuditingDisabledPrompt', {
-            note: 'settingsHyperlinkAuditingDisabledNote',
-        }),
-        itemOf('notificationPromptDisabled', 'settingsNotificationPromptDisabledPrompt', {
-            note: 'settingsNotificationPromptDisabledNote',
-            reload: true,
-        }),
-        itemOf('noCSPReports', 'settingsNoCSPReportsPrompt', {
-            note: 'settingsNoCSPReportsNote',
-        }),
-        itemOf('cnameUncloakEnabled', 'settingsUncloakCnamePrompt', {
-            note: 'settingsUncloakCnameNote',
-            reload: true,
-        }),
-    ];
-    if ( settings.canLeakLocalIPAddresses === true ) {
-        privacy.splice(3, 0, itemOf('webrtcIPAddressHidden', 'settingsWebRTCIPAddressHiddenPrompt', {
-            note: 'settingsWebRTCIPAddressHiddenNote',
-        }));
-    }
     return [
-        { title: i18n$('settingsBehavior'), items: [
-            itemOf('collapseBlocked', 'settingsCollapseBlockedPrompt', {
-                note: 'settingsCollapseBlockedNote',
+        { title: i18n$('protectionSectionLabel'), items: [
+            itemOf('notificationPromptDisabled', 'settingsNotificationPromptDisabledPrompt', {
+                note: 'settingsNotificationPromptDisabledNote',
                 reload: true,
             }),
-            itemOf('showIconBadge', 'settingsIconBadgePrompt'),
-            itemOf('contextMenuEnabled', 'settingsContextMenuPrompt', {
-                note: 'settingsContextMenuNote',
-            }),
-            itemOf('cloudStorageEnabled', 'settingsCloudStorageEnabledPrompt', {
-                note: 'settingsCloudStorageNote',
-            }),
         ] },
-        { title: i18n$('3pGroupPrivacy'), items: privacy },
-        { title: i18n$('settingsAppearance'), items: [
+        { title: i18n$('displaySectionLabel'), items: [
+            itemOf('showIconBadge', 'settingsIconBadgePrompt'),
             {
                 key: 'uiTheme',
                 label: i18n$('settingsThemeLabel'),
@@ -1975,10 +1928,8 @@ async function loadSettings() {
                     { value: 'dark', label: i18n$('settingsThemeDark') },
                 ],
             },
-            itemOf('colorBlindFriendly', 'settingsColorBlindPrompt'),
-            itemOf('tooltipsDisabled', 'settingsTooltipsPrompt'),
         ] },
-        { title: i18n$('settingsAdvanced'), items: [
+        { title: i18n$('advancedSectionLabel'), items: [
             itemOf('advancedUserEnabled', 'settingsAdvancedUserPrompt', {
                 note: 'settingsAdvancedUserNote',
             }),

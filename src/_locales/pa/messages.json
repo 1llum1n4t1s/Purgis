@@ -323,10 +323,6 @@
     "message": "ਆਈਕਾਨ ਉੱਤੇ ਪਾਬੰਦੀ ਲਾਈਆਂ ਬੇਨਤੀਆਂ ਦੀ ਗਿਣਤੀ ਦਿਖਾਓ",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "ਟੂਲ-ਟਿੱਪ ਅਸਮਰੱਥ ਕਰੋ",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "ਜਦੋਂ ਵੀ ਵਾਜਬ ਹੋਵੇ ਤਾਂ ਪ੍ਰਸੰਗ ਮੇਨੂ ਨੂੰ ਵਰਤੋਂ",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "ਰੰਗ-ਅੰਨ੍ਹੇਪਣ ਲਈ ਸਰਲ",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "ਦਿੱਖ",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "ਥੀਮ",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "ਕਸਟਮ ਐਕਸੈਂਟ ਰੰਗ",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "ਕਲਾਉਡ ਸਟੋਰੇਜ਼ ਸਹਾਇਤਾ ਸਮਰੱਥ ਕਰੋ",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "ਮੈਂ ਮਾਹਰ ਵਰਤੋਂਕਾਰ ਹਾਂ",
@@ -399,25 +383,9 @@
     "message": "ਕੈਨੋਨੀਕਲ ਨਾਮ ਅਣਛੁਪਾਓ",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "ਤਕਨੀਕੀ",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "ਫ਼ੀਚਰ ਸਿਰਫ਼ ਤਕਨੀਕੀ ਮਾਹਰ ਵਰਤੋਂਕਾਰਾਂ ਲਈ ਢੁੱਕਵੇਂ ਹਨ",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "ਤਕਨੀਕੀ ਸੈਟਿੰਗਾਂ",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "ਪਿਛਲਾ ਰੀ-ਸਟੋਰ:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "ਪਿਛਲਾ ਬੈਕਅੱਪ:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "{{netFilterCount}} ਨੈੱਟਵਰਕ ਫਿਲਟਰ ＋ {{cosmeticFilterCount}} ਦਿੱਖ ਫਿਲਟਰ, ਇੱਥੋਂ:",
@@ -1195,33 +1163,9 @@
     "message": "ਬਦਨਾਮ",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "ਕਲਾਉਡ ਸਟੋਰੇਜ਼ ਉੱਤੇ ਐਕਸਪੋਰਟ ਕਰੋ",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "ਕਲਾਉਡ ਸਟੋਰੇਜ਼ ਤੋਂ ਇੰਪੋਰਟ ਕਰੋ",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "ਕਲਾਉਡ ਸਟੋਰੇਜ਼ ਤੋਂ ਇੰਪੋਰਟ ਕਰੋ ਅਤੇ ਮੌਜੂਦਾ ਸੈਟਿੰਗਾਂ ਨਾਲ ਮਿਲਾਓ",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "…\n…",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "ਇਸ ਡਿਵਾਈਸ ਦਾ ਨਾਂ:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "ਸਾਵਧਾਨ! ਇਹ ਤਕਨੀਕੀ ਸੈਟਿੰਗਾਂ ਨੂੰ ਆਪਣੇ ਖ਼ਤਰੇ ਮੁਤਾਬਕ ਬਦਲੋ।",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "ਭੇਜੋ",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "ਤਬਦੀਲੀਆਂ ਲਾਗੂ ਕਰੋ",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "ਵਾਪਸ ਲਵੋ",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "ਬਾਈਟ",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "ਫਰੇਮ ਵਿੱਚ ਭਾਗ ਉੱਤੇ ਪਾਬੰਦੀ ਲਾਈ…",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "ਬਲਾਕਿੰਗ ਮੋਡ ਨੂੰ ਢਿੱਲਾ ਕਰੋ",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "ਵਰਤੀ ਗਈ ਸਟੋਰੇਜ਼: {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "KB",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "MB",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "GB",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "ਲੋਡ ਕਰਨ ਲਈ ਕਲਿੱਕ ਕਰੋ",
@@ -1479,30 +1403,6 @@
     "message": "ਇਹ ਸਾਈਟ",
     "description": "Accessible name of the column of dynamic filtering rules for the current site"
   },
-  "settingsStatusHeading": {
-    "message": "ਸੁਰੱਖਿਆ ਦੀ ਹਾਲਤ",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "ਵਰਤੋਂ ਵਿੱਚ ਫਿਲਟਰ ਸੂਚੀਆਂ",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "ਸੂਚੀਆਂ ਦਾ ਆਖਰੀ ਅੱਪਡੇਟ",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "ਭਰੋਸੇਯੋਗ ਸਾਈਟਾਂ",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "ਫਿਲਟਰ ਸੂਚੀਆਂ ਖੋਲ੍ਹੋ",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "ਜਿੱਥੇ ਇਸ਼ਤਿਹਾਰ ਜਾਂ ਤਸਵੀਰ ਉੱਤੇ ਪਾਬੰਦੀ ਲਾਈ ਗਈ ਹੈ, ਉੱਥੇ ਖਾਲੀ ਡੱਬਾ ਨਹੀਂ ਛੱਡਦਾ।",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "ਸੱਜਾ-ਕਲਿੱਕ ਮੇਨੂ ਤੋਂ ਤੱਤਾਂ ਅਤੇ ਹੋਰ ਚੀਜ਼ਾਂ ਉੱਤੇ ਤੇਜ਼ੀ ਨਾਲ ਪਾਬੰਦੀ ਲਾਓ।",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "ਤੁਹਾਨੂੰ ਆਪਣੀਆਂ ਸੈਟਿੰਗਾਂ ਅਤੇ ਫਿਲਟਰ ਆਪਣੇ ਬਰਾਊਜ਼ਰ ਦੀ ਕਲਾਉਡ ਸਿੰਕ ਸਟੋਰੇਜ ਵਿੱਚ ਰੱਖਣ ਦਿੰਦਾ ਹੈ।",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "ਬਰਾਊਜ਼ਰ ਨੂੰ ਉਹਨਾਂ ਪਤਿਆਂ ਨਾਲ ਪਹਿਲਾਂ ਤੋਂ ਜੁੜਨ ਤੋਂ ਰੋਕਦਾ ਹੈ ਜਿਨ੍ਹਾਂ ਉੱਤੇ ਤੁਸੀਂ ਪਾਬੰਦੀ ਲਾਈ ਹੈ।",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "ਬਚਾਇਆ ਡਾਟਾ",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "ਸੁਰੱਖਿਆ",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "ਡਿਸਪਲੇਅ",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "This entry must be the last one",

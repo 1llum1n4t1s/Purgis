@@ -20,8 +20,8 @@ The backup, restore and reset buttons of both settings pages sit in one `.backup
 ## Sync Card
 The card above the backup card (`src/partials/settings-sync-card.html`, driven by `src/js/shared/settings-sync-card.js`) holds the switch, one status line with a "Sync now" button (hidden while the sync is off) and a folded "Before you turn it on" list. The status is a `role="status"` line, in Danger only for a failure or a partial result. It is hidden where the browser has no sync storage, and in Safari. How the sync works is in [Settings sync](settings-sync.md).
 
-## Status Card (MV2 settings)
-The first card of the Settings page answers "is it protecting me?": the number of filter lists in use, when they were last updated, the number of trusted sites (the built-in entries are not counted) and an "Open filter lists" button. A value that can't be read is left out, and so is the card when none can be read.
+## Settings Page Groups
+Both editions show the same groups in the same order: Protection, Display, Advanced, Sync, Backup (Purgis Lite has its filtering modes before them). What only power users need in MV2 is folded in the Advanced card, one `details.settingFold` per topic (Behavior, Privacy, the defaults of the per-site switches). A new MV2-only setting goes into a fold, not into the open rows.
 
 ## Unsaved Changes Dialog (MV2)
 Leaving a page with unsaved changes opens a modal `dialog` (`showModal`): "You have unsaved changes", the consequence, then "Back to editing" and "Discard changes and leave". The focus starts on "Back to editing"; Esc and a click on the backdrop do the same as it, and the focus goes back to where it was when the dialog closes.

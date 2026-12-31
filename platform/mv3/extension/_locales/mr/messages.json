@@ -255,14 +255,6 @@
     "message": "नियम",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "संरक्षण",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "प्रदर्शन",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "प्रति-साइट सेटिंग्ज",
     "description": "Purgis dashboard"

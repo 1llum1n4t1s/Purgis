@@ -255,14 +255,6 @@
     "message": "Mga panuntunan",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "Proteksyon",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "Display",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "Mga setting kada site",
     "description": "Purgis dashboard"

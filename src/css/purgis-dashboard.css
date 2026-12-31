@@ -636,15 +636,11 @@ button.fa-icon.status.cache > * {
     justify-content: space-between;
     padding: var(--p-space-4);
     }
-.backupCard > p,
-.backupCard > .backupInfo {
+.backupCard > p {
     color: var(--p-ink-2);
     flex: 1 1 260px;
     font-size: var(--p-text-sm);
     margin: 0;
-    }
-.backupCard > .backupInfo > p {
-    margin: 0 0 var(--p-space-2);
     }
 
 /* 名前・補足・ボタンの行リスト（両版。行は shared/entry-list.js が作る） */

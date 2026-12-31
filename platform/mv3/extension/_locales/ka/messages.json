@@ -255,14 +255,6 @@
     "message": "წესები",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "დაცვა",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "ჩვენება",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "საიტების პარამეტრები",
     "description": "Purgis dashboard"

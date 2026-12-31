@@ -51,7 +51,7 @@ There are two editions, built separately:
 
 The editions have different capabilities:
 
-- MV2 has dynamic filtering, the logger, cloud storage and custom filter lists.
+- MV2 has dynamic filtering, the logger and custom filter lists.
 - MV3 has filtering modes per site, built on declarativeNetRequest.
 
 Shared UI parts live in `src/js/shared/*.js` and the shared CSS files:

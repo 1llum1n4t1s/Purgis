@@ -22,10 +22,10 @@
 import { bindBackupCard, confirmThen, showBackupNote } from './shared/backup-card.js';
 import { dom, qs$, qsa$ } from './dom.js';
 import { downloadText, readFileAsText } from './shared/file-io.js';
-import { i18n, i18n$ } from './i18n.js';
-import { setAccentColor, setTheme } from './theme.js';
 import { bindSettingsSyncCard } from './shared/settings-sync-card.js';
+import { i18n$ } from './i18n.js';
 import { onBroadcast } from './broadcast.js';
+import { setTheme } from './theme.js';
 
 /******************************************************************************/
 
@@ -110,70 +110,11 @@ async function exportToFile() {
     downloadText(JSON.stringify(response.userData, null, '  '), {
         filename: response.localData.lastBackupFile,
     });
-    onLocalDataReceived(response.localData);
 }
 
 /******************************************************************************/
 
 function onLocalDataReceived(details) {
-    let v, unit;
-    if ( typeof details.storageUsed === 'number' ) {
-        v = details.storageUsed;
-        if ( v < 1e3 ) {
-            unit = 'genericBytes';
-        } else if ( v < 1e6 ) {
-            v /= 1e3;
-            unit = 'KB';
-        } else if ( v < 1e9 ) {
-            v /= 1e6;
-            unit = 'MB';
-        } else {
-            v /= 1e9;
-            unit = 'GB';
-        }
-    } else {
-        v = '?';
-        unit = '';
-    }
-    dom.text(
-        '#storageUsed',
-        i18n$('storageUsed')
-            .replace('{{value}}', v.toLocaleString(undefined, { maximumSignificantDigits: 3 }))
-            .replace('{{unit}}', unit && i18n$(unit) || '')
-    );
-
-    const timeOptions = {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-        hour: 'numeric',
-        minute: 'numeric',
-        timeZoneName: 'short'
-    };
-
-    const lastBackupFile = details.lastBackupFile || '';
-    if ( lastBackupFile !== '' ) {
-        const dt = new Date(details.lastBackupTime);
-        const text = i18n$('settingsLastBackupPrompt');
-        const node = qs$('#settingsLastBackupPrompt');
-        node.textContent = text + '\xA0' + dt.toLocaleString('fullwide', timeOptions);
-        node.style.display = '';
-    }
-
-    const lastRestoreFile = details.lastRestoreFile || '';
-    if ( lastRestoreFile !== '' ) {
-        const dt = new Date(details.lastRestoreTime);
-        const text = i18n$('settingsLastRestorePrompt');
-        const node = qs$('#settingsLastRestorePrompt');
-        node.textContent = text + '\xA0' + dt.toLocaleString('fullwide', timeOptions);
-        node.style.display = '';
-    }
-
-    if ( details.cloudStorageSupported === false ) {
-        dom.attr('[data-setting-name="cloudStorageEnabled"]', 'disabled', '');
-    }
-
     if ( details.privacySettingsSupported === false ) {
         dom.attr('[data-setting-name="prefetchingDisabled"]', 'disabled', '');
         dom.attr('[data-setting-name="hyperlinkAuditingDisabled"]', 'disabled', '');
@@ -221,14 +162,6 @@ function changeUserSettings(name, value) {
         break;
     case 'uiTheme':
         setTheme(value, true);
-        break;
-    case 'uiAccentCustom':
-    case 'uiAccentCustom0':
-        setAccentColor(
-            qs$('[data-setting-name="uiAccentCustom"]').checked,
-            qs$('[data-setting-name="uiAccentCustom0"]').value,
-            true
-        );
         break;
     default:
         break;
@@ -334,78 +267,13 @@ onBroadcast(async msg => {
     const details = await vAPI.messaging.send('dashboard', { what: 'userSettings' });
     renderUserSettings(details);
     setTheme(details.uiTheme, true);
-    setAccentColor(details.uiAccentCustom, details.uiAccentCustom0, true);
     if ( self.parent !== self ) {
         self.parent.postMessage(
             { what: 'advancedUserEnabled', value: details.advancedUserEnabled },
             self.location.origin
         );
     }
-    renderProtectionStatus();
 });
-
-/******************************************************************************/
-
-// What the extension is doing for the user, on top of the page. A value that
-// can't be read is left out, and so is the whole card if none can be read.
-async function renderProtectionStatus() {
-    const send = what => vAPI.messaging.send('dashboard', { what })
-        .catch(( ) => null);
-    const [ lists, trusted ] = await Promise.all([
-        send('getLists'),
-        send('getWhitelist'),
-    ]);
-    const countTemplate = i18n$('settingsStatusCount');
-    let shown = false;
-    const show = (selector, text) => {
-        dom.text(`${selector} dd`, text);
-        qs$(selector).hidden = false;
-        shown = true;
-    };
-
-    if ( lists instanceof Object && lists.available instanceof Object ) {
-        let count = 0;
-        let latest = 0;
-        for ( const [ listkey, details ] of Object.entries(lists.available) ) {
-            if ( listkey === 'user-filters' || details.off === true ) { continue; }
-            count += 1;
-            const writeTime = lists.cache?.[listkey]?.writeTime;
-            if ( typeof writeTime === 'number' && writeTime > latest ) {
-                latest = writeTime;
-            }
-        }
-        show('#statusLists', countTemplate.replace('{{count}}', count.toLocaleString()));
-        if ( latest !== 0 ) {
-            show('#statusUpdated', i18n.renderElapsedTimeToString(latest));
-        }
-    }
-
-    if ( trusted instanceof Object && Array.isArray(trusted.whitelist) ) {
-        // The built-in entries (the pages of the browser) are not the user's
-        const builtin = new Set(trusted.whitelistDefault);
-        let count = 0;
-        for ( const rawLine of trusted.whitelist ) {
-            const line = rawLine.trim();
-            if ( line === '' || line.startsWith('#') ) { continue; }
-            if ( builtin.has(line) ) { continue; }
-            count += 1;
-        }
-        show('#statusTrusted', countTemplate.replace('{{count}}', count.toLocaleString()));
-    }
-
-    qs$('#protectionStatus').hidden = shown === false;
-}
-
-dom.on('#statusOpenLists', 'click', ( ) => {
-    const pane = '3p-filters.html';
-    if ( self.parent !== self ) {
-        self.parent.location.hash = `#${pane}`;
-    } else {
-        self.location.href = `dashboard.html#${pane}`;
-    }
-});
-
-renderProtectionStatus();
 
 /******************************************************************************/
 

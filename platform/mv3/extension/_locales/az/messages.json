@@ -255,14 +255,6 @@
     "message": "Qaydalar",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "Qoruma",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "Görünüş",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "Sayta görə tənzimləmələr",
     "description": "Purgis dashboard"

@@ -323,10 +323,6 @@
     "message": "Montri la nombron de la blokitaj petoj sur la bildsimbolo",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "Malŝalti butonajn informojn",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "Uzi kuntekstan menuon laŭeble",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "Afabla por kolorblinduloj",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "Aspekto",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "Etoso",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "Propra akcenta koloro",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "Ŝalti subtenon por nelokdependa konservado",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "Mi estas sperta uzanto",
@@ -399,25 +383,9 @@
     "message": "Malkaŝi ĉefnomojn",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "Altnivelaj agordoj",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "Funkcioj taŭgaj nur por spertuloj",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "altgradaj agordoj",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "Lasta restaŭro:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "Lasta savkopio:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "{{netFilterCount}} retaj filtriloj kaj {{cosmeticFilterCount}} ornamaj filtriloj de:",
@@ -1195,33 +1163,9 @@
     "message": "Malbona reputacio",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "Eksporti al nuba konservado",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "Importi el nuba konservado",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "Importi el nuba konservado kaj kunfandi kun nunaj agordoj",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "…\n…",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "Nomo de ĉi tiu aparato:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "Averto! Tiuj altnivelaj opcioj esta eble danĝeraj.",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "Sendi",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "Apliki ŝanĝojn",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "Malfari",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "bajtoj",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "Bloki elementon en kadro…",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "Malstriktigi blokadan reĝimon",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "Uzata memoro: {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "kB",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "MB",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "GB",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "Alklaku por ŝarĝi",
@@ -1479,30 +1403,6 @@
     "message": "Ĉi tiu retejo",
     "description": "Accessible name of the column of dynamic filtering rules for the current site"
   },
-  "settingsStatusHeading": {
-    "message": "Stato de protekto",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "Uzataj listoj de filtriloj",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "Listoj laste ĝisdatigitaj",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "Permeslisto",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "Malfermi la listojn de filtriloj",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "Ne lasas malplenan keston, kie reklamo aŭ bildo estis blokita.",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "Blokadu elementojn kaj pli rapide per la dekstraklaka menuo.",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "Ebligas konservi viajn agordojn kaj filtrilojn en la nuba sinkroniga konservejo de via retumilo.",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "Haltigas la retumilon antaŭe konektiĝi al adresoj, kiujn vi blokas.",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "Ŝparitaj datumoj",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "Protekto",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Aspekto",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "This entry must be the last one",

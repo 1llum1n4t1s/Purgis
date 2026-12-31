@@ -1,26 +1,3 @@
-.accentRow > label {
-    display: contents;
-    }
-.accentRow > label > [data-i18n] {
-    cursor: pointer;
-    flex-grow: 1;
-    order: 1;
-    }
-.accentRow > input[type="color"] {
-    background-color: transparent;
-    border: 1px solid var(--p-line);
-    border-radius: 6px;
-    box-sizing: border-box;
-    cursor: pointer;
-    height: 30px;
-    order: 2;
-    padding: 3px;
-    width: 44px;
-    }
-.accentRow > label > .checkbox {
-    cursor: pointer;
-    order: 3;
-    }
 .settingRow > label.selectLabel {
     flex-direction: row;
     }
@@ -32,51 +9,28 @@ body.advancedUser .settingRow .fa-icon[href="advanced-settings.html"] {
     display: inline-flex;
     }
 
-/* 設定の先頭: 保護の状態 */
-#protectionStatus[hidden] {
-    display: none;
+/* 「詳細」のカードの中で折りたたむ設定 */
+.settingCard > .settingFold {
+    padding: 0;
     }
-.statusCard {
-    align-items: center;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--p-space-3) var(--p-space-4);
-    justify-content: space-between;
+.settingFold > summary {
+    box-sizing: border-box;
+    min-height: 52px;
     padding: var(--p-space-4);
     }
-.statusFacts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--p-space-3) var(--p-space-5);
-    margin: 0;
+.settingFold > :not(.settingRow) + .settingRow {
+    border-top: 1px solid var(--p-line);
     }
-.statusFacts > div {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    }
-.statusFacts > div[hidden] {
-    display: none;
-    }
-.statusFacts dt {
-    color: var(--p-ink-2);
+.settingFold > .groupNote {
     font-size: var(--p-text-sm);
-    }
-.statusFacts dd {
-    color: var(--p-ink);
-    font-size: var(--p-text-lg);
-    font-variant-numeric: tabular-nums;
-    font-weight: 700;
     margin: 0;
+    max-width: 70ch;
+    padding: 0 var(--p-space-4) var(--p-space-3);
+    }
+.settingFold > .groupNote:not(.warn) {
+    color: var(--p-ink-2);
     }
 
-/* The card itself is the shared .backupCard (purgis-dashboard.css) */
-#localData .localInfo {
-    font-size: var(--p-text-sm);
-    }
-#localData .localInfo > div:not(:first-child) {
-    color: var(--p-ink-2);
-    }
 #backupNote[hidden] {
     display: none;
     }

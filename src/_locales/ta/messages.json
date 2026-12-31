@@ -323,10 +323,6 @@
     "message": "தடுக்கப்பட்ட கோரிக்கைகளின் எண்ணிக்கையைப் பாவையில் காட்டவும்",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "உதவிக்குறிப்புக்களை முடக்கு",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "தக்க இடங்களில் சூழல் பட்டியலைக் காட்டு",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "நிறம்-அறியாதோருக்கு ஏதுவாக",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "தோற்றம்",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "நிறவமைவு",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "தனிப்பயன் உரப்பு நிறம்",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "மேகக்கணி சேமிப்பக ஆதரவு இயக்கு",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "நான் ஒரு மேம்பட்ட பயனர் (<a href='https://github.com/gorhill/uBlock/wiki/Advanced-user-features'>வாசித்தல் தேவை</a>)",
@@ -399,25 +383,9 @@
     "message": "நியமன பெயர்களை அவிழ்த்து விடுங்கள்",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "உயரமைவு",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "நுட்பமான பயனர்களுக்கு மட்டுமே ஏற்ற அம்சங்கள்.",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "மேம்பட்ட அமைப்புகள்",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "இறுதியாக மீட்பதற்கு:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "கடைசி மறுபிரதி:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "{{netFilterCount}} பிணைய வடிகட்டிகள் + {{cosmeticFilterCount}} ஒப்பனை வடிகட்டிகளிலிருந்து:",
@@ -1195,33 +1163,9 @@
     "message": "மதிப்பற்றது",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "மேகக்கணினி சேமிப்பகத்திற்கு ஏற்று",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "மேகக்கணினி சேமிப்பகத்திலிருந்து இறக்கு",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "மேகக்கணினி சேமிப்பகத்திலிருந்து இறக்கியபின் நடப்பு அமைப்புகளுடன் இணை",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "…\n…",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "இந்தச் சாதனத்தின் பெயர்:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "எச்சரிக்கை! இந்த மேம்பட்ட அமைப்புகளை உங்கள் சொந்த ஆபத்தில் மாற்றவும்.",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "சமர்ப்பி",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "மாற்றங்களைச் செயல்படுத்து",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "மீட்டமை",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "பைட்டுகள்",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "சட்டத்தில் தொகுதி உறுப்பு ...",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "தடுப்பு பயன்முறையை தளர்த்தவும்",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "பயன்படுத்தப்பட்ட சேமிப்பகத்தின் அளவு: {{value}} பைட்டுகள்",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "KB",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "MB",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "GB",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "ஏற்ற கிளிக் செய்க",
@@ -1479,30 +1403,6 @@
     "message": "இணையதளம் அல்ல",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
   },
-  "settingsStatusHeading": {
-    "message": "பாதுகாப்பு நிலை",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "பயன்பாட்டில் உள்ள வடிகட்டி பட்டியல்கள்",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "பட்டியல்கள் கடைசியாகப் புதுப்பிக்கப்பட்டது",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "நம்பகமான தளங்கள்",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "வடிகட்டி பட்டியல்களைத் திற",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "விளம்பரம் அல்லது படம் தடுக்கப்பட்ட இடத்தில் வெற்றுப் பெட்டியை விடாது.",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "வலது-கிளிக் பட்டியலிலிருந்து உறுப்புகளையும் பலவற்றையும் விரைவாகத் தடுக்கவும்.",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "உங்கள் அமைப்புகளையும் வடிகட்டிகளையும் உங்கள் உலாவியின் மேகக்கணி ஒத்திசைவுச் சேமிப்பகத்தில் வைத்திருக்க உதவுகிறது.",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "நீங்கள் தடுக்கும் முகவரிகளுடன் உலாவி முன்கூட்டியே இணைவதைத் தடுக்கிறது.",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "சேமித்த தரவு",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "பாதுகாப்பு",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "காட்சி",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "This entry must be the last one",

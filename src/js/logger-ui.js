@@ -51,7 +51,6 @@ let filteredLoggerEntries = [];
 let filteredLoggerEntryVoidedCount = 0;
 
 let popupLoggerBox;
-let popupLoggerTooltips;
 let activeTabId = 0;
 let selectedTabId = 0;
 let netInspectorPaused = false;
@@ -987,17 +986,6 @@ const synchronizeTabIds = function(newTabIds) {
 
 const onLogBufferRead = function(response) {
     if ( !response || response.unavailable ) { return; }
-
-    // Disable tooltips?
-    if (
-        popupLoggerTooltips === undefined &&
-        response.tooltips !== undefined
-    ) {
-        popupLoggerTooltips = response.tooltips;
-        if ( popupLoggerTooltips === false ) {
-            dom.attr('[data-i18n-title]', 'title', '');
-        }
-    }
 
     // Tab id of currently active tab
     let activeTabIdChanged = false;

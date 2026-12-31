@@ -323,10 +323,6 @@
     "message": "Mostra el número de peticions blocades a l'icona",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "Inhabilita els suggeriments",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "Utilitzar el menú contextual quan sigui possible",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "Configuració per a persones daltòniques",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "Aparença",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "Tema",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "Color d'accent personalitzat",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "Habilita el suport d'emmagatzematge al núvol",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "Sóc un usuari avançat (<a href='https://github.com/gorhill/uBlock/wiki/Advanced-user-features'>lectura necessària</a>)",
@@ -399,25 +383,9 @@
     "message": "Revela els noms canònics",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "Avançat",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "Característiques adequades només per a usuaris tècnics",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "configuració avançada",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "Darrera restauració:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "Darrera còpia de seguretat:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "{{netFilterCount}} filtres de xarxa ＋ {{cosmeticFilterCount}} filtres cosmètics de:",
@@ -1195,33 +1163,9 @@
     "message": "Mala reputació",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "Exporta a un servei al núvol",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "Importa des d'un servei al núvol",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "Importa des del núvol i afegeix a la configuració actual",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "…\n…",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "Nom d'aquest dispositiu:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "Atenció! Canvieu aquestes configuracions avançades sota la vostra responsabilitat.",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "Envia",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "Aplica els canvis",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "Restaura",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "bytes",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "Bloca l'element al marc...",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "Mode de bloqueig relaxat",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "Emmagatzematge utilitzat: {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "KB",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "MB",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "GB",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "Clic per carregar",
@@ -1479,30 +1403,6 @@
     "message": "Aquest lloc",
     "description": "Accessible name of the column of dynamic filtering rules for the current site"
   },
-  "settingsStatusHeading": {
-    "message": "Estat de la protecció",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "Llistes de filtres en ús",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "Última actualització de les llistes",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "Llocs de la llista blanca",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "Obre les llistes de filtres",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "No deixa cap requadre buit on s'ha blocat un anunci o una imatge.",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "Bloca elements i més des del menú contextual.",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "Permet desar la configuració i els filtres a l'emmagatzematge de sincronització al núvol del navegador.",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "Evita que el navegador es connecti per anticipat a les adreces que bloqueu.",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "Dades estalviades",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "Protecció",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Visualització",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "Aquesta entrada ha de ser l'última",

@@ -327,10 +327,6 @@
     "message": "ブロックしたリクエストの数をアイコンに表示する",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "ツールチップを無効にする",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "状況に合わせてコンテキストメニューを活用する",
     "description": "English: Make use of context menu where appropriate"
@@ -351,21 +347,9 @@
     "message": "詳しい説明",
     "description": "Accessible name and tooltip of the info link next to a setting. The text of the setting follows it"
   },
-  "settingsAppearance": {
-    "message": "外観",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "テーマ",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "カスタムアクセントカラー",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "クラウドストレージのサポートを有効にする",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "上級者向けの機能を表示する",
@@ -415,25 +399,9 @@
     "message": "CNAME クローキングを解除する",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "高度な設定",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "技術に詳しいユーザーのみを対象にした機能です",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "高度な設定",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "前回の復元:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "前回のバックアップ:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "{{netFilterCount}} 件のネットワークフィルター ＋ {{cosmeticFilterCount}} 件の整形フィルター",
@@ -1235,33 +1203,9 @@
     "message": "悪い評判",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "クラウドストレージにエクスポートします",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "クラウドストレージからインポートします",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "クラウドストレージからインポートして現在の設定に統合します",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "...\n...",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "この端末の名前:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "警告！ 以下の高度な設定の変更は自己責任で行ってください。",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "送信",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "変更を適用",
@@ -1270,10 +1214,6 @@
   "genericRevert": {
     "message": "元に戻す",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "バイト",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "フレーム内の要素をブロック...",
@@ -1318,22 +1258,6 @@
   "relaxBlockingMode": {
     "message": "ブロッキングモードを緩和する",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "ストレージ使用量: {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "KB",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "MB",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "GB",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "クリックして読み込む",
@@ -1475,30 +1399,6 @@
     "message": "ウェブサイトではありません",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
   },
-  "settingsStatusHeading": {
-    "message": "保護の状態",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "有効なフィルターリスト",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}} 件",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "リストの最終更新",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "信頼するサイト",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "フィルターリストを開く",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "ブロックした広告や画像の跡に、空白の枠を残さないようにします。",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1506,10 +1406,6 @@
   "settingsContextMenuNote": {
     "message": "右クリックのメニューから、要素のブロックなどをすばやく行えます。",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "設定やフィルターを、ブラウザーのクラウド同期ストレージに預けられるようにします。",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "ブロックしたアドレスへ、ブラウザーが先回りして接続するのを防ぎます。",
@@ -2154,6 +2050,14 @@
   "popupTotalDataSavedValue": {
     "message": "約 {{size}}",
     "description": "An estimated amount of data, example: ≈ 120 MB. Languages without this entry use the English one"
+  },
+  "protectionSectionLabel": {
+    "message": "保護",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "表示",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "This entry must be the last one",

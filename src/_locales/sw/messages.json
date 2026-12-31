@@ -323,10 +323,6 @@
     "message": "Onyesha idadi ya maombi yaliyozuiliwa kwenye ikoni",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "Lemaza vidokezozana",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "Tumia menyu muktadha panapofaa",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "Rahisi na upofu wa rangi",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "Mwonekano",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "Mandhari",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "Rangi ya lafudhi maalum",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "Wezesha auni wa hifadhi ya wingu",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "Mimi na mtumiaji mahiri",
@@ -399,25 +383,9 @@
     "message": "Fichua majina kawaida",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "Mahiri",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "Vipengele vinawafaa watumiaji maarufu tu.",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "mipangilio pevu",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "Rejesho ya mwisho:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "Chelezo ya mwisho:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "Vichujio vya mtandao {{netFilterCount}} ＋ vichujio vya kurembesha {{cosmeticFilterCount}} kutoka:",
@@ -1195,33 +1163,9 @@
     "message": "Asiyeheshimika",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "Hamisha hadi hifadhi ya wingu",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "Leta kutoka hifadhi ya wingu",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "Leta kutoka hifadhi ya wingu na unganisha na mipangilio ya sasa",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "…\n…",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "Jina la kifaa hiki:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "Ilani! Badilisha mipangilio hii mahiri kwa hiari yako.",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "Wasilisha",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "Tekeleza mabadiliko",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "Rejesha",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "baiti",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "Zuia kipengee kwenye fremu...",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "Pumzisha mtindo wa kuzuia",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "Hifadhi iliyotumika: {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "KB",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "MB",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "GB",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "Bofya kupakia",
@@ -1479,30 +1403,6 @@
     "message": "Si tovuti",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
   },
-  "settingsStatusHeading": {
-    "message": "Hali ya ulinzi",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "Orodha za vichujio zinazotumika",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "Orodha zilisasishwa mwisho",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "Tovuti zinazoaminika",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "Fungua orodha za vichujio",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "Haiachi kisanduku tupu mahali tangazo au picha ilipozuiwa.",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "Zuia vipengele na zaidi kwa haraka kupitia menyu ya kubofya kulia.",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "Hukuwezesha kuhifadhi mipangilio na vichujio vyako kwenye hifadhi ya wingu ya usawazishaji ya kivinjari chako.",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "Huzuia kivinjari kuunganisha mapema kwenye anwani unazozuia.",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "Data iliyookolewa",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "Ulinzi",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Onyesho",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "This entry must be the last one",

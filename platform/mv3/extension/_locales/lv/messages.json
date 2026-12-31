@@ -255,14 +255,6 @@
     "message": "Noteikumi",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "Aizsardzība",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "Attēlojums",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "Iestatījumi atsevišķām vietnēm",
     "description": "Purgis dashboard"

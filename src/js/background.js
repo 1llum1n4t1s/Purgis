@@ -59,7 +59,6 @@ const hiddenSettingsDefault = {
     cacheStorageCompressionThreshold: 65536,
     cacheStorageMultithread: 2,
     cacheControlForFirefox1376932: 'unset',
-    cloudStorageCompression: true,
     cnameIgnoreList: 'unset',
     cnameIgnore1stParty: true,
     cnameIgnoreExceptions: true,
@@ -104,13 +103,10 @@ const userSettingsDefault = {
     advancedUserEnabled: false,
     alwaysDetachLogger: true,
     autoUpdate: true,
-    cloudStorageEnabled: false,
     cnameUncloakEnabled: true,
     collapseBlocked: true,
     colorBlindFriendly: false,
     contextMenuEnabled: true,
-    uiAccentCustom: false,
-    uiAccentCustom0: '#0f8f86',
     uiTheme: 'auto',
     externalLists: '',
     firewallPaneMinimized: true,
@@ -125,7 +121,6 @@ const userSettingsDefault = {
     requestLogMaxEntries: 1000,
     showIconBadge: true,
     suspendUntilListsAreLoaded: vAPI.Net.canSuspend(),
-    tooltipsDisabled: false,
     userFiltersTrusted: false,
     webrtcIPAddressHidden: false,
 };
@@ -165,7 +160,6 @@ const µBlock = {  // jshint ignore:line
 
     // Features detection.
     privacySettingsSupported: vAPI.browserSettings instanceof Object,
-    cloudStorageSupported: vAPI.cloud instanceof Object,
     canFilterResponseData: typeof browser.webRequest.filterResponseData === 'function',
 
     // https://github.com/chrisaljoudi/uBlock/issues/180
@@ -263,7 +257,6 @@ const µBlock = {  // jshint ignore:line
     liveBlockingProfiles: [],
     blockingProfileColorCache: new Map(),
     parsedTrustedListPrefixes: [],
-    uiAccentStylesheet: '',
 };
 
 µBlock.domainFromHostname = domainFromHostname;

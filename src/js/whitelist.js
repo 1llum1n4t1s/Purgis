@@ -425,23 +425,6 @@ function revertChanges() {
 
 /******************************************************************************/
 
-function getCloudData() {
-    return getEditorText();
-}
-
-function setCloudData(data, append) {
-    if ( typeof data !== 'string' ) { return; }
-    if ( append ) {
-        data = uBlockDashboard.mergeNewLines(getEditorText().trim(), data);
-    }
-    setEditorText(data.trim());
-}
-
-self.cloud.onPush = getCloudData;
-self.cloud.onPull = setCloudData;
-
-/******************************************************************************/
-
 self.wikilink = 'https://github.com/gorhill/uBlock/wiki/Dashboard:-Trusted-sites';
 
 self.hasUnsavedData = function() {

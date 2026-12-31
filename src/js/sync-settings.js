@@ -67,7 +67,6 @@ import µb from './background.js';
 
 // How the windows of this device look, or stored as other items
 const localUserSettings = new Set([
-    'cloudStorageEnabled',
     'externalLists',
     'firewallPaneMinimized',
     'importedLists',
@@ -249,10 +248,6 @@ const merge = (id, local, remote) =>
 
 function applyUserSettings(changes) {
     for ( const [ name, value ] of changes ) {
-        if ( name.startsWith('uiAccentCustom') ) {
-            // Built again by the next page opened
-            µb.uiAccentStylesheet = '';
-        }
         µb.changeUserSettings(name, value);
     }
 }

@@ -255,14 +255,6 @@
     "message": "Regles",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "Protecció",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "Visualització",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "Configuració per lloc",
     "description": "Purgis dashboard"

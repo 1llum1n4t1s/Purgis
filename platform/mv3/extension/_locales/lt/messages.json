@@ -255,14 +255,6 @@
     "message": "Taisyklės",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "Apsauga",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "Rodymas",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "Nustatymai svetainėms",
     "description": "Purgis dashboard"

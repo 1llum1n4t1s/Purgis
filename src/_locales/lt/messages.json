@@ -323,10 +323,6 @@
     "message": "Rodyti blokuotų užklausų skaičių piktogramoje",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "Išjungti paaiškinimus",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "Kur tinka, naudoti kontekstinį meniu",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "Draugiškas neskiriantiems spalvų",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "Išvaizda",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "Tema",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "Pasirinktinis akcentinė spalva",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "Įjungti nuotolinės saugyklos palaikymą",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "Aš esu patyręs naudotojas (<a href='https://github.com/gorhill/uBlock/wiki/Advanced-user-features'>privaloma perskaityti</a>)",
@@ -399,25 +383,9 @@
     "message": "Atskleisti kanoninius vardus",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "Papildomi nustatymai",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "Funkcijos, tinkamos tik techniniams vartotojams",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "sudėtingesni nustatymai",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "Paskutinis atkūrimas:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "Paskutinė atsarginė kopija:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "Tinklo filtrų ({{netFilterCount}})  ＋ kosmetinių filtrų ({{cosmeticFilterCount}}) iš:",
@@ -1195,33 +1163,9 @@
     "message": "Abejotina",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "Eksportuoti į nuotolinę saugyklą",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "Importuoti iš nuotolinės saugyklos",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "Importuoti iš nuotolinės saugyklos ir sulieti su dabartiniais nustatymais",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "…\n…",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "Šio įrenginio vardas:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "Įspėjimas! Keiskite šiuos sudėtingesnius nustatymus savo rizika.",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "Pateikti",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "Taikyti pakeitimus",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "Atšaukti",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "baitai",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "Blokuoti elementą kadre…",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "Sumažinti blokavimo režimą",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "Naudojama atmintis: {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "KB",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "MB",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "GB",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "Spustelėkite, kad įkeltumėte",
@@ -1479,30 +1403,6 @@
     "message": "Ne svetainė",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
   },
-  "settingsStatusHeading": {
-    "message": "Apsaugos būsena",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "Naudojami filtrų sąrašai",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "Sąrašai paskutinį kartą atnaujinti",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "Patikimos svetainės",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "Atverti filtrų sąrašus",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "Neliks tuščio langelio ten, kur užblokuota reklama ar paveikslėlis.",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "Greitai blokuokite elementus ir dar daugiau dešiniojo pelės mygtuko meniu.",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "Leidžia saugoti nustatymus ir filtrus naršyklės debesies sinchronizavimo saugykloje.",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "Naršyklė neprisijungs iš anksto prie jūsų blokuojamų adresų.",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "Sutaupyta duomenų",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "Apsauga",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Rodymas",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "This entry must be the last one",

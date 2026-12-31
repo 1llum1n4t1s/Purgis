@@ -255,14 +255,6 @@
     "message": "Kurallar",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "Koruma",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "Görünüm",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "Siteye özel ayarlar",
     "description": "Purgis dashboard"

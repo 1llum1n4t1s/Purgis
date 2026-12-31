@@ -323,10 +323,6 @@
     "message": "在图标上显示拦截请求数",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "不显示悬停提示",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "添加“屏蔽元素”到右键菜单",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "适合色盲人士",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "外观",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "主题",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "自定义强调色",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "启用云端储存",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "我是高级用户",
@@ -399,25 +383,9 @@
     "message": "将代理域名映射至真实域名",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "高级",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "仅适合专业用户的功能。",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "高级设置",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "上次恢复：",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "上次备份：",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "当前使用了 {{netFilterCount}} 个 URL 过滤规则和 {{cosmeticFilterCount}} 个元素过滤规则：",
@@ -1195,33 +1163,9 @@
     "message": "不受信任",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "导出到云端储存",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "从云端储存导入",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "从云存储导入并与当前设置合并",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "…\n…",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "此设备名称：",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "警告！更改这些高级设置可能造成问题，请自担风险。",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "提交",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "应用更改",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "还原",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "字节",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "屏蔽框架中的内容…",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "放宽拦截限制",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "已用存储：{{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "KB",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "MB",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "GB",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "单击以加载",
@@ -1479,30 +1403,6 @@
     "message": "此网站",
     "description": "Accessible name of the column of dynamic filtering rules for the current site"
   },
-  "settingsStatusHeading": {
-    "message": "防护状态",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "使用中的过滤列表",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "列表上次更新",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "信任的网站",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "打开过滤列表",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "广告或图片被屏蔽后，不会留下空白框。",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "通过右键菜单快速屏蔽元素等。",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "可将您的设置和过滤规则保存在浏览器的云端同步储存中。",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "阻止浏览器提前连接到您已屏蔽的地址。",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "节省的数据量",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "防护",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "显示",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "此条目必须是最后一个",

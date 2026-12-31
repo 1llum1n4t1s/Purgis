@@ -255,14 +255,6 @@
     "message": "Arauak",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "Babesa",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "Pantaila",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "Webgune bakoitzeko ezarpenak",
     "description": "Purgis dashboard"

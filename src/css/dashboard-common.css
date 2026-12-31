@@ -2,7 +2,3 @@
 body > div.body {
     padding: 0 var(--p-space-4);
     }
-.info.very-important {
-    color: var(--info3-ink);
-        fill: var(--info3-ink);
-    }

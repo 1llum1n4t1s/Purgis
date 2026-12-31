@@ -323,10 +323,6 @@
     "message": "Показувати кількість заблокованих запитів на піктограмі",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "Вимкнути підказки",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "Використовувати контекстне меню там, де це можливо",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "Підтримка дальтонізму",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "Зовнішній вигляд",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "Тема",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "Індивідуальний колір акценту",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "Увімкнути підтримку хмарного сховища",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "Я досвідчений користувач",
@@ -399,25 +383,9 @@
     "message": "Показати CNAME назви",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "Додатково",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "Функції, що потрібні лише технічним користувачам",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "розширені налаштування",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "Востаннє відновлено:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "Остання резервна копія:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "{{netFilterCount}} мережевих фільтрів ＋ {{cosmeticFilterCount}} косметичних фільтрів з:",
@@ -1195,33 +1163,9 @@
     "message": "Сумнівний вміст",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "Експортувати до хмарного сховища",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "Імпортувати із хмарного сховища",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "Імпортувати з хмари та об'єднати з чинними налаштуваннями",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "...\n...",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "Назва цього пристрою:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "Увага! Змінюйте ці розширені налаштування на власний ризик.",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "Надіслати",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "Застосувати зміни",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "Повернути",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "байтів",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "Заблокувати елемент у фреймі",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "Послаблений режим блокування",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "Використано: {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "КБ",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "МБ",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "ГБ",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "Натисніть, щоб завантажити",
@@ -1479,30 +1403,6 @@
     "message": "Цей сайт",
     "description": "Accessible name of the column of dynamic filtering rules for the current site"
   },
-  "settingsStatusHeading": {
-    "message": "Стан захисту",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "Використовуються списки фільтрів",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "Списки востаннє оновлено",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "Білий список",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "Відкрити списки фільтрів",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "Не залишає порожнього блоку там, де заблоковано рекламу чи зображення.",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "Швидко блокуйте елементи й не тільки через контекстне меню.",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "Дає змогу зберігати налаштування й фільтри у хмарному сховищі синхронізації вашого браузера.",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "Не дає браузеру заздалегідь під’єднуватися до адрес, які ви блокуєте.",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "Заощаджено даних",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "Захист",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Вигляд",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "Цей запис має бути останнім",

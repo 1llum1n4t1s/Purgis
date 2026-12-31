@@ -255,14 +255,6 @@
     "message": "Κανόνες",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "Προστασία",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "Εμφάνιση",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "Ρυθμίσεις ανά ιστότοπο",
     "description": "Purgis dashboard"

@@ -621,21 +621,6 @@ function editSaveHandler() {
 
 /******************************************************************************/
 
-self.cloud.onPush = function() {
-    return thePanes.orig.original.join('\n');
-};
-
-self.cloud.onPull = function(data, append) {
-    if ( typeof data !== 'string' ) { return; }
-    applyDiff(
-        false,
-        data,
-        append ? '' : mergeView.editor().getValue().trim()
-    );
-};
-
-/******************************************************************************/
-
 self.wikilink = 'https://github.com/gorhill/uBlock/wiki/Dashboard:-My-rules';
 
 self.hasUnsavedData = function() {

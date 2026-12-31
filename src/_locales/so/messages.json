@@ -323,10 +323,6 @@
     "message": "Shabakadda shabkada",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "Shaandhooyinka qurxinta",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "Guji, Ctrl-guji",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "Cunsurka xannibi...",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "Muqaal",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "Mawduuc",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "Midab accan custom ah",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "Qari meel-hayeyaasha walxaha xanniban",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "Ku muuji tirada codsiyada la xannibay ee sumadda",
@@ -399,25 +383,9 @@
     "message": "Dami shaandhaynta qurxinta",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "Horumarsan",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "Astaamooyin ku habboon oo keliya isticmaaleyaasha farsamada yaqaaniin",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "Dami tilmaanta aaladaha",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "Jooji walxaha warbaahinta ee ka weyn {{input}} KB",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "Jooji xarfaha fogfog",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "Dami JavaScript",
@@ -1195,33 +1163,9 @@
     "message": "Sumcad xumo leh",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "{{value}} saac kahor",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "maalin ka hor",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "{{value}} maalmo kahor",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "…\n…",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "Muuji Logger",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "off",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "Purgis ayaa ka diiday bogga soo socda in la soo raro:",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "shaandhada soo socota awgeed",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "Noqo",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "Laga helay:",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "Ku noqo",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "... ",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "...",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "Qalabkan magaca:",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "Digniin! Beddel goobahan horumarsan khatartaada.",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "Gudbi",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "Codso isbeddelada",
@@ -1479,30 +1403,6 @@
     "message": "Ma aha goob shabakad",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
   },
-  "settingsStatusHeading": {
-    "message": "Xaaladda ilaalinta",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "Liisaska shaandhada ee la isticmaalayo",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "Liisaska waxaa la cusboonaysiiyay",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "Goobaha lagu kalsoon yahay",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "Fur liisaska shaandhada",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "Ma reebo sanduuq madhan meeshii xayeysiis ama sawir la xannibay.",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "Si degdeg ah u xannibi walxaha iyo wax kale oo ka mid ah liiska midigta-guji.",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "Wuxuu kuu ogolaadaa inaad dejintaada iyo shaandhooyinkaaga ku hayso kaydka isku-dhafka daruuraha ee browserkaaga.",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "Wuxuu ka hor istaagaa browserka inuu hore ugu xirmo ciwaannada aad xannibto.",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "Xogta la badbaadiyay",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "Ilaalin",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Muuqaal",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "This entry must be the last one",

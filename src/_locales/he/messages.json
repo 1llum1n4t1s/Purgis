@@ -323,10 +323,6 @@
     "message": "הראה את מספר הבקשות החסומות על האייקון",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "כבה רמזים צצים",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "הצגת הפריט 'חסום אלמנט' בתפריט הלחצן הימני איפה שאפשר",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "ידידותי לעיוורי צבעים",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "נראות",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "ערכת נושא",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "צבע הדגשה מותאם אישית",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "הפעל אחסון בענן",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "אני משתמש מתקדם",
@@ -399,25 +383,9 @@
     "message": "חשוף רשומות DNS מסוג CNAME",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "מתקדם",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "מאפיינים למשתמשים בעלי ידע טכני בלבד",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "הגדרות מתקדמות",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "שחזור אחרון:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "גיבוי אחרון:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "{{netFilterCount}} מסנני רשת + {{cosmeticFilterCount}} מסננים קוסמטיים מתוך:",
@@ -1195,33 +1163,9 @@
     "message": "מפוקפק",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "ייצא לאחסון ענן",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "ייבא מאחסון ענן",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "ייבא מהגיבוי בענן ומזג עם ההגדרות הקיימות",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "…\n…",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "שם המכשיר:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "אזהרה! שינוי הגדרות אלו על אחריותך בלבד.",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "שלח",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "החל שינויים",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "ביטול שינויים",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "בתים",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "חסום אלמנט בתוך מסגרת…",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "הרפה את מצב החסימה הנוכחי",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "אחסון בשימוש: {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "KB",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "MB",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "GB",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "לחץ על מנת לטעון",
@@ -1479,30 +1403,6 @@
     "message": "לא אתר אינטרנט",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
   },
-  "settingsStatusHeading": {
-    "message": "מצב ההגנה",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "רשימות מסננים בשימוש",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "הרשימות עודכנו לאחרונה",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "אתרים מהימנים",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "פתח את רשימות המסננים",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "לא משאיר תיבה ריקה במקום שבו נחסמה מודעה או תמונה.",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "חסום אלמנטים ועוד במהירות מתפריט הלחצן הימני.",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "מאפשר לשמור את ההגדרות והמסננים שלך באחסון הסנכרון בענן של הדפדפן.",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "מונע מהדפדפן להתחבר מראש לכתובות שחסמת.",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "נתונים שנחסכו",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "הגנה",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "תצוגה",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "ערך זה חייב להיות האחרון",

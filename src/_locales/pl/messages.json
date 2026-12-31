@@ -323,10 +323,6 @@
     "message": "Wyświetlaj liczbę zablokowanych żądań na ikonie rozszerzenia",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "Nie wyświetlaj dymków podpowiedzi",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "Używaj menu kontekstowego, gdzie to możliwe",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "Interfejs przyjazny osobom z zaburzeniami widzenia kolorów",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "Wygląd",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "Motyw",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "Własny kolor akcentujący",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "Włącz obsługę zapisu ustawień w chmurze",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "Jestem zaawansowanym użytkownikiem",
@@ -399,25 +383,9 @@
     "message": "Pokaż rzeczywistą nazwę domeny (CNAME)",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "Zaawansowane",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "Funkcje odpowiednie tylko dla użytkowników z przygotowaniem technicznym",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "Ustawienia zaawansowane",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "Ostatnie przywrócenie wykonano:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "Ostatnią kopię zapasową wykonano:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "Filtry sieciowe: {{netFilterCount}} + filtry kosmetyczne: {{cosmeticFilterCount}} z:",
@@ -1195,33 +1163,9 @@
     "message": "podejrzana",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "Eksportuj do chmury",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "Importuj z chmury",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "Importuj z chmury i połącz z aktualnymi ustawieniami",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "...\n...",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "Nazwa urządzenia:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "Uwaga! Te ustawienia zmieniasz na własne ryzyko.",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "Wyślij",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "Zastosuj zmiany",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "Przywróć",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "bajty",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "Zablokuj element w ramce…",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "Rozluźnij tryb blokowania",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "Użycie pamięci dyskowej: {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "KB",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "MB",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "GB",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "Kliknij, aby załadować",
@@ -1479,30 +1403,6 @@
     "message": "Ta witryna",
     "description": "Accessible name of the column of dynamic filtering rules for the current site"
   },
-  "settingsStatusHeading": {
-    "message": "Stan ochrony",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "Używane listy filtrów",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "Ostatnia aktualizacja list",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "Zaufane witryny",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "Otwórz listy filtrów",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "Nie zostawia pustego miejsca tam, gdzie zablokowano reklamę lub obraz.",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "Blokuj elementy i nie tylko szybko, z menu prawego przycisku myszy.",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "Pozwala przechowywać ustawienia i filtry w chmurowej pamięci synchronizacji przeglądarki.",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "Zapobiega łączeniu się przeglądarki z wyprzedzeniem z blokowanymi przez Ciebie adresami.",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "Zaoszczędzone dane",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "Ochrona",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Wyświetlanie",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "Ten wpis musi być ostatni",

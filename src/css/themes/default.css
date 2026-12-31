@@ -251,10 +251,6 @@
     /* horizontal line separator */
     --hr-ink: var(--surface-2);
 
-    /* cloud widget */
-    --cloud-total-used-surface: rgb(var(--violet-60) / 25%);
-    --cloud-used-surface: rgb(var(--violet-60));
-
     /* misc */
     --error-surface: #c00004; /* h:12 S:100 Luv:40 */
 
@@ -340,10 +336,6 @@
     --popup-cell-label-mixed-surface: hsla(45, 100%, 38%, 1); /* TODO: fix */
     --popup-icon-x-ink: rgb(var(--red-50));
     --popup-power-ink-rgb: var(--primary-60);
-
-    /* cloud widget */
-    --cloud-total-used-surface: rgb(var(--violet-20) / 25%);
-    --cloud-used-surface: rgb(var(--violet-20));
 
     /* misc */
     --error-surface: #ff5354; /* h:12 S:100 Luv:60 */

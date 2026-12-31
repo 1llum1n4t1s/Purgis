@@ -42,8 +42,6 @@ const uselessKeys = [
     'userSettings.externalLists',
     'userSettings.importedLists',
     'userSettings.popupPanelSections',
-    'userSettings.uiAccentCustom',
-    'userSettings.uiAccentCustom0',
     'userSettings.uiTheme',
 ];
 

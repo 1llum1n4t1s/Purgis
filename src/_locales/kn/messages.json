@@ -323,10 +323,6 @@
     "message": "ಐಕಾನ್ನಲ್ಲಿ ನಿರ್ಬಂಧಿಸಿದ ವಿನಂತಿಗಳ ಸಂಖ್ಯೆಯನ್ನು ತೋರಿಸು",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "ಸಲಹೆ ಸಂದೇಶಗಳನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸು",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "ಸೂಕ್ತವಾದಲ್ಲಿ ಸಂದರ್ಭ ಮೆನುವನ್ನು ಬಳಸು",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "ಬಣ್ಣ ಅಂಧತೆ ಉಪಯುಕ್ತ",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "ನೋಟ",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "ಥೀಮ್",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "ಕಸ್ಟಮ್ ಆಕ್ಸೆಂಟ್ ಬಣ್ಣ",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆ ಬೆಂಬಲವನ್ನು ಸಕ್ರಿಯಗೊಳಿಸು",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "ನಾನು ಮುಂದುವರಿದ ಬಳಕೆದಾರ",
@@ -399,25 +383,9 @@
     "message": "ಅಂಗೀಕೃತ ಹೆಸರುಗಳನ್ನು ಅನಾವರಣಗೊಳಿಸು",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "ಉನ್ನತ ಸಂಯೋಜನೆಗಳು",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "ತಾಂತ್ರಿಕ ಬಳಕೆದಾರರಿಗೆ ಮಾತ್ರ ಸೂಕ್ತವಾದ ವೈಶಿಷ್ಟ್ಯಗಳು",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "ಮು೦ದುವರಿದ ಸೆಟ್ಟಿಂಗ್ಸ್",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "ಕೊನೆಯ ಮರುಸ್ಥಾಪನೆ:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "ಕೊನೆಯ ಬ್ಯಾಕಪ್:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "ಕೆಳಗಿನ ಫೈಲಟ್ರ್ಪಟ್ಟಿಗೆಯಿಂದ {{netFilterCount}} ನೆಟ್ವರ್ಕ್ ಫಿಲ್ಟರ್ಗಳು + {{cosmeticfiltercount}} ಕಾಸ್ಮೆಟಿಕ್ ಶೋಧಕಗಳು ಕ್ರಿಯಾಶೀಲವಾಗಿದೆ:",
@@ -1195,33 +1163,9 @@
     "message": "ಅಪ್ರತಿಷ್ಠಿತ",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆಗೆ ರಫ್ತು ಮಾಡು",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆಯಿಂದ ಆಮದು ಮಾಡು",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "ಕ್ಲೌಡ್ ಸಂಗ್ರಹಣೆಯಿಂದ ಆಮದು ಮಾಡಿ ಮತ್ತು ಪ್ರಸ್ತುತ ಸೆಟ್ಟಿಂಗ್ಗಳೊಂದಿಗೆ ವಿಲೀನಗೊಳಿಸು",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "…\n…",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "ಈ ಸಾಧನದ ಹೆಸರು:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "ಎಚ್ಚರಿಕೆ! ಈ ಸುಧಾರಿತ ಸೆಟ್ಟಿಂಗ್ಗಳನ್ನು ನಿಮ್ಮ ಸ್ವಂತ ಜವಾಬ್ದಾರಿಯಲ್ಲಿ ಬದಲಾಯಿಸಿ.",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "ಸಲ್ಲಿಸಿ",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "ಬದಲಾವಣೆಗಳನ್ನು ಅನ್ವಯಿಸಿ",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "ಹಿಂದಿರುಗಿಸು",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "ಬೈಟ್ಗಳು",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "ಫ್ರೇಮ್ನಲ್ಲಿ ಅಂಶವನ್ನು ನಿರ್ಬಂಧಿಸು…",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "ನಿರ್ಬಂಧಿಸುವ ಮೋಡ್ ಅನ್ನು ಸಡಿಲಗೊಳಿಸು",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "ಉಪಯೊಗಿಸುತಿರುವ ಸಂಗ್ರಹಣೆ: {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "KB",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "MB",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "GB",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "ಲೋಡ್ ಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ",
@@ -1479,30 +1403,6 @@
     "message": "ವೆಬ್‌ಸೈಟ್ ಅಲ್ಲ",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
   },
-  "settingsStatusHeading": {
-    "message": "ರಕ್ಷಣೆಯ ಸ್ಥಿತಿ",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "ಬಳಕೆಯಲ್ಲಿರುವ ಶೋಧಕ ಪಟ್ಟಿಗಳು",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "ಪಟ್ಟಿಗಳನ್ನು ಕೊನೆಯದಾಗಿ ನವೀಕರಿಸಿದ್ದು",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "ವಿಶ್ವಾಸಾರ್ಹ ಸೈಟ್‌ಗಳು",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "ಶೋಧಕ ಪಟ್ಟಿಗಳನ್ನು ತೆರೆಯಿರಿ",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "ಜಾಹೀರಾತು ಅಥವಾ ಚಿತ್ರವನ್ನು ನಿರ್ಬಂಧಿಸಿದ ಜಾಗದಲ್ಲಿ ಖಾಲಿ ಪೆಟ್ಟಿಗೆ ಉಳಿಯುವುದಿಲ್ಲ.",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "ರೈಟ್-ಕ್ಲಿಕ್ ಮೆನುವಿನಿಂದ ಅಂಶಗಳನ್ನು ಮತ್ತು ಇನ್ನಷ್ಟನ್ನು ತ್ವರಿತವಾಗಿ ನಿರ್ಬಂಧಿಸಿ.",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "ನಿಮ್ಮ ಸೆಟ್ಟಿಂಗ್ಗಳು ಮತ್ತು ಶೋಧಕಗಳನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನ ಕ್ಲೌಡ್ ಸಿಂಕ್ ಸಂಗ್ರಹಣೆಯಲ್ಲಿ ಇರಿಸಲು ಅನುಮತಿಸುತ್ತದೆ.",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "ನೀವು ನಿರ್ಬಂಧಿಸಿದ ವಿಳಾಸಗಳಿಗೆ ಬ್ರೌಸರ್ ಮುಂಚಿತವಾಗಿ ಸಂಪರ್ಕಿಸುವುದನ್ನು ತಡೆಯುತ್ತದೆ.",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "ಉಳಿಸಿದ ಡೇಟಾ",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "ರಕ್ಷಣೆ",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "ಪ್ರದರ್ಶನ",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "This entry must be the last one",

@@ -323,10 +323,6 @@
     "message": "نمایش تعداد درخواست های بلاک شده بر روی آیکون",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "غیر فعال سازی راهنماها",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "استفاده از منوی متنی در زمانهای لازم",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "بهینه سازی کور رنگی",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "ظاهر",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "پوسته",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "رنگ اصلی دلخواه",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "فعال سازی پشتیبانی ذخیره سازی ابری",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "من کاربر حرفه ای هستم (<a href='https://github.com/gorhill/uBlock/wiki/Advanced-user-features'>لازم است بخوانید</a>)",
@@ -399,25 +383,9 @@
     "message": "اسامی متعارف را از حالت قفل خارج کنید",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "پیشرفته",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "قابلیت‌های مناسب برای کاربران فنی",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "تنظیمات پیشرفته",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "آخرین بازیابی:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "آخرین پشتیبانی:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "{{netFilterCount}} فیلتر های شبکه ＋ {{cosmeticFilterCount}} فرم های فیلتر انتخابی:",
@@ -1195,33 +1163,9 @@
     "message": "غیرقابل اعتماد",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "صدور به فضای ذخیره سازی ابری",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "وارد کردن از فضای ذخیره سازی ابری",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "وارد کردن از فضای ذخیره سازی ابری و ادغام با تنظیمات فعلی",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "…\n…",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "نام این وسیله:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "هشدار! این تنظیمات پیشرفته را با مسئولیت خود تغییر دهید.",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "ارسال",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "اعمال تغییرات",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "بازگرداندن",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "بایت",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "بلاک‌کردن اِلمان در فریم...",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "حالت بلاک‌کردن غیرسخت‌گیر",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "فضای مصرفی: {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "کیلوبایت",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "مگابایت",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "گیگابایت",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "برای بازکردن کلیک نمایید",
@@ -1479,30 +1403,6 @@
     "message": "این سایت",
     "description": "Accessible name of the column of dynamic filtering rules for the current site"
   },
-  "settingsStatusHeading": {
-    "message": "وضعیت محافظت",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "لیست‌های فیلتر در حال استفاده",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "آخرین به‌روزرسانی لیست‌ها",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "لیست سپید",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "باز کردن لیست‌های فیلتر",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "جای خالی را در محل تبلیغ یا تصویر مسدودشده باقی نمی‌گذارد.",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "اِلمان‌ها و موارد دیگر را سریع از منوی راست‌کلیک مسدود کنید.",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "به شما امکان می‌دهد تنظیمات و فیلترهایتان را در فضای ذخیره‌سازی همگام‌سازی ابری مرورگر نگه دارید.",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "مرورگر را از اتصال پیشاپیش به نشانی‌هایی که مسدود کرده‌اید بازمی‌دارد.",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "دادهٔ صرفه‌جویی‌شده",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "محافظت",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "نمایش",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "این باید آخرین مطلب باشد",

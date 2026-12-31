@@ -5,7 +5,7 @@
 // 使い方: bun tools/merge-locales.mjs <上流の messages.json> <Purgis の _locales/<lang>/messages.json>
 //
 // 同じ _locales の en で文言に「Purgis」を含むキーは、上流の訳が上流の名前になるので足さない
-// （無いキーは英語の表示になる）。
+// （無いキーは英語の表示になる）。en に無いキー（Purgis が使わない文言）も足さない。
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -33,7 +33,8 @@ const en = await readOptionalJSON(
 const added = Object.entries(upstream).filter(([ key ]) =>
     key !== 'dummy' &&
     Object.hasOwn(dest, key) === false &&
-    en[key]?.message.includes('Purgis') !== true
+    Object.hasOwn(en, key) &&
+    en[key].message.includes('Purgis') !== true
 );
 
 if ( added.length !== 0 ) {

@@ -323,10 +323,6 @@
     "message": "නිරූපකයේ අවහිර කළ ඉල්ලීම් ගණන පෙන්වන්න",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "මෙවලම් ඉඟි අක්‍රීය කරන්න",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "සුදුසු අවස්ථා වල දී සන්දර්භ වට්ටෝරුව භාවිතා කරන්න",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "වර්ණ-අන්ධ හිතකාමී",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "පෙනුම",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "තේමාව",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "අභිරුචි උදාත්ත වර්ණය",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "මේඝ ආචයන සහාය සබල කරන්න",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "මම ප්‍රගත පරිශ්‍රීලකයෙකි",
@@ -399,25 +383,9 @@
     "message": "කැනොනිකල් නම් ඉවත් කරන්න",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "සංකීර්ණ",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "තාක්‍ෂණික පරිශ්‍රීලකයින්ට පමණක් සුදුසු විශේෂාංග",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "සංකීර්ණ සැකසුම්",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "අවසාන ප්‍රත්‍යර්පණය:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "අවසාන උපස්ථය:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "{{netFilterCount}} ජාල පෙරහන් ＋ {{cosmeticFilterCount}} රූපලාවන්‍ය පෙරහන්:",
@@ -1195,33 +1163,9 @@
     "message": "අපකීර්තිමත්",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "මේඝ ආචයනයට නිර්යාත කරන්න",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "මේඝ ආචයනයෙන් ආයාත කරන්න",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "මේඝ ආචයනයෙන් ආයාත කර වත්මන් සැකසුම් වලට ඒකාබද්ධ කරන්න",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "…\n…",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "මෙම උපාංගයේ නම:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "අවවාදයයි! මෙම සංකීර්ණ සැකසුම් සංශෝධනයේ අවදානම ඔබ සතුයි.",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "යොමන්න",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "වෙනස්කම් යොදන්න",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "නැවත පෙර තත්වයට",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "බයිට",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "රාමුවේ බ්ලොක් මූලද්‍රව්‍යය…",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "අවහිර කිරීමේ මාදිලිය ලිහිල් කරන්න",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "ආචයනය භාවිතය: {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "කි.බ.",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "මෙ.බ.",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "ගි.බ.",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "පූරණයට ඔබන්න",
@@ -1479,30 +1403,6 @@
     "message": "වෙබ් අඩවියක් නොවේ",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
   },
-  "settingsStatusHeading": {
-    "message": "ආරක්ෂණ තත්ත්වය",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "භාවිතයේ ඇති පෙරහන් ලැයිස්තු",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "ලැයිස්තු අවසන් වරට යාවත්කාලීන කළේ",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "විශ්වාසදායී අඩවි",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "පෙරහන් ලැයිස්තු විවෘත කරන්න",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "දැන්වීමක් හෝ රූපයක් අවහිර කළ තැන හිස් කොටුවක් ඉතිරි නොකරයි.",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "දකුණු-ක්ලික් මෙනුවෙන් මූලද්‍රව්‍ය සහ තවත් දේ ඉක්මනින් අවහිර කරන්න.",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "ඔබගේ සැකසුම් සහ පෙරහන් ඔබගේ බ්‍රවුසරයේ මේඝ සමමුහුර්ත ආචයනයේ තබා ගැනීමට ඉඩ දෙයි.",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "ඔබ අවහිර කරන ලිපින වෙත බ්‍රවුසරය කලින්ම සම්බන්ධ වීම නවත්වයි.",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "ඉතිරි කළ දත්ත",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "ආරක්ෂණය",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "සංදර්ශනය",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "This entry must be the last one",

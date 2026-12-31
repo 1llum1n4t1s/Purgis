@@ -255,14 +255,6 @@
     "message": "규칙",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "보호",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "표시",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "사이트별 설정",
     "description": "Purgis dashboard"

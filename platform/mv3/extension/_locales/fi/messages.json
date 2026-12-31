@@ -255,14 +255,6 @@
     "message": "Säännöt",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "Suojaus",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "Näyttö",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "Sivustokohtaiset asetukset",
     "description": "Purgis dashboard"

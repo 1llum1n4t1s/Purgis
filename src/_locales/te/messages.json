@@ -323,10 +323,6 @@
     "message": "చిహ్నంపై నిరొధించబడిన అభ్యర్దనల సంఖ్య చూపుము",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "టూల్టిప్స్ ను అచేతనపరచు",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "అనువైనచోట్లలో కుడి-క్లిక్ మెనూని ఉపయోగించుము",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "వర్ణ అంధులకనుకూలమైన",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "స్వరూపం",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "థీమ్",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "అనుకూల యాస రంగు",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "క్లౌడ్ లో పొందుపర్చడాన్న్ది అనుమతించు",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "మీరు నిపుణత కలిగిన వినియోగాదారులైతే (<a href='https://github.com/gorhill/uBlock/wiki/Advanced-user-features'>అవసరమైన సమాచారం</a>)",
@@ -399,25 +383,9 @@
     "message": "కానానికల్ పేర్లను తెరవండి",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "ఆధునిక",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "సాంకేతిక వినియోగదారులకు మాత్రమే సరిపోయే ఫీచర్లు",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "అధునాతన అమరికలు",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "గత పునరుద్ధారణ:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "గత నకలు:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "ఈ క్రింది మూలాల నుండి వచ్చిన {{netFilterCount}} నెట్వర్క్ వడపోతలు ＋ {{cosmeticFilterCount}} కాస్మెటిక్ వడపోతలు:",
@@ -1195,33 +1163,9 @@
     "message": "ప్రతిష్ట లేని",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "క్లౌడ్ లో పొందుపరచు",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "క్లౌడ్ నుండి దిగుమతిపరచు",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "అంతర్జాలంలో భద్రపరచిన ఎంపికలను దిగుమతి చేసి ప్రస్తుత ఎంపికలకు జోడించు",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "…\n…",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "ఈ పరికరం పేరు:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "హెచ్చరిక! ఈ అధునాతన అమరికలను జాగ్రత్తతో మార్చండి.",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "పంపించు",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "మార్పులను అమలుపరచు",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "రివర్ట్ చేయండి",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "బైట్లు",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "ఫ్రేమ్‌లో మూలకాన్ని బ్లాక్ చేయండి ...",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "నిరోధించే మోడ్‌ను రిలాక్స్ చేయండి",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "ఉపయోగించిన నిల్వ: {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "కేబీ",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "ఏంబీ",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "జీబీ",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "లోడ్ చేయడానికి క్లిక్ చేయండి",
@@ -1479,30 +1403,6 @@
     "message": "వెబ్‌సైట్ కాదు",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
   },
-  "settingsStatusHeading": {
-    "message": "రక్షణ స్థితి",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "వాడుకలో ఉన్న వడపోత జాబితాలు",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "జాబితాలు చివరిగా నవీకరించినది",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "నమ్మే సైట్లు",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "వడపోత జాబితాలను తెరవండి",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "ప్రకటన లేదా చిత్రం నిరోధించబడిన చోట ఖాళీ పెట్టె మిగలదు.",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "రైట్-క్లిక్ మెనూ నుండి అంశాలను, ఇంకా మరిన్నింటిని వేగంగా నిరోధించండి.",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "మీ సెట్టింగ్‌లు మరియు ఫిల్టర్లను మీ బ్రౌజర్ క్లౌడ్ సింక్ నిల్వలో ఉంచుకోవడానికి వీలు కల్పిస్తుంది.",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "మీరు నిరోధించిన చిరునామాలకు బ్రౌజర్ ముందుగానే అనుసంధానం కాకుండా ఆపుతుంది.",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "ఆదా అయిన డేటా",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "రక్షణ",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "ప్రదర్శన",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "ఇది అంతిమంగా వుండాల్సిన నమోదు",

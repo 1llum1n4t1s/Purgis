@@ -323,10 +323,6 @@
     "message": "Ցուցադրել արգելափակված հայտերի քանակը պատկերակի վրա",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "Անջատել գործիքահուշերը",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "Օգտվեք համատեքստային ընտրացանկից, երբ դա տեղին է",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "Բարեհաճ գույներ գունակուրություն ունեցողների համար",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "Արտաքին տեսք",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "Թեմա",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "Ընտրովի շեշտային գույն",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "Միացնել ամպային պահեստի աջակցոմը",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "Ես հմուտ օգտվող եմ (<a href='https://github.com/gorhill/uBlock/wiki/Advanced-user-features'>կարդալը պարտադիր է</a>)",
@@ -399,25 +383,9 @@
     "message": "Բանալ կանոնական անունները",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "Ընդլայնված կարգավորումներ",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "Տեխնիկական օգտվողների համար նախատեսված գործառույթներ",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "ընդլայնված կարգավորումներ",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "Վերջին վերականգնումը՝",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "Վերջին պահուստային պատճենը՝",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "{{netFilterCount}} ցանցային զտիչ ＋ {{cosmeticFilterCount}} կոսմետիկ զտիչ այստեղից՝",
@@ -1195,33 +1163,9 @@
     "message": "Անվստահելի",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "Արտահանել առ ամպային պահեստ",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "Ներմուծել ամպային պահեստից",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "Ներմուծել ամպային պահեստից և միաձուլել ընթացիկ կարգավորումների հետ",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "…\n…",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "Այս սարքի անունը՝",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "Ուշադրությո՛ւն։ Փոխեք այս կարգավորումները Ձեր ռիսկով և պատասխանատվությամբ։",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "Հաստատել",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "Կիրառել",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "Վերադարձնել",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "բայթ",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "Արգելափակել տարրը շրջանակում...",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "Արգելափակման թուլացված ռեժիմ",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "Պահեստի չափը՝ {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "ԿԲ",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "ՄԲ",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "ԳԲ",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "Կտտացրեք՝ բեռնելու համար",
@@ -1479,30 +1403,6 @@
     "message": "Կայք չէ",
     "description": "Shown in the popup instead of the site name on pages that are not websites"
   },
-  "settingsStatusHeading": {
-    "message": "Պաշտպանության վիճակ",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "Օգտագործվող զտիչների ցանկեր",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "Ցանկերի վերջին թարմացումը",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "Վստահված կայքեր",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "Բացել զտիչների ցանկերը",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "Չի թողնում դատարկ վանդակ այնտեղ, որտեղ գովազդ կամ պատկեր է արգելափակվել։",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "Արագ արգելափակեք տարրեր և ավելին աջ կտտոցի ընտրացանկից։",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "Թույլ է տալիս պահել ձեր կարգավորումներն ու զտիչները դիտարկիչի ամպային համաժամացման պահեստում։",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "Թույլ չի տալիս դիտարկիչին նախօրոք միանալ ձեր արգելափակած հասցեներին։",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "Խնայված տվյալներ",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "Պաշտպանություն",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Ցուցադրում",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "This entry must be the last one",

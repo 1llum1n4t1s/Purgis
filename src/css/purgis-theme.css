@@ -5,8 +5,7 @@
 
 @import url("purgis-tokens.css");
 
-/* 強調色の段階をティールにする。設定で独自の強調色を選んだときは
-   :root.accented の値（theme.js が作る）がこちらより優先される。 */
+/* 強調色の段階をティールにする */
 :root {
     --primary-5:   2  20  19;
     --primary-10:  4  32  30;

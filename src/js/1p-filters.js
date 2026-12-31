@@ -279,23 +279,6 @@ function revertChanges() {
 
 /******************************************************************************/
 
-function getCloudData() {
-    return getEditorText();
-}
-
-function setCloudData(data, append) {
-    if ( typeof data !== 'string' ) { return; }
-    if ( append ) {
-        data = uBlockDashboard.mergeNewLines(getEditorText(), data);
-    }
-    cmEditor.setValue(data);
-}
-
-self.cloud.onPush = getCloudData;
-self.cloud.onPull = setCloudData;
-
-/******************************************************************************/
-
 self.wikilink = 'https://github.com/gorhill/uBlock/wiki/Dashboard:-My-filters';
 
 self.hasUnsavedData = function() {

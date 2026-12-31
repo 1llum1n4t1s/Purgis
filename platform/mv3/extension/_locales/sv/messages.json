@@ -255,14 +255,6 @@
     "message": "Regler",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "Skydd",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "Visning",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "Inställningar per webbplats",
     "description": "Purgis dashboard"

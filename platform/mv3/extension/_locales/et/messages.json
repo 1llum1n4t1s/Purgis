@@ -255,14 +255,6 @@
     "message": "Reeglid",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "Kaitse",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "Kuva",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "Saidipõhised seaded",
     "description": "Purgis dashboard"

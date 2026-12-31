@@ -323,10 +323,6 @@
     "message": "Паказваць колькасць заблакаваных запытаў на значцы",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "Адключыць выплыўныя падказкі",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "Выкарыстоўваць кантэкстнае меню, дзе магчыма",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "Колеравая схема для дальтонікаў",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "Выгляд",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "Тэма",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "Уласны колеравы акцэнт",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "Уключыць падтрымку воблачнага сховішча",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "Я — дасведчаны карыстальнік",
@@ -399,25 +383,9 @@
     "message": "Раскрываць CNAME назвы",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "Пашыраныя налады",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "Функцыі, патрэбныя толькі тэхнічным карыстальнікам",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "пашыраныя налады",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "Апошняе аднаўленне:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "Апошняя рэзервовая копія:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "{{netFilterCount}} сеткавых фільтраў ＋ {{cosmeticFilterCount}} касметычных фільтраў з:",
@@ -1195,33 +1163,9 @@
     "message": "Сумнеўны змест",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "Экспартаваць у воблачнае сховішча",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "Імпартаваць з воблачнага сховішча",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "Імпартаваць з воблачнага сховішча і аб'яднаць з дзейнымі наладамі",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "…\n…",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "Назва гэтай прылады:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "Увага! Змяняйце гэтыя пашыраныя налады на ўласную рызыку.",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "Пацвердзіць",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "Ужыць змяненні",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "Вярнуць",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "байтаў",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "Заблакаваць элемент у рамцы…",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "Паслаблены рэжым блакавання",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "Памер сховішча: {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "КБ",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "МБ",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "ГБ",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "Націсніце, каб загрузіць",
@@ -1479,30 +1403,6 @@
     "message": "Гэты сайт",
     "description": "Accessible name of the column of dynamic filtering rules for the current site"
   },
-  "settingsStatusHeading": {
-    "message": "Стан абароны",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "Спісаў фільтраў ужываецца",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "Спісы апошні раз абноўлены",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "Давераныя сайты",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "Адкрыць спісы фільтраў",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "Не пакідае пустога блока на месцы заблакаванай рэкламы або відарыса.",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "Блакуйце элементы і не толькі хутка праз кантэкстнае меню.",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "Дазваляе захоўваць налады і фільтры ў воблачным сховішчы сінхранізацыі вашага браўзера.",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "Не дазваляе браўзеру загадзя злучацца з адрасамі, якія вы блакуеце.",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "Зэканомлена даных",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "Абарона",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Адлюстраванне",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "This entry must be the last one",

@@ -255,14 +255,6 @@
     "message": "Reolennoù",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "Gwarez",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "Skrammañ",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "Arventennoù dre lec'hienn",
     "description": "Purgis dashboard"

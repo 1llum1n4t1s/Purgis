@@ -255,14 +255,6 @@
     "message": "Правила",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "Заштита",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "Приказ",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "Поставки по сајт",
     "description": "Purgis dashboard"

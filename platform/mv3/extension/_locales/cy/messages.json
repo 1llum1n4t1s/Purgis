@@ -255,14 +255,6 @@
     "message": "Rheolau",
     "description": "Short caption of the matched rules button (developer mode)"
   },
-  "protectionSectionLabel": {
-    "message": "Amddiffyn",
-    "description": "Purgis dashboard"
-  },
-  "displaySectionLabel": {
-    "message": "Arddangos",
-    "description": "Purgis dashboard"
-  },
   "siteModesSectionLabel": {
     "message": "Gosodiadau fesul gwefan",
     "description": "Purgis dashboard"

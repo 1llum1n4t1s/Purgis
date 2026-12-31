@@ -202,15 +202,8 @@ async function onMessage(request, sender) {
         µb.toggleHostnameSwitch(request);
         break;
 
-    case 'uiAccentStylesheet':
-        µb.uiAccentStylesheet = request.stylesheet;
-        break;
-
     case 'uiStyles':
         return {
-            uiAccentCustom: µb.userSettings.uiAccentCustom,
-            uiAccentCustom0: µb.userSettings.uiAccentCustom0,
-            uiAccentStylesheet: µb.uiAccentStylesheet,
             uiStyles: µb.hiddenSettings.uiStyles,
             uiTheme: µb.userSettings.uiTheme,
         };
@@ -351,7 +344,6 @@ function popupDataFromTabId(tabId, tabTitle) {
         popupPanelOrientation: µbhs.popupPanelOrientation,
         tabId,
         tabTitle,
-        tooltipsDisabled: µbus.tooltipsDisabled,
     };
 
     if ( µbhs.uiPopupConfig !== 'unset' ) {
@@ -884,78 +876,6 @@ vAPI.messaging.listen({ name: 'elementPicker',
 /******************************************************************************/
 
 // Channel:
-//      cloudWidget
-//      privileged
-
-{
-// >>>>> start of local scope
-
-async function fromBase64(encoded) {
-    if ( typeof encoded !== 'string' ) { return encoded; }
-    const { denseBase64 } = await import('./base64-custom.js');
-    let u8array;
-    try {
-        u8array = denseBase64.decode(encoded);
-    } catch {
-    }
-    return u8array ?? encoded;
-}
-
-async function onMessage(request) {
-    // Cloud storage support is optional.
-    if ( µb.cloudStorageSupported !== true ) { return; }
-
-    switch ( request.what ) {
-    case 'cloudGetOptions': {
-        const options = vAPI.cloud.getOptions();
-        options.enabled = µb.userSettings.cloudStorageEnabled === true;
-        return options;
-    }
-
-    case 'cloudSetOptions':
-        return vAPI.cloud.setOptions(request.options);
-
-    case 'cloudPull':
-        request.decode = async encoded => {
-            if ( s14e.isSerialized(encoded) ) {
-                return s14e.deserializeAsync(encoded, { thread: true });
-            }
-            // Legacy decoding: needs to be kept around for the foreseeable future.
-            const { lz4Codec } = await import('./lz4.js');
-            return lz4Codec.decode(encoded, fromBase64);
-        };
-        return vAPI.cloud.pull(request);
-
-    case 'cloudPush':
-        request.encode = data => {
-            const options = {
-                compress: µb.hiddenSettings.cloudStorageCompression,
-                thread: true,
-            };
-            return s14e.serializeAsync(data, options);
-        };
-        return vAPI.cloud.push(request);
-
-    case 'cloudUsed':
-        return vAPI.cloud.used(request.datakey);
-
-    default:
-        return vAPI.messaging.UNHANDLED;
-    }
-}
-
-vAPI.messaging.listen({ name: 'cloudWidget',
-    listener: onMessage,
-    privileged: true,
-});
-
-// <<<<< end of local scope
-}
-
-/******************************************************************************/
-/******************************************************************************/
-
-// Channel:
 //      dashboard
 //      privileged
 
@@ -965,8 +885,6 @@ vAPI.messaging.listen({ name: 'cloudWidget',
 // Settings
 async function getLocalData() {
     const data = Object.assign({}, µb.restoreBackupSettings);
-    data.storageUsed = await µb.getBytesInUse();
-    data.cloudStorageSupported = µb.cloudStorageSupported;
     data.privacySettingsSupported = µb.privacySettingsSupported;
     return data;
 }
@@ -1589,7 +1507,6 @@ async function getLoggerData(details, activeTabId) {
         colorBlind: µb.userSettings.colorBlindFriendly,
         entries: logger.readAll(details.ownerId),
         tabIdsToken: µb.pageStoresToken,
-        tooltips: µb.userSettings.tooltipsDisabled === false
     };
     if ( µb.pageStoresToken !== details.tabIdsToken ) {
         response.tabIds = [];

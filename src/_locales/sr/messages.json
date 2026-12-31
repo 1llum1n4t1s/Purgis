@@ -323,10 +323,6 @@
     "message": "Прикажи број блокираних захтева на иконици",
     "description": "English: Show the number of blocked requests on the icon"
   },
-  "settingsTooltipsPrompt": {
-    "message": "Онемогућите описе алата",
-    "description": "A checkbox in the Settings pane"
-  },
   "settingsContextMenuPrompt": {
     "message": "Користи контекстни мени где је прикладно",
     "description": "English: Make use of context menu where appropriate"
@@ -335,21 +331,9 @@
     "message": "Мод за далтонисте",
     "description": "English: Color-blind friendly"
   },
-  "settingsAppearance": {
-    "message": "Изглед",
-    "description": "Section for controlling user interface appearance"
-  },
   "settingsThemeLabel": {
     "message": "Тема",
     "description": "Label for checkbox to enable a custom dark theme"
-  },
-  "settingsThemeAccent0Label": {
-    "message": "Прилагођена наглашена боја",
-    "description": "Label for checkbox to pick an accent color"
-  },
-  "settingsCloudStorageEnabledPrompt": {
-    "message": "Укључи подршку за складиште у облаку",
-    "description": ""
   },
   "settingsAdvancedUserPrompt": {
     "message": "Ја сам напредни корисник",
@@ -399,25 +383,9 @@
     "message": "Откриј канонска имена",
     "description": "background information: https://github.com/uBlockOrigin/uBlock-issues/issues/1513"
   },
-  "settingsAdvanced": {
-    "message": "Напредно",
-    "description": "Section for controlling advanced-user settings"
-  },
-  "settingsAdvancedSynopsis": {
-    "message": "Функције прикладне само за техничке кориснике",
-    "description": "Description of section controlling advanced-user settings"
-  },
   "settingsAdvancedUserSettings": {
     "message": "напредна подешавања",
     "description": "For the tooltip of a link which gives access to advanced settings"
-  },
-  "settingsLastRestorePrompt": {
-    "message": "Последње враћање:",
-    "description": "English: Last restore:"
-  },
-  "settingsLastBackupPrompt": {
-    "message": "Последња резервна копија:",
-    "description": "English: Last backup:"
   },
   "3pListsOfBlockedHostsPrompt": {
     "message": "мрежних филтера: {{netFilterCount}} + естетских филтера: {{cosmeticFilterCount}} из:",
@@ -1195,33 +1163,9 @@
     "message": "Неугледно",
     "description": "An actual reason why a page was blocked"
   },
-  "cloudPush": {
-    "message": "Извези у складиште у облаку",
-    "description": "tooltip"
-  },
-  "cloudPull": {
-    "message": "Увези из складишта у облаку",
-    "description": "tooltip"
-  },
-  "cloudPullAndMerge": {
-    "message": "Увези из складишта у облаку и споји са тренутним подешавањима",
-    "description": "tooltip"
-  },
-  "cloudNoData": {
-    "message": "...\n...",
-    "description": ""
-  },
-  "cloudDeviceNamePrompt": {
-    "message": "Назив овог уређаја:",
-    "description": "used as a prompt for the user to provide a custom device name"
-  },
   "advancedSettingsWarning": {
     "message": "Упозорење! Мењате ова напредна подешавања на сопствени ризик.",
     "description": "A warning to users at the top of 'Advanced settings' page"
-  },
-  "genericSubmit": {
-    "message": "Пошаљи",
-    "description": "for generic 'Submit' buttons"
   },
   "genericApplyChanges": {
     "message": "Примени промене",
@@ -1230,10 +1174,6 @@
   "genericRevert": {
     "message": "Врати",
     "description": "for generic 'Revert' buttons"
-  },
-  "genericBytes": {
-    "message": "бајтови",
-    "description": ""
   },
   "contextMenuBlockElementInFrame": {
     "message": "Блокирај елемент у оквиру...",
@@ -1278,22 +1218,6 @@
   "relaxBlockingMode": {
     "message": "Опуштени режим блокирања",
     "description": "Label for keyboard shortcut used to relax blocking mode"
-  },
-  "storageUsed": {
-    "message": "Искоришћеност складишта: {{value}} {{unit}}",
-    "description": " In Setting pane, renders as (example): Storage used: 13.2 MB"
-  },
-  "KB": {
-    "message": "kB",
-    "description": "short for 'kilobytes'"
-  },
-  "MB": {
-    "message": "MB",
-    "description": "short for 'megabytes'"
-  },
-  "GB": {
-    "message": "GB",
-    "description": "short for 'gigabytes'"
   },
   "clickToLoad": {
     "message": "Кликните за учитавање",
@@ -1479,30 +1403,6 @@
     "message": "Овај сајт",
     "description": "Accessible name of the column of dynamic filtering rules for the current site"
   },
-  "settingsStatusHeading": {
-    "message": "Стање заштите",
-    "description": "Heading of the card at the top of the settings pane, about what the extension is doing"
-  },
-  "settingsStatusLists": {
-    "message": "Листе филтера у употреби",
-    "description": "Label of the number of filter lists in use, in the status card of the settings pane"
-  },
-  "settingsStatusCount": {
-    "message": "{{count}}",
-    "description": "A count in the status card of the settings pane"
-  },
-  "settingsStatusUpdated": {
-    "message": "Листе последњи пут ажуриране",
-    "description": "Label of the time of the last update of the filter lists, in the status card of the settings pane"
-  },
-  "settingsStatusTrusted": {
-    "message": "Поуздани сајтови",
-    "description": "Label of the number of trusted sites, in the status card of the settings pane"
-  },
-  "settingsStatusOpenLists": {
-    "message": "Отвори листе филтера",
-    "description": "Button of the status card of the settings pane, that opens the filter lists"
-  },
   "settingsCollapseBlockedNote": {
     "message": "Не оставља празан оквир тамо где је блокирана реклама или слика.",
     "description": "Note under the setting to hide the placeholders of blocked elements"
@@ -1510,10 +1410,6 @@
   "settingsContextMenuNote": {
     "message": "Брже блокирајте елементе и више из контекстног менија десним кликом.",
     "description": "Note under the setting about the context menu"
-  },
-  "settingsCloudStorageNote": {
-    "message": "Омогућава да чувате подешавања и филтере у складишту за синхронизацију у облаку вашег прегледача.",
-    "description": "Note under the setting about cloud storage"
   },
   "settingsPrefetchingDisabledNote": {
     "message": "Спречава прегледач да се унапред повезује на адресе које блокирате.",
@@ -1762,6 +1658,14 @@
   "popupTotalDataSaved": {
     "message": "Уштеђени подаци",
     "description": "Caption of the amount of data which was not downloaded, over all sites"
+  },
+  "protectionSectionLabel": {
+    "message": "Заштита",
+    "description": "Purgis dashboard"
+  },
+  "displaySectionLabel": {
+    "message": "Приказ",
+    "description": "Purgis dashboard"
   },
   "dummy": {
     "message": "This entry must be the last one",

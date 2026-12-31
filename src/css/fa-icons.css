@@ -62,8 +62,6 @@
 .fa-icon > .fa-icon_bar-chart {
     width: calc(1em * 2048 / 1792);
     }
-.fa-icon > .fa-icon_cloud-download,
-.fa-icon > .fa-icon_cloud-upload,
 .fa-icon > .fa-icon_cogs,
 .fa-icon > .fa-icon_eraser,
 .fa-icon > .fa-icon_film {

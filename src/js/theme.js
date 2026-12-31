@@ -20,32 +20,15 @@
 */
 
 // Purgis: MV2 版の入口。テーマの反映は共有部品 shared/theme.js が行い、
-// ここでは設定の読み込みと、生成したスタイルシートの保存（メッセージ送信）だけを行う。
+// ここでは設定の読み込み（メッセージ送信）だけを行う。
 
 import {
-    applyAccentStylesheet,
-    buildAccentStylesheet,
     getActualTheme,
     setDeviceClasses,
     setTheme,
 } from './shared/theme.js';
 
-import { Hsluv } from '../lib/hsluv/hsluv.js';
-
 /******************************************************************************/
-
-function setAccentColor(
-    accentEnabled,
-    accentColor,
-    propagate,
-    stylesheet = ''
-) {
-    if ( accentEnabled && stylesheet === '' ) {
-        stylesheet = buildAccentStylesheet(accentColor, new Hsluv());
-        vAPI.messaging.send('dom', { what: 'uiAccentStylesheet', stylesheet });
-    }
-    applyAccentStylesheet(accentEnabled, stylesheet, propagate);
-}
 
 {
     // https://github.com/uBlockOrigin/uBlock-issues/issues/1044
@@ -53,14 +36,6 @@ function setAccentColor(
     vAPI.messaging.send('dom', { what: 'uiStyles' }).then(response => {
         if ( typeof response !== 'object' || response === null ) { return; }
         setTheme(response.uiTheme);
-        if ( response.uiAccentCustom ) {
-            setAccentColor(
-                true,
-                response.uiAccentCustom0,
-                false,
-                response.uiAccentStylesheet
-            );
-        }
         if ( response.uiStyles !== 'unset' ) {
             document.body.style.cssText = response.uiStyles;
         }
@@ -72,5 +47,4 @@ function setAccentColor(
 export {
     getActualTheme,
     setTheme,
-    setAccentColor,
 };
