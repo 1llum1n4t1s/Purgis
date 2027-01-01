@@ -44,6 +44,7 @@ const maxSurveyNodeSlice = 64;
 const seenHashes = new Set();
 const newHashes = new Set();
 const pendingSelectors = [];
+const pendingStyles = [];
 const stopAllRatio = 0.95; // To be investigated
 
 let surveyCount = 0;
@@ -112,8 +113,12 @@ const processPendingHashes = ( ) => {
 
 const exceptPendingSelectors = ( ) => {
     if ( exceptionSet.size === 0 ) { return pendingSelectors.join(',\n'); }
-    const selectorSet = new Set(pendingSelectors.map(a => a.split(',\n')).flat());
-    return Array.from(selectorSet.difference(exceptionSet)).join(',\n');
+    const exceptions = Array.from(exceptionSet);
+    return pendingSelectors.map(selectors =>
+        exceptions.some(a => selectors.includes(a))
+            ? selectors.split(',\n').filter(a => exceptionSet.has(a) === false).join(',\n')
+            : selectors
+    ).filter(a => a !== '').join(',\n');
 };
 
 /******************************************************************************/
@@ -154,11 +159,13 @@ const uBOL_processNodes = ( ) => {
         }
         return;
     }
-    if ( styleSheetTimer !== undefined ) { return; }
     surveyMissCount = 0;
+    pendingStyles.push(`${styleSheetSelectors}{display:none!important;}`);
+    if ( styleSheetTimer !== undefined ) { return; }
     styleSheetTimer = self.requestAnimationFrame(( ) => {
         styleSheetTimer = undefined;
-        self.cssAPI.insert(`${styleSheetSelectors}{display:none!important;}`);
+        self.cssAPI.insert(pendingStyles.join('\n'));
+        pendingStyles.length = 0;
     });
 };
 
