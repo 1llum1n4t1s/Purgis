@@ -96,6 +96,8 @@ namespace Purgis.Cws.__SOURCE_HASH__
                     var matchingAccepted = false;
                     foreach (var revision in revisions)
                     {
+                        if (IsOneOf(revision.State, "PENDING_REVIEW", "STAGED") && !revision.Versions.Contains(version))
+                            throw new InvalidOperationException("CWS has another version in " + revision.State + "; upload stopped. Re-run this job after that review ends.");
                         foreach (var channelVersion in revision.Versions)
                         {
                             if (channelVersion == version)

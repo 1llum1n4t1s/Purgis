@@ -61,7 +61,7 @@ $zip=[IO.Compression.ZipArchive]::new($stream,[IO.Compression.ZipArchiveMode]::C
 $writer=[IO.StreamWriter]::new($zip.CreateEntry('manifest.json').Open());$writer.Write('{"version":"1.2.3"}');$writer.Dispose();$zip.Dispose();$stream.Dispose()
 function Start-Sleep { param([int]$Seconds) }
 $name='publishers/publisher/items/'+$env:EXTENSION_ID
-foreach($case in 'success','async-stopped','wrong-version','failed-upload','wrong-identity','bad-publish','http-error','transport-error','post-verify-change','preflight-clear','preflight-existing','preflight-wrong-id','preflight-unknown-state','preflight-missing-version','preflight-no-revision','preflight-unpublished-allowed','preflight-accepted-idempotent','preflight-published-idempotent','preflight-pending-published-only') {
+foreach($case in 'success','async-stopped','wrong-version','failed-upload','wrong-identity','bad-publish','http-error','transport-error','post-verify-change','preflight-clear','preflight-existing','preflight-wrong-id','preflight-unknown-state','preflight-missing-version','preflight-no-revision','preflight-unpublished-allowed','preflight-accepted-idempotent','preflight-published-idempotent','preflight-pending-published-only','preflight-other-pending','preflight-other-staged') {
  $handler=[FixtureHandler]::new();$handler.Bodies.Enqueue('{"access_token":"fixture-token"}')
  $state=if($case -eq 'failed-upload'){'FAILED'}elseif($case -eq 'async-stopped'){'IN_PROGRESS'}else{'SUCCEEDED'}
  $version=if($case -eq 'wrong-version'){'9.9.9'}else{'1.2.3'}
@@ -72,6 +72,7 @@ foreach($case in 'success','async-stopped','wrong-version','failed-upload','wron
   $priorVersion=if($case -in @('preflight-existing','preflight-accepted-idempotent','preflight-published-idempotent','preflight-pending-published-only')){'1.2.3'}else{'0.1.0'}
   $status=@{name=$statusName;itemId=$env:EXTENSION_ID;publishedItemRevisionStatus=@{state='PUBLISHED';distributionChannels=@(@{crxVersion=$priorVersion})}}
   if($case -in @('preflight-accepted-idempotent','preflight-pending-published-only')){$status.publishedItemRevisionStatus.state='PENDING_REVIEW'}
+  if($case -in @('preflight-other-pending','preflight-other-staged')){$status.submittedItemRevisionStatus=@{state=$(if($case -eq 'preflight-other-staged'){'STAGED'}else{'PENDING_REVIEW'});distributionChannels=@(@{crxVersion='1.2.2'})}}
   if($case -eq 'preflight-unknown-state'){$status.publishedItemRevisionStatus.state='UNKNOWN'}
   if($case -eq 'preflight-missing-version'){$status.publishedItemRevisionStatus.distributionChannels=@(@{})}
   if($case -in @('preflight-no-revision','preflight-unpublished-allowed')){$status.Remove('publishedItemRevisionStatus')}
@@ -94,7 +95,7 @@ foreach($case in 'success','async-stopped','wrong-version','failed-upload','wron
  if($failed -ne ($case -notin @('success','preflight-clear','preflight-unpublished-allowed','preflight-accepted-idempotent','preflight-published-idempotent'))) {throw "Unexpected result: $case"}
  $expected=if($case -in @('preflight-clear','preflight-unpublished-allowed')){4}elseif($case -eq 'post-verify-change'){0}elseif($case -in @('success','bad-publish')){3}else{2}
  if($handler.Requests.Count -ne $expected){throw "Unsafe request count: $case"}
- if($case -notin @('post-verify-change','preflight-existing','preflight-wrong-id','preflight-unknown-state','preflight-missing-version','preflight-no-revision','preflight-accepted-idempotent','preflight-published-idempotent','preflight-pending-published-only') -and $handler.UploadBytes -ne (Get-Item $archive).Length){throw 'Upload stream mismatch'}
+ if($case -notin @('post-verify-change','preflight-existing','preflight-wrong-id','preflight-unknown-state','preflight-missing-version','preflight-no-revision','preflight-accepted-idempotent','preflight-published-idempotent','preflight-pending-published-only','preflight-other-pending','preflight-other-staged') -and $handler.UploadBytes -ne (Get-Item $archive).Length){throw 'Upload stream mismatch'}
  Write-Output "PASS $case"
 }
 

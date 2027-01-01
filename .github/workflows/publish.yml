@@ -225,7 +225,7 @@ jobs:
           PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
           ARCHIVE: ${{ steps.archive.outputs.archive }}
           ARCHIVE_SHA256: ${{ steps.archive.outputs.sha256 }}
-        run: pwsh -NoProfile -File scripts/Publish-Cws.ps1 -Archive "$ARCHIVE" -ExpectedSha256 "$ARCHIVE_SHA256" -Stage Upload
+        run: pwsh -NoProfile -File scripts/Publish-Cws.ps1 -Archive "$ARCHIVE" -ExpectedSha256 "$ARCHIVE_SHA256" -Stage Upload -CheckExistingVersion
 
   publish-amo:
     name: Firefox AMO に submission（${{ matrix.label }}）
