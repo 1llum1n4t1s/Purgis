@@ -30,110 +30,15 @@
 
 /******************************************************************************/
 
-const scriptletGlobals = self[$SECRET_ID$];
-
-if ( scriptletGlobals.origins.length === 0 ) { return; }
-
-/******************************************************************************/
-
-const $hasHostnames$ = self.$hasHostnames$;
-const $hasEntities$ = self.$hasEntities$;
-const $hasAncestors$ = self.$hasAncestors$;
-const $hasRegexes$ = self.$hasRegexes$;
-
-/******************************************************************************/
-
-const todo = new Set();
-
-if ( $hasHostnames$ ) {
-    // One string instead of arrays: this code is injected in all frames, and
-    // creating thousands of array entries each time is costly.
-    // The format is documented in packHostnameRefs().
-    const hostnameRefs = self.$scriptletHostnameRefs$;
-    const hostnameIndex = self.$scriptletHostnameIndex$;
-    const sectionFromKey = key => {
-        const needle = ` ${key}|`;
-        const pos = hostnameIndex.indexOf(needle);
-        if ( pos === -1 ) { return; }
-        const beg = parseInt(hostnameIndex.slice(pos + needle.length), 10);
-        return hostnameRefs.slice(beg, hostnameRefs.indexOf(' . ', beg) + 1);
-    };
-    const collectRefs = hn => {
-        const dot = hn.lastIndexOf('.');
-        const label = dot === -1 ? '.' : hn.slice(dot + 1);
-        const name = dot === -1 ? hn : hn.slice(0, dot);
-        const section = sectionFromKey(label) ??
-            sectionFromKey(`${label}/${name.length}`);
-        if ( section === undefined ) { return; }
-        const needle = ` ${name}`;
-        let pos = -1;
-        for (;;) {
-            pos = section.indexOf(needle, pos + 1);
-            if ( pos === -1 ) { return; }
-            // The name must not be only the start of a longer one
-            const c = section.charAt(pos + needle.length);
-            if ( c === '|' || c === ' ' ) { break; }
-        }
-        const beg = section.indexOf('|', pos) + 1;
-        const end = section.indexOf(' ', beg);
-        for ( const ref of JSON.parse(`[${section.slice(beg, end)}]`) ) {
-            todo.add(ref);
-        }
-    };
-    const collectRefsFromOrigin = (hnDetails, suffix = '') => {
-        for ( const hn of hnDetails.hns ) {
-            collectRefs(`${hn}${suffix}`);
-        }
-        if ( $hasEntities$ ) {
-            for ( const en of hnDetails.ens ) {
-                collectRefs(`${en}${suffix}`);
-            }
-        }
-    };
-    collectRefsFromOrigin(scriptletGlobals.origins[0]);
-    if ( $hasAncestors$ ) {
-        for ( const entry of scriptletGlobals.origins ) {
-            if ( entry.i === 0 ) { continue; }
-            collectRefsFromOrigin(entry, '>>');
-        }
-    }
-}
-
-if ( $hasRegexes$ ) {
-    const scriptletFromRegexes = self.$scriptletFromRegexes$;
-    const { hns, path } = scriptletGlobals.origins[0];
-    for ( let i = 0, n = scriptletFromRegexes.length; i < n; i += 2 ) {
-        const { needle, hn, pn } = scriptletFromRegexes[i+0];
-        let rehn, repn;
-        for ( const target of hns ) {
-            if ( target.includes(needle) === false ) { continue; }
-            if ( rehn === undefined ) { rehn = new RegExp(hn); }
-            if ( rehn.test(target) === false ) { continue; }
-            if ( pn && path ) {
-                if ( repn === undefined ) { repn = new RegExp(pn); }
-                if ( repn.test(path) === false ) { continue; }
-            }
-            for ( const ref of JSON.parse(`[${scriptletFromRegexes[i+1]}]`) ) {
-                todo.add(ref);
-            }
-        }
-    }
-}
-
-// Execute scriptlets
-if ( todo.size && todo.has(0) === false ) {
-    const arglists = self.$scriptletArglists$;
-    const args = self.$scriptletArgs$;
-    const { functionRefs } = scriptletGlobals;
-    for ( const ref of todo ) {
-        if ( ref < 0 ) { continue; }
-        if ( todo.has(~ref) ) { continue; }
-        const arglist = JSON.parse(`[${arglists[ref]}]`);
-        const fn = functionRefs[arglist[0]];
-        try { fn(...arglist.slice(1).map(a => args[a])); }
-        catch { }
-    }
-}
+self[$SECRET_ID$].runScriptlets({
+    hostnameRefs: self.$scriptletHostnameRefs$,
+    hostnameIndex: self.$scriptletHostnameIndex$,
+    hasEntities: self.$hasEntities$,
+    hasAncestors: self.$hasAncestors$,
+    regexes: self.$scriptletFromRegexes$,
+    arglists: self.$scriptletArglists$,
+    args: self.$scriptletArgs$,
+});
 
 /******************************************************************************/
 

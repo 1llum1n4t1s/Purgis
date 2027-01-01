@@ -170,15 +170,12 @@ function packHostnameRefs(hostnames) {
     return { refs: stringifyToASCII(packed), index: stringifyToASCII(index) };
 }
 
-// Splitting one string at runtime is cheaper than evaluating a large array
-// literal.
-
 function packStrings(strings) {
     const separator = '\x7F';
     if ( strings.length === 0 || strings.some(a => a.includes(separator)) ) {
         return stringifyToASCII(strings);
     }
-    return `${stringifyToASCII(strings.join(separator))}.split('\\x7F')`;
+    return stringifyToASCII(strings.join(separator));
 }
 
 /******************************************************************************/
@@ -348,7 +345,6 @@ export function commit(rulesetId, template, secret) {
             ]).flat();
         if ( hostnames.length === 0 && scriptletFromRegexes.length === 0 ) { continue; }
         let content = safeReplace(template, 'self.$scriptletSecret$', JSON.stringify(secret));
-        content = safeReplace(content, 'self.$hasHostnames$', JSON.stringify(hostnames.length !== 0));
         // These include the targets of exceptions, unlike the flags of
         // `worldDetails` which tell where to inject.
         content = safeReplace(content, 'self.$hasEntities$', JSON.stringify(
@@ -357,7 +353,6 @@ export function commit(rulesetId, template, secret) {
         content = safeReplace(content, 'self.$hasAncestors$', JSON.stringify(
             hostnames.some(a => a[0].endsWith('>>'))
         ));
-        content = safeReplace(content, 'self.$hasRegexes$', JSON.stringify(scriptletFromRegexes.length !== 0));
         content = safeReplace(content,
             'self.$scriptletFromRegexes$',
             `/* ${worldDetails.regexesOrPaths.size} */ ${stringifyToASCII(scriptletFromRegexes)}`
