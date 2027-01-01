@@ -42,6 +42,8 @@ import { urlSkip } from './urlskip.js';
 
 /******************************************************************************/
 
+const MODE_OPTIMAL = 2;
+
 const rulesetDetailsPromise = sendMessage({ what: 'getEnabledRulesetsDetails' });
 
 /******************************************************************************/
@@ -81,11 +83,14 @@ async function proceed() {
 // Enforce popup filters
 
 (async ( ) => {
-    const currentConfig = await sendMessage({
-        what: 'getCurrentConfig',
-    });
-    // Enforce popup filtering in complete mode only
-    if ( currentConfig.popupBlockingMode !== true ) { return; }
+    const openedByScript = self.opener !== null && self.history.length === 1;
+    if ( openedByScript === false ) { return; }
+    const [ currentConfig, filteringMode ] = await Promise.all([
+        sendMessage({ what: 'getCurrentConfig' }),
+        sendMessage({ what: 'getFilteringMode', hostname: toURL.hostname }),
+    ]);
+    if ( currentConfig.popupBlockMode !== true ) { return; }
+    if ( (filteringMode >= MODE_OPTIMAL) === false ) { return; }
     const rulesetDetails = await rulesetDetailsPromise;
     const toImport = [];
     for ( const details of rulesetDetails ) {
