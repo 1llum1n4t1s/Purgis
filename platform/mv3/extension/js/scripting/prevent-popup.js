@@ -30,13 +30,12 @@
     self.preventPopupDetails = undefined;
 
     const docloc = self.preventPopupTarget;
+    if ( docloc === undefined ) { return; }
     const href = docloc.href;
     const targets = docloc.hostname.split('.').map((e, i, a) =>
         a.slice(i).join('.')
     );
 
-    // `hostnames` is ` hostname hostname `: one string instead of an array,
-    // since this data is evaluated in all pages.
     const matchesHostname = hostnames =>
         targets.some(target => hostnames.includes(` ${target} `));
 

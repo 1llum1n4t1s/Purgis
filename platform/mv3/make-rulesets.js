@@ -752,7 +752,7 @@ async function processGenericCosmeticFilters(
     );
 
     writeFile(`${scriptletDir}/generic/${assetDetails.id}.js`,
-        patchedScriptlet
+        escapeNonASCII(patchedScriptlet)
     );
 
     log(`CSS-generic-low: ${lowlyGenericMap.size} plain CSS selectors`);
@@ -846,6 +846,12 @@ async function processScriptletFilters(assetDetails, mapin) {
 
 /******************************************************************************/
 
+function escapeNonASCII(code) {
+    return code.replace(/[^\x00-\x7F]/g, c =>
+        `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`
+    );
+}
+
 // These files are injected in all frames of all pages: comments and
 // indentation make up more than a third of their size. Names are left as is.
 // Non-ASCII characters printed by the transpiler are escaped, since these make
@@ -855,9 +861,7 @@ function minifyWhitespace(code) {
         loader: 'js',
         minifyWhitespace: true,
     });
-    return transpiler.transformSync(code).replace(/[^\x00-\x7F]/g, c =>
-        `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`
-    );
+    return escapeNonASCII(transpiler.transformSync(code));
 }
 
 async function processScriptletFramework() {
@@ -880,9 +884,61 @@ async function processScriptletFramework() {
 
 /******************************************************************************/
 
+const popupPrefilter = {
+    hostnames: new Set(),
+    literals: new Set(),
+    regexes: new Map(),
+    hostnameFromRegex(re) {
+        const anchor = '^[^:]+:\\/\\/([^:/]+\\.)?';
+        if ( re.startsWith(anchor) === false ) { return; }
+        const match = /^((?:[a-z0-9-]+\\\.)+[a-z]{2,})(?:\\\/|\[\^%)/.exec(re.slice(anchor.length));
+        return match?.[1].replaceAll('\\.', '.');
+    },
+    addRegex(re) {
+        const hostname = this.hostnameFromRegex(re);
+        const literal = literalStrFromRegex(re).toLowerCase();
+        if ( hostname !== undefined && literal.startsWith(`${hostname}/`) === false ) {
+            this.hostnames.add(hostname);
+            return;
+        }
+        if ( literal.length >= 10 && literal.startsWith('http') === false ) {
+            this.literals.add(literal);
+        } else {
+            this.regexes.set(re, literal);
+        }
+    },
+    packHostnames(bitCount) {
+        const units = new Uint8Array(Math.ceil(bitCount / 6));
+        const setBit = i => { units[i / 6 | 0] |= 1 << i % 6; };
+        for ( const hn of this.hostnames ) {
+            let hash = 5381;
+            for ( let i = 0; i < hn.length; i++ ) {
+                hash = (hash << 5) + hash ^ hn.charCodeAt(i);
+            }
+            setBit(hash & bitCount - 1);
+            setBit(hash >>> 15 & bitCount - 1);
+        }
+        return Array.from(units, a => String.fromCharCode(a + 48)).join('');
+    },
+};
+
+async function writePopupPrefilter() {
+    const bitCount = 2 ** 17;
+    const originalScriptletMap = await loadAllSourceScriptlets();
+    let content = originalScriptletMap.get('popup-prefilter');
+    for ( const [ name, value ] of [
+        [ 'self.$hostnameBits$', popupPrefilter.packHostnames(bitCount) ],
+        [ 'self.$hostnameBitMask$', bitCount - 1 ],
+        [ 'self.$literals$', Array.from(popupPrefilter.literals).join('\n') ],
+        [ 'self.$regexes$', Array.from(popupPrefilter.regexes, a => [ a[1], a[0] ]).flat() ],
+    ] ) {
+        content = safeReplace(content, name, JSON.stringify(value));
+    }
+    writeFile(`${rulesetDir}/scripting/popup-prefilter.js`, escapeNonASCII(content));
+}
+
 async function processPopupRules(assetDetails, popupRules) {
     if ( popupRules.length === 0 ) { return; }
-    // One string instead of an array, see prevent-popup.js
     const packHostnames = hostnames => hostnames.length !== 0
         ? ` ${hostnames.toSorted(hostnameCompare).join(' ')} `
         : '';
@@ -951,6 +1007,16 @@ async function processPopupRules(assetDetails, popupRules) {
     popupRules.reduce(reduceRules, data);
     const count = data.block.hostnames.length + data.block.regexes.size;
     if ( count === 0 ) { return; }
+    for ( const hn of data.block.hostnames ) {
+        if ( hn.includes('.') ) {
+            popupPrefilter.hostnames.add(hn);
+        } else {
+            popupPrefilter.addRegex(regexFromUrlFilter(`||${hn}^`));
+        }
+    }
+    for ( const { rules } of data.block.regexes.values() ) {
+        rules.forEach(a => popupPrefilter.addRegex(a.re));
+    }
     data.block.hostnames = packHostnames(data.block.hostnames);
     data.block.regexes = Array.from(data.block.regexes.values()).map(a =>
         [ a.token, JSON.stringify(a.rules) ]
@@ -966,7 +1032,7 @@ async function processPopupRules(assetDetails, popupRules) {
         JSON.stringify(data)
     );
     writeFile(`${rulesetDir}/scripting/popup/${assetDetails.id}.js`,
-        patchedScriptlet
+        escapeNonASCII(patchedScriptlet)
     );
     return count;
 }
@@ -1210,6 +1276,7 @@ async function main() {
     }
 
     processScriptletFramework();
+    await writePopupPrefilter();
 
     logProgress('');
 

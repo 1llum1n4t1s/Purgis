@@ -114,6 +114,7 @@ Tokens and shared CSS/JS live once under `src/` and are copied into both builds;
 - [MV2 popup parts](docs/design/mv2-popup-parts.md): stats line, section buttons, notices and dynamic-filtering cells.
 - [Block page](docs/design/block-page.md): contents and button rules of the page shown instead of a blocked document.
 - [Do's and don'ts](docs/design/dos-and-donts.md): key characteristics and guard rails for new screens.
+- [Popup prefilter](docs/design/popup-prefilter.md): how the MV3 edition decides which pages get the popup-blocking data.
 - [Scriptlet injection data](docs/design/scriptlet-injection.md): the packed string format shared by the scriptlet generator and the injected template.
 - [Cosmetic filter data](docs/design/cosmetic-filter-data.md): how Purgis Lite stores and looks up element-hiding filters.
 - [Dynamic rule quota](docs/design/dynamic-rule-quota.md): how Purgis Lite shares the browser's rule limits between list, user and imported rules.

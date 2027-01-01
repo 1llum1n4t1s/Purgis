@@ -130,6 +130,11 @@ import {
 } from './ext-utils.js';
 
 import {
+    injectPreventPopup,
+    setPopupBlockMode,
+} from './prevent-popup.js';
+
+import {
     processDueJobs,
     resetJobsAlarm,
 } from './alarms.js';
@@ -143,7 +148,6 @@ import { deferredTasks } from './deferred-tasks.js';
 import { dnr } from './ext-compat.js';
 import { getListOverlaps } from './list-overlaps.js';
 import { setNotificationPromptDisabled } from './prevent-notification-prompt.js';
-import { setPopupBlockMode } from './prevent-popup.js';
 import { startSettingsSync } from './sync-settings.js';
 import { supportsOffscreenDocument } from './ext-offscreen.js';
 import { toggleToolbarIcon } from './action.js';
@@ -582,6 +586,10 @@ async function onMessage(request, sender) {
         }
         return;
     }
+
+    case 'injectPreventPopup':
+        if ( frameId === false ) { return; }
+        return injectPreventPopup(tabId, frameId, sender.url);
 
     case 'startCustomFilters':
         if ( frameId === false ) { return; }

@@ -20,24 +20,22 @@
 */
 
 import { rulesetConfig, saveRulesetConfig } from './config.js';
+import { browser } from './ext.js';
+import { getEnabledRulesetsDetails } from './ruleset-manager.js';
 import { matchesFromHostnames } from './utils.js';
+import { ubolLog } from './debug.js';
 
 /******************************************************************************/
+
+const popupFilesFromRulesets = rulesetsDetails =>
+    rulesetsDetails.filter(a => a.popups !== undefined)
+        .map(a => `/rulesets/scripting/popup/${a.id}.js`);
 
 // https://github.com/uBlockOrigin/uBOL-home/issues/632
 
 export async function registerPreventPopup(context) {
     if ( rulesetConfig.popupBlockMode !== true ) { return; }
-    const js = [];
-    for ( const { id, popups } of context.rulesetsDetails ) {
-        if ( popups === undefined ) { continue; }
-        js.push(`/rulesets/scripting/popup/${id}.js`);
-    }
-    if ( js.length === 0 ) { return; }
-    js.push(
-        '/js/scripting/prevent-popup-target.js',
-        '/js/scripting/prevent-popup.js'
-    );
+    if ( popupFilesFromRulesets(context.rulesetsDetails).length === 0 ) { return; }
 
     const { none, basic, optimal, complete } = context.filteringModeDetails;
     let matches = [];
@@ -52,12 +50,46 @@ export async function registerPreventPopup(context) {
 
     const directive = {
         id: 'prevent-popup',
-        js,
+        js: [ '/rulesets/scripting/popup-prefilter.js' ],
         matches: matchesFromHostnames(matches),
         excludeMatches: matchesFromHostnames(excludeMatches),
         runAt: 'document_start',
     };
     context.toAdd.push(directive);
+}
+
+/******************************************************************************/
+
+export async function injectPreventPopup(tabId, frameId, url) {
+    if ( rulesetConfig.popupBlockMode !== true ) { return; }
+    const files = popupFilesFromRulesets(await getEnabledRulesetsDetails(true));
+    if ( files.length === 0 ) { return; }
+    const details = {
+        target: { tabId, frameIds: [ frameId ] },
+        injectImmediately: true,
+    };
+    const inject = ( ) => Promise.all([
+        browser.scripting.executeScript({
+            func: url => {
+                self.preventPopupDetails = [];
+                self.preventPopupTarget = new URL(url);
+            },
+            args: [ url ],
+            ...details,
+        }),
+        browser.scripting.executeScript({
+            files: [ ...files, '/js/scripting/prevent-popup.js' ],
+            ...details,
+        }),
+    ]).then(([ target, popups ]) =>
+        target[0]?.documentId === popups[0]?.documentId
+    ).catch(reason => {
+        ubolLog(`injectPreventPopup/${reason}`);
+        return false;
+    });
+    for ( let i = 0; i < 3; i++ ) {
+        if ( await inject() ) { return; }
+    }
 }
 
 /******************************************************************************/
